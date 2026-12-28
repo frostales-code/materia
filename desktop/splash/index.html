@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATERIA · 材研</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f8;
+      --card: #ffffff;
+      --ink: #14161b;
+      --muted: #666c78;
+      --accent: #0a8b64;
+      --plate: #9dd9c4;
+      --err: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131416;
+        --card: #1b1c1e;
+        --ink: #f4f5f7;
+        --muted: #9aa0ab;
+        --accent: #49c598;
+        --plate: #1f4f42;
+        --err: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      user-select: none;
+    }
+    .plate {
+      width: min(440px, calc(100vw - 48px));
+      padding: 28px 30px;
+      background: var(--card);
+      border-radius: 13px;
+      corner-shape: scoop;
+      box-shadow:
+        0 2px 5px -1px rgba(15, 23, 32, 0.22),
+        0 0 0 4px var(--plate),
+        0 18px 38px -14px rgba(15, 23, 32, 0.24);
+      display: grid;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand strong {
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+    .brand span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .status.is-error {
+      color: var(--err);
+      user-select: text;
+    }
+    .bar {
+      height: 2px;
+      background: color-mix(in oklab, var(--ink) 10%, transparent);
+      overflow: hidden;
+      position: relative;
+    }
+    .bar::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 38%;
+      background: var(--accent);
+      animation: slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .bar.is-error::after {
+      animation: none;
+      width: 100%;
+      background: var(--err);
+    }
+    @keyframes slide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(300%); }
+    }
+  </style>
+</head>
+<body>
+  <main class="plate">
+    <div class="brand">
+      <strong>MATERIA</strong>
+      <span>材研 · Windows 轻量工作台</span>
+    </div>
+    <div id="bar" class="bar"></div>
+    <p id="status" class="status">正在启动本地算量与 CAD 识别引擎…</p>
+  </main>
+  <script>
+    window.__setDesktopStatus = function (msg, isError) {
+      const el = document.getElementById('status');
+      const bar = document.getElementById('bar');
+      if (el) {
+        el.textContent = msg;
+        el.classList.toggle('is-error', Boolean(isError));
+      }
+      if (bar) {
+        bar.classList.toggle('is-error', Boolean(isError));
+      }
+    };
+  </script>
+</body>
+</html>

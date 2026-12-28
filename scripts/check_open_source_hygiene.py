@@ -124,7 +124,7 @@ def _iter_repo_files(root: Path, *, use_git: bool = True) -> list[str]:
         return sorted(p for p in raw.split("\0") if p)
 
     root_only_skip_dirs = {".git", ".worktrees"}
-    nested_skip_dirs = {".venv", ".pytest_cache", "node_modules", "__pycache__"}
+    nested_skip_dirs = {".venv", ".pytest_cache", "node_modules", "__pycache__", "target"}
     files: list[str] = []
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
         cur_dir = Path(dirpath)
