@@ -1,0 +1,4131 @@
+{
+  "schemaVersion": "verified-pdf-knowledge-v1",
+  "source": "Autonomous Official Manufacturer PDF Technical Data Sheets (pdfplumber verbatim verified)",
+  "builtAt": "2026-11-24",
+  "verifiedPdfCount": 26,
+  "count": 33,
+  "items": [
+    {
+      "id": "pdf-floor-0b92388fcf48",
+      "material_id": "pdf-floor-0b92388fcf48",
+      "applyToken": "pdf-floor-0b92388fcf48",
+      "domain": "floor",
+      "name": "Floortech Fine Porcelain Stoneware",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Florim 弗洛林",
+      "sku": "388FCF48",
+      "materialType": "哑光瓷砖",
+      "materialComposition": "Fine Porcelain Stoneware",
+      "spec": "待补充",
+      "thickness": "9 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8C3B8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "MATTE",
+          "code": "ANNEX-A MATTE",
+          "color": "#C8C3B8",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "MATTE"
+        },
+        {
+          "id": "fin-2",
+          "label": "SLATE-HAMMERED",
+          "code": "ANNEX-A SLATE-HAMMERED",
+          "color": "#C8C3B8",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "SLATE-HAMMERED"
+        },
+        {
+          "id": "fin-4",
+          "label": "SOFT",
+          "code": "ANNEX-B SOFT",
+          "color": "#6C7177",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "SOFT"
+        }
+      ],
+      "brochureUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "brochureTitle": "Florim S.p.A. 官方技术手册 PDF (Architectural_design_Floortech_en.pdf)",
+      "sources": [
+        {
+          "title": "Florim S.p.A. · Architectural_design_Floortech_en.pdf",
+          "url": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "R9",
+      "fireEvidence": "unknown",
+      "slipEvidence": "cited",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "R9",
+      "slipCite": "DIN-EN-16165- R9",
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "wearAndJoint": "耐磨，抗冻，抗化学品，抗酸碱，符合ISO标准",
+      "notes": "耐磨，抗冻，抗化学品，抗酸碱，符合ISO标准",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Architectural_design_Floortech_en.pdf",
+        "bytes": 63856,
+        "pageCount": 2,
+        "extractedChars": 4317,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "PDF原文核验 · DIN-EN-16165- R9"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-fd5bac1e3963",
+      "material_id": "pdf-floor-fd5bac1e3963",
+      "applyToken": "pdf-floor-fd5bac1e3963",
+      "domain": "floor",
+      "name": "Plimatech Architectural design 6 mm 瓷砖",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Florim 弗洛林",
+      "sku": "AC1E3963",
+      "materialType": "哑光瓷砖",
+      "materialComposition": "FINE PORCELAIN STONEWARE",
+      "spec": "待补充",
+      "thickness": "6 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D4D0C7",
+      "finishes": [],
+      "brochureUrl": "https://kreativqeramika.com/wp-content/uploads/2023/11/Technical-Data-Plimatech.pdf",
+      "brochureTitle": "Florim S.p.A. 官方技术手册 PDF (Technical-Data-Plimatech.pdf)",
+      "sources": [
+        {
+          "title": "Florim S.p.A. · Technical-Data-Plimatech.pdf",
+          "url": "https://kreativqeramika.com/wp-content/uploads/2023/11/Technical-Data-Plimatech.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "R10",
+      "fireEvidence": "unknown",
+      "slipEvidence": "cited",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "R10",
+      "slipCite": "DIN-EN-16165- ANNEX-B",
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://kreativqeramika.com/wp-content/uploads/2023/11/Technical-Data-Plimatech.pdf",
+      "wearAndJoint": "耐磨、抗冻、耐化学品、抗污渍，符合ISO-10545系列标准",
+      "notes": "耐磨、抗冻、耐化学品、抗污渍，符合ISO-10545系列标准",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Technical-Data-Plimatech.pdf",
+        "bytes": 85126,
+        "pageCount": 6,
+        "extractedChars": 9426,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · kreativqeramika.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · kreativqeramika.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "PDF原文核验 · DIN-EN-16165- ANNEX-B"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · kreativqeramika.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-05250c96329d",
+      "material_id": "pdf-floor-05250c96329d",
+      "applyToken": "pdf-floor-05250c96329d",
+      "domain": "floor",
+      "name": "Plimatech Architectural design 9 mm 瓷砖",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Florim 弗洛林",
+      "sku": "0C96329D",
+      "materialType": "哑光瓷砖",
+      "materialComposition": "FINE PORCELAIN STONEWARE",
+      "spec": "待补充",
+      "thickness": "9 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#9E9B94",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "MATTE",
+          "code": "",
+          "color": "#9E9B94",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "MATTE"
+        },
+        {
+          "id": "fin-2",
+          "label": "SLATE-HAMMERED",
+          "code": "",
+          "color": "#7F8388",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "SLATE-HAMMERED"
+        }
+      ],
+      "brochureUrl": "https://kreativqeramika.com/wp-content/uploads/2023/11/Technical-Data-Plimatech.pdf",
+      "brochureTitle": "Florim S.p.A. 官方技术手册 PDF (Technical-Data-Plimatech.pdf)",
+      "sources": [
+        {
+          "title": "Florim S.p.A. · Technical-Data-Plimatech.pdf",
+          "url": "https://kreativqeramika.com/wp-content/uploads/2023/11/Technical-Data-Plimatech.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "R10",
+      "fireEvidence": "unknown",
+      "slipEvidence": "cited",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "R10",
+      "slipCite": "DIN-EN-16165- ANNEX-B",
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://kreativqeramika.com/wp-content/uploads/2023/11/Technical-Data-Plimatech.pdf",
+      "wearAndJoint": "耐磨、抗冻、耐化学品、抗污渍，符合ISO-10545系列标准",
+      "notes": "耐磨、抗冻、耐化学品、抗污渍，符合ISO-10545系列标准",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Technical-Data-Plimatech.pdf",
+        "bytes": 85126,
+        "pageCount": 6,
+        "extractedChars": 9426,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · kreativqeramika.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · kreativqeramika.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "PDF原文核验 · DIN-EN-16165- ANNEX-B"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · kreativqeramika.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-608af70918bb",
+      "material_id": "pdf-floor-608af70918bb",
+      "applyToken": "pdf-floor-608af70918bb",
+      "domain": "floor",
+      "name": "Forbo Marmoleum Acoustic 亚麻油地板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Forbo",
+      "sku": "Acoustic",
+      "materialType": "亚麻油地板",
+      "materialComposition": "由94-98%天然材料组成，包括亚麻籽油、黄麻、木粉、树脂、石灰石",
+      "spec": "待补充",
+      "thickness": "3.2 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#7F8388",
+      "finishes": [],
+      "brochureUrl": "https://forbo.blob.core.windows.net/forbodocuments/32144/Forbo_Marmoleum_Ohmex-Technical%20Specifications.pdf",
+      "brochureTitle": "Forbo Flooring Systems 官方技术手册 PDF (Forbo_Marmoleum_Ohmex-Technical%20Specifications)",
+      "sources": [
+        {
+          "title": "Forbo Flooring Systems · Forbo_Marmoleum_Ohmex-Technical%20Specifications.pdf",
+          "url": "https://forbo.blob.core.windows.net/forbodocuments/32144/Forbo_Marmoleum_Ohmex-Technical%20Specifications.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "R10",
+      "fireEvidence": "unknown",
+      "slipEvidence": "cited",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "R10",
+      "slipCite": "AS 4586:2013 R10",
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://forbo.blob.core.windows.net/forbodocuments/32144/Forbo_Marmoleum_Ohmex-Technical%20Specifications.pdf",
+      "wearAndJoint": "耐磨，天然抗菌，符合EN 14041:2004，CO₂中和生产，含PEFC认证木粉，适用于地暖",
+      "notes": "耐磨，天然抗菌，符合EN 14041:2004，CO₂中和生产，含PEFC认证木粉，适用于地暖",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Forbo_Marmoleum_Ohmex-Technical%20Specifications.pdf",
+        "bytes": 499315,
+        "pageCount": 1,
+        "extractedChars": 4624,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "PDF原文核验 · AS 4586:2013 R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-60e91f4e68ca",
+      "material_id": "pdf-floor-60e91f4e68ca",
+      "applyToken": "pdf-floor-60e91f4e68ca",
+      "domain": "floor",
+      "name": "Forbo Marmoleum Ohmex 亚麻油地板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Forbo",
+      "sku": "Ohmex",
+      "materialType": "亚麻油地板",
+      "materialComposition": "由94-98%天然材料组成，包括亚麻籽油、黄麻、木粉、树脂、石灰石",
+      "spec": "待补充",
+      "thickness": "2.5 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8C3B8",
+      "finishes": [],
+      "brochureUrl": "https://forbo.blob.core.windows.net/forbodocuments/32144/Forbo_Marmoleum_Ohmex-Technical%20Specifications.pdf",
+      "brochureTitle": "Forbo Flooring Systems 官方技术手册 PDF (Forbo_Marmoleum_Ohmex-Technical%20Specifications)",
+      "sources": [
+        {
+          "title": "Forbo Flooring Systems · Forbo_Marmoleum_Ohmex-Technical%20Specifications.pdf",
+          "url": "https://forbo.blob.core.windows.net/forbodocuments/32144/Forbo_Marmoleum_Ohmex-Technical%20Specifications.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "R10",
+      "fireEvidence": "unknown",
+      "slipEvidence": "cited",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "R10",
+      "slipCite": "AS 4586:2013 R10",
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://forbo.blob.core.windows.net/forbodocuments/32144/Forbo_Marmoleum_Ohmex-Technical%20Specifications.pdf",
+      "wearAndJoint": "耐磨，天然抗菌，符合EN 14041:2004，CO₂中和生产，含PEFC认证木粉，适用于地暖",
+      "notes": "耐磨，天然抗菌，符合EN 14041:2004，CO₂中和生产，含PEFC认证木粉，适用于地暖",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Forbo_Marmoleum_Ohmex-Technical%20Specifications.pdf",
+        "bytes": 499315,
+        "pageCount": 1,
+        "extractedChars": 4624,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "PDF原文核验 · AS 4586:2013 R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-3a688ac9edac",
+      "material_id": "pdf-floor-3a688ac9edac",
+      "applyToken": "pdf-floor-3a688ac9edac",
+      "domain": "floor",
+      "name": "Forbo Marmoleum 亚麻油地板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Forbo",
+      "sku": "Marmoleum",
+      "materialType": "亚麻油地板",
+      "materialComposition": "由亚麻籽油、松香、木粉、石灰石和干色素混合制成，压延于黄麻背衬上",
+      "spec": "2000×79 inches (约 2 m × 2 m 宽，长度 32 m)",
+      "thickness": "2.5 mm",
+      "packSizeM2": 64.0,
+      "packUnit": "卷",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B8B4AC",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Real",
+          "code": "REAL",
+          "color": "#B8B4AC",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "Real"
+        },
+        {
+          "id": "fin-2",
+          "label": "Fresco",
+          "code": "FRESCO",
+          "color": "#7F8388",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "Fresco"
+        },
+        {
+          "id": "fin-3",
+          "label": "Vivace",
+          "code": "VIVACE",
+          "color": "#6C7177",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "Vivace"
+        },
+        {
+          "id": "fin-4",
+          "label": "Piano",
+          "code": "PIANO",
+          "color": "#C8C3B8",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "Piano"
+        },
+        {
+          "id": "fin-5",
+          "label": "Striato",
+          "code": "STRIATO",
+          "color": "#D4D0C7",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "Striato"
+        }
+      ],
+      "brochureUrl": "https://forbo.blob.core.windows.net/forbodocuments/33111/TD%20Marmoleum%20Sheet%20v3.01.pdf",
+      "brochureTitle": "Forbo Flooring Systems 官方技术手册 PDF (TD%20Marmoleum%20Sheet%20v3.01.pdf)",
+      "sources": [
+        {
+          "title": "Forbo Flooring Systems · TD%20Marmoleum%20Sheet%20v3.01.pdf",
+          "url": "https://forbo.blob.core.windows.net/forbodocuments/33111/TD%20Marmoleum%20Sheet%20v3.01.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://forbo.blob.core.windows.net/forbodocuments/33111/TD%20Marmoleum%20Sheet%20v3.01.pdf",
+      "wearAndJoint": "耐磨，抗菌，自然环保，符合ASTM F 2034，100% USDA生物基产品，低VOC排放，抗静电，耐化学品，抗烟头烧伤",
+      "notes": "耐磨，抗菌，自然环保，符合ASTM F 2034，100% USDA生物基产品，低VOC排放，抗静电，耐化学品，抗烟头烧伤",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "TD%20Marmoleum%20Sheet%20v3.01.pdf",
+        "bytes": 86491,
+        "pageCount": 2,
+        "extractedChars": 11230,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · forbo.blob.core.windows.net"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-9564a02d6409",
+      "material_id": "pdf-floor-9564a02d6409",
+      "applyToken": "pdf-floor-9564a02d6409",
+      "domain": "floor",
+      "name": "商用方块地毯 Monochrome",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Interface",
+      "sku": "1458",
+      "materialType": "商用方块地毯",
+      "materialComposition": "100% Recycled Solution Dyed Nylon，标准背衬 CQuest™Bio",
+      "spec": "500×500 mm",
+      "thickness": "7.5 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D2C9BD",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Putty",
+          "code": "1458034",
+          "color": "#D2C9BD",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "Putty"
+        }
+      ],
+      "brochureUrl": "https://prd-sites.interface.com/content/dam/interfaceinc/interface/technical/emea/technical-specs-for-website/carpet-tile/en/monochrome-1458c-en-gb.pdf",
+      "brochureTitle": "Interface 官方技术手册 PDF (monochrome-1458c-en-gb.pdf)",
+      "sources": [
+        {
+          "title": "Interface · monochrome-1458c-en-gb.pdf",
+          "url": "https://prd-sites.interface.com/content/dam/interfaceinc/interface/technical/emea/technical-specs-for-website/carpet-tile/en/monochrome-1458c-en-gb.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "B1",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "Bfl-s1 (EN 13501-1)",
+      "fireStandard": "EN 13501-1",
+      "fireCite": "Flammability (EN ISO 9239-1) Euroclass Bfl-s1 (EN 13501-1)",
+      "fireCiteUrl": "https://prd-sites.interface.com/content/dam/interfaceinc/interface/technical/emea/technical-specs-for-website/carpet-tile/en/monochrome-1458c-en-gb.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": "0.2",
+      "coverage": null,
+      "sourceUrl": "https://prd-sites.interface.com/content/dam/interfaceinc/interface/technical/emea/technical-specs-for-website/carpet-tile/en/monochrome-1458c-en-gb.pdf",
+      "wearAndJoint": "耐磨等级EN 1307 33 Heavy Contract，环保含量高达88.54%，15年质保，声学吸声系数0.20",
+      "notes": "耐磨等级EN 1307 33 Heavy Contract，环保含量高达88.54%，15年质保，声学吸声系数0.20",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "monochrome-1458c-en-gb.pdf",
+        "bytes": 169358,
+        "pageCount": 2,
+        "extractedChars": 3061,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · Flammability (EN ISO 9239-1) Euroclass Bfl-s1 (EN 13501-1)"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-34d986ddef0e",
+      "material_id": "pdf-floor-34d986ddef0e",
+      "applyToken": "pdf-floor-34d986ddef0e",
+      "domain": "floor",
+      "name": "商用方块地毯 Works Sense",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Interface",
+      "sku": "4312",
+      "materialType": "商用方块地毯",
+      "materialComposition": "100% Solution Dyed Nylon",
+      "spec": "500×500 mm",
+      "thickness": "6.6 mm",
+      "packSizeM2": 4.0,
+      "packUnit": "箱",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#5C91CB",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "ASHLAR BRICK Q",
+          "code": "",
+          "color": "#5C91CB",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "ASHLAR BRICK Q"
+        }
+      ],
+      "brochureUrl": "https://prd-sites.interface.com/content/dam/interfaceinc/interface/technical/emea/technical-specs-for-website/carpet-tile/en/works-sense_4312C_spec.pdf",
+      "brochureTitle": "Interface 官方技术手册 PDF (works-sense_4312C_spec.pdf)",
+      "sources": [
+        {
+          "title": "Interface · works-sense_4312C_spec.pdf",
+          "url": "https://prd-sites.interface.com/content/dam/interfaceinc/interface/technical/emea/technical-specs-for-website/carpet-tile/en/works-sense_4312C_spec.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "B1",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "Bfl-s1 (EN 13501-1)",
+      "fireStandard": "EN 13501-1",
+      "fireCite": "Radiant Panel /Schwerentflammbarkeit / Clasificación Al Fuego / (EN ISO 9239-1) Euroclass Bfl s1 (EN 13501-1)",
+      "fireCiteUrl": "https://prd-sites.interface.com/content/dam/interfaceinc/interface/technical/emea/technical-specs-for-website/carpet-tile/en/works-sense_4312C_spec.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": "0.2",
+      "coverage": null,
+      "sourceUrl": "https://prd-sites.interface.com/content/dam/interfaceinc/interface/technical/emea/technical-specs-for-website/carpet-tile/en/works-sense_4312C_spec.pdf",
+      "wearAndJoint": "耐磨等级Heavy Contract (EN 1307)，吸声系数α 0.20，冲击声隔音23 dB，尺寸稳定性≤0.2%",
+      "notes": "耐磨等级Heavy Contract (EN 1307)，吸声系数α 0.20，冲击声隔音23 dB，尺寸稳定性≤0.2%",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "works-sense_4312C_spec.pdf",
+        "bytes": 284898,
+        "pageCount": 1,
+        "extractedChars": 2844,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · Radiant Panel /Schwerentflammbarkeit / Clasificación Al Fuego / (EN ISO 9239-1) Euroclass "
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · prd-sites.interface.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-e0024c38bfb5",
+      "material_id": "pdf-floor-e0024c38bfb5",
+      "applyToken": "pdf-floor-e0024c38bfb5",
+      "domain": "floor",
+      "name": "竹地板 MOSO Bamboo Elite Oak",
+      "sourceKind": "pdf_knowledge",
+      "brand": "MOSO 摩索竹材",
+      "sku": "BF-DT301W",
+      "materialType": "竹地板",
+      "materialComposition": "高密度®竹材，三层结构，中间层交叉压制",
+      "spec": "1850×140 mm",
+      "thickness": "13 mm",
+      "packSizeM2": 1.554,
+      "packUnit": "箱",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#9E9B94",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Amber",
+          "code": "BF-DT301W-01",
+          "color": "#9E9B94",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "Micro bevel"
+        },
+        {
+          "id": "fin-2",
+          "label": "Sand",
+          "code": "BF-DT301W-02",
+          "color": "#6C7177",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "Micro bevel"
+        },
+        {
+          "id": "fin-3",
+          "label": "Basalt",
+          "code": "BF-DT301W-04",
+          "color": "#C8C3B8",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "Micro bevel"
+        },
+        {
+          "id": "fin-4",
+          "label": "Diamond",
+          "code": "BF-DT301W-05",
+          "color": "#C8C3B8",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "Micro bevel"
+        }
+      ],
+      "brochureUrl": "https://www.moso-bamboo.com/wp-content/uploads/MOSO-CAT-DATA-EN_Elite-Oak_LQ.pdf",
+      "brochureTitle": "MOSO 官方技术手册 PDF (MOSO-CAT-DATA-EN_Elite-Oak_LQ.pdf)",
+      "sources": [
+        {
+          "title": "MOSO · MOSO-CAT-DATA-EN_Elite-Oak_LQ.pdf",
+          "url": "https://www.moso-bamboo.com/wp-content/uploads/MOSO-CAT-DATA-EN_Elite-Oak_LQ.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "Cfl-s1 (EN 13501-1)",
+      "fireStandard": "EN 13501-1",
+      "fireCite": "Reaction to fire: Class Cfl-s1 (EN 13501-1)",
+      "fireCiteUrl": "https://www.moso-bamboo.com/wp-content/uploads/MOSO-CAT-DATA-EN_Elite-Oak_LQ.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://www.moso-bamboo.com/wp-content/uploads/MOSO-CAT-DATA-EN_Elite-Oak_LQ.pdf",
+      "wearAndJoint": "高硬度天然竹地板，表面压纹，耐磨，环保，适用地暖，30年质保",
+      "notes": "高硬度天然竹地板，表面压纹，耐磨，环保，适用地暖，30年质保",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "MOSO-CAT-DATA-EN_Elite-Oak_LQ.pdf",
+        "bytes": 601056,
+        "pageCount": 1,
+        "extractedChars": 3891,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · Reaction to fire: Class Cfl-s1 (EN 13501-1)"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-154a761acc88",
+      "material_id": "pdf-floor-154a761acc88",
+      "applyToken": "pdf-floor-154a761acc88",
+      "domain": "floor",
+      "name": "竹地板 MOSO Bamboo Elite Premium",
+      "sourceKind": "pdf_knowledge",
+      "brand": "MOSO 摩索竹材",
+      "sku": "BF-EL346 / BF-EL371 / BF-EL321-02 / BF-EL373 / BF-EL250 / BF",
+      "materialType": "竹地板",
+      "materialComposition": "三层实心竹材，中间层交叉压制以最大化稳定性",
+      "spec": "1960×190 mm / 1850×190 mm",
+      "thickness": "15 mm",
+      "packSizeM2": 2.234,
+      "packUnit": "箱",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D4D0C7",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Lacquered (extra matt)",
+          "code": "L",
+          "color": "#D4D0C7",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "80 g/m2"
+        },
+        {
+          "id": "fin-2",
+          "label": "Stained-lacquered (extra matt)",
+          "code": "SL",
+          "color": "#D4D0C7",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "80 g/m2"
+        },
+        {
+          "id": "fin-3",
+          "label": "Pre-oiled Woca Air Dried",
+          "code": "O",
+          "color": "#7F8388",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "需安装后重新上油"
+        }
+      ],
+      "brochureUrl": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_EN_Bamboo-Elite-Premium_LQ.pdf",
+      "brochureTitle": "MOSO International BV 官方技术手册 PDF (Catalogue_EN_Bamboo-Elite-Premium_LQ.pdf)",
+      "sources": [
+        {
+          "title": "MOSO International BV · Catalogue_EN_Bamboo-Elite-Premium_LQ.pdf",
+          "url": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_EN_Bamboo-Elite-Premium_LQ.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "Cfl-s1 (SP), Bfl-s1 (HD) (EN 13501-1)",
+      "fireStandard": "EN 13501-1",
+      "fireCite": "Reaction to fire: Class Cfl-s1 (SP), Class Bfl-s1 (HD) (EN 13501-1)",
+      "fireCiteUrl": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_EN_Bamboo-Elite-Premium_LQ.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_EN_Bamboo-Elite-Premium_LQ.pdf",
+      "wearAndJoint": "耐磨，环保，防潮，30年质保，适用于地暖，符合多项环保认证",
+      "notes": "耐磨，环保，防潮，30年质保，适用于地暖，符合多项环保认证",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Catalogue_EN_Bamboo-Elite-Premium_LQ.pdf",
+        "bytes": 569855,
+        "pageCount": 1,
+        "extractedChars": 3929,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · Reaction to fire: Class Cfl-s1 (SP), Class Bfl-s1 (HD) (EN 13501-1)"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-a19c289da593",
+      "material_id": "pdf-floor-a19c289da593",
+      "applyToken": "pdf-floor-a19c289da593",
+      "domain": "floor",
+      "name": "橡胶弹性地板 noraplan® ed",
+      "sourceKind": "pdf_knowledge",
+      "brand": "nora systems GmbH",
+      "sku": "noraplan® ed",
+      "materialType": "弹性地板",
+      "materialComposition": "合成橡胶34%，矿物填料41%，各种色素11%，辅助物质14%，含铝氢氧化物阻燃剂",
+      "spec": "待补充",
+      "thickness": "2 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B8B4AC",
+      "finishes": [],
+      "brochureUrl": "https://www.interface.com/content/dam/interfaceinc/interface/sustainability/ams/third-party-certifications/epd/epd-noraplan-ed.pdf",
+      "brochureTitle": "nora systems GmbH 官方技术手册 PDF (epd-noraplan-ed.pdf)",
+      "sources": [
+        {
+          "title": "nora systems GmbH · epd-noraplan-ed.pdf",
+          "url": "https://www.interface.com/content/dam/interfaceinc/interface/sustainability/ams/third-party-certifications/epd/epd-noraplan-ed.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "R10",
+      "fireEvidence": "unknown",
+      "slipEvidence": "cited",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "R10",
+      "slipCite": "DIN 51130 R10",
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://www.interface.com/content/dam/interfaceinc/interface/sustainability/ams/third-party-certifications/epd/epd-noraplan-ed.pdf",
+      "wearAndJoint": "防静电，耐磨，环保，符合德国Blauer Engel和芬兰M1排放标准",
+      "notes": "防静电，耐磨，环保，符合德国Blauer Engel和芬兰M1排放标准",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "epd-noraplan-ed.pdf",
+        "bytes": 1753498,
+        "pageCount": 11,
+        "extractedChars": 16000,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.interface.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.interface.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "PDF原文核验 · DIN 51130 R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.interface.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-floor-bf4f04a17082",
+      "material_id": "pdf-floor-bf4f04a17082",
+      "applyToken": "pdf-floor-bf4f04a17082",
+      "domain": "floor",
+      "name": "地面 iQ Optima",
+      "sourceKind": "pdf_knowledge",
+      "brand": "得嘉 Tarkett",
+      "sku": "iQ Optima",
+      "materialType": "同质透心PVC地板",
+      "materialComposition": "同质透心PVC",
+      "spec": "610×610 mm",
+      "thickness": "2.0 mm",
+      "packSizeM2": 5.21,
+      "packUnit": "箱",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8C3B8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Original",
+          "code": "",
+          "color": "#C8C3B8",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "Original"
+        },
+        {
+          "id": "fin-2",
+          "label": "Mono",
+          "code": "",
+          "color": "#6C7177",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "Mono"
+        },
+        {
+          "id": "fin-3",
+          "label": "Essence",
+          "code": "",
+          "color": "#6C7177",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "Essence"
+        }
+      ],
+      "brochureUrl": "https://media.tarkett.com/docs/DS_IT_iQ_Optima.pdf",
+      "brochureTitle": "Tarkett 官方技术手册 PDF (DS_IT_iQ_Optima.pdf)",
+      "sources": [
+        {
+          "title": "Tarkett · DS_IT_iQ_Optima.pdf",
+          "url": "https://media.tarkett.com/docs/DS_IT_iQ_Optima.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "B1",
+      "slipGrade": "R9",
+      "fireEvidence": "cited",
+      "slipEvidence": "cited",
+      "fireRating": "Bfl-s1 (EN ISO 13501-1)",
+      "fireStandard": "EN ISO 13501-1",
+      "fireCite": "Reazione al fuoco ENISO13501-1 Classe Bfl s1",
+      "fireCiteUrl": "https://media.tarkett.com/docs/DS_IT_iQ_Optima.pdf",
+      "slipRating": "R9",
+      "slipCite": "EN13893 R9",
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://media.tarkett.com/docs/DS_IT_iQ_Optima.pdf",
+      "wearAndJoint": "耐磨，防滑等级R9，抗菌，不促进细菌繁殖，低VOC排放，适合洁净室ISO 14644-1等级4",
+      "notes": "耐磨，防滑等级R9，抗菌，不促进细菌繁殖，低VOC排放，适合洁净室ISO 14644-1等级4",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "DS_IT_iQ_Optima.pdf",
+        "bytes": 555459,
+        "pageCount": 1,
+        "extractedChars": 2612,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · media.tarkett.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · media.tarkett.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · media.tarkett.com"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · media.tarkett.com"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · Reazione al fuoco ENISO13501-1 Classe Bfl s1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "PDF原文核验 · EN13893 R9"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · media.tarkett.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-ff920d393d52",
+      "material_id": "pdf-wall-ff920d393d52",
+      "applyToken": "pdf-wall-ff920d393d52",
+      "domain": "wall",
+      "name": "瓷质大板 PORCELAIN SLABS",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Ceramiche Refin",
+      "sku": "0D393D52",
+      "materialType": "哑光瓷砖",
+      "materialComposition": "高品质粘土、硅砂、长石及其他天然矿物，经高温烧制而成",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D4D0C7",
+      "finishes": [],
+      "brochureUrl": "https://www.refin-ceramic-tiles.com/files/2025/05/REFIN-PORCELAIN_SLABS_US_2.pdf",
+      "brochureTitle": "Ceramiche Refin 官方技术手册 PDF (REFIN-PORCELAIN_SLABS_US_2.pdf)",
+      "sources": [
+        {
+          "title": "Ceramiche Refin · REFIN-PORCELAIN_SLABS_US_2.pdf",
+          "url": "https://www.refin-ceramic-tiles.com/files/2025/05/REFIN-PORCELAIN_SLABS_US_2.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://www.refin-ceramic-tiles.com/files/2025/05/REFIN-PORCELAIN_SLABS_US_2.pdf",
+      "wearAndJoint": "环保，适用于墙面及地面，需湿法加工避免吸入硅尘",
+      "notes": "环保，适用于墙面及地面，需湿法加工避免吸入硅尘",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "REFIN-PORCELAIN_SLABS_US_2.pdf",
+        "bytes": 659130,
+        "pageCount": 11,
+        "extractedChars": 16000,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.refin-ceramic-tiles.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.refin-ceramic-tiles.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-140441311316",
+      "material_id": "pdf-wall-140441311316",
+      "applyToken": "pdf-wall-140441311316",
+      "domain": "wall",
+      "name": "岩板 Dekton Family I",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Cosentino 德克顿 / 西利石",
+      "sku": "Family I",
+      "materialType": "岩板",
+      "materialComposition": "高密度无机材料，Impervious",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B8B4AC",
+      "finishes": [],
+      "brochureUrl": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf",
+      "brochureTitle": "Cosentino S.A 官方技术手册 PDF (Dekton-technical-datasheet-ASTM-EN.pdf)",
+      "sources": [
+        {
+          "title": "Cosentino S.A · Dekton-technical-datasheet-ASTM-EN.pdf",
+          "url": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf",
+      "wearAndJoint": "耐磨、耐化学腐蚀、耐热冲击，无缺陷",
+      "notes": "耐磨、耐化学腐蚀、耐热冲击，无缺陷",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Dekton-technical-datasheet-ASTM-EN.pdf",
+        "bytes": 168402,
+        "pageCount": 5,
+        "extractedChars": 9522,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · content.cosentino.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · content.cosentino.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-fd5b5d7d511e",
+      "material_id": "pdf-wall-fd5b5d7d511e",
+      "applyToken": "pdf-wall-fd5b5d7d511e",
+      "domain": "wall",
+      "name": "岩板 Dekton Family II",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Cosentino 德克顿 / 西利石",
+      "sku": "Family II",
+      "materialType": "岩板",
+      "materialComposition": "高密度无机材料，Impervious",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B8B4AC",
+      "finishes": [],
+      "brochureUrl": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf",
+      "brochureTitle": "Cosentino S.A 官方技术手册 PDF (Dekton-technical-datasheet-ASTM-EN.pdf)",
+      "sources": [
+        {
+          "title": "Cosentino S.A · Dekton-technical-datasheet-ASTM-EN.pdf",
+          "url": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf",
+      "wearAndJoint": "耐磨、耐化学腐蚀、耐热冲击，无缺陷",
+      "notes": "耐磨、耐化学腐蚀、耐热冲击，无缺陷",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Dekton-technical-datasheet-ASTM-EN.pdf",
+        "bytes": 168402,
+        "pageCount": 5,
+        "extractedChars": 9522,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · content.cosentino.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · content.cosentino.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-3debed519858",
+      "material_id": "pdf-wall-3debed519858",
+      "applyToken": "pdf-wall-3debed519858",
+      "domain": "wall",
+      "name": "EGGER Eurodekor Flammex 阻燃饰面板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "EGGER",
+      "sku": "Flammex FR03",
+      "materialType": "HPL耐火装饰板",
+      "materialComposition": "多层结构，含特殊阻燃底层，双面涂层",
+      "spec": "待补充",
+      "thickness": "19.6 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8C3B8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "FR03",
+          "code": "FR03",
+          "color": "#C8C3B8",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "特殊阻燃底层，双面涂层"
+        }
+      ],
+      "brochureUrl": "https://downloads.egger.com/static/uk/TD_EGGER_Eurodekor_update_en.pdf",
+      "brochureTitle": "EGGER 官方技术手册 PDF (TD_EGGER_Eurodekor_update_en.pdf)",
+      "sources": [
+        {
+          "title": "EGGER · TD_EGGER_Eurodekor_update_en.pdf",
+          "url": "https://downloads.egger.com/static/uk/TD_EGGER_Eurodekor_update_en.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://downloads.egger.com/static/uk/TD_EGGER_Eurodekor_update_en.pdf",
+      "wearAndJoint": "阻燃性能优异，适用于墙面及吊顶覆盖，厚度增加0.6mm",
+      "notes": "阻燃性能优异，适用于墙面及吊顶覆盖，厚度增加0.6mm",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "TD_EGGER_Eurodekor_update_en.pdf",
+        "bytes": 379592,
+        "pageCount": 4,
+        "extractedChars": 7999,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · downloads.egger.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · downloads.egger.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · downloads.egger.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-18050e5456c7",
+      "material_id": "pdf-wall-18050e5456c7",
+      "applyToken": "pdf-wall-18050e5456c7",
+      "domain": "wall",
+      "name": "EGGER Eurodekor Plus 多层结构饰面板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "EGGER",
+      "sku": "Plus ML/MW06",
+      "materialType": "HPL耐火装饰板",
+      "materialComposition": "多层结构，含透明覆盖纸或白色/棕色阻隔纸",
+      "spec": "待补充",
+      "thickness": "19 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D4D0C7",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "ML",
+          "code": "ML",
+          "color": "#D4D0C7",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "多层结构，棕色阻隔纸"
+        },
+        {
+          "id": "fin-2",
+          "label": "MW",
+          "code": "MW",
+          "color": "#D4D0C7",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "多层结构，白色阻隔纸，仅适用于白色装饰"
+        }
+      ],
+      "brochureUrl": "https://downloads.egger.com/static/uk/TD_EGGER_Eurodekor_update_en.pdf",
+      "brochureTitle": "EGGER 官方技术手册 PDF (TD_EGGER_Eurodekor_update_en.pdf)",
+      "sources": [
+        {
+          "title": "EGGER · TD_EGGER_Eurodekor_update_en.pdf",
+          "url": "https://downloads.egger.com/static/uk/TD_EGGER_Eurodekor_update_en.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://downloads.egger.com/static/uk/TD_EGGER_Eurodekor_update_en.pdf",
+      "wearAndJoint": "高耐磨性，适用于家具及内饰，抗菌认证，符合ISO 22196",
+      "notes": "高耐磨性，适用于家具及内饰，抗菌认证，符合ISO 22196",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "TD_EGGER_Eurodekor_update_en.pdf",
+        "bytes": 379592,
+        "pageCount": 4,
+        "extractedChars": 7999,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · downloads.egger.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · downloads.egger.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · downloads.egger.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-498d9e820680",
+      "material_id": "pdf-wall-498d9e820680",
+      "applyToken": "pdf-wall-498d9e820680",
+      "domain": "wall",
+      "name": "硅酸盐内墙涂料 KEIM Optil",
+      "sourceKind": "pdf_knowledge",
+      "brand": "KEIM 凯姆矿物漆",
+      "sku": "Optil",
+      "materialType": "硅酸盐内墙涂料",
+      "materialComposition": "硅酸盐和方解石填料，硅溶胶，水，二氧化钛，聚丙烯酸盐，疏水剂，增稠剂，润湿剂，消泡剂，稳定剂",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "桶",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#6C7177",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Monochrome shades 9001 O – 9012 O",
+          "code": "9001-9012",
+          "color": "#6C7177",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "dull matt"
+        },
+        {
+          "id": "fin-2",
+          "label": "Monochrome shades 9018 O – 9021 O",
+          "code": "9018-9021",
+          "color": "#B8B4AC",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "dull matt"
+        }
+      ],
+      "brochureUrl": "https://www.keim.com/documents/en-GB/723/TM_Optil_EN-EN.pdf",
+      "brochureTitle": "KEIM Mineral Paints Ltd 官方技术手册 PDF (TM_Optil_EN-EN.pdf)",
+      "sources": [
+        {
+          "title": "KEIM Mineral Paints Ltd · TM_Optil_EN-EN.pdf",
+          "url": "https://www.keim.com/documents/en-GB/723/TM_Optil_EN-EN.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "A",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "A2-s1,d0 (EN 13501-1)",
+      "fireStandard": "EN 13501-1",
+      "fireCite": "fire behaviour: non-flammable (Class A2-s1,d0 as per EN 13501-1 acc. to classification report)",
+      "fireCiteUrl": "https://www.keim.com/documents/en-GB/723/TM_Optil_EN-EN.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": "6 m²/L",
+      "sourceUrl": "https://www.keim.com/documents/en-GB/723/TM_Optil_EN-EN.pdf",
+      "wearAndJoint": "Cradle to Cradle认证，耐擦洗，防霉，无防腐剂，透气，遮盖力强",
+      "notes": "Cradle to Cradle认证，耐擦洗，防霉，无防腐剂，透气，遮盖力强",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "TM_Optil_EN-EN.pdf",
+        "bytes": 1465794,
+        "pageCount": 4,
+        "extractedChars": 6960,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.keim.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.keim.com"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · fire behaviour: non-flammable (Class A2-s1,d0 as per EN 13501-1 acc. to classification rep"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.keim.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-14616b256517",
+      "material_id": "pdf-wall-14616b256517",
+      "applyToken": "pdf-wall-14616b256517",
+      "domain": "wall",
+      "name": "硅酸盐内墙涂料 KEIM Biosil",
+      "sourceKind": "pdf_knowledge",
+      "brand": "KEIM 凯姆矿物漆",
+      "sku": "Biosil",
+      "materialType": "硅酸盐内墙涂料",
+      "materialComposition": "硅酸盐和方解石填料，硅酸钾，水，二氧化钛，聚丙烯酸盐，防水剂，增稠剂，稳定剂，润湿剂，消泡剂",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "桶",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B8B4AC",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "白色",
+          "code": "White",
+          "color": "#B8B4AC",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "哑光"
+        }
+      ],
+      "brochureUrl": "https://www.keim.com/data/products/2728/723/TM_Biosil_EN-DE.pdf",
+      "brochureTitle": "KEIMFARBEN GMBH 官方技术手册 PDF (TM_Biosil_EN-DE.pdf)",
+      "sources": [
+        {
+          "title": "KEIMFARBEN GMBH · TM_Biosil_EN-DE.pdf",
+          "url": "https://www.keim.com/data/products/2728/723/TM_Biosil_EN-DE.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "A",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "A2-s1,d0 (EN 13501-1)",
+      "fireStandard": "EN 13501-1",
+      "fireCite": "fire behaviour: non-flammable (Class A2-s1,d0 as per EN 13501-1 acc. to classification report)",
+      "fireCiteUrl": "https://www.keim.com/data/products/2728/723/TM_Biosil_EN-DE.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": "7 m²/L",
+      "sourceUrl": "https://www.keim.com/data/products/2728/723/TM_Biosil_EN-DE.pdf",
+      "wearAndJoint": "获得Cradle to Cradle认证，低应力，适合食品环境，适合过敏体质，natureplus认证，防霉抗藻，无溶剂，无增塑剂，无防腐剂",
+      "notes": "获得Cradle to Cradle认证，低应力，适合食品环境，适合过敏体质，natureplus认证，防霉抗藻，无溶剂，无增塑剂，无防腐剂",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "TM_Biosil_EN-DE.pdf",
+        "bytes": 3041464,
+        "pageCount": 4,
+        "extractedChars": 6789,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.keim.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.keim.com"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · fire behaviour: non-flammable (Class A2-s1,d0 as per EN 13501-1 acc. to classification rep"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.keim.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-02e478a48f82",
+      "material_id": "pdf-wall-02e478a48f82",
+      "applyToken": "pdf-wall-02e478a48f82",
+      "domain": "wall",
+      "name": "MOSO® 实竹板材 Solid Panel",
+      "sourceKind": "pdf_knowledge",
+      "brand": "MOSO 摩索竹材",
+      "sku": "78A48F82",
+      "materialType": "多层实竹板材",
+      "materialComposition": "多层竹材组成，中间层为多层打横结构",
+      "spec": "2440×1220 mm",
+      "thickness": "40 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#6C7177",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "本色",
+          "code": "BP-5P140",
+          "color": "#6C7177",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "本色"
+        },
+        {
+          "id": "fin-2",
+          "label": "碳化",
+          "code": "BP-5P190",
+          "color": "#9E9B94",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "碳化"
+        }
+      ],
+      "brochureUrl": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_CN_Solid-Panel_LQ.pdf",
+      "brochureTitle": "MOSO 官方技术手册 PDF (Catalogue_CN_Solid-Panel_LQ.pdf)",
+      "sources": [
+        {
+          "title": "MOSO · Catalogue_CN_Solid-Panel_LQ.pdf",
+          "url": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_CN_Solid-Panel_LQ.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "D-s1-d0 (EN 13501-1)",
+      "fireStandard": "EN 13501-1",
+      "fireCite": "防火等级: D-s1-d0 级 2) (EN 13501-1)",
+      "fireCiteUrl": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_CN_Solid-Panel_LQ.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_CN_Solid-Panel_LQ.pdf",
+      "wearAndJoint": "抗压痕硬度≥4 kg/mm2，含水率稳定，环保认证，D3防水胶水",
+      "notes": "抗压痕硬度≥4 kg/mm2，含水率稳定，环保认证，D3防水胶水",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Catalogue_CN_Solid-Panel_LQ.pdf",
+        "bytes": 1025836,
+        "pageCount": 2,
+        "extractedChars": 3768,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · 防火等级: D-s1-d0 级 2) (EN 13501-1)"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-c4605fc555a2",
+      "material_id": "pdf-wall-c4605fc555a2",
+      "applyToken": "pdf-wall-c4605fc555a2",
+      "domain": "wall",
+      "name": "MOSO® 实竹板材 高密度实竹板材",
+      "sourceKind": "pdf_knowledge",
+      "brand": "MOSO 摩索竹材",
+      "sku": "5FC555A2",
+      "materialType": "高密度实竹板材",
+      "materialComposition": "压制竹条制成单层板材",
+      "spec": "2440×1220 mm",
+      "thickness": "38 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#7F8388",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "本色",
+          "code": "BP-DT5000",
+          "color": "#7F8388",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "本色"
+        },
+        {
+          "id": "fin-2",
+          "label": "碳化",
+          "code": "BP-DT5050",
+          "color": "#6C7177",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "碳化"
+        }
+      ],
+      "brochureUrl": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_CN_Solid-Panel_LQ.pdf",
+      "brochureTitle": "MOSO 官方技术手册 PDF (Catalogue_CN_Solid-Panel_LQ.pdf)",
+      "sources": [
+        {
+          "title": "MOSO · Catalogue_CN_Solid-Panel_LQ.pdf",
+          "url": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_CN_Solid-Panel_LQ.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "D-s1-d0 (EN 13501-1)",
+      "fireStandard": "EN 13501-1",
+      "fireCite": "防火等级: D-s1-d0 级 2) (侧压/平压) (EN 13501-1)",
+      "fireCiteUrl": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_CN_Solid-Panel_LQ.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://www.moso-bamboo.com/wp-content/uploads/Catalogue_CN_Solid-Panel_LQ.pdf",
+      "wearAndJoint": "抗压痕硬度≥9.5 kg/mm2，环保认证，D3防水胶水，碳排放中性",
+      "notes": "抗压痕硬度≥9.5 kg/mm2，环保认证，D3防水胶水，碳排放中性",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Catalogue_CN_Solid-Panel_LQ.pdf",
+        "bytes": 1025836,
+        "pageCount": 2,
+        "extractedChars": 3768,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · 防火等级: D-s1-d0 级 2) (侧压/平压) (EN 13501-1)"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.moso-bamboo.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-7b492c3b8f00",
+      "material_id": "pdf-wall-7b492c3b8f00",
+      "applyToken": "pdf-wall-7b492c3b8f00",
+      "domain": "wall",
+      "name": "FENIX NTM 墙面装饰板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "富美家 Formica",
+      "sku": "FENIX NTM",
+      "materialType": "HPL耐火装饰板",
+      "materialComposition": "采用下一代丙烯酸树脂，经电子束固化工艺硬化固定",
+      "spec": "4'x8'; 5'x12'",
+      "thickness": "0.8 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8C3B8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Bianco Malè",
+          "code": "J0029",
+          "color": "#C8C3B8",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "soft touch, anti-fingerprint"
+        },
+        {
+          "id": "fin-2",
+          "label": "Bianco Alaska",
+          "code": "J0030",
+          "color": "#9E9B94",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "soft touch, anti-fingerprint"
+        },
+        {
+          "id": "fin-3",
+          "label": "Castoro Ottawa",
+          "code": "J0717",
+          "color": "#7F8388",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "soft touch, anti-fingerprint"
+        },
+        {
+          "id": "fin-4",
+          "label": "Grigio Londra",
+          "code": "J0718",
+          "color": "#6C7177",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "soft touch, anti-fingerprint"
+        },
+        {
+          "id": "fin-5",
+          "label": "Nero Ingo",
+          "code": "J0720",
+          "color": "#7F8388",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "soft touch, anti-fingerprint"
+        }
+      ],
+      "brochureUrl": "https://fenixpanels.com/img/FENIX-NTM-Sell-Sheet.pdf",
+      "brochureTitle": "Formica Corporation 官方技术手册 PDF (FENIX-NTM-Sell-Sheet.pdf)",
+      "sources": [
+        {
+          "title": "Formica Corporation · FENIX-NTM-Sell-Sheet.pdf",
+          "url": "https://fenixpanels.com/img/FENIX-NTM-Sell-Sheet.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://fenixpanels.com/img/FENIX-NTM-Sell-Sheet.pdf",
+      "wearAndJoint": "低光反射，柔软触感，防指纹，表面微划痕热愈合，适用于墙面及多种室内应用",
+      "notes": "低光反射，柔软触感，防指纹，表面微划痕热愈合，适用于墙面及多种室内应用",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "FENIX-NTM-Sell-Sheet.pdf",
+        "bytes": 697202,
+        "pageCount": 2,
+        "extractedChars": 2632,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · fenixpanels.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · fenixpanels.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · fenixpanels.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · fenixpanels.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-wall-f7ea2bdbb208",
+      "material_id": "pdf-wall-f7ea2bdbb208",
+      "applyToken": "pdf-wall-f7ea2bdbb208",
+      "domain": "wall",
+      "name": "内墙乳胶漆 StoColor In",
+      "sourceKind": "pdf_knowledge",
+      "brand": "申得欧 Sto",
+      "sku": "StoColor In",
+      "materialType": "内墙涂料",
+      "materialComposition": "聚合物分散体、二氧化钛、碳酸钙、高岭土、硅酸盐填料、水、添加剂、防腐剂",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "桶",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#FFFFFF",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "白色",
+          "code": "white",
+          "color": "#FFFFFF",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "dead-matt"
+        },
+        {
+          "id": "fin-2",
+          "label": "老化白 AW11/AW15",
+          "code": "AW11/AW15",
+          "color": "#F0F0F0",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "dead-matt"
+        },
+        {
+          "id": "fin-3",
+          "label": "STH01 (RAL 9010)",
+          "code": "STH01",
+          "color": "#F4F4F4",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "dead-matt"
+        },
+        {
+          "id": "fin-4",
+          "label": "STH02 (NCS S 0500N)",
+          "code": "STH02",
+          "color": "#EDEDED",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "dead-matt"
+        },
+        {
+          "id": "fin-5",
+          "label": "STH04 (RAL 9016)",
+          "code": "STH04",
+          "color": "#FFFFFF",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "dead-matt"
+        }
+      ],
+      "brochureUrl": "https://www.sto-sea.com/media/documents/download_broschuere_1/04__interior/02__paint/StoColor_In_-_TDS2016.02.22.pdf",
+      "brochureTitle": "Sto SE & Co. KGaA 官方技术手册 PDF (StoColor_In_-_TDS2016.02.22.pdf)",
+      "sources": [
+        {
+          "title": "Sto SE & Co. KGaA · StoColor_In_-_TDS2016.02.22.pdf",
+          "url": "https://www.sto-sea.com/media/documents/download_broschuere_1/04__interior/02__paint/StoColor_In_-_TDS2016.02.22.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": "7 m²/l",
+      "sourceUrl": "https://www.sto-sea.com/media/documents/download_broschuere_1/04__interior/02__paint/StoColor_In_-_TDS2016.02.22.pdf",
+      "wearAndJoint": "无溶剂、无增塑剂、低排放，符合EN 13300湿擦洗耐久性3级，遮盖力2级，TÜV质量认证",
+      "notes": "无溶剂、无增塑剂、低排放，符合EN 13300湿擦洗耐久性3级，遮盖力2级，TÜV质量认证",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "StoColor_In_-_TDS2016.02.22.pdf",
+        "bytes": 469537,
+        "pageCount": 7,
+        "extractedChars": 11598,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.sto-sea.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.sto-sea.com"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.sto-sea.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-ceiling-2c5f677df7f2",
+      "material_id": "pdf-ceiling-2c5f677df7f2",
+      "applyToken": "pdf-ceiling-2c5f677df7f2",
+      "domain": "ceiling",
+      "name": "Luxalon® V100/V200 Deco 吊顶板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Hunter Douglas",
+      "sku": "V100/V200 Deco",
+      "materialType": "金属及木质吊顶装饰板",
+      "materialComposition": "木质或铝制型材，木质为染色实木，铝制为粉末涂层或阳极氧化挤压铝材",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C0C0C0",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "阳极氧化铝",
+          "code": "",
+          "color": "#C0C0C0",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "金属质感"
+        },
+        {
+          "id": "fin-2",
+          "label": "RAL 9010 白色粉末涂层",
+          "code": "RAL 9010",
+          "color": "#FFFFFF",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "均匀涂层"
+        },
+        {
+          "id": "fin-3",
+          "label": "实木染色 - 山毛榉",
+          "code": "",
+          "color": "#D2B48C",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "自然木纹"
+        },
+        {
+          "id": "fin-4",
+          "label": "实木染色 - 樱桃木",
+          "code": "",
+          "color": "#A0522D",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "自然木纹"
+        }
+      ],
+      "brochureUrl": "https://assets.hunterdouglasarchitectural.eu/documents/ceiling/Brochures/_default/Brochure_20_MetalScreen_EN.pdf",
+      "brochureTitle": "Hunter Douglas 官方技术手册 PDF (Brochure_20_MetalScreen_EN.pdf)",
+      "sources": [
+        {
+          "title": "Hunter Douglas · Brochure_20_MetalScreen_EN.pdf",
+          "url": "https://assets.hunterdouglasarchitectural.eu/documents/ceiling/Brochures/_default/Brochure_20_MetalScreen_EN.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://assets.hunterdouglasarchitectural.eu/documents/ceiling/Brochures/_default/Brochure_20_MetalScreen_EN.pdf",
+      "wearAndJoint": "装饰性强，易于安装，支持定制设计，适用于重要空间的视觉分区",
+      "notes": "装饰性强，易于安装，支持定制设计，适用于重要空间的视觉分区",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Brochure_20_MetalScreen_EN.pdf",
+        "bytes": 2765587,
+        "pageCount": 12,
+        "extractedChars": 14297,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · assets.hunterdouglasarchitectural.eu"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · assets.hunterdouglasarchitectural.eu"
+        }
+      }
+    },
+    {
+      "id": "pdf-ceiling-79d41d444a9c",
+      "material_id": "pdf-ceiling-79d41d444a9c",
+      "applyToken": "pdf-ceiling-79d41d444a9c",
+      "domain": "ceiling",
+      "name": "Luxalon® V100/V200 吊顶板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Hunter Douglas",
+      "sku": "V100/V200",
+      "materialType": "金属吊顶板",
+      "materialComposition": "铝制，采用炉釉涂层，厚度约20微米，轻质且可回收",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#FFFFFF",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "白色",
+          "code": "RAL 9010",
+          "color": "#FFFFFF",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "耐用炉釉涂层"
+        },
+        {
+          "id": "fin-2",
+          "label": "黑色",
+          "code": "",
+          "color": "#000000",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "耐用炉釉涂层"
+        }
+      ],
+      "brochureUrl": "https://assets.hunterdouglasarchitectural.eu/documents/ceiling/Brochures/_default/Brochure_20_MetalScreen_EN.pdf",
+      "brochureTitle": "Hunter Douglas 官方技术手册 PDF (Brochure_20_MetalScreen_EN.pdf)",
+      "sources": [
+        {
+          "title": "Hunter Douglas · Brochure_20_MetalScreen_EN.pdf",
+          "url": "https://assets.hunterdouglasarchitectural.eu/documents/ceiling/Brochures/_default/Brochure_20_MetalScreen_EN.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://assets.hunterdouglasarchitectural.eu/documents/ceiling/Brochures/_default/Brochure_20_MetalScreen_EN.pdf",
+      "wearAndJoint": "轻质、可回收，炉釉涂层耐用，适合吊顶，易于拆卸维护，适用于空调、照明、喷淋系统",
+      "notes": "轻质、可回收，炉釉涂层耐用，适合吊顶，易于拆卸维护，适用于空调、照明、喷淋系统",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Brochure_20_MetalScreen_EN.pdf",
+        "bytes": 2765587,
+        "pageCount": 12,
+        "extractedChars": 14297,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · assets.hunterdouglasarchitectural.eu"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · assets.hunterdouglasarchitectural.eu"
+        }
+      }
+    },
+    {
+      "id": "pdf-ceiling-9094db22725b",
+      "material_id": "pdf-ceiling-9094db22725b",
+      "applyToken": "pdf-ceiling-9094db22725b",
+      "domain": "ceiling",
+      "name": "金属吊顶 High Profile Series™ – Straight",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Hunter Douglas",
+      "sku": "High Profile Series™ – Straight",
+      "materialType": "金属吊顶",
+      "materialComposition": "挤压铝型材",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#9E9B94",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Natural",
+          "code": "",
+          "color": "#9E9B94",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "Natural"
+        },
+        {
+          "id": "fin-2",
+          "label": "Cotton White",
+          "code": "",
+          "color": "#6C7177",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "Cotton White"
+        },
+        {
+          "id": "fin-3",
+          "label": "Maple",
+          "code": "",
+          "color": "#D4D0C7",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "Maple"
+        },
+        {
+          "id": "fin-4",
+          "label": "Cherry",
+          "code": "",
+          "color": "#6C7177",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "Cherry"
+        },
+        {
+          "id": "fin-5",
+          "label": "Walnut",
+          "code": "",
+          "color": "#7F8388",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "Walnut"
+        }
+      ],
+      "brochureUrl": "https://assets.hunterdouglasarchitectural.com/documents/ceilings/metalsystems/52-53_HPS_straight.pdf",
+      "brochureTitle": "Hunter Douglas 官方技术手册 PDF (52-53_HPS_straight.pdf)",
+      "sources": [
+        {
+          "title": "Hunter Douglas · 52-53_HPS_straight.pdf",
+          "url": "https://assets.hunterdouglasarchitectural.com/documents/ceilings/metalsystems/52-53_HPS_straight.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "Class A (ASTM E84)",
+      "fireStandard": "ASTM E84",
+      "fireCite": "Fire rating: Class A Fire Rated per ASTM E84",
+      "fireCiteUrl": "https://assets.hunterdouglasarchitectural.com/documents/ceilings/metalsystems/52-53_HPS_straight.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://assets.hunterdouglasarchitectural.com/documents/ceilings/metalsystems/52-53_HPS_straight.pdf",
+      "wearAndJoint": "挤压铝型材，耐火等级Class A，GREENGUARD Gold认证，含50%回收材质，支持定制颜色和集成照明",
+      "notes": "挤压铝型材，耐火等级Class A，GREENGUARD Gold认证，含50%回收材质，支持定制颜色和集成照明",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "52-53_HPS_straight.pdf",
+        "bytes": 1080569,
+        "pageCount": 1,
+        "extractedChars": 2160,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · assets.hunterdouglasarchitectural.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · Fire rating: Class A Fire Rated per ASTM E84"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · assets.hunterdouglasarchitectural.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-ceiling-e9a55c2a028a",
+      "material_id": "pdf-ceiling-e9a55c2a028a",
+      "applyToken": "pdf-ceiling-e9a55c2a028a",
+      "domain": "ceiling",
+      "name": "金属吊顶Tavola™ Beam & Baffle系列",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Hunter Douglas",
+      "sku": "Tavola™ Beam & Baffle Series",
+      "materialType": "金属吊顶",
+      "materialComposition": "铝材，含高达85%回收成分",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D2B48C",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Natural",
+          "code": "",
+          "color": "#D2B48C",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "自然色"
+        },
+        {
+          "id": "fin-2",
+          "label": "Cotton White",
+          "code": "",
+          "color": "#F8F8FF",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "棉白色"
+        },
+        {
+          "id": "fin-3",
+          "label": "Maple",
+          "code": "",
+          "color": "#D2A679",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "枫木纹理"
+        },
+        {
+          "id": "fin-4",
+          "label": "Cherry",
+          "code": "",
+          "color": "#C04000",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "樱桃木纹理"
+        },
+        {
+          "id": "fin-5",
+          "label": "Walnut",
+          "code": "",
+          "color": "#5A381E",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "胡桃木纹理"
+        }
+      ],
+      "brochureUrl": "https://assets.hunterdouglasarchitectural.com/documents/ceilings/metalsystems/58-59_tavola_B-B.pdf",
+      "brochureTitle": "Hunter Douglas 官方技术手册 PDF (58-59_tavola_B-B.pdf)",
+      "sources": [
+        {
+          "title": "Hunter Douglas · 58-59_tavola_B-B.pdf",
+          "url": "https://assets.hunterdouglasarchitectural.com/documents/ceilings/metalsystems/58-59_tavola_B-B.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "Class A (ASTM E84)",
+      "fireStandard": "ASTM E84",
+      "fireCite": "Fire rating: Class A Fire Rated per ASTM E84 – Painted or anodized metal: Flame spread: ≤ 25, Smoke ≤ 50",
+      "fireCiteUrl": "https://assets.hunterdouglasarchitectural.com/documents/ceilings/metalsystems/58-59_tavola_B-B.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://assets.hunterdouglasarchitectural.com/documents/ceilings/metalsystems/58-59_tavola_B-B.pdf",
+      "wearAndJoint": "轻质铝材，适用于商业室内吊顶，支持多种穿孔图案，符合LEED V4，GREENGUARD金级认证，含高达85%回收材料",
+      "notes": "轻质铝材，适用于商业室内吊顶，支持多种穿孔图案，符合LEED V4，GREENGUARD金级认证，含高达85%回收材料",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "58-59_tavola_B-B.pdf",
+        "bytes": 1434792,
+        "pageCount": 1,
+        "extractedChars": 2416,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · assets.hunterdouglasarchitectural.com"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · Fire rating: Class A Fire Rated per ASTM E84 – Painted or anodized metal: Flame spread: ≤ "
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · assets.hunterdouglasarchitectural.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-ceiling-40619c256c6e",
+      "material_id": "pdf-ceiling-40619c256c6e",
+      "applyToken": "pdf-ceiling-40619c256c6e",
+      "domain": "ceiling",
+      "name": "Rockfon Blanka 岩棉吸声吊顶板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Rockfon 洛科威",
+      "sku": "Blanka dB 43",
+      "materialType": "岩棉吸声吊顶板",
+      "materialComposition": "40mm石棉岩棉芯，背面高性能超白涂层膜",
+      "spec": "600×600 mm",
+      "thickness": "40 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#FFFFFF",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Super-white",
+          "code": "",
+          "color": "#FFFFFF",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "深哑光，平滑"
+        }
+      ],
+      "brochureUrl": "https://www.rockfon.com/syssiteassets/commerce/eee/tiles/documents/documentation/datasheets-tiles-and-panels/eee-tile-datasheet-rockfon-blanka-db43_d_09_2024.pdf",
+      "brochureTitle": "Rockfon 官方技术手册 PDF (eee-tile-datasheet-rockfon-blanka-db43_d_09_2024)",
+      "sources": [
+        {
+          "title": "Rockfon · eee-tile-datasheet-rockfon-blanka-db43_d_09_2024.pdf",
+          "url": "https://www.rockfon.com/syssiteassets/commerce/eee/tiles/documents/documentation/datasheets-tiles-and-panels/eee-tile-datasheet-rockfon-blanka-db43_d_09_2024.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": "0.9",
+      "coverage": null,
+      "sourceUrl": "https://www.rockfon.com/syssiteassets/commerce/eee/tiles/documents/documentation/datasheets-tiles-and-panels/eee-tile-datasheet-rockfon-blanka-db43_d_09_2024.pdf",
+      "wearAndJoint": "高吸声性能（Class A），增强耐用性和防污，湿擦耐磨等级4，100%可回收，适用高湿环境",
+      "notes": "高吸声性能（Class A），增强耐用性和防污，湿擦耐磨等级4，100%可回收，适用高湿环境",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "eee-tile-datasheet-rockfon-blanka-db43_d_09_2024.pdf",
+        "bytes": 1293999,
+        "pageCount": 4,
+        "extractedChars": 6120,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-ceiling-056d3c0f964f",
+      "material_id": "pdf-ceiling-056d3c0f964f",
+      "applyToken": "pdf-ceiling-056d3c0f964f",
+      "domain": "ceiling",
+      "name": "Rockfon Sonar 岩棉吸声吊顶板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Rockfon 洛科威",
+      "sku": "3C0F964F",
+      "materialType": "岩棉吸声吊顶板",
+      "materialComposition": "石棉（Stone wool）",
+      "spec": "600×600 mm",
+      "thickness": "25 mm",
+      "packSizeM2": 0.36,
+      "packUnit": "箱",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#FFFFFF",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "Lightly-textured white",
+          "code": "",
+          "color": "#FFFFFF",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "premium, lightly textured"
+        }
+      ],
+      "brochureUrl": "https://www.rockfon.com/syssiteassets/rockfon-na/datasheets/rockfon_stone-wool_sonar_datasheet.pdf",
+      "brochureTitle": "Rockfon 官方技术手册 PDF (rockfon_stone-wool_sonar_datasheet.pdf)",
+      "sources": [
+        {
+          "title": "Rockfon · rockfon_stone-wool_sonar_datasheet.pdf",
+          "url": "https://www.rockfon.com/syssiteassets/rockfon-na/datasheets/rockfon_stone-wool_sonar_datasheet.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "cited",
+      "slipEvidence": "unknown",
+      "fireRating": "Class A (ASTM E84)",
+      "fireStandard": "ASTM E84",
+      "fireCite": "ASTM E84 Class A（PDF原文：Class A Square Lay-in Reveal Tested to US Standard ASTM E84）",
+      "fireCiteUrl": "https://www.rockfon.com/syssiteassets/rockfon-na/datasheets/rockfon_stone-wool_sonar_datasheet.pdf",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": "0.95",
+      "coverage": null,
+      "sourceUrl": "https://www.rockfon.com/syssiteassets/rockfon-na/datasheets/rockfon_stone-wool_sonar_datasheet.pdf",
+      "wearAndJoint": "优异的吸声性能，NRC高达0.95；A级防火性能；防霉抗潮；低颗粒排放；30年质保",
+      "notes": "优异的吸声性能，NRC高达0.95；A级防火性能；防霉抗潮；低颗粒排放；30年质保",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "rockfon_stone-wool_sonar_datasheet.pdf",
+        "bytes": 4910969,
+        "pageCount": 7,
+        "extractedChars": 15863,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "PDF原文核验 · ASTM E84 Class A"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-ceiling-4ef2569ae180",
+      "material_id": "pdf-ceiling-4ef2569ae180",
+      "applyToken": "pdf-ceiling-4ef2569ae180",
+      "domain": "ceiling",
+      "name": "岩棉吸声吊顶板 Rockfon Blanka",
+      "sourceKind": "pdf_knowledge",
+      "brand": "Rockfon 洛科威",
+      "sku": "Blanka",
+      "materialType": "岩棉吸声吊顶板",
+      "materialComposition": "石棉岩棉板，表面为深哑光、光滑、超白色涂层",
+      "spec": "600×600 mm",
+      "thickness": "20 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#FFFFFF",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "超白色",
+          "code": "Blanka",
+          "color": "#FFFFFF",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "深哑光，光滑表面"
+        }
+      ],
+      "brochureUrl": "https://www.rockfon.com/syssiteassets/commerce/exp-en/tiles/documents/documentation/datasheets-tiles-and-panels/exp-en-tile-datasheet-rockfon-blanka_d_04_2024.pdf",
+      "brochureTitle": "Rockfon 官方技术手册 PDF (exp-en-tile-datasheet-rockfon-blanka_d_04_2024.p)",
+      "sources": [
+        {
+          "title": "Rockfon · exp-en-tile-datasheet-rockfon-blanka_d_04_2024.pdf",
+          "url": "https://www.rockfon.com/syssiteassets/commerce/exp-en/tiles/documents/documentation/datasheets-tiles-and-panels/exp-en-tile-datasheet-rockfon-blanka_d_04_2024.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": "1",
+      "coverage": null,
+      "sourceUrl": "https://www.rockfon.com/syssiteassets/commerce/exp-en/tiles/documents/documentation/datasheets-tiles-and-panels/exp-en-tile-datasheet-rockfon-blanka_d_04_2024.pdf",
+      "wearAndJoint": "高反射率87%，高扩散率>99%，耐湿抗下垂，耐污耐磨，湿擦洗等级4，符合E1级低VOC释放",
+      "notes": "高反射率87%，高扩散率>99%，耐湿抗下垂，耐污耐磨，湿擦洗等级4，符合E1级低VOC释放",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "exp-en-tile-datasheet-rockfon-blanka_d_04_2024.pdf",
+        "bytes": 1372722,
+        "pageCount": 4,
+        "extractedChars": 5420,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.rockfon.com"
+        }
+      }
+    },
+    {
+      "id": "pdf-ceiling-8c275bef3bb5",
+      "material_id": "pdf-ceiling-8c275bef3bb5",
+      "applyToken": "pdf-ceiling-8c275bef3bb5",
+      "domain": "ceiling",
+      "name": "石膏板 Cleaneo Acoustic",
+      "sourceKind": "pdf_knowledge",
+      "brand": "可耐福",
+      "sku": "5BEF3BB5",
+      "materialType": "岩棉吸声吊顶板",
+      "materialComposition": "穿孔石膏板，含沸石，背面有黑色或白色纤维毡衬里",
+      "spec": "1200×2400 mm",
+      "thickness": "12.5 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D4D0C7",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "黑色纤维毡",
+          "code": "black fleece",
+          "color": "#D4D0C7",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "黑色纤维毡"
+        },
+        {
+          "id": "fin-2",
+          "label": "白色纤维毡",
+          "code": "white fleece",
+          "color": "#6C7177",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "白色纤维毡"
+        }
+      ],
+      "brochureUrl": "https://knauf.org.ua/storage/download/Cleaneo_Acoustic.pdf",
+      "brochureTitle": "Knauf 官方技术手册 PDF (Cleaneo_Acoustic.pdf)",
+      "sources": [
+        {
+          "title": "Knauf · Cleaneo_Acoustic.pdf",
+          "url": "https://knauf.org.ua/storage/download/Cleaneo_Acoustic.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": "0.7",
+      "coverage": null,
+      "sourceUrl": "https://knauf.org.ua/storage/download/Cleaneo_Acoustic.pdf",
+      "wearAndJoint": "高吸声性能，含沸石空气净化，易施工，可弯曲",
+      "notes": "高吸声性能，含沸石空气净化，易施工，可弯曲",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Cleaneo_Acoustic.pdf",
+        "bytes": 1029408,
+        "pageCount": 6,
+        "extractedChars": 7249,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · knauf.org.ua"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · knauf.org.ua"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · knauf.org.ua"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · knauf.org.ua"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · knauf.org.ua"
+        }
+      }
+    },
+    {
+      "id": "pdf-ceiling-8b3370a8809e",
+      "material_id": "pdf-ceiling-8b3370a8809e",
+      "applyToken": "pdf-ceiling-8b3370a8809e",
+      "domain": "ceiling",
+      "name": "StoSilent Distance 吊顶吸声板系统",
+      "sourceKind": "pdf_knowledge",
+      "brand": "申得欧 Sto",
+      "sku": "StoSilent Distance",
+      "materialType": "岩棉吸声吊顶板",
+      "materialComposition": "多种材料和表面选择，具体材质未详述",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8C3B8",
+      "finishes": [],
+      "brochureUrl": "https://www.sto.es/cepcom/es/documents/Guia_Tecnica.pdf",
+      "brochureTitle": "Sto 官方技术手册 PDF (Guia_Tecnica.pdf)",
+      "sources": [
+        {
+          "title": "Sto · Guia_Tecnica.pdf",
+          "url": "https://www.sto.es/cepcom/es/documents/Guia_Tecnica.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://www.sto.es/cepcom/es/documents/Guia_Tecnica.pdf",
+      "wearAndJoint": "提供多种系统和材料选择，适用于吊顶吸声，优化室内声学环境",
+      "notes": "提供多种系统和材料选择，适用于吊顶吸声，优化室内声学环境",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Guia_Tecnica.pdf",
+        "bytes": 9377731,
+        "pageCount": 160,
+        "extractedChars": 16000,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.sto.es"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.sto.es"
+        }
+      }
+    },
+    {
+      "id": "pdf-ceiling-094d41a5d3e8",
+      "material_id": "pdf-ceiling-094d41a5d3e8",
+      "applyToken": "pdf-ceiling-094d41a5d3e8",
+      "domain": "ceiling",
+      "name": "StoSilent Top Finish 吊顶表面涂层系统",
+      "sourceKind": "pdf_knowledge",
+      "brand": "申得欧 Sto",
+      "sku": "StoSilent Top Finish",
+      "materialType": "涂料",
+      "materialComposition": "专用声学涂层，具体成分未详述",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8C3B8",
+      "finishes": [],
+      "brochureUrl": "https://www.sto.es/cepcom/es/documents/Guia_Tecnica.pdf",
+      "brochureTitle": "Sto 官方技术手册 PDF (Guia_Tecnica.pdf)",
+      "sources": [
+        {
+          "title": "Sto · Guia_Tecnica.pdf",
+          "url": "https://www.sto.es/cepcom/es/documents/Guia_Tecnica.pdf",
+          "date": "2026-11-24",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://www.sto.es/cepcom/es/documents/Guia_Tecnica.pdf",
+      "wearAndJoint": "用于吊顶系统的表面处理，提升声学性能和装饰效果",
+      "notes": "用于吊顶系统的表面处理，提升声学性能和装饰效果",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "pdfAudit": {
+        "filename": "Guia_Tecnica.pdf",
+        "bytes": 9377731,
+        "pageCount": 160,
+        "extractedChars": 16000,
+        "verifiedAt": "2026-11-24"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.sto.es"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方 PDF 手册 · www.sto.es"
+        }
+      }
+    }
+  ]
+}

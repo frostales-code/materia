@@ -1,0 +1,1 @@
+"""Local material research Alpha."""

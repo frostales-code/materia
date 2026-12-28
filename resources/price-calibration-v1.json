@@ -1,0 +1,1303 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-11-30",
+  "regions": [
+    {
+      "id": "national",
+      "label": "全国基准",
+      "factor": 1.0,
+      "note": "全国工程主材中位基准"
+    },
+    {
+      "id": "prd_gz_sz",
+      "label": "广深珠三角",
+      "factor": 1.02,
+      "note": "对齐广州造价站及珠三角市场"
+    },
+    {
+      "id": "jjj_bj_tj",
+      "label": "京津冀",
+      "factor": 1.06,
+      "note": "京津冀公建及商业室内系数"
+    },
+    {
+      "id": "yrd_sh_hz",
+      "label": "江浙沪长三角",
+      "factor": 1.05,
+      "note": "沪杭苏长三角市场系数"
+    },
+    {
+      "id": "cy_cd_cq",
+      "label": "成渝华中",
+      "factor": 0.94,
+      "note": "成渝及华中核心城市系数"
+    },
+    {
+      "id": "tier23_other",
+      "label": "二三线城市",
+      "factor": 0.9,
+      "note": "一般地级市参考系数"
+    }
+  ],
+  "costLenses": [
+    {
+      "id": "material_only",
+      "label": "主材裸价",
+      "note": "不含基层辅料与现场安装人工"
+    },
+    {
+      "id": "installed_ref",
+      "label": "含辅工落地参考",
+      "note": "主材锚点 + 典型基层辅料与安装人工参考"
+    }
+  ],
+  "categories": [
+    {
+      "id": "wood_wool_acoustic",
+      "label": "木丝声学板",
+      "surfaces": [
+        "wall",
+        "ceiling"
+      ],
+      "keywords": [
+        "木丝",
+        "木毛",
+        "heradesign"
+      ],
+      "lowM2": 95.0,
+      "anchorM2": 175.0,
+      "highM2": 340.0,
+      "installAddonM2": 65.0,
+      "wasteRate": 0.07
+    },
+    {
+      "id": "marble_porcelain_tile",
+      "label": "大理石瓷砖",
+      "surfaces": [
+        "floor",
+        "wall"
+      ],
+      "keywords": [
+        "大理石瓷砖",
+        "水磨石感瓷砖"
+      ],
+      "lowM2": 90.0,
+      "anchorM2": 165.0,
+      "highM2": 410.0,
+      "installAddonM2": 65.0,
+      "wasteRate": 0.08
+    },
+    {
+      "id": "sintered_slab",
+      "label": "烧结岩板",
+      "surfaces": [
+        "floor",
+        "wall"
+      ],
+      "keywords": [
+        "岩板",
+        "瓷质大板",
+        "dekton"
+      ],
+      "lowM2": 155.0,
+      "anchorM2": 340.0,
+      "highM2": 820.0,
+      "installAddonM2": 110.0,
+      "wasteRate": 0.1
+    },
+    {
+      "id": "terrazzo_tile_stone",
+      "label": "预制水磨石",
+      "surfaces": [
+        "floor",
+        "wall"
+      ],
+      "keywords": [
+        "水磨石",
+        "terrazzo"
+      ],
+      "lowM2": 130.0,
+      "anchorM2": 235.0,
+      "highM2": 460.0,
+      "installAddonM2": 78.0,
+      "wasteRate": 0.08
+    },
+    {
+      "id": "natural_marble_quartz",
+      "label": "大理石与石英石",
+      "surfaces": [
+        "floor",
+        "wall"
+      ],
+      "keywords": [
+        "大理石",
+        "石英石",
+        "天然石"
+      ],
+      "lowM2": 190.0,
+      "anchorM2": 365.0,
+      "highM2": 760.0,
+      "installAddonM2": 105.0,
+      "wasteRate": 0.1
+    },
+    {
+      "id": "porcelain_matte_tile",
+      "label": "哑光瓷砖",
+      "surfaces": [
+        "floor",
+        "wall"
+      ],
+      "keywords": [
+        "瓷砖",
+        "陶瓷",
+        "墙砖",
+        "tile",
+        "地砖"
+      ],
+      "lowM2": 48.0,
+      "anchorM2": 95.0,
+      "highM2": 185.0,
+      "installAddonM2": 65.0,
+      "wasteRate": 0.07
+    },
+    {
+      "id": "engineered_wood_floor",
+      "label": "实木复合地板",
+      "surfaces": [
+        "floor"
+      ],
+      "keywords": [
+        "实木复合",
+        "三层实木",
+        "parquet"
+      ],
+      "lowM2": 165.0,
+      "anchorM2": 285.0,
+      "highM2": 580.0,
+      "installAddonM2": 42.0,
+      "wasteRate": 0.06
+    },
+    {
+      "id": "laminate_floor",
+      "label": "强化木地板",
+      "surfaces": [
+        "floor"
+      ],
+      "keywords": [
+        "强化",
+        "laminate"
+      ],
+      "lowM2": 65.0,
+      "anchorM2": 115.0,
+      "highM2": 220.0,
+      "installAddonM2": 28.0,
+      "wasteRate": 0.05
+    },
+    {
+      "id": "bamboo_floor",
+      "label": "竹地板",
+      "surfaces": [
+        "floor"
+      ],
+      "keywords": [
+        "竹地板",
+        "bamboo"
+      ],
+      "lowM2": 135.0,
+      "anchorM2": 225.0,
+      "highM2": 420.0,
+      "installAddonM2": 42.0,
+      "wasteRate": 0.07
+    },
+    {
+      "id": "linoleum_floor",
+      "label": "亚麻油地板",
+      "surfaces": [
+        "floor"
+      ],
+      "keywords": [
+        "亚麻",
+        "linoleum",
+        "marmoleum"
+      ],
+      "lowM2": 120.0,
+      "anchorM2": 215.0,
+      "highM2": 390.0,
+      "installAddonM2": 35.0,
+      "wasteRate": 0.07
+    },
+    {
+      "id": "rubber_floor",
+      "label": "橡胶弹性地板",
+      "surfaces": [
+        "floor"
+      ],
+      "keywords": [
+        "橡胶",
+        "rubber",
+        "noraplan"
+      ],
+      "lowM2": 110.0,
+      "anchorM2": 195.0,
+      "highM2": 375.0,
+      "installAddonM2": 35.0,
+      "wasteRate": 0.06
+    },
+    {
+      "id": "homogeneous_pvc_floor",
+      "label": "同质弹性地板",
+      "surfaces": [
+        "floor"
+      ],
+      "keywords": [
+        "pvc",
+        "同质",
+        "弹性地材",
+        "弹性地板"
+      ],
+      "lowM2": 65.0,
+      "anchorM2": 115.0,
+      "highM2": 235.0,
+      "installAddonM2": 35.0,
+      "wasteRate": 0.06
+    },
+    {
+      "id": "carpet_tile",
+      "label": "模块地毯",
+      "surfaces": [
+        "floor"
+      ],
+      "keywords": [
+        "地毯",
+        "carpet"
+      ],
+      "lowM2": 75.0,
+      "anchorM2": 140.0,
+      "highM2": 310.0,
+      "installAddonM2": 22.0,
+      "wasteRate": 0.05
+    },
+    {
+      "id": "melamine_mdf_panel",
+      "label": "三聚氰胺饰面板",
+      "surfaces": [
+        "wall"
+      ],
+      "keywords": [
+        "三聚氰胺",
+        "刨花板",
+        "mdf",
+        "eurodekor"
+      ],
+      "lowM2": 55.0,
+      "anchorM2": 105.0,
+      "highM2": 215.0,
+      "installAddonM2": 72.0,
+      "wasteRate": 0.07
+    },
+    {
+      "id": "wood_veneer_panel",
+      "label": "木饰面墙板",
+      "surfaces": [
+        "wall"
+      ],
+      "keywords": [
+        "木皮",
+        "木饰面",
+        "实竹板材",
+        "wood"
+      ],
+      "lowM2": 125.0,
+      "anchorM2": 245.0,
+      "highM2": 530.0,
+      "installAddonM2": 95.0,
+      "wasteRate": 0.09
+    },
+    {
+      "id": "hpl_fire_board",
+      "label": "高压耐火饰面板",
+      "surfaces": [
+        "wall"
+      ],
+      "keywords": [
+        "hpl",
+        "耐火板",
+        "fenix"
+      ],
+      "lowM2": 110.0,
+      "anchorM2": 215.0,
+      "highM2": 475.0,
+      "installAddonM2": 85.0,
+      "wasteRate": 0.08
+    },
+    {
+      "id": "calcium_silicate_panel",
+      "label": "硅酸钙装饰板",
+      "surfaces": [
+        "wall"
+      ],
+      "keywords": [
+        "硅酸钙",
+        "洁净板",
+        "无机预涂"
+      ],
+      "lowM2": 65.0,
+      "anchorM2": 135.0,
+      "highM2": 265.0,
+      "installAddonM2": 85.0,
+      "wasteRate": 0.07
+    },
+    {
+      "id": "partition_panel",
+      "label": "轻质隔墙条板",
+      "surfaces": [
+        "wall"
+      ],
+      "keywords": [
+        "轻质隔墙",
+        "复合夹芯条板"
+      ],
+      "lowM2": 75.0,
+      "anchorM2": 120.0,
+      "highM2": 195.0,
+      "installAddonM2": 62.0,
+      "wasteRate": 0.06
+    },
+    {
+      "id": "gypsum_board_wall_ceil",
+      "label": "纸面石膏板",
+      "surfaces": [
+        "wall",
+        "ceiling"
+      ],
+      "keywords": [
+        "石膏",
+        "gypsum",
+        "cleaneo"
+      ],
+      "lowM2": 14.0,
+      "anchorM2": 26.0,
+      "highM2": 58.0,
+      "installAddonM2": 68.0,
+      "wasteRate": 0.06
+    },
+    {
+      "id": "silicate_art_paint",
+      "label": "硅酸盐内墙涂料",
+      "surfaces": [
+        "wall",
+        "ceiling"
+      ],
+      "keywords": [
+        "硅酸盐",
+        "艺术漆"
+      ],
+      "lowM2": 25.0,
+      "anchorM2": 55.0,
+      "highM2": 120.0,
+      "installAddonM2": 45.0,
+      "wasteRate": 0.08
+    },
+    {
+      "id": "microcement_coating",
+      "label": "微水泥饰面",
+      "surfaces": [
+        "floor",
+        "wall"
+      ],
+      "keywords": [
+        "微水泥",
+        "microcement"
+      ],
+      "lowM2": 95.0,
+      "anchorM2": 180.0,
+      "highM2": 340.0,
+      "installAddonM2": 100.0,
+      "wasteRate": 0.08
+    },
+    {
+      "id": "interior_latex_paint",
+      "label": "内墙乳胶漆",
+      "surfaces": [
+        "wall",
+        "ceiling"
+      ],
+      "keywords": [
+        "乳胶漆",
+        "涂料",
+        "底漆",
+        "paint",
+        "涂层"
+      ],
+      "lowM2": 12.0,
+      "anchorM2": 28.0,
+      "highM2": 70.0,
+      "installAddonM2": 38.0,
+      "wasteRate": 0.06
+    },
+    {
+      "id": "aluminum_composite_panel",
+      "label": "铝复合饰面板",
+      "surfaces": [
+        "wall"
+      ],
+      "keywords": [
+        "铝塑",
+        "复合芯",
+        "铝复合",
+        "alucobond"
+      ],
+      "lowM2": 90.0,
+      "anchorM2": 170.0,
+      "highM2": 345.0,
+      "installAddonM2": 85.0,
+      "wasteRate": 0.08
+    },
+    {
+      "id": "architectural_film",
+      "label": "建筑装饰膜",
+      "surfaces": [
+        "wall"
+      ],
+      "keywords": [
+        "装饰膜",
+        "di-noc",
+        "film"
+      ],
+      "lowM2": 60.0,
+      "anchorM2": 135.0,
+      "highM2": 320.0,
+      "installAddonM2": 38.0,
+      "wasteRate": 0.07
+    },
+    {
+      "id": "rockwool_acoustic_ceiling",
+      "label": "岩棉吸声板",
+      "surfaces": [
+        "wall",
+        "ceiling"
+      ],
+      "keywords": [
+        "岩棉",
+        "rockfon"
+      ],
+      "lowM2": 75.0,
+      "anchorM2": 150.0,
+      "highM2": 330.0,
+      "installAddonM2": 42.0,
+      "wasteRate": 0.06
+    },
+    {
+      "id": "mineral_fiber_ceiling",
+      "label": "矿棉吸声板",
+      "surfaces": [
+        "ceiling"
+      ],
+      "keywords": [
+        "矿棉",
+        "矿纤"
+      ],
+      "lowM2": 32.0,
+      "anchorM2": 68.0,
+      "highM2": 150.0,
+      "installAddonM2": 42.0,
+      "wasteRate": 0.06
+    },
+    {
+      "id": "metal_grid_baffle",
+      "label": "金属格栅及条形吊顶",
+      "surfaces": [
+        "ceiling"
+      ],
+      "keywords": [
+        "格栅",
+        "条扣",
+        "baffle"
+      ],
+      "lowM2": 75.0,
+      "anchorM2": 145.0,
+      "highM2": 315.0,
+      "installAddonM2": 55.0,
+      "wasteRate": 0.07
+    },
+    {
+      "id": "metal_panel_ceiling",
+      "label": "金属吊顶板",
+      "surfaces": [
+        "ceiling"
+      ],
+      "keywords": [
+        "金属",
+        "铝扣",
+        "铝单板",
+        "蜂窝",
+        "metal"
+      ],
+      "lowM2": 70.0,
+      "anchorM2": 155.0,
+      "highM2": 325.0,
+      "installAddonM2": 52.0,
+      "wasteRate": 0.07
+    },
+    {
+      "id": "acoustic_finish",
+      "label": "吸声饰面系统",
+      "surfaces": [
+        "wall",
+        "ceiling"
+      ],
+      "keywords": [
+        "声学",
+        "吸声",
+        "吸音",
+        "acoustic"
+      ],
+      "lowM2": 70.0,
+      "anchorM2": 155.0,
+      "highM2": 310.0,
+      "installAddonM2": 55.0,
+      "wasteRate": 0.07
+    },
+    {
+      "id": "wall_lining",
+      "label": "装饰护墙板",
+      "surfaces": [
+        "wall"
+      ],
+      "keywords": [
+        "装饰护墙板",
+        "墙面装饰板"
+      ],
+      "lowM2": 85.0,
+      "anchorM2": 160.0,
+      "highM2": 325.0,
+      "installAddonM2": 65.0,
+      "wasteRate": 0.07
+    }
+  ],
+  "surfaceReserves": {
+    "floor": {
+      "label": "地面工程暂估预留",
+      "lowM2": 55,
+      "anchorM2": 135,
+      "highM2": 310,
+      "installAddonM2": 55
+    },
+    "wall": {
+      "label": "墙面工程暂估预留",
+      "lowM2": 35,
+      "anchorM2": 115,
+      "highM2": 290,
+      "installAddonM2": 65
+    },
+    "ceiling": {
+      "label": "吊顶工程暂估预留",
+      "lowM2": 35,
+      "anchorM2": 95,
+      "highM2": 220,
+      "installAddonM2": 52
+    }
+  },
+  "seedMarketQuotes": [
+    {
+      "id": "rebirth-floor",
+      "matchCardIds": [
+        "pub-floor-rebirth-600-600",
+        "pub-floor-rebirth-150-900"
+      ],
+      "surface": "floor",
+      "lowM2": 103.17,
+      "anchorM2": 103.17,
+      "highM2": 103.17,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "浦江造价信息 2022-06 · 马可波罗",
+      "sourceUrl": null,
+      "note": "同品牌面砖95013含税18.57元/片 ÷ 0.18㎡。1295系列仅作类比。"
+    },
+    {
+      "id": "rebirth-wall",
+      "matchCardIds": [
+        "pub-wall-rebirth-600-600",
+        "pub-wall-rebirth-150-900"
+      ],
+      "surface": "wall",
+      "lowM2": 103.17,
+      "anchorM2": 103.17,
+      "highM2": 103.17,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "浦江造价信息 2022-06 · 马可波罗",
+      "sourceUrl": null,
+      "note": "同品牌面砖95013含税18.57元/片 ÷ 0.18㎡。1295系列仅作类比。"
+    },
+    {
+      "id": "portland-floor",
+      "matchCardIds": [
+        "pub-floor-portland-600"
+      ],
+      "surface": "floor",
+      "lowM2": 103.17,
+      "anchorM2": 103.17,
+      "highM2": 103.17,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "浦江造价信息 2022-06 · 马可波罗",
+      "sourceUrl": null,
+      "note": "同品牌面砖95013含税18.57元/片 ÷ 0.18㎡。1295系列仅作类比。"
+    },
+    {
+      "id": "portland-wall",
+      "matchCardIds": [
+        "pub-wall-portland-600"
+      ],
+      "surface": "wall",
+      "lowM2": 103.17,
+      "anchorM2": 103.17,
+      "highM2": 103.17,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "浦江造价信息 2022-06 · 马可波罗",
+      "sourceUrl": null,
+      "note": "同品牌面砖95013含税18.57元/片 ÷ 0.18㎡。1295系列仅作类比。"
+    },
+    {
+      "id": "johnson-floor",
+      "matchCardIds": [
+        "pub-floor-trz01t-600x600",
+        "pub-floor-trz01n-600x1200"
+      ],
+      "surface": "floor",
+      "lowM2": 319.68,
+      "anchorM2": 319.68,
+      "highM2": 319.68,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Johnson Tiles Factory Outlet · Terrazzo Dark Stone",
+      "sourceUrl": null,
+      "note": "同系列颗粒面£35.52/㎡，英国零售预算汇率9元/英镑。国内颜色、规格须询价。"
+    },
+    {
+      "id": "johnson-wall",
+      "matchCardIds": [
+        "pub-wall-trz01t-600x600",
+        "pub-wall-trz01n-600x1200"
+      ],
+      "surface": "wall",
+      "lowM2": 319.68,
+      "anchorM2": 319.68,
+      "highM2": 319.68,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Johnson Tiles Factory Outlet · Terrazzo Dark Stone",
+      "sourceUrl": null,
+      "note": "同系列颗粒面£35.52/㎡，英国零售预算汇率9元/英镑。国内颜色、规格须询价。"
+    },
+    {
+      "id": "power-parquet-floor",
+      "matchCardIds": [
+        "pub-floor-kg6189f-15"
+      ],
+      "surface": "floor",
+      "lowM2": 300,
+      "anchorM2": 650,
+      "highM2": 1000,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "圣象栾静访谈 · 新浪家居（2017-11-02）",
+      "sourceUrl": null,
+      "note": "实木复合历史零售价300至1000元以上，取300–1000元的中点。"
+    },
+    {
+      "id": "power-laminate-floor",
+      "matchCardIds": [
+        "pub-floor-pb1512e-10"
+      ],
+      "surface": "floor",
+      "lowM2": 89,
+      "anchorM2": 177,
+      "highM2": 265,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "圣象栾静访谈 · 新浪家居（2017-11-02）",
+      "sourceUrl": null,
+      "note": "强化系列历史零售价89至265元/㎡，PB1512E采购前核价。"
+    },
+    {
+      "id": "optima-floor",
+      "matchCardIds": [
+        "pub-floor-iq-optima-2",
+        "pdf-floor-bf4f04a17082"
+      ],
+      "surface": "floor",
+      "lowM2": 469.69,
+      "anchorM2": 469.69,
+      "highM2": 469.69,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "DCTUK · iQ Optima Dark Blue 0869",
+      "sourceUrl": null,
+      "note": "英国同系列除税£43.49/㎡ × 1.20 × 预算汇率9。"
+    },
+    {
+      "id": "walton-floor",
+      "matchCardIds": [
+        "pub-floor-walton-25"
+      ],
+      "surface": "floor",
+      "lowM2": 267.84,
+      "anchorM2": 267.84,
+      "highM2": 267.84,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Fenston Carter · Forbo Marmoleum 英国零售目录",
+      "sourceUrl": null,
+      "note": "同系列起价按英国含税系数1.20、固定预算汇率9元/英镑折算。"
+    },
+    {
+      "id": "decibel-floor",
+      "matchCardIds": [
+        "pub-floor-walton-decibel-35"
+      ],
+      "surface": "floor",
+      "lowM2": 332.64,
+      "anchorM2": 332.64,
+      "highM2": 332.64,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Fenston Carter · Forbo Marmoleum 英国零售目录",
+      "sourceUrl": null,
+      "note": "同系列起价按英国含税系数1.20、固定预算汇率9元/英镑折算。"
+    },
+    {
+      "id": "acoustic-floor",
+      "matchCardIds": [
+        "pdf-floor-608af70918bb"
+      ],
+      "surface": "floor",
+      "lowM2": 354.24,
+      "anchorM2": 354.24,
+      "highM2": 354.24,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Fenston Carter · Forbo Marmoleum 英国零售目录",
+      "sourceUrl": null,
+      "note": "同系列起价按英国含税系数1.20、固定预算汇率9元/英镑折算。"
+    },
+    {
+      "id": "ohmex-floor",
+      "matchCardIds": [
+        "pdf-floor-60e91f4e68ca"
+      ],
+      "surface": "floor",
+      "lowM2": 321.84,
+      "anchorM2": 321.84,
+      "highM2": 321.84,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Fenston Carter · Forbo Marmoleum 英国零售目录",
+      "sourceUrl": null,
+      "note": "同系列起价按英国含税系数1.20、固定预算汇率9元/英镑折算。"
+    },
+    {
+      "id": "marmoleum-floor",
+      "matchCardIds": [
+        "pdf-floor-3a688ac9edac"
+      ],
+      "surface": "floor",
+      "lowM2": 237.6,
+      "anchorM2": 237.6,
+      "highM2": 237.6,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Fenston Carter · Forbo Marmoleum 英国零售目录",
+      "sourceUrl": null,
+      "note": "同系列起价按英国含税系数1.20、固定预算汇率9元/英镑折算。"
+    },
+    {
+      "id": "interface-floor",
+      "matchCardIds": [
+        "pub-floor-interface-e610",
+        "pub-floor-interface-e612",
+        "pub-floor-interface-e613",
+        "pub-floor-interface-e614",
+        "pub-floor-interface-e615",
+        "pub-floor-interface-e616",
+        "pdf-floor-9564a02d6409",
+        "pdf-floor-34d986ddef0e",
+        "epd-floor-8e8dd4a817f0"
+      ],
+      "surface": "floor",
+      "lowM2": 403.49,
+      "anchorM2": 403.49,
+      "highM2": 403.49,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "CVT Direct · Interface Works Sense 500×500",
+      "sourceUrl": null,
+      "note": "Works Sense 除税£37.36/㎡ × 1.20 × 预算汇率9；其他模块系列按同品牌类比。"
+    },
+    {
+      "id": "egger-wall",
+      "matchCardIds": [
+        "pub-wall-eurodekor-particle",
+        "pub-wall-eurodekor-mdf",
+        "pdf-wall-3debed519858",
+        "pdf-wall-18050e5456c7"
+      ],
+      "surface": "wall",
+      "lowM2": 171.5,
+      "anchorM2": 190.5,
+      "highM2": 195.1,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "STOLIV · EGGER Eurodekor 2024批发价目表",
+      "sourceUrl": null,
+      "note": "18mm刨花板€17.15–19.51/㎡，含税预算按1.25、欧元按8；其他芯材及防火等级另询。"
+    },
+    {
+      "id": "nippon-wall",
+      "matchCardIds": [
+        "pub-wall-nippon-1277-base"
+      ],
+      "surface": "wall",
+      "lowM2": 21,
+      "anchorM2": 23,
+      "highM2": 24.71,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "立邦中国 · iHome五合一 1568",
+      "sourceUrl": null,
+      "note": "同类面漆建议零售758–2318元（5L/18L），以13.5㎡/L单遍、两遍及10%损耗估算。"
+    },
+    {
+      "id": "nippon-ceiling",
+      "matchCardIds": [
+        "pub-ceiling-nippon-1277-base"
+      ],
+      "surface": "ceiling",
+      "lowM2": 21,
+      "anchorM2": 23,
+      "highM2": 24.71,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "立邦中国 · iHome五合一 1568",
+      "sourceUrl": null,
+      "note": "同类面漆建议零售758–2318元（5L/18L），以13.5㎡/L单遍、两遍及10%损耗估算。"
+    },
+    {
+      "id": "knauf-standard-9_5-wall",
+      "matchCardIds": [
+        "pub-wall-knauf-standard-9_5"
+      ],
+      "surface": "wall",
+      "lowM2": 25.5,
+      "anchorM2": 25.5,
+      "highM2": 25.5,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "果得（东升）装饰材料价格信息 · 2024年1月 可耐福",
+      "sourceUrl": null,
+      "note": "9.5mm参考25.50元/㎡，12mm参考29.50元/㎡；邻近厚度按12mm类比。"
+    },
+    {
+      "id": "knauf-standard-9_5-ceiling",
+      "matchCardIds": [
+        "pub-ceiling-knauf-standard-9_5"
+      ],
+      "surface": "ceiling",
+      "lowM2": 25.5,
+      "anchorM2": 25.5,
+      "highM2": 25.5,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "果得（东升）装饰材料价格信息 · 2024年1月 可耐福",
+      "sourceUrl": null,
+      "note": "9.5mm参考25.50元/㎡，12mm参考29.50元/㎡；邻近厚度按12mm类比。"
+    },
+    {
+      "id": "knauf-standard-12-wall",
+      "matchCardIds": [
+        "pub-wall-knauf-standard-12"
+      ],
+      "surface": "wall",
+      "lowM2": 29.5,
+      "anchorM2": 29.5,
+      "highM2": 29.5,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "果得（东升）装饰材料价格信息 · 2024年1月 可耐福",
+      "sourceUrl": null,
+      "note": "9.5mm参考25.50元/㎡，12mm参考29.50元/㎡；邻近厚度按12mm类比。"
+    },
+    {
+      "id": "knauf-standard-12-ceiling",
+      "matchCardIds": [
+        "pub-ceiling-knauf-standard-12"
+      ],
+      "surface": "ceiling",
+      "lowM2": 29.5,
+      "anchorM2": 29.5,
+      "highM2": 29.5,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "果得（东升）装饰材料价格信息 · 2024年1月 可耐福",
+      "sourceUrl": null,
+      "note": "9.5mm参考25.50元/㎡，12mm参考29.50元/㎡；邻近厚度按12mm类比。"
+    },
+    {
+      "id": "knauf-standard-12_5-wall",
+      "matchCardIds": [
+        "pub-wall-knauf-standard-12_5"
+      ],
+      "surface": "wall",
+      "lowM2": 29.5,
+      "anchorM2": 29.5,
+      "highM2": 29.5,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "果得（东升）装饰材料价格信息 · 2024年1月 可耐福",
+      "sourceUrl": null,
+      "note": "9.5mm参考25.50元/㎡，12mm参考29.50元/㎡；邻近厚度按12mm类比。"
+    },
+    {
+      "id": "knauf-standard-12_5-ceiling",
+      "matchCardIds": [
+        "pub-ceiling-knauf-standard-12_5"
+      ],
+      "surface": "ceiling",
+      "lowM2": 29.5,
+      "anchorM2": 29.5,
+      "highM2": 29.5,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "果得（东升）装饰材料价格信息 · 2024年1月 可耐福",
+      "sourceUrl": null,
+      "note": "9.5mm参考25.50元/㎡，12mm参考29.50元/㎡；邻近厚度按12mm类比。"
+    },
+    {
+      "id": "knauf-standard-15-wall",
+      "matchCardIds": [
+        "pub-wall-knauf-standard-15"
+      ],
+      "surface": "wall",
+      "lowM2": 29.5,
+      "anchorM2": 29.5,
+      "highM2": 29.5,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "果得（东升）装饰材料价格信息 · 2024年1月 可耐福",
+      "sourceUrl": null,
+      "note": "9.5mm参考25.50元/㎡，12mm参考29.50元/㎡；邻近厚度按12mm类比。"
+    },
+    {
+      "id": "knauf-standard-15-ceiling",
+      "matchCardIds": [
+        "pub-ceiling-knauf-standard-15"
+      ],
+      "surface": "ceiling",
+      "lowM2": 29.5,
+      "anchorM2": 29.5,
+      "highM2": 29.5,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "果得（东升）装饰材料价格信息 · 2024年1月 可耐福",
+      "sourceUrl": null,
+      "note": "9.5mm参考25.50元/㎡，12mm参考29.50元/㎡；邻近厚度按12mm类比。"
+    },
+    {
+      "id": "knauf-moisture-9_5-wall",
+      "matchCardIds": [
+        "pub-wall-knauf-moisture-9_5"
+      ],
+      "surface": "wall",
+      "lowM2": 24.56,
+      "anchorM2": 24.56,
+      "highM2": 24.56,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "北京建设工程造价管理协会 · 2026年2月厂家参考价",
+      "sourceUrl": null,
+      "note": "3000×1200×12耐水石膏板含税24.56元/㎡，邻近厚度及品牌作同类参照。"
+    },
+    {
+      "id": "knauf-moisture-9_5-ceiling",
+      "matchCardIds": [
+        "pub-ceiling-knauf-moisture-9_5"
+      ],
+      "surface": "ceiling",
+      "lowM2": 24.56,
+      "anchorM2": 24.56,
+      "highM2": 24.56,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "北京建设工程造价管理协会 · 2026年2月厂家参考价",
+      "sourceUrl": null,
+      "note": "3000×1200×12耐水石膏板含税24.56元/㎡，邻近厚度及品牌作同类参照。"
+    },
+    {
+      "id": "knauf-moisture-12-wall",
+      "matchCardIds": [
+        "pub-wall-knauf-moisture-12"
+      ],
+      "surface": "wall",
+      "lowM2": 24.56,
+      "anchorM2": 24.56,
+      "highM2": 24.56,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "北京建设工程造价管理协会 · 2026年2月厂家参考价",
+      "sourceUrl": null,
+      "note": "3000×1200×12耐水石膏板含税24.56元/㎡，邻近厚度及品牌作同类参照。"
+    },
+    {
+      "id": "knauf-moisture-12-ceiling",
+      "matchCardIds": [
+        "pub-ceiling-knauf-moisture-12"
+      ],
+      "surface": "ceiling",
+      "lowM2": 24.56,
+      "anchorM2": 24.56,
+      "highM2": 24.56,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "北京建设工程造价管理协会 · 2026年2月厂家参考价",
+      "sourceUrl": null,
+      "note": "3000×1200×12耐水石膏板含税24.56元/㎡，邻近厚度及品牌作同类参照。"
+    },
+    {
+      "id": "knauf-moisture-15-wall",
+      "matchCardIds": [
+        "pub-wall-knauf-moisture-15"
+      ],
+      "surface": "wall",
+      "lowM2": 24.56,
+      "anchorM2": 24.56,
+      "highM2": 24.56,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "北京建设工程造价管理协会 · 2026年2月厂家参考价",
+      "sourceUrl": null,
+      "note": "3000×1200×12耐水石膏板含税24.56元/㎡，邻近厚度及品牌作同类参照。"
+    },
+    {
+      "id": "knauf-moisture-15-ceiling",
+      "matchCardIds": [
+        "pub-ceiling-knauf-moisture-15"
+      ],
+      "surface": "ceiling",
+      "lowM2": 24.56,
+      "anchorM2": 24.56,
+      "highM2": 24.56,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "北京建设工程造价管理协会 · 2026年2月厂家参考价",
+      "sourceUrl": null,
+      "note": "3000×1200×12耐水石膏板含税24.56元/㎡，邻近厚度及品牌作同类参照。"
+    },
+    {
+      "id": "heradesign-wall",
+      "matchCardIds": [
+        "pub-wall-heradesign-fine",
+        "pub-wall-heradesign-fine-a2"
+      ],
+      "surface": "wall",
+      "lowM2": 303.47,
+      "anchorM2": 352.35,
+      "highM2": 379.94,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Albintra · 2018 B21/1 Heradesign Fine Plus",
+      "sourceUrl": null,
+      "note": "同系列15/25至25/40为€31.35–39.25/㎡。预算按8元/欧元、1.21含税；芯层与边型另核。"
+    },
+    {
+      "id": "heradesign-ceiling",
+      "matchCardIds": [
+        "pub-ceiling-heradesign-fine",
+        "pub-ceiling-heradesign-fine-a2"
+      ],
+      "surface": "ceiling",
+      "lowM2": 303.47,
+      "anchorM2": 352.35,
+      "highM2": 379.94,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Albintra · 2018 B21/1 Heradesign Fine Plus",
+      "sourceUrl": null,
+      "note": "同系列15/25至25/40为€31.35–39.25/㎡。预算按8元/欧元、1.21含税；芯层与边型另核。"
+    },
+    {
+      "id": "armstrong-ceiling",
+      "matchCardIds": [
+        "cn-ceil-knauf-bd9e9aa392",
+        "cn-ceil-knauf-7a12a39401",
+        "cn-ceil-knauf-679505c2e7",
+        "cn-ceil-knauf-53f850c30e",
+        "cn-ceil-knauf-05a0577dd1",
+        "cn-ceil-knauf-693fbf3a8c",
+        "cn-ceil-knauf-dd0afa082e",
+        "cn-ceil-knauf-2cb0f41148",
+        "epd-ceiling-29b376a604a2",
+        "epd-ceiling-6030dadb9392",
+        "epd-ceiling-82fd2c0af9ce"
+      ],
+      "surface": "ceiling",
+      "lowM2": 66.28,
+      "anchorM2": 66.28,
+      "highM2": 66.28,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "常州工程材料信息价 2024年5月 · 阿姆斯壮",
+      "sourceUrl": null,
+      "note": "雅丽600×600×14mm含税66.28元/㎡。同品牌矿棉系列类比，抗菌及声学等级须复核。"
+    },
+    {
+      "id": "rockfon-blanka-ceiling",
+      "matchCardIds": [
+        "pdf-ceiling-40619c256c6e",
+        "pdf-ceiling-056d3c0f964f",
+        "pdf-ceiling-4ef2569ae180"
+      ],
+      "surface": "ceiling",
+      "lowM2": 734.02,
+      "anchorM2": 734.02,
+      "highM2": 734.02,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Ceiling Tiles UK · Rockfon Blanka E24",
+      "sourceUrl": null,
+      "note": "Blanka含税£352.33/箱 ÷（12×0.36㎡）× 预算汇率9；Sonar按同品牌岩棉类比。"
+    },
+    {
+      "id": "honeycomb-ceiling",
+      "matchCardIds": [
+        "pub-ceiling-xlnt-honeycomb"
+      ],
+      "surface": "ceiling",
+      "lowM2": 280,
+      "anchorM2": 280,
+      "highM2": 280,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "北京建设工程造价管理协会 · 2026年3月厂家参考价",
+      "sourceUrl": null,
+      "note": "单面氟碳10mm铝蜂窝板含税280元/㎡，按同构造参照。"
+    },
+    {
+      "id": "wayon-marble",
+      "matchBrand": "威洋",
+      "matchKeywords": [
+        "大理石"
+      ],
+      "surface": "floor",
+      "lowM2": 165,
+      "anchorM2": 290,
+      "highM2": 390,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "泉州工程造价信息 2026年4月",
+      "sourceUrl": null,
+      "note": "同类天然大板含税信息价：云多拉灰165、爵士白290、大花白390元/㎡。"
+    },
+    {
+      "id": "wayon-terrazzo",
+      "matchBrand": "威洋",
+      "matchKeywords": [
+        "水磨石"
+      ],
+      "surface": "floor",
+      "lowM2": 197.75,
+      "anchorM2": 237.3,
+      "highM2": 355.95,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "云浮威洋 · Made-in-China 工厂展厅",
+      "sourceUrl": null,
+      "note": "水磨石FOB 25–45美元/㎡，起订10–150㎡。预算汇率7，含税系数1.13。"
+    },
+    {
+      "id": "wayon-quartz",
+      "matchBrand": "威洋",
+      "matchKeywords": [
+        "石英石"
+      ],
+      "surface": "floor",
+      "lowM2": 458.78,
+      "anchorM2": 545.79,
+      "highM2": 632.8,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "云浮威洋 · Made-in-China 工厂展厅",
+      "sourceUrl": null,
+      "note": "石英大板FOB 58–80美元/㎡，起订150㎡。预算汇率7，含税系数1.13。"
+    },
+    {
+      "id": "dongpeng",
+      "matchBrand": "东鹏",
+      "matchKeywords": [
+        "尊石",
+        "岩板"
+      ],
+      "surface": "floor",
+      "lowM2": 103.11,
+      "anchorM2": 227.16,
+      "highM2": 227.16,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "汉中造价信息 2025年9月 p.69 · 东鹏推广价",
+      "sourceUrl": null,
+      "note": "同品牌900×1800含税368元/片、750×1500为116元/片，按投影面积折算。"
+    },
+    {
+      "id": "trespa",
+      "matchBrand": "Trespa",
+      "matchKeywords": [
+        "meteon"
+      ],
+      "surface": "wall",
+      "lowM2": 1160.63,
+      "anchorM2": 1160.63,
+      "highM2": 1160.63,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Trespa 荷兰官方商店 · Meteon Silver Grey",
+      "sourceUrl": null,
+      "note": "€119.90/㎡除税，预算税率21%、汇率8元/欧元。"
+    },
+    {
+      "id": "formica",
+      "matchBrand": "Formica",
+      "matchKeywords": [
+        "hpl",
+        "耐火板",
+        "laminate"
+      ],
+      "surface": "wall",
+      "lowM2": 273.99,
+      "anchorM2": 294.17,
+      "highM2": 329.94,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "Topclass Carpentry · Formica Fog 0.7mm",
+      "sourceUrl": null,
+      "note": "3050×1300板含税£129.60/张，预算汇率9；范围参照同色其他张幅。"
+    },
+    {
+      "id": "gyproc",
+      "matchBrand": "圣戈班",
+      "matchKeywords": [
+        "石膏板"
+      ],
+      "surface": "wall",
+      "lowM2": 24.56,
+      "anchorM2": 24.56,
+      "highM2": 24.56,
+      "scope": "material_only",
+      "taxMode": "included",
+      "sourceLabel": "北京建设工程造价管理协会 · 2026年2月厂家参考价",
+      "sourceUrl": null,
+      "note": "同类12mm耐水石膏板参考，具体防潮等级与厚度须核价。"
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-studio-theme="obsidian-gallery"], [data-studio-theme="obsidian-gallery"] *, [data-studio-theme="laser-optics"], [data-studio-theme="laser-optics"] *));
+
+@theme inline {
+  --color-background: var(--studio-bg);
+  --color-foreground: var(--studio-fg);
+  --color-card: var(--studio-card);
+  --color-card-foreground: var(--studio-fg);
+  --color-popover: var(--studio-popover);
+  --color-popover-foreground: var(--studio-fg);
+  --color-primary: var(--studio-primary);
+  --color-primary-foreground: var(--studio-primary-fg);
+  --color-secondary: var(--studio-well);
+  --color-secondary-foreground: var(--studio-fg);
+  --color-muted: var(--studio-well);
+  --color-muted-foreground: var(--studio-muted);
+  --color-accent: var(--studio-signal);
+  --color-accent-foreground: var(--studio-signal-fg);
+  --color-destructive: var(--studio-veto);
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--studio-border);
+  --color-input: var(--studio-border-strong);
+  --color-ring: var(--studio-signal);
+  --radius-sm: calc(var(--studio-radius-ctrl) - 2px);
+  --radius-md: var(--studio-radius-ctrl);
+  --radius-lg: var(--studio-radius-card);
+  --radius-xl: calc(var(--studio-radius-card) + 4px);
+  --font-display: 'OutfitVar', 'InterTightVar', var(--ed-cjk-display, 'MiSans'), 'NSCAuroraVar', 'PingFang SC', sans-serif;
+  --font-sans: 'InterTightVar', var(--ed-cjk-body, 'MiSans'), 'NSCAuroraVar', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'InterTightVar', var(--ed-cjk-body, 'MiSans'), 'NSCAuroraVar', -apple-system, sans-serif;
+}
+
+/* ==========================================================================
+ * EDITION 1 · SWISS ARCHITECTURAL EDITORIAL (版一 · 瑞士建筑图册)
+ * Warm alabaster sheet, crisp 1px hairlines, pure white specimen cards,
+ * deep charcoal ink & restrained architectural terracotta highlight.
+ * ========================================================================== */
+:root,
+:root[data-studio-theme="swiss-editorial"],
+.aurora-studio,
+.aurora-studio[data-studio-theme="swiss-editorial"] {
+  --studio-bg: #f6f5f0;
+  --studio-canvas: #efede7;
+  --studio-card: #ffffff;
+  --studio-card-subtle: #faf9f5;
+  --studio-popover: #ffffff;
+  --studio-well: #f0eee8;
+  --studio-fg: #14171c;
+  --studio-fg-soft: #3d444e;
+  --studio-muted: #666e78;
+  --studio-border: rgba(20, 23, 28, 0.1);
+  --studio-border-strong: rgba(20, 23, 28, 0.22);
+  --studio-primary: #16191f;
+  --studio-primary-fg: #ffffff;
+  --studio-signal: #c95d2b;
+  --studio-signal-strong: #a7461a;
+  --studio-signal-soft: #fdf2eb;
+  --studio-signal-fg: #ffffff;
+  --studio-save: #1b6e46;
+  --studio-save-soft: #e8f5ee;
+  --studio-veto: #b43228;
+  --studio-veto-soft: #fceeed;
+  --studio-hud-bg: rgba(255, 255, 255, 0.96);
+  --studio-hud-fg: #14171c;
+  --studio-hud-muted: #636b75;
+  --studio-hud-border: rgba(20, 23, 28, 0.14);
+  --studio-topbar-bg: #faf9f5;
+  --studio-radius-card: 8px;
+  --studio-radius-ctrl: 6px;
+  --studio-shadow-card: 0 1px 2px rgba(20, 23, 28, 0.04);
+  --studio-shadow-float: 0 10px 30px -12px rgba(20, 23, 28, 0.14), 0 1px 3px rgba(20, 23, 28, 0.06);
+  --studio-blur: none;
+
+  --wb-line: rgba(20, 23, 28, 0.12);
+  --wb-blue: #2f4e6d;
+  --wb-muted: #666e78;
+  --wb-ink: #14171c;
+  --wb-pale: #edf3f8;
+  --au-accent: #16191f;
+  --au-warm: #c95d2b;
+  --au-warm-strong: #a7461a;
+  --au-warm-soft: #fdf2eb;
+  --au-surface: #ffffff;
+  --au-ink: #14171c;
+  --la-draw-ink: #171a20;
+  --la-draw-muted: #666e78;
+  --la-draw-accent: #c95d2b;
+  --la-draw-paper: #ffffff;
+  --la-draw-axis: rgba(20, 23, 28, 0.18);
+  --la-draw-slab: #dad7cf;
+  --la-draw-hatch: rgba(20, 23, 28, 0.3);
+}
+
+/* ==========================================================================
+ * EDITION 2 · SUNLIT STUDIO GLASS (版二 · 日照画廊轻玻璃)
+ * Pure gallery alabaster, soft sunlit amber horizon glow, frosted floating
+ * glass chrome, generous tactile radii & smoked-umber translucent HUD.
+ * ========================================================================== */
+:root[data-studio-theme="sunlit-glass"],
+.aurora-studio[data-studio-theme="sunlit-glass"] {
+  --studio-bg: #f4f5f7;
+  --studio-canvas: transparent;
+  --studio-card: rgba(255, 255, 255, 0.94);
+  --studio-card-subtle: rgba(255, 255, 255, 0.8);
+  --studio-popover: rgba(255, 255, 255, 0.95);
+  --studio-well: rgba(241, 242, 246, 0.9);
+  --studio-fg: #16181d;
+  --studio-fg-soft: #404550;
+  --studio-muted: #656c78;
+  --studio-border: rgba(22, 24, 29, 0.08);
+  --studio-border-strong: rgba(22, 24, 29, 0.18);
+  --studio-primary: #181a1f;
+  --studio-primary-fg: #ffffff;
+  --studio-signal: #ef6c24;
+  --studio-signal-strong: #c94e0f;
+  --studio-signal-soft: #fff4e6;
+  --studio-signal-fg: #ffffff;
+  --studio-save: #166e43;
+  --studio-save-soft: #e6f6ee;
+  --studio-veto: #be3328;
+  --studio-veto-soft: #fdeceb;
+  --studio-hud-bg: linear-gradient(135deg, rgba(50, 40, 31, 0.86), rgba(22, 18, 15, 0.92));
+  --studio-hud-fg: #faf8f4;
+  --studio-hud-muted: rgba(255, 248, 236, 0.76);
+  --studio-hud-border: rgba(255, 245, 224, 0.22);
+  --studio-topbar-bg: rgba(255, 255, 255, 0.82);
+  --studio-radius-card: 18px;
+  --studio-radius-ctrl: 11px;
+  --studio-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 32px -16px rgba(18, 22, 30, 0.12), 0 1px 2px rgba(18, 22, 30, 0.04);
+  --studio-shadow-float: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 18px 42px -14px rgba(18, 22, 30, 0.18), 0 2px 6px rgba(18, 22, 30, 0.06);
+  --studio-blur: blur(22px) saturate(175%);
+
+  --wb-line: rgba(22, 24, 29, 0.1);
+  --wb-blue: #181a1f;
+  --wb-muted: #656c78;
+  --wb-ink: #16181d;
+  --wb-pale: #fff6e6;
+  --au-accent: #181a1f;
+  --au-warm: #ef6c24;
+  --au-warm-strong: #c94e0f;
+  --au-warm-soft: #fff4e6;
+  --au-surface: #ffffff;
+  --au-ink: #16181d;
+  --la-draw-ink: #181a1f;
+  --la-draw-muted: #656c78;
+  --la-draw-accent: #ef6c24;
+  --la-draw-paper: #ffffff;
+  --la-draw-axis: rgba(22, 24, 29, 0.16);
+  --la-draw-slab: #dedcd6;
+  --la-draw-hatch: rgba(22, 24, 29, 0.28);
+}
+
+.aurora-studio[data-studio-theme="sunlit-glass"]::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 34% at 16% 100%, rgba(255, 170, 58, 0.42) 0%, rgba(255, 212, 126, 0.18) 46%, transparent 76%),
+    radial-gradient(50% 34% at 86% 100%, rgba(244, 126, 36, 0.38) 0%, rgba(255, 200, 108, 0.18) 48%, transparent 78%),
+    linear-gradient(180deg, #f6f7f9 0%, #f4f5f7 68%, #fbf5ea 88%, #fce4b8 100%);
+}
+
+/* ==========================================================================
+ * BONUS · OBSIDIAN MATERIAL GALLERY (暗室展厅)
+ * ========================================================================== */
+:root[data-studio-theme="obsidian-gallery"],
+.aurora-studio[data-studio-theme="obsidian-gallery"] {
+  --studio-bg: #11141a;
+  --studio-canvas: #0d1015;
+  --studio-card: #181c24;
+  --studio-card-subtle: #141820;
+  --studio-popover: #1c212b;
+  --studio-well: #12161d;
+  --studio-fg: #f3efe7;
+  --studio-fg-soft: #cfd5e0;
+  --studio-muted: #98a2b3;
+  --studio-border: rgba(242, 232, 214, 0.11);
+  --studio-border-strong: rgba(242, 232, 214, 0.22);
+  --studio-primary: #dfb06e;
+  --studio-primary-fg: #14171d;
+  --studio-signal: #e3b574;
+  --studio-signal-strong: #f0ca91;
+  --studio-signal-soft: rgba(223, 176, 110, 0.15);
+  --studio-signal-fg: #14171d;
+  --studio-save: #5ad49a;
+  --studio-save-soft: rgba(34, 168, 108, 0.18);
+  --studio-veto: #f07b72;
+  --studio-veto-soft: rgba(212, 68, 56, 0.2);
+  --studio-hud-bg: linear-gradient(135deg, rgba(26, 30, 39, 0.94), rgba(15, 18, 24, 0.96));
+  --studio-hud-fg: #f3efe7;
+  --studio-hud-muted: rgba(235, 228, 214, 0.74);
+  --studio-hud-border: rgba(223, 176, 110, 0.24);
+  --studio-topbar-bg: rgba(20, 24, 32, 0.92);
+  --studio-radius-card: 12px;
+  --studio-radius-ctrl: 8px;
+  --studio-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --studio-shadow-float: 0 18px 44px -12px rgba(0, 0, 0, 0.62);
+  --studio-blur: blur(20px) saturate(150%);
+
+  --wb-line: rgba(242, 232, 214, 0.14);
+  --wb-blue: #dfb06e;
+  --wb-muted: #98a2b3;
+  --wb-ink: #f3efe7;
+  --wb-pale: rgba(223, 176, 110, 0.16);
+  --au-accent: #dfb06e;
+  --au-warm: #e3b574;
+  --au-warm-strong: #f0ca91;
+  --au-warm-soft: rgba(223, 176, 110, 0.15);
+  --au-surface: #181c24;
+  --au-ink: #f3efe7;
+  --la-draw-ink: #ebe5da;
+  --la-draw-muted: #98a2b3;
+  --la-draw-accent: #dfb06e;
+  --la-draw-paper: #181c24;
+  --la-draw-axis: rgba(235, 229, 218, 0.22);
+  --la-draw-slab: #282d37;
+  --la-draw-hatch: rgba(235, 229, 218, 0.34);
+}
+
+/* ==========================================================================
+ * FLAGSHIP PROTOTYPE · TACTICAL TECHWEAR OPTICS (未来机能光学仪)
+ * Inspired by ACRONYM × Arknights Endfield × Leica Lidar × Kojima Bridges:
+ * Matte Gore-Tex carbon chassis, stark titanium white authority, surgical
+ * single-wavelength optical cyan beam, tactical volt-lime telemetry,
+ * rescue orange-red hazard hatches, 45° chamfered industrial geometry.
+ * ========================================================================== */
+:root[data-studio-theme="laser-optics"],
+.aurora-studio[data-studio-theme="laser-optics"] {
+  --studio-bg: #07090d;
+  --studio-canvas: #080b10;
+  --studio-card: rgba(13, 17, 23, 0.94);
+  --studio-card-subtle: rgba(17, 22, 30, 0.88);
+  --studio-popover: #0e131b;
+  --studio-well: #0b0f16;
+  --studio-fg: #f1f5f9;
+  --studio-fg-soft: #b6c3d1;
+  --studio-muted: #708094;
+  --studio-border: rgba(214, 232, 248, 0.11);
+  --studio-border-strong: rgba(36, 240, 255, 0.34);
+  --studio-primary: #f3f7fb;
+  --studio-primary-fg: #070a0f;
+  --studio-signal: #24f0ff;
+  --studio-signal-strong: #6bf6ff;
+  --studio-signal-soft: rgba(36, 240, 255, 0.10);
+  --studio-signal-fg: #041018;
+  --studio-save: #b9ff36;
+  --studio-save-soft: rgba(185, 255, 54, 0.12);
+  --studio-veto: #ff4538;
+  --studio-veto-soft: rgba(255, 69, 56, 0.15);
+  --studio-hud-bg: linear-gradient(180deg, rgba(14, 19, 27, 0.94) 0%, rgba(8, 11, 16, 0.97) 100%);
+  --studio-hud-fg: #f2f7fc;
+  --studio-hud-muted: rgba(180, 198, 216, 0.72);
+  --studio-hud-border: rgba(36, 240, 255, 0.32);
+  --studio-topbar-bg: rgba(9, 12, 17, 0.90);
+  --studio-radius-card: 2px;
+  --studio-radius-ctrl: 2px;
+  --studio-radius-badge: 2px;
+  --studio-shadow-card: inset 0 1px 0 rgba(240, 248, 255, 0.08), 0 10px 30px -14px rgba(0, 0, 0, 0.82);
+  --studio-shadow-float: inset 0 1px 0 rgba(36, 240, 255, 0.28), 0 0 28px -12px rgba(36, 240, 255, 0.22), 0 20px 48px -14px rgba(0, 0, 0, 0.88);
+  --studio-blur: blur(18px) saturate(145%);
+
+  --wb-line: rgba(214, 232, 248, 0.12);
+  --wb-blue: #24f0ff;
+  --wb-muted: #708094;
+  --wb-ink: #f1f5f9;
+  --wb-pale: rgba(36, 240, 255, 0.10);
+  --au-accent: #f3f7fb;
+  --au-warm: #24f0ff;
+  --au-warm-strong: #6bf6ff;
+  --au-warm-soft: rgba(36, 240, 255, 0.10);
+  --au-surface: #0e131b;
+  --au-ink: #f1f5f9;
+  --la-draw-ink: #4ef2ff;
+  --la-draw-muted: #708094;
+  --la-draw-accent: #24f0ff;
+  --la-draw-accent-deep: #0b5d70;
+  --la-draw-paper: #090d14;
+  --la-draw-axis: rgba(36, 240, 255, 0.32);
+  --la-draw-slab: #141a24;
+  --la-draw-mortar: #0e141e;
+  --la-draw-tile-a: #1d2633;
+  --la-draw-tile-b: #253345;
+  --la-draw-hatch: rgba(78, 242, 255, 0.30);
+  --la-draw-hatch-soft: rgba(78, 242, 255, 0.13);
+}
+
+/* ── TECHWEAR ARCHITECTURAL GEOMETRY & VFX UTILITIES ────────────────────── */
+.tech-chamfer {
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+
+.tech-chamfer-tr {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+.tech-hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 69, 56, 0.22) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+.tech-ruler-x {
+  height: 6px;
+  background-image:
+    repeating-linear-gradient(90deg, var(--studio-border-strong) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, var(--studio-border) 0 1px, transparent 1px 8px);
+  background-size: 40px 6px, 8px 3px;
+  background-position: left bottom, left bottom;
+  background-repeat: repeat-x;
+  opacity: 0.72;
+}
+
+@keyframes techScanSweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  12% { opacity: 0.75; }
+  88% { opacity: 0.55; }
+  100% { transform: translateY(1000%); opacity: 0; }
+}
+
+.aurora-studio[data-studio-theme="laser-optics"] .tech-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12%;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(36, 240, 255, 0.04) 68%,
+    rgba(36, 240, 255, 0.24) 98%,
+    rgba(180, 252, 255, 0.55) 100%
+  );
+  animation: techScanSweep 9s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+.aurora-studio:not([data-studio-theme="laser-optics"]) .tech-scanline {
+  display: none;
+}
+
+/* Precision optical ambient cone + laser horizon line */
+.aurora-studio[data-studio-theme="laser-optics"]::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(54% 26% at 50% 0%, rgba(34, 230, 255, 0.12) 0%, transparent 72%),
+    radial-gradient(44% 24% at 50% 100%, rgba(12, 168, 224, 0.14) 0%, transparent 74%),
+    linear-gradient(180deg, #05080d 0%, #070c14 54%, #050911 100%);
+}
+
+/* Razor-thin cyan specular top beam on header */
+.aurora-studio[data-studio-theme="laser-optics"] > header {
+  box-shadow: 0 1px 0 rgba(34, 230, 255, 0.22), 0 8px 26px -14px rgba(34, 230, 255, 0.25);
+}
+
+/* Precision optical grid on canvas mat */
+.aurora-studio[data-studio-theme="laser-optics"] .studio-canvas-mat {
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(34, 230, 255, 0.22) 0.75px, transparent 0),
+    linear-gradient(rgba(34, 230, 255, 0.055) 0.5px, transparent 0.5px),
+    linear-gradient(90deg, rgba(34, 230, 255, 0.055) 0.5px, transparent 0.5px);
+  background-size: 32px 32px, 32px 32px, 32px 32px;
+}
+
+/* 4-corner Leica laser calibration reticle brackets on HUD & hero optical stage */
+.aurora-studio[data-studio-theme="laser-optics"] .studio-hud::after,
+.aurora-studio[data-studio-theme="laser-optics"] .studio-laser-stage::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(#22e6ff, #22e6ff) left top / 11px 1.5px no-repeat,
+    linear-gradient(#22e6ff, #22e6ff) left top / 1.5px 11px no-repeat,
+    linear-gradient(#22e6ff, #22e6ff) right top / 11px 1.5px no-repeat,
+    linear-gradient(#22e6ff, #22e6ff) right top / 1.5px 11px no-repeat,
+    linear-gradient(#22e6ff, #22e6ff) left bottom / 11px 1.5px no-repeat,
+    linear-gradient(#22e6ff, #22e6ff) left bottom / 1.5px 11px no-repeat,
+    linear-gradient(#22e6ff, #22e6ff) right bottom / 11px 1.5px no-repeat,
+    linear-gradient(#22e6ff, #22e6ff) right bottom / 1.5px 11px no-repeat;
+  filter: drop-shadow(0 0 4px rgba(34, 230, 255, 0.72));
+}
+
+/* Luminous optical hero figures (ONLY hero numbers, zero blur on body copy) */
+.aurora-studio[data-studio-theme="laser-optics"] .studio-hero-num {
+  color: #f2fdff;
+  text-shadow: 0 0 16px rgba(34, 230, 255, 0.36);
+}
+
+/* Inverted optical laser CAD blueprint on DrawingSurface */
+.aurora-studio[data-studio-theme="laser-optics"] .studio-drawing-host .ds-canvas > svg {
+  background: #070d16;
+  border: 1px solid rgba(34, 230, 255, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(34, 230, 255, 0.08),
+    inset 0 0 44px rgba(10, 170, 214, 0.08),
+    0 18px 48px rgba(0, 0, 0, 0.78);
+}
+
+.aurora-studio[data-studio-theme="laser-optics"] .studio-drawing-host .ds-canvas > svg image {
+  filter: invert(1) hue-rotate(174deg) brightness(1.06) contrast(1.26);
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}
+
+.aurora-studio[data-studio-theme="laser-optics"] .studio-drawing-host .ds-dim-pill rect {
+  fill: rgba(6, 13, 22, 0.94) !important;
+  stroke: #22e6ff !important;
+  stroke-width: 1.1px !important;
+}
+
+.aurora-studio[data-studio-theme="laser-optics"] .studio-drawing-host .ds-dim-pill text {
+  fill: #e4fcff !important;
+}
+
+.aurora-studio[data-studio-theme="laser-optics"] .studio-drawing-host .ds-dim-pill:hover rect,
+.aurora-studio[data-studio-theme="laser-optics"] .studio-drawing-host .ds-dim-pill.is-active rect {
+  fill: rgba(34, 230, 255, 0.22) !important;
+  stroke: #8df8ff !important;
+}
+
+.aurora-studio[data-studio-theme="laser-optics"] .studio-drawing-host .ds-dim-pill:hover text,
+.aurora-studio[data-studio-theme="laser-optics"] .studio-drawing-host .ds-dim-pill.is-active text {
+  fill: #ffffff !important;
+}
+
+.aurora-studio[data-studio-theme="laser-optics"] .studio-hud .au-overbudget {
+  color: #ff7a93 !important;
+  background: rgba(255, 71, 105, 0.2) !important;
+  border-color: rgba(255, 71, 105, 0.58) !important;
+  box-shadow: 0 0 12px -2px rgba(255, 71, 105, 0.42);
+}
+
+/* Native dark <option> contrast for laser-optics & obsidian-gallery */
+.aurora-studio[data-studio-theme="laser-optics"] select option,
+.aurora-studio[data-studio-theme="obsidian-gallery"] select option {
+  background: #0c121d;
+  color: #eaf6ff;
+}
+
+.aurora-studio {
+  position: relative;
+  height: 100dvh;
+  min-height: 680px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--studio-bg);
+  color: var(--studio-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.aurora-studio * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--studio-border-strong) transparent;
+}
+
+.aurora-studio.reduce-motion *,
+.aurora-studio.reduce-motion *::before,
+.aurora-studio.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.studio-surface {
+  background: var(--studio-card);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--studio-radius-card);
+  box-shadow: var(--studio-shadow-card);
+}
+
+.studio-glass {
+  background: var(--studio-topbar-bg);
+  backdrop-filter: var(--studio-blur);
+  -webkit-backdrop-filter: var(--studio-blur);
+}
+
+.studio-float {
+  background: var(--studio-card);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--studio-radius-card);
+  box-shadow: var(--studio-shadow-float);
+  backdrop-filter: var(--studio-blur);
+  -webkit-backdrop-filter: var(--studio-blur);
+}
+
+.studio-hud {
+  background: var(--studio-hud-bg);
+  color: var(--studio-hud-fg);
+  border: 1px solid var(--studio-hud-border);
+  border-radius: var(--studio-radius-card);
+  box-shadow: var(--studio-shadow-float);
+  backdrop-filter: var(--studio-blur);
+  -webkit-backdrop-filter: var(--studio-blur);
+}
+
+.studio-canvas-mat {
+  background-color: var(--studio-canvas);
+  background-image:
+    linear-gradient(var(--studio-border) 0.5px, transparent 0.5px),
+    linear-gradient(90deg, var(--studio-border) 0.5px, transparent 0.5px);
+  background-size: 32px 32px;
+}
+
+/* DrawingSurface Bridge — Canvas-First Floating Hardware Dock (Zero impact on 60fps SVG/DOM refs!) */
+.aurora-studio .studio-drawing-host .drawing-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: transparent;
+}
+
+/* Filename & revision live in the unified top command bar; hide redundant inner toolbar */
+.aurora-studio .studio-drawing-host .ds-toolbar {
+  display: none;
+}
+
+.aurora-studio .studio-drawing-host .ds-tools {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  gap: 8px 10px;
+  background: var(--studio-topbar-bg);
+  border: 1px solid var(--studio-border-strong);
+  border-radius: var(--studio-radius-ctrl);
+  box-shadow: var(--studio-shadow-float);
+  backdrop-filter: var(--studio-blur);
+  -webkit-backdrop-filter: var(--studio-blur);
+  font-size: 11px;
+  color: var(--studio-fg-soft);
+  flex-wrap: nowrap;
+  max-width: calc(100% - 260px);
+  overflow-x: auto;
+}
+
+.aurora-studio .studio-drawing-host .ds-tools label {
+  font-size: 11px;
+  color: var(--studio-fg-soft);
+  cursor: pointer;
+}
+
+.aurora-studio .studio-drawing-host .ds-tools select {
+  padding: 2px 6px;
+  font-size: 11px;
+  border-radius: var(--studio-radius-ctrl);
+  border: 1px solid var(--studio-border-strong);
+  background: var(--studio-well);
+  color: var(--studio-fg);
+}
+
+.aurora-studio .studio-drawing-host .ds-tools button {
+  padding: 2px 6px;
+  min-height: 24px;
+  border-radius: var(--studio-radius-ctrl);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--studio-fg-soft);
+  font-size: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.aurora-studio .studio-drawing-host .ds-tools button:hover:not(:disabled) {
+  background: var(--studio-well);
+  color: var(--studio-fg);
+}
+
+.aurora-studio .studio-drawing-host .ds-canvas {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  flex: 1;
+  background: transparent;
+  padding: 50px 14px 106px;
+}
+
+.aurora-studio .studio-drawing-host .ds-canvas > svg {
+  background: #ffffff;
+  border-radius: var(--studio-radius-card);
+  border: 1px solid var(--studio-border);
+  box-shadow: var(--studio-shadow-card);
+}
+
+.aurora-studio[data-studio-theme="obsidian-gallery"] .studio-drawing-host .ds-canvas > svg {
+  background: #faf9f5;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+}
+
+.aurora-studio .studio-drawing-host .ds-caption {
+  display: none;
+}
+
+.aurora-studio .studio-drawing-host .ds-live-hud {
+  bottom: 90px;
+  right: 22px;
+  border-radius: var(--studio-radius-ctrl);
+  border-left-color: var(--studio-signal);
+  font-family: var(--font-mono);
+}
+
+.aurora-studio .studio-drawing-host .ds-wall-toggle {
+  color: var(--studio-signal-strong) !important;
+}
+
+.aurora-studio .studio-drawing-host .ds-wall-toggle input,
+.aurora-studio .studio-drawing-host .ds-live-scale input[type="range"] {
+  accent-color: var(--studio-signal);
+}
+
+.aurora-studio .studio-drawing-host .ds-grid-snap label {
+  color: var(--studio-fg);
+}
+
+.aurora-studio .studio-drawing-host .ds-reset-geo {
+  color: var(--studio-signal-strong) !important;
+  border: 1px solid var(--studio-signal) !important;
+  background: var(--studio-signal-soft) !important;
+  border-radius: var(--studio-radius-ctrl);
+  padding: 2px 7px !important;
+}
+
+.aurora-studio .studio-drawing-host .ds-dim-pill rect {
+  stroke: var(--studio-primary);
+}
+
+.aurora-studio .studio-drawing-host .ds-dim-pill:hover rect,
+.aurora-studio .studio-drawing-host .ds-dim-pill.is-active rect {
+  fill: var(--studio-signal-soft);
+  stroke: var(--studio-signal);
+}
+
+.aurora-studio .studio-drawing-host .ds-dim-pill:hover text,
+.aurora-studio .studio-drawing-host .ds-dim-pill.is-active text {
+  fill: var(--studio-signal-strong);
+}
+
+.aurora-studio .studio-drawing-host .ds-inline-dim-box {
+  background: var(--studio-card);
+  border-color: var(--studio-signal);
+  border-radius: var(--studio-radius-ctrl);
+  color: var(--studio-fg);
+}
+
+.aurora-studio .studio-drawing-host .ds-inline-dim-box input {
+  color: var(--studio-fg);
+}
+
+/* 3D WebGL GTAO Host */
+.srp-webgl-host {
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  border-radius: calc(var(--studio-radius-card) - 2px);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  position: relative;
+}
+
+.srp-webgl-host:active {
+  cursor: grabbing;
+}
+
+.srp-webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Overbudget highlight toggled directly by 60fps fastCalc painter */
+.au-overbudget {
+  color: var(--studio-veto) !important;
+  border-color: color-mix(in srgb, var(--studio-veto) 45%, transparent) !important;
+  background: var(--studio-veto-soft) !important;
+}
+
+.aurora-studio[data-studio-theme="sunlit-glass"] .studio-hud .au-overbudget,
+.aurora-studio[data-studio-theme="obsidian-gallery"] .studio-hud .au-overbudget {
+  color: #ffb3ad !important;
+  background: rgba(212, 68, 56, 0.28) !important;
+  border-color: rgba(240, 123, 114, 0.55) !important;
+}
+
+/* DetailDiagram SVG container */
+.au-detail-svg {
+  display: block;
+  flex-shrink: 0;
+  border-radius: calc(var(--studio-radius-ctrl) - 1px);
+  border: 1px solid var(--studio-border);
+  background: var(--la-draw-paper);
+}
+
+/* PocCatalog (Official Catalog) harmonized with Studio tokens */
+.au-official {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.au-catalog-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--studio-muted);
+}
+
+.au-catalog-controls button,
+.au-catalog-filters button,
+.au-catalog-pagination button,
+.au-no-results button {
+  padding: 3px 8px;
+  border-radius: var(--studio-radius-ctrl);
+  border: 1px solid var(--studio-border-strong);
+  background: var(--studio-card);
+  color: var(--studio-fg);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.au-catalog-controls button:hover,
+.au-catalog-pagination button:hover:not(:disabled) {
+  background: var(--studio-well);
+}
+
+.au-catalog-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.au-catalog-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--studio-radius-ctrl);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-well);
+}
+
+.au-catalog-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10.5px;
+  color: var(--studio-muted);
+}
+
+.au-catalog-filters small {
+  grid-column: 1 / -1;
+  font-size: 10px;
+  color: var(--studio-muted);
+  line-height: 1.4;
+}
+
+.au-catalog-filters input,
+.au-catalog-filters select,
+.au-catalog-detail select {
+  width: 100%;
+  height: 28px;
+  padding: 2px 6px;
+  border-radius: var(--studio-radius-ctrl);
+  border: 1px solid var(--studio-border-strong);
+  background: var(--studio-card);
+  color: var(--studio-fg);
+  font-size: 11px;
+}
+
+.au-official-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.au-official-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: var(--studio-radius-ctrl);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-card-subtle);
+  color: var(--studio-fg);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.au-official-row:hover {
+  border-color: var(--studio-border-strong);
+  background: var(--studio-card);
+}
+
+.au-official-row.selected {
+  border-color: var(--studio-signal);
+  background: var(--studio-signal-soft);
+}
+
+.au-official-row > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.au-official-row b {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--studio-fg);
+}
+
+.au-official-row small {
+  font-size: 10.5px;
+  color: var(--studio-muted);
+}
+
+.au-official-row em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--studio-signal-strong);
+  font-weight: 500;
+}
+
+.au-catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--studio-muted);
+  font-family: var(--font-mono);
+}
+
+.au-catalog-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--studio-radius-ctrl);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-card-subtle);
+  font-size: 11.5px;
+}
+
+.au-catalog-detail h2 {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--studio-muted);
+}
+
+.au-catalog-detail h3 {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--studio-fg);
+}
+
+.au-catalog-detail label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--studio-muted);
+}
+
+.au-catalog-apply {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--studio-radius-ctrl);
+  border: none;
+  background: var(--studio-primary);
+  color: var(--studio-primary-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.au-catalog-apply:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.au-catalog-unknown {
+  font-size: 11px;
+  color: var(--studio-signal-strong);
+  font-weight: 500;
+}
+
+.au-evidence {
+  border-top: 1px solid var(--studio-border);
+  padding-top: 6px;
+  font-size: 11px;
+  color: var(--studio-fg-soft);
+}
+
+.au-evidence summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--studio-fg);
+  margin-bottom: 4px;
+}
+
+.au-evidence a {
+  color: var(--studio-signal-strong);
+  text-decoration: underline;
+}
+
+.au-no-results {
+  padding: 16px 10px;
+  text-align: center;
+  color: var(--studio-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.au-catalog-help {
+  font-size: 11px;
+  color: var(--studio-muted);
+  line-height: 1.45;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .aurora-studio {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #14171c !important;
+  }
+  .aurora-studio::before {
+    content: none !important;
+  }
+}

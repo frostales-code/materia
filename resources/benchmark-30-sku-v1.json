@@ -1,0 +1,96 @@
+{
+  "version": "1.0",
+  "description": "Aurora 30-SKU Chinese & Regional Architectural Material Golden Set + Verbatim Parser Counter-Examples",
+  "counterExamples": [
+    {
+      "id": "ce-pack-pieces-only",
+      "title": "每箱 4 片无尺寸：绝不能误算成 4 m²/箱",
+      "text": "包装规格：每箱 4 片，每箱毛重 32 kg，执行标准 GB/T 4100。",
+      "expect": {
+        "packSizeM2": null,
+        "packPiecesPerBox": 4
+      }
+    },
+    {
+      "id": "ce-pack-pieces-derived",
+      "title": "600×600 mm + 每箱 4 片：双轨推算 1.44 m² 且必须标 derived=True",
+      "text": "产品规格：600×600 mm，厚度 9.5 mm，装箱资料：每箱 4 片。",
+      "expect": {
+        "packSizeM2": 1.44,
+        "packSizeDerived": true,
+        "packPiecesPerBox": 4
+      }
+    },
+    {
+      "id": "ce-armstrong-dual-nrc",
+      "title": "阿姆斯壮雅顿同页双 NRC（最高 0.70 vs 参数栏 0.50）：保留冲突，不静默单值核验",
+      "text": "产品特色：吸声系数最高 NRC 0.70；标准参数栏：厚度 15mm，NRC = 0.50，防火等级 GB 8624 A级。",
+      "expect": {
+        "nrc": null,
+        "hasNrcConflict": true,
+        "fireRating": "A级"
+      }
+    },
+    {
+      "id": "ce-nippon-paint-coverage",
+      "title": "立邦每升单遍涂布率：留在 coverage，绝不串入 packSizeM2",
+      "text": "立邦工程内墙乳胶漆，理论涂布率 13–14 m²/L/单遍（干膜厚度 30 μm），18L/桶。",
+      "expect": {
+        "packSizeM2": null,
+        "coverageContains": "13–14 m²/L/单遍"
+      }
+    },
+    {
+      "id": "ce-bnbm-lot-bid",
+      "title": "福州北新 PVC 1 批成交价：不产生虚假元/m²，保留原批价记录",
+      "priceCell": "263,980 元/批",
+      "expect": {
+        "unitPrice": null,
+        "comparableM2": false,
+        "priceUnit": "lot"
+      }
+    },
+    {
+      "id": "ce-keding-dual-col-price",
+      "title": "科定 K6101PE 按张/箱计价：unitPrice 保持 None，保留原单位记录",
+      "priceCell": "¥1,560/张",
+      "expect": {
+        "unitPrice": null,
+        "comparableM2": false,
+        "priceUnit": "sheet"
+      }
+    }
+  ],
+  "skus": [
+    {"id": "sku-01", "brand": "简一大理石瓷砖", "surface": "floor", "query": "简一 密缝连纹 大理石瓷砖 900×1800", "expectedBrandId": "gani", "keyFields": ["spec", "thickness", "packSizeM2", "fireRating", "slipGrade"]},
+    {"id": "sku-02", "brand": "简一大理石瓷砖", "surface": "wall", "query": "简一 卡拉拉白 600×1200", "expectedBrandId": "gani", "keyFields": ["spec", "packSizeM2"]},
+    {"id": "sku-03", "brand": "诺贝尔瓷砖", "surface": "floor", "query": "诺贝尔 塞尚印象 600×1200 哑光瓷砖", "expectedBrandId": "nabel", "keyFields": ["spec", "thickness", "packSizeM2", "slipGrade"]},
+    {"id": "sku-04", "brand": "诺贝尔瓷砖", "surface": "wall", "query": "诺贝尔 岩板 1200×2400", "expectedBrandId": "nabel", "keyFields": ["spec", "thickness", "fireRating"]},
+    {"id": "sku-05", "brand": "马可波罗 1295", "surface": "floor", "query": "马可波罗 1295 800×800 仿古砖", "expectedBrandId": "marcopolo", "keyFields": ["spec", "packSizeM2", "slipGrade"]},
+    {"id": "sku-06", "brand": "马可波罗 1295", "surface": "wall", "query": "马可波罗 曲面岩板 墙面", "expectedBrandId": "marcopolo", "keyFields": ["spec", "thickness"]},
+    {"id": "sku-07", "brand": "东鹏", "surface": "floor", "query": "东鹏 尊石 600×1200 防滑地砖", "expectedBrandId": "dongpeng", "keyFields": ["spec", "packSizeM2", "slipGrade"]},
+    {"id": "sku-08", "brand": "东鹏", "surface": "wall", "query": "东鹏 生态石 墙面砖", "expectedBrandId": "dongpeng", "keyFields": ["spec", "fireRating"]},
+    {"id": "sku-09", "brand": "蒙娜丽莎瓷砖", "surface": "floor", "query": "蒙娜丽莎 罗马大石代 750×1500", "expectedBrandId": "monalisa", "keyFields": ["spec", "thickness", "packSizeM2"]},
+    {"id": "sku-10", "brand": "蒙娜丽莎瓷砖", "surface": "wall", "query": "蒙娜丽莎 陶瓷薄板 5.5mm", "expectedBrandId": "monalisa", "keyFields": ["spec", "thickness", "fireRating"]},
+    {"id": "sku-11", "brand": "科定木饰面 KD", "surface": "wall", "query": "科定 K6101PE 涂装木皮板", "expectedBrandId": "keding", "keyFields": ["spec", "thickness", "fireRating", "unitPrice"]},
+    {"id": "sku-12", "brand": "科定木饰面 KD", "surface": "wall", "query": "科定 批批板 阻燃木饰面", "expectedBrandId": "keding", "keyFields": ["spec", "thickness", "fireRating"]},
+    {"id": "sku-13", "brand": "立邦", "surface": "wall", "query": "立邦 净味120 内墙乳胶漆", "expectedBrandId": "nippon", "keyFields": ["coverage", "fireRating"]},
+    {"id": "sku-14", "brand": "立邦", "surface": "wall", "query": "立邦 工程无机内墙涂料 A级", "expectedBrandId": "nippon", "keyFields": ["coverage", "fireRating"]},
+    {"id": "sku-15", "brand": "多乐士 Dulux", "surface": "wall", "query": "多乐士 专业无添加 内墙乳胶漆", "expectedBrandId": "dulux", "keyFields": ["coverage", "fireRating"]},
+    {"id": "sku-16", "brand": "三棵树", "surface": "wall", "query": "三棵树 工程无机涂料 A级防火", "expectedBrandId": "skshu", "keyFields": ["coverage", "fireRating"]},
+    {"id": "sku-17", "brand": "阿姆斯壮 Armstrong", "surface": "ceiling", "query": "阿姆斯壮 雅顿 Dune 矿棉吸音板", "expectedBrandId": "armstrong", "keyFields": ["spec", "thickness", "nrc", "fireRating"]},
+    {"id": "sku-18", "brand": "可耐福", "surface": "ceiling", "query": "可耐福 Heradesign 木丝吸音板", "expectedBrandId": "knauf", "keyFields": ["spec", "thickness", "nrc", "fireRating"]},
+    {"id": "sku-19", "brand": "可耐福", "surface": "wall", "query": "可耐福 12.5mm 耐火石膏板", "expectedBrandId": "knauf", "keyFields": ["spec", "thickness", "fireRating"]},
+    {"id": "sku-20", "brand": "龙牌（北新建材）", "surface": "ceiling", "query": "北新龙牌 矿棉吸声板 600×600", "expectedBrandId": "bnbm", "keyFields": ["spec", "thickness", "nrc", "fireRating"]},
+    {"id": "sku-21", "brand": "龙牌（北新建材）", "surface": "wall", "query": "龙牌 12mm 纸面石膏板", "expectedBrandId": "bnbm", "keyFields": ["spec", "thickness", "fireRating"]},
+    {"id": "sku-22", "brand": "圣戈班杰科 Gyproc", "surface": "ceiling", "query": "圣戈班杰科 穿孔石膏吸声板", "expectedBrandId": "saint-gobain", "keyFields": ["spec", "thickness", "nrc", "fireRating"]},
+    {"id": "sku-23", "brand": "圣象", "surface": "floor", "query": "圣象 三层实木复合地板 橡木", "expectedBrandId": "powerdekor", "keyFields": ["spec", "thickness", "packSizeM2"]},
+    {"id": "sku-24", "brand": "大自然地板", "surface": "floor", "query": "大自然 实木复合地板", "expectedBrandId": "nature", "keyFields": ["spec", "thickness", "packSizeM2"]},
+    {"id": "sku-25", "brand": "得嘉 Tarkett", "surface": "floor", "query": "得嘉 iQ Optima 同质透心PVC卷材", "expectedBrandId": "tarkett", "keyFields": ["spec", "thickness", "fireRating", "slipGrade"]},
+    {"id": "sku-26", "brand": "Forbo", "surface": "floor", "query": "Forbo Marmoleum 亚麻地板 2.5mm", "expectedBrandId": "forbo", "keyFields": ["spec", "thickness", "fireRating", "slipGrade"]},
+    {"id": "sku-27", "brand": "Interface", "surface": "floor", "query": "Interface 方块地毯 500×500", "expectedBrandId": "interface", "keyFields": ["spec", "packSizeM2", "fireRating"]},
+    {"id": "sku-28", "brand": "EGGER", "surface": "wall", "query": "爱格板 Eurodekor 18mm 饰面板", "expectedBrandId": "egger", "keyFields": ["spec", "thickness", "fireRating"]},
+    {"id": "sku-29", "brand": "Hunter Douglas", "surface": "ceiling", "query": "亨特乐思龙 铝条扣金属吊顶", "expectedBrandId": "hunterdouglas", "keyFields": ["spec", "fireRating"]},
+    {"id": "sku-30", "brand": "千年舟 Treezo", "surface": "wall", "query": "千年舟 难燃胶合板 B1级", "expectedBrandId": "treezo", "keyFields": ["spec", "thickness", "fireRating"]}
+  ]
+}

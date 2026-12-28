@@ -1,0 +1,3728 @@
+/* ==========================================================================
+ * AURORA · MATERIA — Spatial Glass Table 2.0 (Dual-Posture Transparent HUD)
+ * - Posture A (tracing-sheet): Persistent 100vw×100dvh Live Floorplan World +
+ *   Far-Left Bare Edge Index (Zero Box) + Right Single-Edge Translucent
+ *   Tracing-Glass Sheet (28% / 74% / 90% + Drag-Resize Edge)
+ * - Posture B (infinite-horizon): Full-Bleed Open Viewport + Top Frameless
+ *   Horizon Bar + Bottom-Center Floating Optical Telemetry Strip
+ * - Cardless Operational Primitives (Option 3 distilled):
+ *   Zero multi-layer boxes, frameless underline vernier tabs, cardless metric
+ *   horizon, 2px left-filament diagnostic stream, raw swatches + "+" ticks
+ * - CIE D65 Neutral Equilibrium (in oklab) harmonized with all 10 [data-skin]
+ * ========================================================================== */
+
+/* ==========================================================================
+ * GLOBAL ROOT APPEARANCE BRIDGE FOR EDITION B
+ * - Orthogonal 2-Axis System: Unified Light/Dark Grey Base × 8 Highlight Hues
+ * - Propagates globally to Portals, Dialogs, Scrollbars & Body
+ * ========================================================================== */
+:root[data-aurora-edition='b'] {
+  --paper: #ffffff;
+  --plaster: #f4f5f6;
+  --well: #e9ebed;
+  --line: #d4d7db;
+  --ink: #141618;
+  --muted: #555960;
+  --obs: #0b0d0e;
+  --module: #17191c;
+  --cobalt: #1eb282;
+  --orange: #c96432;
+  --verd: #1eb282;
+  --obs-signal: #49c598;
+  color-scheme: light;
+}
+
+:root[data-aurora-edition='b'][data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #1b1c1e;
+  --plaster: #131416;
+  --well: #25272a;
+  --line: #36393e;
+  --ink: #f4f5f7;
+  --muted: #b4b8bf;
+  --obs: #0b0c0d;
+  --module: #17181a;
+  --cobalt: #49c598;
+  --orange: #e69d5c;
+  --verd: #49c598;
+  --obs-signal: #6ed8b2;
+}
+
+:root[data-aurora-edition='b'][data-accent='jade'] { --cobalt: #1eb282; --obs-signal: #49c598; }
+:root[data-aurora-edition='b'][data-accent='cyan'] { --cobalt: #1baac0; --obs-signal: #4dc6d8; }
+:root[data-aurora-edition='b'][data-accent='sky'] { --cobalt: #3a94dc; --obs-signal: #68b4f0; }
+:root[data-aurora-edition='b'][data-accent='iris'] { --cobalt: #7b72dc; --obs-signal: #9e97f2; }
+:root[data-aurora-edition='b'][data-accent='rose'] { --cobalt: #dc6787; --obs-signal: #f089a5; }
+:root[data-aurora-edition='b'][data-accent='coral'] { --cobalt: #de784c; --obs-signal: #f09670; }
+:root[data-aurora-edition='b'][data-accent='amber'] { --cobalt: #d49f38; --obs-signal: #e8be5e; }
+:root[data-aurora-edition='b'][data-accent='lime'] { --cobalt: #6cb33a; --obs-signal: #92d060; }
+
+:root[data-aurora-edition='b'][data-theme='dark'][data-accent='jade'] { --cobalt: #49c598; --obs-signal: #6ed8b2; }
+:root[data-aurora-edition='b'][data-theme='dark'][data-accent='cyan'] { --cobalt: #4dc6d8; --obs-signal: #74d7e6; }
+:root[data-aurora-edition='b'][data-theme='dark'][data-accent='sky'] { --cobalt: #68b4f0; --obs-signal: #8cc9f6; }
+:root[data-aurora-edition='b'][data-theme='dark'][data-accent='iris'] { --cobalt: #9e97f2; --obs-signal: #b7b1f7; }
+:root[data-aurora-edition='b'][data-theme='dark'][data-accent='rose'] { --cobalt: #f089a5; --obs-signal: #f6a7bd; }
+:root[data-aurora-edition='b'][data-theme='dark'][data-accent='coral'] { --cobalt: #f09670; --obs-signal: #f6b193; }
+:root[data-aurora-edition='b'][data-theme='dark'][data-accent='amber'] { --cobalt: #e8be5e; --obs-signal: #f1d083; }
+:root[data-aurora-edition='b'][data-theme='dark'][data-accent='lime'] { --cobalt: #92d060; --obs-signal: #aee084; }
+
+:root[data-aurora-edition='b'] {
+  --hud-backdrop: var(--plaster);
+  --hud-sheet-base: var(--paper);
+  --hud-pop-bg: color-mix(in oklab, var(--paper) 94%, var(--plaster));
+  --hud-hairline: color-mix(in oklab, var(--ink) 13%, transparent);
+  --hud-hairline-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --hud-signal: var(--cobalt);
+  --hud-signal-text: color-mix(in oklab, var(--cobalt) 78%, var(--ink));
+  --hud-signal-fg: var(--obs, #0b0d0e);
+  --hud-cool-optics: color-mix(in oklab, var(--cobalt) 74%, var(--muted));
+  --studio-bg: var(--hud-backdrop);
+  --studio-canvas: var(--hud-backdrop);
+  --studio-card: var(--hud-pop-bg);
+  --studio-card-subtle: var(--paper);
+  --studio-popover: var(--hud-pop-bg);
+  --studio-well: var(--well);
+  --studio-fg: var(--ink);
+  --studio-fg-soft: color-mix(in oklab, var(--ink) 84%, transparent);
+  --studio-muted: var(--muted);
+  --studio-border: var(--hud-hairline);
+  --studio-border-strong: var(--hud-hairline-strong);
+  --studio-primary: var(--ink);
+  --studio-primary-fg: var(--paper);
+  --studio-signal: var(--hud-signal);
+  --studio-signal-strong: var(--hud-signal-text);
+  --studio-signal-soft: color-mix(in oklab, var(--hud-signal) 12%, var(--paper));
+  --studio-signal-fg: var(--hud-signal-fg);
+  --studio-save: var(--hud-signal-text);
+  --studio-save-soft: color-mix(in oklab, var(--verd) 14%, var(--paper));
+  --studio-veto: var(--orange);
+  --studio-veto-soft: color-mix(in oklab, var(--orange) 14%, var(--paper));
+  --studio-radius-card: 0px;
+  --studio-radius-ctrl: 0px;
+  --la-draw-ink: var(--ink);
+  --la-draw-muted: var(--muted);
+  --la-draw-accent: var(--hud-signal);
+  --la-draw-paper: var(--paper);
+  --la-draw-axis: var(--hud-hairline-strong);
+  --la-draw-slab: var(--well);
+  --la-draw-hatch: color-mix(in oklab, var(--ink) 32%, transparent);
+  --au-ink: var(--ink);
+  --au-surface: var(--paper);
+  --wb-ink: var(--ink);
+  --wb-muted: var(--muted);
+  --wb-line: var(--hud-hairline);
+  --wb-blue: var(--hud-signal);
+}
+
+:root[data-aurora-edition='b'][data-theme='dark'] {
+  --hud-pop-bg: color-mix(in oklab, var(--paper) 96%, var(--well));
+  --hud-signal-text: var(--cobalt);
+  --hud-signal-fg: var(--obs, #0b0c0d);
+  --hud-cool-optics: color-mix(in oklab, var(--obs-signal, var(--cobalt)) 76%, var(--ink));
+  --studio-fg: #f4f5f7;
+  --studio-fg-soft: #d5d9df;
+  --studio-muted: #b4b8bf;
+  --studio-save: var(--verd);
+}
+
+[data-edition='b'] {
+  /* ── Dynamic 2-Font Architecture (Latin variable sans + live-switched CJK) ── */
+  --ed-font-sans: 'InterTightVar', var(--ed-cjk-body, 'MiSans'), 'NSCAuroraVar', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ed-font-display: 'OutfitVar', 'InterTightVar', var(--ed-cjk-display, var(--ed-cjk-body, 'MiSans')), 'NSCAuroraVar', 'PingFang SC', sans-serif;
+  --mono: 'InterTightVar', var(--ed-cjk-body, 'MiSans'), 'NSCAuroraVar', -apple-system, sans-serif;
+
+  /* ── Strict 0px Architectural Geometry ── */
+  --dt-control-radius: 0px;
+  --dt-panel-radius: 0px;
+
+  /* ── Unified Neutral Light Surface × Highlight Tokens ── */
+  --hud-backdrop: var(--plaster, #F4F5F6);
+  --hud-sheet-base: var(--paper, #FFFFFF);
+  --hud-sheet-bg: color-mix(in oklab, var(--hud-sheet-base) 76%, transparent);
+  --hud-glass-float: color-mix(in oklab, var(--hud-sheet-base) 68%, transparent);
+  --hud-bar-bg: color-mix(in oklab, var(--hud-sheet-base) 60%, transparent);
+  --hud-pop-bg: color-mix(in oklab, var(--paper, #FFFFFF) 94%, var(--plaster, #F4F5F6));
+
+  --hud-hairline: color-mix(in oklab, var(--ink, #141618) 13%, transparent);
+  --hud-hairline-strong: color-mix(in oklab, var(--ink, #141618) 25%, transparent);
+  --hud-cut-edge: color-mix(in oklab, var(--ink, #141618) 20%, transparent);
+  --hud-cut-specular: color-mix(in oklab, var(--paper, #FFFFFF) 90%, transparent);
+  --hud-sheet-shadow: color-mix(in oklab, var(--obs, #0B0D0E) 16%, transparent);
+  --hud-float-shadow: 0 14px 36px -18px color-mix(in oklab, var(--obs, #0B0D0E) 22%, transparent);
+  --hud-hover-wash: color-mix(in oklab, var(--ink, #141618) 4.5%, transparent);
+  --hud-active-wash: color-mix(in oklab, var(--cobalt, #1EB282) 10%, color-mix(in oklab, var(--ink, #141618) 3%, transparent));
+
+  --hud-signal: var(--cobalt, #1EB282);
+  --hud-signal-text: color-mix(in oklab, var(--cobalt, #1EB282) 78%, var(--ink, #141618));
+  --hud-signal-fg: var(--obs, #0B0D0E);
+  --hud-cool-optics: color-mix(in oklab, var(--cobalt, #1EB282) 74%, var(--muted, #555960));
+  --hud-tick: color-mix(in oklab, var(--ink, #141618) 22%, transparent);
+  --hud-cross: color-mix(in oklab, var(--ink, #141618) 42%, transparent);
+
+  /* Complete Studio & Drawing Bridge Tokens */
+  --studio-bg: var(--hud-backdrop);
+  --studio-canvas: var(--hud-backdrop);
+  --studio-card: var(--hud-pop-bg);
+  --studio-card-subtle: var(--hud-sheet-base);
+  --studio-popover: var(--hud-pop-bg);
+  --studio-well: var(--well, #E9EBED);
+  --studio-fg: var(--ink, #141618);
+  --studio-fg-soft: color-mix(in oklab, var(--ink, #141618) 80%, transparent);
+  --studio-muted: var(--muted, #555960);
+  --studio-border: var(--hud-hairline);
+  --studio-border-strong: var(--hud-hairline-strong);
+  --studio-primary: var(--ink, #141618);
+  --studio-primary-fg: var(--paper, #FFFFFF);
+  --studio-signal: var(--hud-signal);
+  --studio-signal-strong: var(--hud-signal-text);
+  --studio-signal-soft: color-mix(in oklab, var(--hud-signal) 12%, var(--paper, #FFFFFF));
+  --studio-signal-fg: var(--hud-signal-fg);
+  --studio-save: var(--hud-signal-text);
+  --studio-save-soft: color-mix(in oklab, var(--verd, #1EB282) 14%, var(--paper, #FFFFFF));
+  --studio-veto: var(--orange, #C96432);
+  --studio-veto-soft: color-mix(in oklab, var(--orange, #C96432) 14%, var(--paper, #FFFFFF));
+  --studio-radius-card: 0px;
+  --studio-radius-ctrl: 0px;
+
+  --la-draw-ink: var(--ink);
+  --la-draw-muted: var(--muted);
+  --la-draw-accent: var(--hud-signal);
+  --la-draw-paper: var(--paper);
+  --la-draw-axis: var(--hud-hairline-strong);
+  --la-draw-slab: var(--well);
+  --la-draw-hatch: color-mix(in oklab, var(--ink) 32%, transparent);
+  --au-ink: var(--ink);
+  --au-surface: var(--paper);
+
+  --ed-line: var(--hud-hairline);
+  --ed-line-strong: var(--hud-hairline-strong);
+  --rn-hairline: var(--hud-hairline);
+  --rn-hairline-strong: var(--hud-hairline-strong);
+
+  /* ── Full-Bleed Spatial Canvas Root (Zero 4-Wall Cockpit Grid!) ── */
+  display: block !important;
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 0 !important;
+  gap: 0 !important;
+  font: 400 14px/1.55 var(--ed-font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: var(--ed-cjk-tracking, 0);
+  color: var(--ink, #141618);
+  background-color: var(--hud-backdrop);
+  background-image: none;
+
+  /* ── Unified Neutral Deep Grey Dark Mode (All Text Bright Light!) ── */
+  &[data-theme='dark'] {
+    --hud-backdrop: var(--plaster, #131416);
+    --hud-sheet-base: var(--paper, #1B1C1E);
+    --hud-sheet-bg: color-mix(in oklab, var(--hud-sheet-base) 82%, transparent);
+    --hud-glass-float: color-mix(in oklab, var(--hud-sheet-base) 74%, transparent);
+    --hud-bar-bg: color-mix(in oklab, var(--hud-sheet-base) 70%, transparent);
+    --hud-pop-bg: color-mix(in oklab, var(--paper, #1B1C1E) 96%, var(--well, #25272A));
+
+    --hud-hairline: color-mix(in oklab, var(--ink, #F4F5F7) 14%, transparent);
+    --hud-hairline-strong: color-mix(in oklab, var(--ink, #F4F5F7) 26%, transparent);
+    --hud-cut-edge: color-mix(in oklab, var(--ink, #F4F5F7) 20%, transparent);
+    --hud-cut-specular: color-mix(in oklab, var(--ink, #F4F5F7) 14%, transparent);
+    --hud-sheet-shadow: color-mix(in oklab, var(--obs, #0B0C0D) 68%, transparent);
+    --hud-float-shadow: 0 20px 44px -18px color-mix(in oklab, var(--obs, #0B0C0D) 76%, transparent);
+    --hud-hover-wash: color-mix(in oklab, var(--ink, #F4F5F7) 6.5%, transparent);
+    --hud-active-wash: color-mix(in oklab, var(--cobalt, #49C598) 13%, color-mix(in oklab, var(--ink, #F4F5F7) 5%, transparent));
+
+    --hud-signal: var(--cobalt, #49C598);
+    --hud-signal-text: var(--cobalt, #49C598);
+    --hud-signal-fg: var(--obs, #0B0C0D);
+    --hud-cool-optics: color-mix(in oklab, var(--obs-signal, var(--cobalt, #49C598)) 76%, var(--ink, #F4F5F7));
+    --hud-tick: color-mix(in oklab, var(--ink, #F4F5F7) 24%, transparent);
+    --hud-cross: color-mix(in oklab, var(--ink, #F4F5F7) 46%, transparent);
+
+    --studio-bg: var(--hud-backdrop);
+    --studio-canvas: var(--hud-backdrop);
+    --studio-card: var(--hud-pop-bg);
+    --studio-card-subtle: var(--hud-sheet-base);
+    --studio-popover: var(--hud-pop-bg);
+    --studio-well: var(--well, #25272A);
+    --studio-fg: #f4f5f7;
+    --studio-fg-soft: #d5d9df;
+    --studio-muted: #b4b8bf;
+    --studio-border: var(--hud-hairline);
+    --studio-border-strong: var(--hud-hairline-strong);
+    --studio-primary: #f4f5f7;
+    --studio-primary-fg: #0b0c0d;
+    --studio-signal: var(--hud-signal);
+    --studio-signal-strong: var(--hud-signal-text);
+    --studio-signal-soft: color-mix(in oklab, var(--hud-signal) 15%, var(--paper, #1B1C1E));
+    --studio-signal-fg: var(--hud-signal-fg);
+    --studio-save: var(--verd, #49C598);
+    --studio-save-soft: color-mix(in oklab, var(--verd, #49C598) 16%, var(--paper, #1B1C1E));
+    --studio-veto: var(--orange, #E69D5C);
+    --studio-veto-soft: color-mix(in oklab, var(--orange, #E69D5C) 16%, var(--paper, #1B1C1E));
+
+    --la-draw-ink: #f4f5f7;
+    --la-draw-muted: #b4b8bf;
+    --la-draw-accent: var(--hud-signal);
+    --la-draw-paper: var(--paper);
+    --la-draw-axis: var(--hud-hairline-strong);
+    --la-draw-slab: var(--well);
+    --la-draw-hatch: color-mix(in oklab, var(--ink) 36%, transparent);
+    --au-ink: #f4f5f7;
+    --au-surface: var(--paper);
+
+    --ed-line: var(--hud-hairline);
+    --ed-line-strong: var(--hud-hairline-strong);
+    --rn-hairline: var(--hud-hairline);
+    --rn-hairline-strong: var(--hud-hairline-strong);
+    background-color: var(--hud-backdrop);
+  }
+
+  /* Mode-calibrated translucency (still single-layer, zero extra borders) */
+  &[data-hud-mode='grid'] {
+    --hud-sheet-bg: color-mix(in oklab, var(--hud-sheet-base) 74%, transparent);
+    --hud-glass-float: color-mix(in oklab, var(--hud-sheet-base) 68%, transparent);
+    --hud-bar-bg: color-mix(in oklab, var(--hud-sheet-base) 62%, transparent);
+  }
+
+  &[data-hud-mode='fluted'] {
+    --hud-sheet-bg: color-mix(in oklab, var(--hud-sheet-base) 64%, transparent);
+    --hud-glass-float: color-mix(in oklab, var(--hud-sheet-base) 58%, transparent);
+    --hud-bar-bg: color-mix(in oklab, var(--hud-sheet-base) 52%, transparent);
+  }
+
+  &[data-resizing-sheet='true'] {
+    user-select: none;
+    cursor: ew-resize;
+  }
+
+  /* ── Global 0px Razor-Edge Enforcement ── */
+  & :is(
+    button,
+    select,
+    input,
+    textarea,
+    .dt-hud-mode-switch,
+    .dt-optical-tabs,
+    .dt-optical-tab,
+    .dt-seg,
+    .dt-channels,
+    .dt-ch-dot,
+    .dt-paper,
+    .dt-plan-inspector,
+    .dt-channel-head,
+    .dt-card,
+    .dt-specimen,
+    .dt-inspect,
+    .dt-matrix-scroll,
+    .dt-matrix,
+    .ed-sub-toggle,
+    .rn-lib-seg,
+    .rn-kb-strip,
+    .rn-gov-scope-bar,
+    .rn-intent-badge,
+    .rn-boq-mix-bar,
+    .rn-pool-dock,
+    .rn-pool-chip,
+    .dt-appearance-pop,
+    .dt-pricing-pop,
+    .dt-telemetry,
+    .dt-tele-chip,
+    .dt-datum-bar,
+    .dt-datum-bar i,
+    .dt-hud-panel,
+    .dt-tectonic-glass,
+    .dt-hud-action-plate
+  ) {
+    border-radius: 0 !important;
+  }
+
+  /* ── Typography Scale Discipline (Max 2 Fonts, Zero 3rd Monospace) ── */
+  & .mono,
+  & .code-mono,
+  & .font-mono {
+    font-family: var(--ed-font-sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--ed-cjk-tracking, -0.005em);
+  }
+
+  & h1,
+  & h2,
+  & h3,
+  & .font-display {
+    font-family: var(--ed-font-display);
+    letter-spacing: -0.025em;
+  }
+
+  /* ==========================================================================
+   * LAYER 0: SPATIAL BACKDROP CANVAS (Calm Optical Legibility)
+   * ========================================================================== */
+  & .dt-hud-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  & .dt-hud-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0.92;
+  }
+
+  &[data-theme='dark'] .dt-hud-canvas {
+    opacity: 0.94;
+  }
+
+  /* ==========================================================================
+   * LAYER 1: PERSISTENT FULL-BLEED LIVE FLOORPLAN WORLD (ZERO PAPER BOX!)
+   * ========================================================================== */
+  & .dt-underlay-world {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: transparent;
+  }
+
+  & .dt-underlay-world .dt-paper {
+    mix-blend-mode: multiply;
+  }
+
+  &[data-theme='dark'] .dt-underlay-world .dt-paper {
+    mix-blend-mode: normal;
+  }
+
+  & .dt-plan {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+    background: transparent !important;
+  }
+
+  & .dt-paper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  & .dt-paper::before,
+  & .dt-paper::after {
+    display: none !important;
+  }
+
+  /* Floating Frameless Canvas Tools Strip (Top-Left over Open Floorplan in Plan Mode) */
+  & .dt-plan .dt-tools {
+    position: fixed;
+    top: 56px;
+    left: 112px;
+    right: 372px;
+    z-index: 26;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 0;
+    background: transparent;
+    border: 0;
+    pointer-events: none;
+  }
+
+  & .dt-plan.is-inspector-collapsed .dt-tools {
+    right: 28px;
+  }
+
+  & .dt-plan .dt-tools > * {
+    pointer-events: auto;
+  }
+
+  & .dt-plan .dt-tools button:not(.dt-seg button) {
+    height: 30px;
+    padding: 0 10px;
+    background: var(--hud-bar-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--hud-hairline);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  & .dt-plan .dt-tools button:not(.dt-seg button):hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--hud-glass-float);
+  }
+
+  & .dt-plan .dt-cad-drawer {
+    position: fixed;
+    top: 96px;
+    left: 112px;
+    z-index: 28;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--hud-pop-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--hud-cut-edge);
+    box-shadow: var(--hud-float-shadow);
+  }
+
+  /* Open Full-Bleed Architectural Drawing Sheet */
+  & .dt-sheet {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 96px 368px 80px 104px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transition: padding 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  & .dt-plan.is-inspector-collapsed .dt-sheet {
+    padding: 96px 32px 80px 104px !important;
+  }
+
+  /* When Tracing-Glass Sheet is Open (Posture A): Frame Floorplan cleanly across Left Exposed Zone + Under Sheet */
+  & .dt-plan.is-underlay-mode .dt-sheet {
+    padding: 40px 26vw 40px 102px !important;
+  }
+
+  & .dt-sheet .ed-stage-grid,
+  & .dt-sheet .ed-drawing-wrap,
+  & .dt-sheet .decision-workbench,
+  & .dt-sheet .drawing-surface,
+  & .dt-sheet .ds-canvas {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* True Architectural Tracing-Vellum Optical Blending (Eliminates White Sticker Box around Floorplan!) */
+  & .ds-canvas svg image {
+    mix-blend-mode: multiply;
+    opacity: 0.94;
+  }
+
+  &[data-theme='dark'] .ds-canvas svg image {
+    filter: invert(1) contrast(1.06);
+    mix-blend-mode: screen;
+    opacity: 0.86;
+  }
+
+  &[data-theme='dark'] .ds-canvas svg text {
+    fill: var(--ink) !important;
+  }
+
+  &[data-theme='dark'] .ds-canvas svg .ds-dim-pill rect {
+    fill: color-mix(in oklab, var(--paper) 92%, transparent) !important;
+    stroke: var(--hud-hairline-strong) !important;
+  }
+
+  &[data-theme='dark'] .ds-canvas svg .ds-dim-pill text {
+    fill: var(--ink) !important;
+  }
+
+  & .dt-titleblock {
+    position: fixed;
+    left: 112px;
+    bottom: 20px;
+    z-index: 15;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  & .dt-titleblock span,
+  & .dt-titleblock strong {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    color: inherit;
+  }
+
+  & .dt-drawing-key {
+    position: fixed;
+    top: 100px;
+    left: 112px;
+    bottom: 84px;
+    width: 248px;
+    z-index: 27;
+    background: var(--hud-pop-bg);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--hud-cut-edge);
+    box-shadow: var(--hud-float-shadow);
+  }
+
+  /* ── Single-Layer Translucent Right Inspector Sheet in Plan Mode (Zero Dark Cap Box!) ── */
+  & .dt-plan-inspector {
+    position: fixed;
+    top: 56px;
+    right: 18px;
+    bottom: 80px;
+    width: 336px;
+    z-index: 25;
+    margin: 0 !important;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    background: var(--hud-glass-float);
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    border: 1px solid var(--hud-cut-edge);
+    box-shadow: inset 0 1px 0 var(--hud-cut-specular), var(--hud-float-shadow);
+    overflow: hidden;
+  }
+
+  & .dt-plan-inspector .dt-channel-head {
+    background: transparent !important;
+    color: var(--ink) !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    padding: 16px 18px 14px;
+  }
+
+  & .dt-plan-inspector .dt-channel-head h2,
+  & .dt-plan-inspector .dt-channel-head strong {
+    color: var(--ink) !important;
+  }
+
+  & .dt-plan-inspector .dt-channel-head small,
+  & .dt-plan-inspector .dt-channel-head button {
+    color: var(--muted);
+  }
+
+  & .dt-plan-inspector .dt-arrows button,
+  & .dt-plan-inspector .dt-room-icon {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    color: var(--muted) !important;
+  }
+
+  & .dt-plan-inspector .dt-arrows button:hover,
+  & .dt-plan-inspector .dt-room-icon:hover {
+    color: var(--ink) !important;
+    border-color: var(--hud-hairline-strong) !important;
+  }
+
+  & .dt-plan-inspector .dt-inspector-collapse-btn {
+    margin-left: 4px;
+    padding-left: 6px;
+    border-left: 1px solid var(--hud-hairline) !important;
+  }
+
+  /* Docked Far-Right Vertical Expand Tab (when right sidebar or plan inspector is collapsed) */
+  & .dt-right-expand-tab {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 36;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 8px !important;
+    background: var(--hud-bar-bg) !important;
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid var(--hud-cut-edge) !important;
+    border-right: 0 !important;
+    border-top: 2px solid var(--hud-signal) !important;
+    box-shadow: -8px 0 24px -12px var(--hud-sheet-shadow);
+    color: var(--ink) !important;
+    font-family: var(--ed-font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: padding-right 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
+  }
+
+  & .dt-right-expand-tab:hover {
+    padding-right: 12px !important;
+    background: var(--hud-glass-float) !important;
+  }
+
+  & .dt-plan-inspector .dt-inspector-sheet {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  & .dt-plan-inspector .dt-flat-sec {
+    padding: 14px 18px;
+    gap: 10px;
+    border-bottom: 1px solid var(--hud-hairline);
+    background: transparent !important;
+  }
+
+  & .dt-plan-inspector .dt-room-foot {
+    padding: 12px 18px;
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid var(--hud-hairline) !important;
+    color: var(--ink) !important;
+  }
+
+  /* ==========================================================================
+   * LAYER 3A: FAR-LEFT BARE EDGE INDEX (Posture A · Zero Sidebar Wall!)
+   * ========================================================================== */
+  & .dt-edge-index {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 108px;
+    z-index: 32;
+    padding: 18px 10px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  & .dt-edge-index > * {
+    pointer-events: auto;
+  }
+
+  & .dt-edge-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  & .dt-edge-wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  & .dt-edge-wordmark strong {
+    font-family: var(--ed-font-display);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  & .dt-edge-wordmark small {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  & .dt-edge-live-cost {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--hud-hairline);
+  }
+
+  & .dt-edge-live-cost > span {
+    font-family: var(--ed-font-display);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  & .dt-edge-budget-rail {
+    display: block;
+    width: 64px;
+    height: 2px;
+    background: var(--hud-hairline);
+    overflow: hidden;
+  }
+
+  & .dt-edge-budget-rail b {
+    display: block;
+    height: 100%;
+    background: var(--hud-cool-optics);
+  }
+
+  & .dt-edge-budget-rail.is-over b {
+    background: var(--hud-signal);
+  }
+
+  & .dt-edge-zone-tag {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  & .dt-edge-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: auto 0;
+  }
+
+  & .dt-edge-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 4px 0 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    font-family: var(--ed-font-sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    text-align: left;
+    transition: color 150ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  & .dt-edge-tick {
+    display: inline-block;
+    width: 10px;
+    height: 1px;
+    background: var(--hud-tick);
+    flex-shrink: 0;
+    transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, height 150ms ease;
+  }
+
+  & .dt-edge-item:hover:not(:disabled) {
+    color: var(--ink) !important;
+  }
+
+  & .dt-edge-item:hover:not(:disabled) .dt-edge-tick {
+    width: 15px;
+    background: var(--ink);
+  }
+
+  & .dt-edge-item.is-active {
+    color: var(--ink) !important;
+    font-weight: 700;
+  }
+
+  & .dt-edge-item.is-active .dt-edge-tick {
+    width: 18px;
+    height: 2px;
+    background: var(--hud-signal);
+  }
+
+  & .dt-edge-archive {
+    padding-top: 10px !important;
+    border-top: 1px solid var(--hud-hairline) !important;
+    height: 38px;
+  }
+
+  & .dt-led {
+    width: 5px !important;
+    height: 5px !important;
+    border-radius: 0 !important;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ==========================================================================
+   * LAYER 3B: FRAMELESS TOP HORIZON BAR (Plan Float + Posture B Infinite Mode)
+   * ========================================================================== */
+  & .dt-horizon-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 52px;
+    z-index: 40;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--hud-bar-bg);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 0;
+    border-bottom: 1px solid var(--hud-hairline);
+  }
+
+  & .dt-horizon-bar.is-plan-float {
+    left: 104px;
+    padding: 0 18px 0 8px;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 0;
+    pointer-events: none;
+  }
+
+  & .dt-horizon-bar.is-plan-float > * {
+    pointer-events: auto;
+  }
+
+  & .dt-horizon-bar.is-infinite {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  & .dt-horizon-bar.is-infinite .dt-horizon-left {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  & .dt-horizon-bar.is-infinite .dt-study-cluster {
+    min-width: 0;
+    flex-shrink: 1;
+    gap: 6px;
+  }
+
+  & .dt-horizon-bar.is-infinite .dt-study {
+    min-width: 0;
+    flex: 0 1 136px;
+  }
+
+  & .dt-horizon-bar.is-infinite .dt-study select {
+    width: 100%;
+    max-width: 136px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  & .dt-horizon-bar.is-infinite .dt-ghost-trigger {
+    flex-shrink: 0;
+  }
+
+  & .dt-horizon-bar.is-infinite .dt-horizon-tab {
+    padding: 0 8px !important;
+    font-size: 13px;
+  }
+
+  & .dt-horizon-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  & .dt-horizon-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 10px 0 0 !important;
+    border: 0 !important;
+    border-right: 1px solid var(--hud-hairline) !important;
+    background: transparent !important;
+    color: var(--ink) !important;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  & .dt-horizon-brand strong {
+    font-family: var(--ed-font-display);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  & .dt-horizon-brand small {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  & .dt-horizon-brand:hover {
+    color: var(--hud-signal-text) !important;
+  }
+
+  /* Centered Frameless Typographic Channel Strip (Posture B — Zero Box Tabs!) */
+  & .dt-horizon-nav {
+    display: inline-flex;
+    align-items: stretch;
+    height: 52px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  & .dt-horizon-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 14px !important;
+    height: 100%;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    font-family: var(--ed-font-sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 150ms ease;
+  }
+
+  & .dt-horizon-tab:hover:not(:disabled) {
+    color: var(--ink) !important;
+  }
+
+  & .dt-horizon-tab.is-on {
+    color: var(--ink) !important;
+    font-weight: 600;
+  }
+
+  & .dt-horizon-tab::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    border-block-end: 2px solid transparent;
+    transition: border-color 160ms ease;
+  }
+
+  & .dt-horizon-tab.is-on::after {
+    border-block-end-color: var(--hud-signal-text);
+  }
+
+  /* Shared Minimal System Controls (Study Select, Mode Switch, Skin/Font, Save) */
+  & .dt-study-cluster,
+  & .dt-header-actions,
+  & .dt-sync-cluster {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  & .dt-study {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  & .dt-study select {
+    height: 32px;
+    padding: 0 26px 0 10px;
+    font-family: var(--ed-font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--hud-bar-bg) !important;
+    background-image: none !important;
+    border: 1px solid var(--hud-hairline);
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    cursor: pointer;
+  }
+
+  & .dt-study svg {
+    position: absolute;
+    right: 8px;
+    pointer-events: none;
+    color: var(--muted);
+  }
+
+  & .dt-ghost-trigger,
+  & .dt-posture-toggle,
+  & .dt-appearance-btn,
+  & .dt-icon-action,
+  & .dt-save-trigger {
+    height: 32px;
+    padding: 0 10px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--hud-hairline) !important;
+    background: var(--hud-bar-bg) !important;
+    color: var(--ink) !important;
+    font-family: var(--ed-font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  & .dt-icon-action {
+    width: 32px;
+    padding: 0 !important;
+    justify-content: center;
+  }
+
+  & :is(.dt-ghost-trigger, .dt-posture-toggle, .dt-appearance-btn, .dt-icon-action, .dt-save-trigger):hover:not(:disabled) {
+    border-color: var(--ink) !important;
+    background: var(--hud-glass-float) !important;
+  }
+
+  & .dt-save-trigger.dt-save-armed {
+    background: var(--hud-signal) !important;
+    border-color: var(--hud-signal-text) !important;
+    color: var(--hud-signal-fg) !important;
+    font-weight: 600;
+  }
+
+  /* Appearance Popover (Clean Single-Layer Float) */
+  & .dt-appearance-wrap {
+    position: relative;
+  }
+
+  & .dt-appearance-pop {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    width: 328px;
+    padding: 16px;
+    background: var(--hud-pop-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--hud-cut-edge);
+    box-shadow: var(--hud-float-shadow);
+  }
+
+  & .dt-mode-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  & .dt-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--hud-hairline-strong);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  & .dt-mode-btn:hover {
+    color: var(--ink);
+    background: var(--hud-hover-wash);
+  }
+
+  & .dt-mode-btn.is-on {
+    border-color: var(--hud-signal);
+    box-shadow: inset 0 -2px 0 var(--hud-signal);
+    background: var(--hud-active-wash);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  & .dt-mode-chip {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--hud-hairline-strong);
+    flex: none;
+  }
+
+  & .dt-accent-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  & .dt-accent-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--hud-hairline);
+    background: transparent;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  & .dt-accent-btn:hover {
+    border-color: var(--hud-hairline-strong);
+    background: var(--hud-hover-wash);
+  }
+
+  & .dt-accent-btn.is-on {
+    border-color: var(--hud-signal);
+    background: var(--hud-active-wash);
+    font-weight: 600;
+  }
+
+  & .dt-accent-dot {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+  }
+
+  & .dt-accent-btn svg {
+    margin-left: auto;
+    color: var(--hud-signal-text);
+    flex: none;
+  }
+
+  & .dt-pop-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hud-hairline);
+  }
+
+  & .dt-pop-switch-btn {
+    width: 100%;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--hud-hairline-strong);
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* ==========================================================================
+   * LAYER 2A: SINGLE-EDGE TRANSLUCENT TRACING-GLASS SHEET (POSTURE A HERO!)
+   * - Flush top / right / bottom (zero 4-sided enclosed box!)
+   * - ONE crisp optical cut-edge along left border + drag-resize handle
+   * ========================================================================== */
+  & .dt-tracing-sheet {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--dt-sheet-w, 74vw);
+    z-index: 22;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    container-type: inline-size;
+    container-name: dt-sheet;
+    background: var(--hud-sheet-bg) !important;
+    backdrop-filter: blur(18px) saturate(118%);
+    -webkit-backdrop-filter: blur(18px) saturate(118%);
+    border: 0 !important;
+    border-left: 1px solid var(--hud-cut-edge) !important;
+    box-shadow: -26px 0 60px -28px var(--hud-sheet-shadow);
+    transform: translate3d(0, 0, 0);
+    transition:
+      width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms ease;
+  }
+
+  &[data-sheet-collapsed='true'] .dt-tracing-sheet {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  /* ── Container-Query Zero-Overflow Ladder Across ALL Resized Sidebar Widths ── */
+  @container dt-sheet (max-width: 1080px) {
+    & .dt-sheet-topbar .dt-study-cluster,
+    & .dt-sheet-topbar .dt-sheet-zone-sync {
+      display: none !important;
+    }
+
+    & .dt-library {
+      --card-w: 204px;
+      grid-template-columns: minmax(0, 1fr) 268px;
+      gap: 18px;
+    }
+  }
+
+  @container dt-sheet (max-width: 920px) {
+    & .dt-library {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    & .dt-inspect {
+      border-left: 0 !important;
+      border-top: 1px solid var(--hud-hairline) !important;
+      padding: 18px 0 0 !important;
+    }
+
+    & .dt-tec-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+    }
+
+    & .dt-tec-kpi-grid > * {
+      border-left: 0 !important;
+      padding-left: 0 !important;
+    }
+
+    & .dt-tec-split-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 24px !important;
+    }
+
+    & .dt-tec-main-col,
+    & .dt-tec-side-col {
+      grid-column: 1 / -1 !important;
+    }
+
+    & .dt-tec-side-col {
+      border-left: 0 !important;
+      padding-left: 0 !important;
+      border-top: 1px solid var(--hud-hairline) !important;
+      padding-top: 20px !important;
+    }
+
+    & .rn-boq-kpi-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    & .rn-lib-topbar {
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    & .rn-lib-search {
+      min-width: 160px !important;
+      flex: 1 1 180px !important;
+    }
+  }
+
+  @container dt-sheet (max-width: 720px) {
+    & .dt-sheet-topbar {
+      padding: 0 14px 0 18px;
+      gap: 8px;
+    }
+
+    & .dt-sheet-topbar .dt-hud-mode-switch {
+      display: none !important;
+    }
+
+    & .dt-stage-scroll {
+      padding: 16px 18px 88px;
+    }
+
+    & .rn-kb-strip,
+    & .rn-scene-capsules,
+    & .dt-optical-tabs,
+    & .rn-pool-dock-strip {
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    & .dt-caption {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  }
+
+  @container dt-sheet (max-width: 560px) {
+    & .dt-sheet-topbar {
+      padding: 0 10px 0 14px;
+    }
+
+    & .dt-sheet-topbar .dt-header-actions {
+      display: none !important;
+    }
+
+    & .dt-stage-scroll {
+      padding: 14px 14px 84px;
+    }
+
+    & .dt-tec-kpi-grid,
+    & .rn-boq-kpi-strip {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    & .dt-tec-kpi-grid > * {
+      text-align: left !important;
+      align-items: flex-start !important;
+    }
+
+    & .dt-cards {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    & .dt-tec-section-head {
+      flex-direction: column;
+      align-items: flex-start !important;
+      gap: 10px;
+    }
+
+    & .dt-sheet-title {
+      font-size: 16px;
+    }
+
+    & .rn-kb-chips,
+    & .rn-scene-capsules {
+      flex-wrap: nowrap !important;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    & .rn-kb-chips::-webkit-scrollbar,
+    & .rn-scene-capsules::-webkit-scrollbar {
+      display: none;
+    }
+
+    & .rn-scene-pill {
+      flex-shrink: 0;
+    }
+  }
+
+  &[data-resizing-sheet='true'] .dt-tracing-sheet {
+    transition: none;
+  }
+
+  /* Single Left Optical Cut-Edge Drag Handle */
+  & .dt-sheet-resize-edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -6px;
+    width: 12px;
+    z-index: 35;
+    cursor: ew-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  & .dt-sheet-resize-edge::after {
+    content: '';
+    width: 2px;
+    height: 44px;
+    background: var(--hud-hairline-strong);
+    transition: height 160ms ease, background-color 160ms ease;
+  }
+
+  & .dt-sheet-resize-edge:hover::after,
+  &[data-resizing-sheet='true'] .dt-sheet-resize-edge::after {
+    height: 76px;
+    background: var(--hud-signal);
+  }
+
+  /* Single-Line Frameless Header INSIDE the Tracing Sheet */
+  & .dt-sheet-topbar {
+    position: relative;
+    z-index: 40;
+    height: 54px;
+    padding: 0 24px 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--hud-hairline);
+    background: transparent;
+  }
+
+  & .dt-sheet-head-left,
+  & .dt-sheet-head-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  & .dt-sheet-title {
+    margin: 0;
+    font-family: var(--ed-font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  & .dt-sheet-zone-sync {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--hud-signal-text);
+    padding-left: 12px;
+    border-left: 1px solid var(--hud-hairline);
+    white-space: nowrap;
+  }
+
+  & .dt-sheet-collapse,
+  & .dt-sheet-close {
+    border-color: transparent !important;
+    background: transparent !important;
+  }
+
+  /* ==========================================================================
+   * LAYER 2B: FULL-BLEED INFINITE HORIZON STAGE (POSTURE B HERO!)
+   * ========================================================================== */
+  & .dt-infinite-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    padding-top: 52px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: transparent !important;
+  }
+
+  &[data-presentation='true'] .dt-infinite-stage {
+    padding-top: 0;
+  }
+
+  & .dt-stage-scroll {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 20px 28px 92px;
+    scroll-padding-top: 20px;
+    scroll-padding-bottom: 92px;
+  }
+
+  & .dt-stage-scroll > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  & .dt-work :is(.ed-table-wrap, .dt-matrix-scroll, .rn-macro-table-panel) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  & .dt-infinite-stage .dt-stage-scroll {
+    padding: 20px 32px 96px;
+  }
+
+  /* ==========================================================================
+   * LAYER 3-BOTTOM: FLOATING ULTRA-CLEAR 60FPS TELEMETRY BAR (ZERO BLACK WALL!)
+   * ========================================================================== */
+  & .dt-telemetry {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 38;
+    height: 46px !important;
+    min-height: 46px !important;
+    width: max-content !important;
+    max-width: calc(100vw - 140px);
+    padding: 0 16px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between;
+    gap: 12px !important;
+    background: var(--hud-bar-bg) !important;
+    backdrop-filter: blur(18px) saturate(125%);
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
+    border: 1px solid var(--hud-cut-edge) !important;
+    box-shadow: inset 0 1px 0 var(--hud-cut-specular), var(--hud-float-shadow) !important;
+    color: var(--ink) !important;
+    overflow: visible;
+    transition: left 240ms cubic-bezier(0.22, 1, 0.36, 1), max-width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  & .dt-telemetry[hidden] {
+    display: none !important;
+  }
+
+  /* Center telemetry cleanly inside the Tracing Sheet when Sheet is Open (never overflows left edge!) */
+  &[data-stage-posture='tracing-sheet'][data-sheet-open='true'] .dt-telemetry {
+    left: calc(100vw - var(--dt-sheet-w, 74vw) / 2);
+    max-width: calc(var(--dt-sheet-w, 74vw) - 36px);
+  }
+
+  /* When sidebar is narrowed (<58vw), dock telemetry cleanly over the open left floorplan area so it never clips! */
+  &[data-stage-posture='tracing-sheet'][data-sheet-narrow='true'] .dt-telemetry {
+    left: calc((100vw - var(--dt-sheet-w, 40vw)) / 2 + 44px);
+    max-width: calc(100vw - var(--dt-sheet-w, 40vw) - 112px);
+  }
+
+  &[data-stage-posture='tracing-sheet'][data-sheet-narrow='true'] .dt-pricing-pop-wrap,
+  &[data-stage-posture='tracing-sheet'][data-sheet-open='true'] .dt-tele-meta-item {
+    display: none;
+  }
+
+  &[data-resizing-sheet='true'] .dt-telemetry {
+    transition: none;
+  }
+
+  &[data-presentation='true'] .dt-telemetry {
+    display: none;
+  }
+
+  & .dt-tele-primary {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-shrink: 0;
+    padding-right: 14px;
+    border-right: 1px solid var(--hud-hairline);
+  }
+
+  & .dt-tele-caption {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted) !important;
+    white-space: nowrap;
+  }
+
+  & .dt-tele-primary strong {
+    font-family: var(--ed-font-display);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink) !important;
+    line-height: 1;
+  }
+
+  & .dt-tele-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  & .dt-tele-chip,
+  & .dt-pricing-trigger {
+    height: 30px;
+    padding: 0 10px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--ed-font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    background: transparent !important;
+    border: 1px solid var(--hud-hairline) !important;
+    color: var(--ink) !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  & .dt-tele-chip:hover:not(:disabled),
+  & .dt-pricing-trigger:hover {
+    border-color: var(--ink) !important;
+    background: var(--hud-hover-wash) !important;
+  }
+
+  & .dt-pricing-pop-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  & .dt-pricing-pop {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    width: 340px;
+    padding: 16px;
+    background: var(--hud-pop-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--hud-cut-edge);
+    box-shadow: var(--hud-float-shadow);
+    color: var(--ink);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  & .dt-pricing-pop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  & .dt-pricing-pop-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  & .dt-pricing-pop-row select {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+    background: transparent;
+    border: 1px solid var(--hud-hairline-strong);
+    color: var(--ink);
+  }
+
+  & .dt-pricing-pop .dt-labor-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  & .dt-pricing-pop .dt-labor-toggle-row input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--hud-signal-text);
+  }
+
+  & .dt-tele-meta-item {
+    font-size: 12.5px;
+    color: var(--muted) !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  & .dt-tele-meta-item b {
+    font-weight: 600;
+    color: var(--ink) !important;
+  }
+
+  @media (max-width: 1460px) {
+    & .dt-tele-summary > .dt-tele-meta-item:last-child {
+      display: none;
+    }
+  }
+
+  & .dt-tele-packs {
+    display: none;
+  }
+
+  & .dt-tele-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  & .dt-tele-action .dt-alert-btn,
+  & .dt-tele-action .dt-export-cta {
+    height: 32px;
+    padding: 0 14px !important;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent !important;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: filter 140ms ease, transform 140ms ease;
+  }
+
+  & .dt-tele-action .dt-alert-btn {
+    background: var(--hud-signal) !important;
+    color: var(--hud-signal-fg) !important;
+  }
+
+  & .dt-tele-action .dt-export-cta:not(:disabled) {
+    background: var(--studio-primary) !important;
+    color: var(--studio-primary-fg) !important;
+  }
+
+  & .dt-tele-action button:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  /* ==========================================================================
+   * OPTION 3 PRIMITIVES: FRAMELESS VERNIER TABS (ZERO ENCLOSED TAB BOXES!)
+   * ========================================================================== */
+  & .dt-hud-mode-switch,
+  & .dt-sheet-width-switch,
+  & .dt-optical-tabs,
+  & .dt-seg,
+  & .dt-channels.is-three,
+  & .dt-work :is(.ed-sub-toggle, .rn-lib-seg, .rn-kb-chips, .rn-gov-scope-bar) {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    padding: 0 !important;
+    gap: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  & .dt-work .rn-kb-chips {
+    border-bottom: 0 !important;
+    flex-wrap: wrap;
+  }
+
+  & .dt-channels.is-three {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 10px;
+  }
+
+  & .dt-optical-tabs.\!grid {
+    display: grid !important;
+  }
+
+  & :is(
+      .dt-hud-mode-switch,
+      .dt-sheet-width-switch,
+      .dt-optical-tabs,
+      .dt-seg,
+      .dt-channels.is-three,
+      .dt-work .ed-sub-toggle,
+      .dt-work .rn-lib-seg,
+      .dt-work .rn-kb-chips,
+      .dt-work .rn-gov-scope-bar
+    ) > button {
+    position: relative !important;
+    min-height: 30px;
+    padding: 4px 11px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--muted) !important;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease !important;
+  }
+
+  & .dt-hud-mode-switch > button,
+  & .dt-sheet-width-switch > button {
+    min-height: 28px;
+    padding: 2px 8px !important;
+    font-size: 12.5px !important;
+  }
+
+  & .dt-optical-tabs.\!grid > button {
+    padding: 10px 14px !important;
+    white-space: normal;
+    text-align: left;
+  }
+
+  & .dt-channels.is-three > button {
+    padding: 6px 8px !important;
+    text-align: left;
+  }
+
+  /* Subtle 10px centered vernier tick between inactive adjacent tabs */
+  & :is(
+      .dt-hud-mode-switch,
+      .dt-sheet-width-switch,
+      .dt-optical-tabs,
+      .dt-seg,
+      .dt-channels.is-three,
+      .dt-work .ed-sub-toggle,
+      .dt-work .rn-lib-seg,
+      .dt-work .rn-kb-chips,
+      .dt-work .rn-gov-scope-bar
+    ) > button + button::before {
+    content: '' !important;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 10px;
+    transform: translateY(-50%);
+    background: var(--hud-tick);
+    pointer-events: none;
+  }
+
+  & .dt-optical-tabs.\!grid > button + button::before {
+    height: 58%;
+  }
+
+  & :is(
+      .dt-hud-mode-switch,
+      .dt-sheet-width-switch,
+      .dt-optical-tabs,
+      .dt-seg,
+      .dt-channels.is-three,
+      .dt-work .ed-sub-toggle,
+      .dt-work .rn-lib-seg,
+      .dt-work .rn-kb-chips,
+      .dt-work .rn-gov-scope-bar
+    ) > button:hover:not(:disabled) {
+    color: var(--ink) !important;
+    background: var(--hud-hover-wash) !important;
+  }
+
+  /* Active Tab: Pure Ink Contrast + Embedded 2px Warm Optical Filament (Zero Layout Shift!) */
+  & :is(
+      .dt-hud-mode-switch,
+      .dt-sheet-width-switch,
+      .dt-optical-tabs,
+      .dt-seg,
+      .dt-channels.is-three,
+      .dt-work .ed-sub-toggle,
+      .dt-work .rn-lib-seg,
+      .dt-work .rn-kb-chips,
+      .dt-work .rn-gov-scope-bar
+    ) > button:is(.is-on, .is-active, [aria-selected='true'], [aria-pressed='true']),
+  & .dt-work .rn-kb-chips > button.rn-kb-chip.is-on {
+    color: var(--ink) !important;
+    font-weight: 600 !important;
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+
+  & .dt-work .rn-kb-chips > button.rn-kb-chip em {
+    margin-left: 4px;
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px;
+    color: var(--muted) !important;
+    opacity: 0.72;
+  }
+
+  & .dt-work .rn-kb-chips > button.rn-kb-chip.is-on em {
+    color: var(--ink) !important;
+    opacity: 0.85;
+  }
+
+  & :is(
+      .dt-hud-mode-switch,
+      .dt-sheet-width-switch,
+      .dt-optical-tabs,
+      .dt-seg,
+      .dt-channels.is-three,
+      .dt-work .ed-sub-toggle,
+      .dt-work .rn-lib-seg,
+      .dt-work .rn-kb-chips,
+      .dt-work .rn-gov-scope-bar
+    ) > button::after {
+    content: '' !important;
+    position: absolute;
+    inset: auto 0 -1px 0;
+    border-block-end: 2px solid transparent;
+    pointer-events: none;
+    transition: border-color 160ms ease;
+  }
+
+  & :is(
+      .dt-hud-mode-switch,
+      .dt-sheet-width-switch,
+      .dt-optical-tabs,
+      .dt-seg,
+      .dt-channels.is-three,
+      .dt-work .ed-sub-toggle,
+      .dt-work .rn-lib-seg,
+      .dt-work .rn-kb-chips,
+      .dt-work .rn-gov-scope-bar
+    ) > button:is(.is-on, .is-active, [aria-selected='true'], [aria-pressed='true'])::after {
+    border-block-end-color: var(--hud-signal-text);
+  }
+
+  /* Library Secondary Scene Quick-Picks: Whisper-Quiet Bare Index Links */
+  & .dt-work .rn-scene-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 0 6px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  & .dt-work .rn-scene-label {
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12px !important;
+    color: var(--muted) !important;
+    opacity: 0.68;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+
+  & .dt-work .rn-scene-capsules {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+
+  & .dt-work .rn-scene-pill {
+    height: 24px;
+    padding: 0 6px !important;
+    border: 0 !important;
+    border-bottom: 1.5px solid transparent !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    transition: color 140ms ease, border-color 140ms ease;
+  }
+
+  & .dt-work .rn-scene-pill:hover {
+    color: var(--ink) !important;
+    border-bottom-color: var(--hud-hairline-strong) !important;
+  }
+
+  & .dt-work .rn-scene-pill.is-on {
+    color: var(--ink) !important;
+    font-weight: 600 !important;
+    border-bottom: 1.5px solid var(--hud-signal) !important;
+  }
+
+  /* ==========================================================================
+   * OPTION 3 PRIMITIVES: CARDLESS LIBRARY, COMPARE, SCHEDULE & TECTONIC
+   * - Eliminates all nested card boxes inside the single transparent glass layer
+   * ========================================================================== */
+
+  /* Action Buttons (Primary & Signal — Zero Chamfer, Crisp Flat Optical Plate) */
+  & .dt-hud-action-plate,
+  & .dt-hero-cta {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid transparent !important;
+    cursor: pointer;
+    transition: filter 140ms ease, transform 140ms ease;
+  }
+
+  & .dt-hud-action-plate.is-signal {
+    background: var(--hud-signal) !important;
+    color: var(--hud-signal-fg) !important;
+  }
+
+  & .dt-hud-action-plate.is-primary,
+  & .dt-hero-cta {
+    background: var(--studio-primary) !important;
+    color: var(--studio-primary-fg) !important;
+    border-bottom: 2px solid var(--hud-signal) !important;
+  }
+
+  & .dt-hud-action-plate:hover:not(:disabled),
+  & .dt-hero-cta:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  /* High-Contrast Precision Optical Pin on Facade Photos */
+  & .dt-work button.dt-tectonic-pin {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    background: color-mix(in oklab, var(--obs) 94%, transparent) !important;
+    color: var(--paper) !important;
+    border: 1.5px solid var(--paper) !important;
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--obs) 94%, transparent), 0 4px 12px var(--hud-sheet-shadow) !important;
+  }
+
+  &[data-theme='dark'] .dt-work button.dt-tectonic-pin {
+    background: color-mix(in oklab, var(--obs) 94%, transparent) !important;
+    color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important;
+  }
+
+  & .dt-work button.dt-tectonic-pin.is-alert {
+    background: var(--hud-signal) !important;
+    color: var(--hud-signal-fg) !important;
+    border: 1.5px solid var(--paper) !important;
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--obs) 24%, transparent), 0 4px 12px var(--hud-sheet-shadow) !important;
+  }
+
+  /* Physical Material Swatches + Two-Corner "+" Precision Registration Crosses */
+  & .dt-phys-surface {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  & .dt-phys-tex {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  & .dt-specimen {
+    position: relative;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  & .dt-specimen:hover .dt-phys-tex {
+    transform: scale(1.08) !important;
+  }
+
+  & .dt-card .dt-specimen::before,
+  & .dt-card .dt-specimen::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* 03 材料库 — Ultra-Minimal Architectural Swatch Plate System */
+  & .dt-lib {
+    padding: 0;
+    gap: 10px;
+  }
+
+  & .dt-work .rn-lib-main {
+    gap: 10px !important;
+  }
+
+  /* Frameless Single-Hairline Top Command Strip (Zero Gray Slab!) */
+  & .dt-work .rn-lib-topbar {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    padding: 0 0 10px !important;
+    margin: 0 !important;
+    min-height: 40px !important;
+    gap: 10px 16px !important;
+    align-items: center !important;
+  }
+
+  & .dt-work .rn-lib-left {
+    gap: 14px !important;
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  & .dt-work .rn-lib-search {
+    flex: 1 1 240px;
+    min-width: 220px;
+    height: 32px !important;
+    padding: 0 4px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    box-shadow: none !important;
+    transition: border-color 150ms ease;
+  }
+
+  & .dt-work .rn-lib-search:focus-within {
+    border-bottom-color: var(--ink) !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  & .dt-work .rn-lib-search input {
+    min-width: 96px !important;
+  }
+
+  & .dt-work .rn-lib-search input {
+    font-family: var(--ed-font-sans) !important;
+    font-size: 13px !important;
+    color: var(--ink) !important;
+    background: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  & .dt-work .rn-lib-count {
+    font-family: var(--ed-font-sans) !important;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px !important;
+    color: var(--muted) !important;
+    opacity: 0.72;
+  }
+
+  & .dt-work .rn-lib-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px !important;
+  }
+
+  & .dt-work .rn-lib-right .ed-act-btn {
+    height: 30px !important;
+    padding: 0 9px !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    color: var(--muted) !important;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  }
+
+  & .dt-work .rn-lib-right .ed-act-btn:hover:not(:disabled),
+  & .dt-work .rn-lib-right .ed-act-btn.is-on {
+    color: var(--ink) !important;
+    border-color: var(--hud-hairline-strong) !important;
+    background: var(--hud-hover-wash) !important;
+  }
+
+  & .dt-work .rn-lib-right .ed-act-btn.is-primary {
+    border: 1px solid var(--hud-hairline-strong) !important;
+    color: var(--ink) !important;
+    font-weight: 600 !important;
+    background: transparent !important;
+  }
+
+  & .dt-work .rn-lib-right .ed-act-btn.is-primary:hover:not(:disabled) {
+    border-color: var(--hud-signal-text) !important;
+    color: var(--hud-signal-text) !important;
+    background: var(--hud-active-wash) !important;
+  }
+
+  /* Quiet Source Filter Underline Rail (Zero Boxed Chips!) */
+  & .dt-work .rn-kb-strip {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 14px !important;
+    padding: 0 0 6px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+  }
+
+  & .dt-work .rn-kb-chips > button.rn-kb-chip {
+    min-height: 26px !important;
+    padding: 2px 9px !important;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12.5px !important;
+  }
+
+  & .dt-work .rn-kb-chips > button.rn-kb-chip:first-child {
+    padding-left: 0 !important;
+  }
+
+  & .dt-work .rn-kb-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  & .dt-work .rn-kb-ref-btn {
+    padding: 2px 4px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: color 140ms ease;
+  }
+
+  & .dt-work .rn-kb-ref-btn em {
+    margin-left: 3px;
+    font-style: normal;
+    opacity: 0.72;
+  }
+
+  & .dt-work .rn-kb-ref-btn:hover,
+  & .dt-work .rn-kb-ref-btn.is-on {
+    color: var(--ink) !important;
+  }
+
+  & .dt-work .rn-kb-sep {
+    color: var(--hud-tick);
+  }
+
+  & .dt-work .rn-lib-stage {
+    padding: 4px 0 0 !important;
+  }
+
+  & .dt-library {
+    --card-w: 228px;
+    grid-template-columns: minmax(0, 1fr) 316px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  & .dt-library[data-size='紧凑'] {
+    --card-w: 184px;
+  }
+
+  & .dt-library[data-size='大图'] {
+    --card-w: 288px;
+  }
+
+  & .dt-cards {
+    gap: 26px 20px;
+  }
+
+  /* Pure Editorial Swatch Plate (Zero Card Box, Zero Pills, Zero Spectrum Slab) */
+  & .dt-card {
+    position: relative;
+    background: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 0 0 12px !important;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  & .dt-card:hover {
+    transform: none !important;
+    outline: none !important;
+    background: transparent !important;
+    border-bottom-color: var(--hud-hairline-strong) !important;
+  }
+
+  & .dt-card[data-selected='true'] {
+    outline: none !important;
+    border: 0 !important;
+    border-bottom: 2px solid var(--hud-signal) !important;
+    background: transparent !important;
+  }
+
+  & .dt-card .dt-pick {
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  & .dt-card .dt-specimen,
+  & .dt-card .dt-specimen.is-photo-slab {
+    aspect-ratio: 16 / 10;
+    height: auto !important;
+    padding: 0 !important;
+    border: 1px solid var(--hud-hairline) !important;
+    transition: border-color 150ms ease;
+  }
+
+  & .dt-library[data-size='紧凑'] .dt-card .dt-specimen {
+    aspect-ratio: 4 / 3;
+  }
+
+  & .dt-library[data-size='大图'] .dt-card .dt-specimen {
+    aspect-ratio: 16 / 9;
+  }
+
+  & .dt-card:hover .dt-specimen {
+    border-color: var(--hud-hairline-strong) !important;
+  }
+
+  & .dt-card[data-selected='true'] .dt-specimen {
+    border-color: var(--hud-hairline-strong) !important;
+    border-top: 2px solid var(--hud-signal) !important;
+  }
+
+  & .dt-card-body {
+    padding: 10px 0 0 !important;
+    gap: 3px !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  & .dt-card-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  & .dt-card-title-row strong {
+    font-family: var(--ed-font-sans) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    color: var(--ink) !important;
+    letter-spacing: -0.01em;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .dt-card-price {
+    font-family: var(--ed-font-sans) !important;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--ink) !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  & .dt-card-price.is-anchor,
+  & .dt-card-price.is-baseline {
+    font-weight: 500 !important;
+    color: var(--muted) !important;
+  }
+
+  & .dt-card-sub {
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+    color: var(--muted) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  & .dt-card-meta-line {
+    font-family: var(--ed-font-sans) !important;
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+    color: var(--muted) !important;
+    opacity: 0.78;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Frosted Translucent Micro-Actions on Swatch Top-Right (No Loud Green Sticker!) */
+  & .dt-card-bar {
+    top: 6px !important;
+    right: 6px !important;
+    gap: 4px !important;
+  }
+
+  & .dt-card .dt-pin,
+  & .dt-card .dt-sub-trigger {
+    padding: 2px 7px !important;
+    height: 22px;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    background: var(--hud-bar-bg) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--hud-hairline-strong) !important;
+    color: var(--ink) !important;
+    box-shadow: none !important;
+  }
+
+  & .dt-card .dt-pin:hover:not(:disabled),
+  & .dt-card .dt-sub-trigger:hover:not(:disabled) {
+    border-color: var(--ink) !important;
+  }
+
+  & .dt-card .dt-pin[data-pinned='true'] {
+    opacity: 1 !important;
+    background: var(--hud-bar-bg) !important;
+    color: var(--ink) !important;
+    border-color: var(--hud-hairline-strong) !important;
+    border-left: 2px solid var(--hud-signal) !important;
+    font-weight: 600 !important;
+  }
+
+  /* Material Inspector Column: Theme-Adaptive Ultra-Minimal Architectural Spec Sheet */
+  & .dt-inspect {
+    margin-top: 0 !important;
+    padding: 0 0 18px 24px !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border: 0 !important;
+    border-left: 1px solid var(--hud-hairline) !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+  }
+
+  & .dt-inspect-head {
+    margin-bottom: 12px !important;
+  }
+
+  & .dt-inspect-head h2 {
+    font-family: var(--ed-font-display) !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.015em;
+    color: var(--ink) !important;
+  }
+
+  & .dt-inspect-head p {
+    margin-top: 3px !important;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12.5px !important;
+    color: var(--muted) !important;
+  }
+
+  & .dt-inspect .dt-specimen,
+  & .dt-inspect .dt-specimen.is-photo-slab {
+    padding: 0 !important;
+    border: 1px solid var(--hud-hairline) !important;
+    background: var(--well) !important;
+  }
+
+  & .dt-inspect .dt-scale-bar {
+    margin-top: 8px;
+    color: var(--muted) !important;
+  }
+
+  & .dt-inspect .dt-scale-ratio,
+  & .dt-inspect .dt-scale-nums span {
+    color: var(--muted) !important;
+    font-family: var(--ed-font-sans) !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .dt-inspect .dt-scale-ticks > i {
+    background: var(--hud-hairline) !important;
+  }
+
+  & .dt-inspect .dt-scale-ticks > i.is-mid {
+    background: var(--hud-hairline-strong) !important;
+  }
+
+  & .dt-inspect .dt-scale-ticks > i.is-major {
+    background: var(--ink) !important;
+    opacity: 0.65;
+  }
+
+  /* Minimalist Finish Swatch Chips (Zero Dark Black Boxes in Light Mode!) */
+  & .dt-finish-section {
+    margin: 14px 0 10px !important;
+  }
+
+  & .dt-sec-title {
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--muted) !important;
+    margin-bottom: 8px !important;
+  }
+
+  & .dt-finish-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  & .dt-finish-tile {
+    gap: 5px !important;
+    padding: 4px !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: 1px solid var(--hud-hairline) !important;
+    box-shadow: none !important;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  & .dt-finish-tile:hover {
+    border-color: var(--hud-hairline-strong) !important;
+    background: var(--hud-hover-wash) !important;
+  }
+
+  & .dt-finish-tile[aria-pressed='true'] {
+    border-color: var(--hud-signal-text) !important;
+    box-shadow: inset 0 -2px 0 var(--hud-signal) !important;
+    background: var(--hud-active-wash) !important;
+  }
+
+  & .dt-finish-tile > i {
+    height: 20px !important;
+    border-radius: 0 !important;
+    border: 1px solid var(--hud-hairline) !important;
+  }
+
+  & .dt-finish-tile > span {
+    font-family: var(--ed-font-sans) !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: var(--ink) !important;
+  }
+
+  /* Cardless Filament Spec Table inside Inspector */
+  & .dt-inspect dl,
+  & .dt-inspect-dl {
+    margin: 12px 0 !important;
+  }
+
+  & .dt-inspect-dl > div {
+    padding: 6px 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  & .dt-inspect dt {
+    color: var(--muted) !important;
+    font-weight: 400 !important;
+  }
+
+  & .dt-inspect dd {
+    color: var(--ink) !important;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  & .dt-inspect dd.dt-warn {
+    color: var(--hud-signal-text) !important;
+  }
+
+  & .dt-inspect dd.dt-epd-val {
+    color: var(--hud-cool-optics) !important;
+  }
+
+  & .dt-inspect .dt-dl-sub {
+    display: block;
+    font-size: 11.5px !important;
+    color: var(--muted) !important;
+    margin-top: 2px;
+  }
+
+  & .dt-inspect .dt-cite-link {
+    color: var(--hud-cool-optics) !important;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Theme-Adaptive Price Spectrum & Provenance inside Inspector */
+  & .dt-inspect-spectrum {
+    margin: 10px 0 !important;
+  }
+
+  & .dt-inspect-spectrum .rn-price-spectrum {
+    background: var(--hud-hover-wash) !important;
+    border: 1px solid var(--hud-hairline) !important;
+    color: var(--ink) !important;
+  }
+
+  & .dt-inspect-spectrum .rn-price-spectrum :is(span, small, strong) {
+    color: var(--ink) !important;
+  }
+
+  & .dt-inspect .dt-source {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid var(--hud-hairline) !important;
+    border-radius: 0 !important;
+    padding: 10px 0 4px !important;
+    margin-top: 10px !important;
+    color: var(--muted) !important;
+  }
+
+  & .dt-inspect .dt-source p {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    color: var(--muted) !important;
+    margin: 4px 0 6px !important;
+  }
+
+  & .dt-inspect .dt-source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  & .dt-inspect .dt-source-links a {
+    font-size: 12px !important;
+    color: var(--hud-cool-optics) !important;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  & .dt-inspect .dt-source-links a:hover {
+    border-bottom-color: var(--hud-cool-optics);
+  }
+
+  /* 3-Tier Minimalist Inspector Action Hierarchy (Zero Button Wall!) */
+  & .dt-inspect-actions {
+    margin-top: 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100%;
+  }
+
+  & .dt-inspect-cta-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 6px;
+  }
+
+  & .dt-inspect-cta-stack button {
+    width: 100% !important;
+    height: 36px;
+    padding: 0 12px !important;
+    justify-content: center;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 13px !important;
+    cursor: pointer;
+    transition: opacity 140ms ease, border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  & .dt-inspect-cta-stack button.dt-primary {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    border: 1px solid var(--ink) !important;
+    font-weight: 600 !important;
+  }
+
+  & .dt-inspect-cta-stack button.dt-primary:hover:not(:disabled) {
+    background: var(--hud-signal) !important;
+    border-color: var(--hud-signal-text) !important;
+    color: var(--hud-signal-fg) !important;
+  }
+
+  & .dt-inspect-cta-stack button.dt-secondary {
+    height: 34px;
+    background: transparent !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--hud-hairline-strong) !important;
+    font-weight: 500 !important;
+  }
+
+  & .dt-inspect-cta-stack button.dt-secondary:hover:not(:disabled) {
+    border-color: var(--ink) !important;
+    background: var(--hud-hover-wash) !important;
+  }
+
+  & .dt-inspect-utils {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hud-hairline);
+  }
+
+  & .dt-inspect-utils button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    transition: color 140ms ease;
+  }
+
+  & .dt-inspect-utils button:hover:not(:disabled) {
+    color: var(--ink) !important;
+  }
+
+  & .dt-inspect-utils button.is-danger:hover:not(:disabled) {
+    color: var(--hud-signal-text) !important;
+  }
+
+  /* Quiet Hairline Comparison Pool Footer Strip (No Heavy Black Box Collision!) */
+  & .dt-work .rn-pool-dock {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border: 0 !important;
+    border-top: 1px solid var(--hud-hairline) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 10px 0 4px !important;
+    margin-top: 6px !important;
+    gap: 8px !important;
+  }
+
+  & .dt-work .rn-pool-dock-title strong {
+    font-family: var(--ed-font-sans) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--ink) !important;
+  }
+
+  & .dt-work .rn-pool-dock-title .rn-muted-tag {
+    font-family: var(--ed-font-sans) !important;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px !important;
+    color: var(--muted) !important;
+  }
+
+  & .dt-work .rn-pool-dock-acts .ed-act-btn.is-primary {
+    height: 28px !important;
+    padding: 0 10px !important;
+    background: transparent !important;
+    border: 1px solid var(--hud-signal) !important;
+    color: var(--hud-signal-text) !important;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  & .dt-work .rn-pool-dock-acts .ed-act-btn.is-primary:hover:not(:disabled) {
+    background: var(--hud-signal) !important;
+    color: var(--hud-signal-fg) !important;
+  }
+
+  & .dt-work .rn-pool-chip {
+    background: transparent !important;
+    border: 1px solid var(--hud-hairline) !important;
+    border-radius: 0 !important;
+    padding: 5px 8px !important;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  & .dt-work .rn-pool-chip:hover {
+    border-color: var(--hud-hairline-strong) !important;
+    background: var(--hud-hover-wash) !important;
+  }
+
+  & .dt-work .rn-pool-chip.is-match {
+    border-left: 2px solid var(--hud-signal) !important;
+  }
+
+  /* Substitutes Drawer: Cardless Hairline Architectural Grid (Zero Card-in-Card / Pill Clutter!) */
+  & .dt-work :is(.rn-sub-drawer, .rn-sub-card, .rn-sub-swatch, .rn-sub-save, .rn-sub-parity, .rn-sub-scope) {
+    border-radius: 0 !important;
+  }
+
+  & .dt-work .rn-sub-drawer {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 2px solid var(--hud-signal) !important;
+    border-bottom: 1px solid var(--hud-hairline-strong) !important;
+    padding: 12px 0 14px !important;
+    box-shadow: none !important;
+  }
+
+  & .dt-work .rn-sub-grid {
+    gap: 14px 20px !important;
+  }
+
+  & .dt-work .rn-sub-card {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    padding: 8px 0 12px !important;
+    box-shadow: none !important;
+  }
+
+  & .dt-work .rn-sub-save,
+  & .dt-work .rn-sub-parity,
+  & .dt-work .rn-sub-scope {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+  }
+
+  & .dt-work .rn-sub-save {
+    color: var(--hud-cool-optics) !important;
+  }
+
+  & .dt-work .rn-sub-parity {
+    color: var(--muted) !important;
+  }
+
+  & .dt-work .rn-sub-card-acts button {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Material Edit Modal: Crisp 0px Architectural Sheet (Zero Eyebrow Kicker / Zero Blue Focus!) */
+  & .ed-mat-editor-backdrop,
+  & .dt-material-overlay {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  & .ed-mat-editor-dialog {
+    border-radius: 0 !important;
+    background: var(--hud-sheet-bg) !important;
+    backdrop-filter: blur(22px) saturate(120%);
+    -webkit-backdrop-filter: blur(22px) saturate(120%);
+    border: 1px solid var(--hud-cut-edge) !important;
+    border-top: 2px solid var(--hud-signal) !important;
+    box-shadow: 0 28px 60px -28px var(--hud-sheet-shadow) !important;
+    color: var(--ink) !important;
+  }
+
+  & .ed-mat-editor-head {
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    padding-bottom: 12px;
+  }
+
+  & .ed-mat-editor-head h3 {
+    font-family: var(--ed-font-display) !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: var(--ink) !important;
+    margin: 0 !important;
+  }
+
+  & .ed-mat-editor-sub {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12px !important;
+    color: var(--muted) !important;
+  }
+
+  & .ed-mat-editor-dialog .ed-in {
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: 1px solid var(--hud-hairline-strong) !important;
+    color: var(--ink) !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: border-color 140ms ease;
+  }
+
+  & .ed-mat-editor-dialog .ed-in:focus {
+    border-color: var(--ink) !important;
+    box-shadow: inset 0 -1px 0 var(--ink) !important;
+    outline: none !important;
+  }
+
+  /* ==========================================================================
+   * OPTION A FULL VISUAL UNIFICATION: 04 采购清单 + 方案库 + 02 横向比选
+   * - Eliminates ALL rounded SaaS boxes, black hero slabs, and cobalt-blue bars
+   * ========================================================================== */
+
+  /* Universal 0px Sharpness & Frameless Sub-Header Bar across Schedule, Compare, Archive */
+  & .dt-work :is(
+      .ed-sub-bar,
+      .ed-compare-controls,
+      .rn-boq-kpi-strip,
+      .rn-boq-kpi,
+      .rn-boq-room-card,
+      .ed-table-wrap,
+      .rn-cmp-matrix-panel,
+      .ed-archive-item,
+      .ed-archive-form,
+      .ed-archive-form input,
+      .dt-frozen,
+      .dt-frozen-actions button,
+      .dt-frozen-actions a
+    ) {
+    border-radius: 0 !important;
+  }
+
+  & .dt-work > .ed-subview > .ed-sub-bar,
+  & .dt-work .ed-schedule-view > .ed-sub-bar,
+  & .dt-work .ed-archive-view > .ed-sub-bar,
+  & .dt-work .ed-compare-controls,
+  & .dt-work .dt-frozen {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    box-shadow: none !important;
+    padding: 0 0 12px !important;
+    margin: 0 0 14px !important;
+  }
+
+  /* 04 采购清单 — Cardless 4-Column Architectural Metric Horizon (Zero Black Slab / Zero Rounded Room Boxes!) */
+  & .dt-work .rn-boq-kpi-strip {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    box-shadow: none !important;
+    padding: 4px 0 18px !important;
+    gap: 16px 22px !important;
+  }
+
+  & .dt-work .rn-boq-kpi,
+  & .dt-work .rn-boq-kpi.is-hero {
+    background: transparent !important;
+    border: 0 !important;
+    border-left: 1px solid var(--hud-hairline) !important;
+    box-shadow: none !important;
+    padding: 2px 0 2px 18px !important;
+    color: var(--ink) !important;
+  }
+
+  & .dt-work .rn-boq-kpi:first-child,
+  & .dt-work .rn-boq-kpi.is-hero:first-child {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  & .dt-work .rn-boq-kpi-label {
+    font-family: var(--ed-font-sans) !important;
+    font-size: 12px !important;
+    color: var(--muted) !important;
+  }
+
+  & .dt-work .rn-boq-kpi.is-hero .rn-boq-kpi-val,
+  & .dt-work .rn-boq-kpi-val {
+    color: var(--ink) !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .dt-work .rn-boq-kpi-sub {
+    color: var(--muted) !important;
+  }
+
+  & .dt-work .rn-boq-kpi-sub.is-pending {
+    color: var(--hud-signal-text) !important;
+  }
+
+  & .dt-work .rn-boq-mix-bar {
+    height: 4px !important;
+    border-radius: 0 !important;
+    background: var(--hud-hairline) !important;
+  }
+
+  & .dt-work .rn-boq-mix-seg.is-floor,
+  & .dt-work .rn-boq-mix-dot.is-floor {
+    background: var(--hud-cool-optics) !important;
+  }
+
+  & .dt-work .rn-boq-mix-seg.is-wall,
+  & .dt-work .rn-boq-mix-dot.is-wall {
+    background: var(--ink) !important;
+  }
+
+  & .dt-work .rn-boq-mix-seg.is-ceiling,
+  & .dt-work .rn-boq-mix-dot.is-ceiling {
+    background: var(--muted) !important;
+  }
+
+  & .dt-work .rn-boq-mix-seg.is-trim,
+  & .dt-work .rn-boq-mix-dot.is-trim {
+    background: var(--hud-signal) !important;
+  }
+
+  & .dt-work .ed-table-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  & .dt-work .rn-boq-table th,
+  & .dt-work .rn-boq-table td {
+    border-color: var(--hud-hairline) !important;
+    background: transparent !important;
+  }
+
+  & .dt-work .rn-boq-rooms-section {
+    margin-top: 18px;
+  }
+
+  & .dt-work .rn-boq-rooms-grid {
+    gap: 16px 20px !important;
+  }
+
+  & .dt-work .rn-boq-room-card {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid var(--hud-hairline-strong) !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    box-shadow: none !important;
+    padding: 12px 2px !important;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  & .dt-work .rn-boq-room-card:hover {
+    background: var(--hud-hover-wash) !important;
+  }
+
+  & .dt-work .rn-boq-room-card.is-selected {
+    border-top: 2px solid var(--hud-signal) !important;
+    background: var(--hud-active-wash) !important;
+  }
+
+  /* 方案库 — Frameless Hairline Archive List & Inputs */
+  & .dt-work .ed-archive-form {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    padding: 0 0 16px !important;
+    box-shadow: none !important;
+  }
+
+  & .dt-work .ed-archive-form input {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline-strong) !important;
+    color: var(--ink) !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  & .dt-work .ed-archive-form input:focus {
+    border-bottom-color: var(--ink) !important;
+  }
+
+  & .dt-work .ed-archive-item {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    padding: 14px 4px !important;
+    box-shadow: none !important;
+  }
+
+  /* Calibrate All Price Spectrum & Whole-House Delta Bars to D65 Slate-Optics (Replace Electric Blue!) */
+  & .dt-work .rn-price-spectrum {
+    border-radius: 0 !important;
+  }
+
+  & .dt-work .rn-price-spectrum .rn-ps-track {
+    height: 3px !important;
+    border-radius: 0 !important;
+    background: var(--hud-hairline-strong) !important;
+  }
+
+  & .dt-work .rn-price-spectrum .rn-ps-fill,
+  & .dt-work .rn-price-spectrum:is(.is-verified, .is-evidenced) .rn-ps-fill {
+    background: var(--hud-cool-optics) !important;
+    border-radius: 0 !important;
+  }
+
+  & .dt-work .rn-price-spectrum .rn-ps-marker,
+  & .dt-work .rn-price-spectrum:is(.is-verified, .is-evidenced) .rn-ps-marker {
+    background: var(--hud-signal) !important;
+    border-color: var(--paper) !important;
+    border-radius: 0 !important;
+  }
+
+  & .dt-work .dt-whole-bar {
+    height: 3px !important;
+    border-radius: 0 !important;
+    background: var(--hud-hairline) !important;
+  }
+
+  & .dt-work .dt-whole-bar > i,
+  & .dt-work .dt-current .dt-whole-bar > i {
+    background: var(--hud-cool-optics) !important;
+    border-radius: 0 !important;
+  }
+
+  & .dt-work .dt-whole-bar > i.is-good {
+    background: var(--hud-cool-optics) !important;
+  }
+
+  /* Pure Client Presentation Mode: Hide Internal Telemetry Bar (DOM Stays Mounted for 60fps Refs) */
+  &[data-presentation='true'] .dt-telemetry {
+    display: none !important;
+  }
+
+  /* Empty Cold-Start Centered Stage on Open 2D Drafting Grid */
+  & .dt-empty-stage {
+    position: fixed;
+    inset: 52px 24px 72px 108px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    pointer-events: none;
+  }
+
+  & .dt-empty-stage .dt-stage-scroll {
+    flex: 0 1 auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    pointer-events: auto;
+  }
+
+  & .dt-empty-stage .dt-empty {
+    max-width: 460px;
+    padding: 28px 32px;
+    background: var(--hud-sheet-bg) !important;
+    backdrop-filter: blur(20px) saturate(118%);
+    -webkit-backdrop-filter: blur(20px) saturate(118%);
+    border: 1px solid var(--hud-cut-edge) !important;
+    border-top: 2px solid var(--hud-signal) !important;
+    box-shadow: 0 24px 48px -28px var(--hud-sheet-shadow);
+  }
+
+  & .dt-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  & .dt-empty-actions button {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--hud-hairline-strong);
+    background: var(--hud-glass-float);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  & .dt-empty-actions button.is-primary {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    border-color: var(--ink) !important;
+    font-weight: 600;
+  }
+
+  & .dt-empty-actions button.is-primary:hover:not(:disabled) {
+    background: var(--hud-signal) !important;
+    border-color: var(--hud-signal-text) !important;
+    color: var(--hud-signal-fg) !important;
+  }
+
+  /* Harmonize Primary Buttons Across Compare, Schedule, and Archive (Replace Legacy Baby-Blue!) */
+  & .dt-work :is(.ed-act-btn.is-primary, .rn-boq-export.is-primary, .ed-archive-form button[type='submit'], .ed-archive-item .ed-act-btn.is-on) {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    border: 1px solid var(--ink) !important;
+    box-shadow: none !important;
+  }
+
+  & .dt-work :is(.ed-act-btn.is-primary, .rn-boq-export.is-primary, .ed-archive-form button[type='submit']):hover:not(:disabled) {
+    background: var(--hud-signal) !important;
+    border-color: var(--hud-signal-text) !important;
+    color: var(--hud-signal-fg) !important;
+  }
+
+  & .dt-work .rn-lib-right .ed-act-btn.is-primary {
+    background: transparent !important;
+    border: 1px solid var(--hud-hairline-strong) !important;
+    color: var(--ink) !important;
+  }
+
+  & .dt-work .rn-lib-right .ed-act-btn.is-primary:hover:not(:disabled) {
+    background: var(--hud-active-wash) !important;
+    border-color: var(--hud-signal-text) !important;
+    color: var(--hud-signal-text) !important;
+  }
+
+  & .dt-work .rn-pool-dock-acts .ed-act-btn.is-primary {
+    background: transparent !important;
+    border: 1px solid var(--hud-signal) !important;
+    color: var(--hud-signal-text) !important;
+  }
+
+  & .dt-work .rn-pool-dock-acts .ed-act-btn.is-primary:hover:not(:disabled) {
+    background: var(--hud-signal) !important;
+    color: var(--hud-signal-fg) !important;
+  }
+
+  & .dt-work .ed-archive-item.is-active {
+    border-left: 2px solid var(--hud-signal) !important;
+    padding-left: 14px !important;
+    background: var(--hud-active-wash) !important;
+  }
+
+  & .dt-work .rn-anchor-ctrl {
+    display: none;
+  }
+
+  /* 02 横向比选 — Full-Bleed Open Comparison Columns (Posture B Hero!) */
+  & .dt-cmp {
+    padding: 0;
+    gap: 16px;
+  }
+
+  & .dt-matrix-scroll {
+    background: var(--hud-sheet-bg) !important;
+    backdrop-filter: blur(16px) saturate(118%);
+    -webkit-backdrop-filter: blur(16px) saturate(118%);
+    border: 0 !important;
+    border-top: 1px solid var(--hud-hairline-strong) !important;
+    border-bottom: 1px solid var(--hud-hairline-strong) !important;
+    box-shadow: none !important;
+  }
+
+  & .dt-tracing-sheet .dt-matrix-scroll {
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+
+  & .dt-matrix {
+    border: 0 !important;
+  }
+
+  /* Compare Toolbar & Frozen Evidence Snapshot Preview: Sharp 0px + Full-Height Preview */
+  & .dt-work :is(.ed-compare-controls, .dt-frozen, .dt-frozen-actions button, .dt-frozen-actions a) {
+    border-radius: 0 !important;
+  }
+
+  & .dt-work .dt-frozen-board {
+    display: block;
+    width: 100%;
+    height: calc(100dvh - 220px);
+    min-height: 520px;
+    border: 1px solid var(--hud-hairline-strong) !important;
+    background: #fff;
+  }
+
+  & .dt-matrix th,
+  & .dt-matrix td {
+    padding: 14px 18px;
+    font-size: 13.5px;
+    border-color: var(--hud-hairline) !important;
+  }
+
+  /* Keep Compare Current Column Harmonized with Transparent Glass (No Huge Black Slab in Light Mode!) */
+  & .dt-matrix :is(th, td).dt-current {
+    background: var(--hud-active-wash) !important;
+    color: var(--ink) !important;
+  }
+
+  & .dt-matrix thead th.dt-current {
+    border-top: 2px solid var(--hud-signal) !important;
+  }
+
+  & .dt-matrix :is(th, td).dt-current :is(h3, strong, span:not(.dt-specimen-label):not(.dt-loupe-ring-tag)) {
+    color: var(--ink);
+  }
+
+  & .dt-matrix :is(th, td).dt-current small {
+    color: var(--muted) !important;
+  }
+
+  & .dt-matrix .dt-current .dt-warn {
+    color: var(--hud-signal-text) !important;
+  }
+
+  /* Keep Price Spectrum Bar Legible in Light Compare Current Column */
+  &[data-theme='light'] .dt-matrix .dt-current .rn-price-spectrum {
+    background: var(--hud-hover-wash) !important;
+    border-color: var(--hud-hairline) !important;
+    color: var(--ink) !important;
+  }
+
+  &[data-theme='light'] .dt-matrix .dt-current .rn-price-spectrum :is(span, small, strong) {
+    color: var(--ink) !important;
+  }
+
+  &[data-theme='light'] .dt-matrix .dt-current .dt-price-stamp {
+    background: var(--hud-active-wash) !important;
+    border-color: var(--hud-hairline-strong) !important;
+    color: var(--ink) !important;
+  }
+
+  /* 04 采购清单 — Cardless KPI Horizon + Open Hairline Table */
+  & .ed-schedule {
+    padding: 0;
+    gap: 18px;
+  }
+
+  & .ed-schedule-kpis,
+  & .ed-schedule table {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border: 0 !important;
+    border-top: 1px solid var(--hud-hairline) !important;
+    border-bottom: 1px solid var(--hud-hairline) !important;
+    box-shadow: none !important;
+  }
+
+  & .ed-schedule table th,
+  & .ed-schedule table td {
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+
+  /* 05 建构排雷 — Cardless Metric Horizon + Left-Filament Operational Stream */
+  & .dt-metric-horizon {
+    border-color: var(--hud-hairline);
+  }
+
+  & .dt-filament-row {
+    position: relative;
+    border-left: 2px solid var(--hud-hairline-strong);
+    background: transparent;
+    transition: background-color 140ms ease;
+  }
+
+  & .dt-filament-row:hover {
+    background: var(--hud-hover-wash);
+  }
+
+  & .dt-filament-row.is-blocking {
+    border-left-color: #DC2626;
+  }
+
+  & .dt-filament-row.is-warning {
+    border-left-color: #D97706;
+  }
+
+  /* Single-Layer Translucent Surface (Used ONLY in Infinite Horizon Facade 3D, Zero Double Frames!) */
+  & .dt-hud-panel,
+  & .dt-tectonic-glass {
+    background: var(--hud-sheet-bg);
+    backdrop-filter: blur(16px) saturate(118%);
+    -webkit-backdrop-filter: blur(16px) saturate(118%);
+    border: 1px solid var(--hud-hairline);
+    box-shadow: none;
+  }
+
+  & .dt-tracing-sheet .dt-hud-panel,
+  & .dt-tracing-sheet .dt-tectonic-glass {
+    background: transparent;
+    backdrop-filter: none;
+    border: 0;
+    border-top: 1px solid var(--hud-hairline);
+  }
+
+  /* Floating Status Notice */
+  & .dt-notice {
+    position: fixed;
+    top: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 55;
+    padding: 8px 16px;
+    background: var(--hud-pop-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--hud-signal);
+    color: var(--ink);
+    font-size: 13px;
+    box-shadow: var(--hud-float-shadow);
+  }
+
+  /* Native Create-Study Modal Harmonized with Active Skin */
+  & .dt-create {
+    border-radius: 0 !important;
+    background: var(--hud-pop-bg);
+    color: var(--ink);
+    border: 1px solid var(--hud-cut-edge);
+    border-top: 2px solid var(--hud-signal);
+    box-shadow: var(--hud-float-shadow);
+  }
+
+  & .dt-create input:not([type='checkbox']),
+  & .dt-create select {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--hud-hairline-strong);
+  }
+
+  & .dt-create button[type='submit'] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  & .dt-create button[type='submit']:hover:not(:disabled) {
+    background: var(--hud-signal);
+    border-color: var(--hud-signal-text);
+    color: var(--hud-signal-fg);
+  }
+}
+
+/* ==========================================================================
+ * RESPONSIVE BREAKPOINTS (1120px / 768px / 390px) & ACCESSIBILITY
+ * ========================================================================== */
+@media (max-width: 1180px) {
+  [data-edition='b'] {
+    & .dt-tracing-sheet {
+      width: min(86vw, var(--dt-sheet-w, 86vw));
+    }
+
+    & .dt-library {
+      --card-w: 196px;
+      grid-template-columns: minmax(0, 1fr) 264px;
+    }
+
+    & .dt-sheet-width-switch,
+    & .dt-sheet-zone-sync {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  [data-edition='b'] {
+    & .dt-edge-index {
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: auto;
+      width: 100%;
+      height: 48px;
+      padding: 0 10px;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      z-index: 35;
+      background: var(--paper) !important;
+      backdrop-filter: none;
+      border-bottom: 1px solid var(--hud-hairline) !important;
+      overflow: hidden;
+    }
+
+    & .dt-edge-head {
+      flex-direction: row;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+
+    & .dt-edge-wordmark small,
+    & .dt-guest-rail-tag {
+      display: none;
+    }
+
+    & .dt-edge-live-cost {
+      border-top: 0;
+      padding-top: 0;
+      padding-left: 8px;
+      border-left: 1px solid var(--hud-hairline);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    & .dt-edge-budget-rail,
+    & .dt-edge-zone-tag,
+    & .dt-edge-archive,
+    & .dt-sheet-resize-edge,
+    & .dt-titleblock,
+    & .dt-hud-mode-switch {
+      display: none !important;
+    }
+
+    & .dt-edge-nav {
+      flex: 1;
+      min-width: 0;
+      flex-direction: row;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+    }
+
+    & .dt-edge-nav button {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 6px;
+    }
+
+    & .dt-edge-tick {
+      display: none;
+    }
+
+    & .dt-horizon-bar {
+      padding: 0 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+
+    & .dt-horizon-bar.is-plan-float {
+      top: 48px;
+      left: 0;
+      right: 0;
+      height: 44px;
+      padding: 0 10px;
+      z-index: 32;
+      background: var(--paper) !important;
+      border-bottom: 1px solid var(--hud-hairline) !important;
+      pointer-events: auto;
+      justify-content: flex-start;
+    }
+
+    & .dt-horizon-bar.is-plan-float > * {
+      position: static !important;
+      flex-shrink: 0;
+    }
+
+    & .dt-horizon-bar.is-plan-float .dt-study select {
+      max-width: 140px;
+    }
+
+    & .dt-plan .dt-tools {
+      top: 96px;
+      left: 8px;
+      right: 8px;
+      z-index: 22;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+
+    & .dt-plan .dt-tools > * {
+      flex-shrink: 0;
+    }
+
+    & .dt-sheet {
+      padding: 140px 8px calc(42dvh + 60px) 8px !important;
+    }
+
+    & .dt-plan.is-underlay-mode .dt-sheet,
+    & .dt-plan.is-inspector-collapsed .dt-sheet {
+      padding: 140px 8px 60px 8px !important;
+    }
+
+    & .dt-plan-inspector {
+      top: auto !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 52px !important;
+      width: 100% !important;
+      height: 42dvh !important;
+      z-index: 28;
+      background: var(--paper) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border-left: 0;
+      border-right: 0;
+      border-top: 1px solid var(--hud-cut-edge);
+    }
+
+    & .dt-empty-stage {
+      inset: 96px 12px 60px 12px;
+    }
+
+    /* Mobile Tracing Sheet: Slides Up from Bottom leaving clean header clearance at top */
+    & .dt-tracing-sheet {
+      top: 48px;
+      left: 0;
+      right: 0;
+      bottom: 52px;
+      width: 100% !important;
+      z-index: 30;
+      background: var(--paper) !important;
+      backdrop-filter: none !important;
+      border-left: 0 !important;
+      border-top: 1px solid var(--hud-cut-edge) !important;
+    }
+
+    & .dt-sheet-topbar {
+      padding: 6px 10px;
+      height: auto;
+      min-height: 44px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    & .dt-stage-scroll {
+      padding: 14px 12px 92px;
+    }
+
+    & .dt-library {
+      grid-template-columns: 1fr;
+    }
+
+    & .dt-inspect {
+      border-left: 0 !important;
+      border-top: 1px solid var(--hud-hairline) !important;
+      padding: 16px 0 0 !important;
+    }
+
+    & .dt-telemetry,
+    &[data-stage-posture='tracing-sheet'][data-sheet-open='true'] .dt-telemetry {
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      transform: none !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: 52px !important;
+      min-height: 52px !important;
+      padding: 0 10px !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scrollbar-width: none;
+      gap: 10px !important;
+      z-index: 36 !important;
+      border-inline: 0 !important;
+      border-bottom: 0 !important;
+      background: var(--paper) !important;
+      backdrop-filter: none !important;
+      filter: none !important;
+      contain: none !important;
+    }
+
+    & .dt-pricing-pop {
+      position: fixed !important;
+      left: 10px !important;
+      right: 10px !important;
+      bottom: 58px !important;
+      width: auto !important;
+      max-width: none !important;
+      max-height: calc(100dvh - 116px) !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+      z-index: 45 !important;
+    }
+
+    & .dt-telemetry > * {
+      flex-shrink: 0;
+    }
+
+    & .dt-tele-meta-item {
+      display: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  [data-edition='b'] :is(
+      .dt-horizon-tab,
+      .dt-edge-item,
+      .dt-hud-mode-switch > button,
+      .dt-sheet-width-switch > button,
+      .dt-optical-tabs > button,
+      .dt-seg > button,
+      .dt-channels.is-three > button
+    ):is(.is-on, .is-active, [aria-selected='true'], [aria-pressed='true']) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-edition='b'] * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

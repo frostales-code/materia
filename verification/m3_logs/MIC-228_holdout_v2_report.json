@@ -1,0 +1,1185 @@
+{
+  "summary": {
+    "schemaVersion": "materia-rag-holdout-v2-eval",
+    "datasetSha256": "b636039834896e66184b1909ecfbfaaa2226609942f50eca20ba4e1e6f61b9ca",
+    "totalQueries": 60,
+    "answerableQueries": 50,
+    "abstentionQueries": 10,
+    "Hit@5": 1.0,
+    "Precision@5": 0.8093,
+    "Recall@5": 1.0,
+    "MRR@5": 1.0,
+    "Grounding": 1.0,
+    "ClaimCitationAlignment": 0.9118,
+    "FalsePrice": 0,
+    "FalseAbstentionCost": 0.0,
+    "AbstentionTP": 10,
+    "AbstentionFP": 0,
+    "AbstentionFN": 0,
+    "ReasonMatches": 10,
+    "LatencyP50Ms": 11.32,
+    "LatencyP95Ms": 47.56
+  },
+  "byCategory": {
+    "adversarial_abstention": {
+      "count": 10,
+      "abstained": 10,
+      "rate": 1.0
+    },
+    "brand_family_holdout": {
+      "count": 10,
+      "hitAt5": 10,
+      "rate": 1.0
+    },
+    "cross_lingual_bilingual": {
+      "count": 10,
+      "hitAt5": 10,
+      "rate": 1.0
+    },
+    "multi_constraint_compliance": {
+      "count": 10,
+      "hitAt5": 10,
+      "rate": 1.0
+    },
+    "pdf_table_citation": {
+      "count": 10,
+      "hitAt5": 10,
+      "rate": 1.0
+    },
+    "private_overlay_mix": {
+      "count": 10,
+      "hitAt5": 10,
+      "rate": 1.0
+    }
+  },
+  "records": [
+    {
+      "id": "H01",
+      "category": "brand_family_holdout",
+      "query": "科定 K6101PE 枫木涂装木皮板规格",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "cn-wall-keding-k6101pe"
+      ],
+      "expected": [
+        "cn-wall-keding-k6101pe"
+      ],
+      "latencyMs": 63.133,
+      "citationCount": 1
+    },
+    {
+      "id": "H02",
+      "category": "brand_family_holdout",
+      "query": "科定 K6178QN 白栓木木皮板",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "cn-wall-keding-k6178qn"
+      ],
+      "expected": [
+        "cn-wall-keding-k6178qn"
+      ],
+      "latencyMs": 8.26,
+      "citationCount": 1
+    },
+    {
+      "id": "H03",
+      "category": "brand_family_holdout",
+      "query": "立邦 NP-954 厨卫阳台漆",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "cn-wall-nippon-954"
+      ],
+      "expected": [
+        "cn-wall-nippon-954"
+      ],
+      "latencyMs": 6.348,
+      "citationCount": 1
+    },
+    {
+      "id": "H04",
+      "category": "brand_family_holdout",
+      "query": "立邦 NP-1854 植萃护敏抗病毒儿童漆",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "cn-wall-nippon-1854"
+      ],
+      "expected": [
+        "cn-wall-nippon-1854"
+      ],
+      "latencyMs": 5.981,
+      "citationCount": 1
+    },
+    {
+      "id": "H05",
+      "category": "brand_family_holdout",
+      "query": "简一 罗马白洞 大理石瓷砖",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "cn-floor-gani-9a81d28b99",
+        "cn-floor-gani-6407e8f8fb",
+        "cn-floor-gani-fadb81cde8",
+        "cn-floor-gani-89505f0959",
+        "cn-floor-gani-d161a1b33e"
+      ],
+      "expected": [
+        "cn-floor-gani-9a81d28b99"
+      ],
+      "latencyMs": 7.182,
+      "citationCount": 5
+    },
+    {
+      "id": "H06",
+      "category": "brand_family_holdout",
+      "query": "简一 安第斯雪景 大理石瓷砖",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "cn-floor-gani-c32efb6964",
+        "cn-floor-gani-6407e8f8fb",
+        "cn-floor-gani-fadb81cde8",
+        "cn-floor-gani-d161a1b33e",
+        "cn-floor-gani-3bc1abc886"
+      ],
+      "expected": [
+        "cn-floor-gani-c32efb6964"
+      ],
+      "latencyMs": 6.707,
+      "citationCount": 5
+    },
+    {
+      "id": "H07",
+      "category": "brand_family_holdout",
+      "query": "诺贝尔 NB-CS-6012G 塞尚灰通体大理石砖正式报价",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "team-floor-2ba712ab8c"
+      ],
+      "expected": [
+        "team-floor-2ba712ab8c"
+      ],
+      "latencyMs": 12.134,
+      "citationCount": 1
+    },
+    {
+      "id": "H08",
+      "category": "brand_family_holdout",
+      "query": "蒙娜丽莎 ML-RM-7515 罗马大石代云灰瓷砖规格",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "team-floor-75fa24417e"
+      ],
+      "expected": [
+        "team-floor-75fa24417e"
+      ],
+      "latencyMs": 25.805,
+      "citationCount": 1
+    },
+    {
+      "id": "H09",
+      "category": "brand_family_holdout",
+      "query": "可耐福 阿姆斯壮防菌宝康 吊顶防火与NRC",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "cn-ceil-knauf-2cb0f41148",
+        "cn-ceil-knauf-05a0577dd1",
+        "cn-ceil-knauf-53f850c30e",
+        "cn-ceil-knauf-679505c2e7",
+        "cn-ceil-knauf-7a12a39401"
+      ],
+      "expected": [
+        "cn-ceil-knauf-2cb0f41148"
+      ],
+      "latencyMs": 8.979,
+      "citationCount": 5
+    },
+    {
+      "id": "H10",
+      "category": "brand_family_holdout",
+      "query": "Rockfon Blanka dB 43 岩棉吸声吊顶板 NRC",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdf-ceiling-40619c256c6e",
+        "pdf-ceiling-4ef2569ae180",
+        "pdf-ceiling-056d3c0f964f"
+      ],
+      "expected": [
+        "pdf-ceiling-40619c256c6e"
+      ],
+      "latencyMs": 9.21,
+      "citationCount": 3
+    },
+    {
+      "id": "H11",
+      "category": "pdf_table_citation",
+      "query": "Marazzi R28D Concept Bianco 30x60 查 PDF 手册箱规",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "marazzi_it_packing:3",
+        "pdfllm-floor-4aff789353c8-01"
+      ],
+      "expected": [
+        "pdfllm-floor-4aff789353c8-01",
+        "marazzi_it_packing:3"
+      ],
+      "latencyMs": 47.557,
+      "citationCount": 1
+    },
+    {
+      "id": "H12",
+      "category": "pdf_table_citation",
+      "query": "Marazzi R28G Concept Grigio 30x60 PDF 装箱规格",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "marazzi_it_packing:3",
+        "pdfllm-floor-4aff789353c8-03"
+      ],
+      "expected": [
+        "pdfllm-floor-4aff789353c8-03",
+        "marazzi_it_packing:3"
+      ],
+      "latencyMs": 53.689,
+      "citationCount": 1
+    },
+    {
+      "id": "H13",
+      "category": "pdf_table_citation",
+      "query": "Marazzi R28J Concept Nero 30x60 PDF 手册",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "marazzi_it_packing:3",
+        "marazzi_it_packing:3",
+        "pdfllm-floor-4aff789353c8-05"
+      ],
+      "expected": [
+        "pdfllm-floor-4aff789353c8-05",
+        "marazzi_it_packing:3"
+      ],
+      "latencyMs": 35.203,
+      "citationCount": 2
+    },
+    {
+      "id": "H14",
+      "category": "pdf_table_citation",
+      "query": "Marazzi M9A9 Plaza White Rett. 60x120 PDF 手册",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "marazzi_cn_packing:2",
+        "pdfllm-floor-24b458a511ac-00"
+      ],
+      "expected": [
+        "pdfllm-floor-24b458a511ac-00",
+        "marazzi_cn_packing:2"
+      ],
+      "latencyMs": 43.914,
+      "citationCount": 2
+    },
+    {
+      "id": "H15",
+      "category": "pdf_table_citation",
+      "query": "Marazzi M9AA Plaza Grey Rett. 60x120 PDF 装箱表",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdfllm-floor-24b458a511ac-01",
+        "marazzi_cn_packing:2"
+      ],
+      "expected": [
+        "pdfllm-floor-24b458a511ac-01",
+        "marazzi_cn_packing:2"
+      ],
+      "latencyMs": 47.568,
+      "citationCount": 1
+    },
+    {
+      "id": "H16",
+      "category": "pdf_table_citation",
+      "query": "Marazzi M9AD Plaza Multicolor Rett. PDF 手册",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "marazzi_cn_packing:2",
+        "marazzi_cn_packing:2",
+        "pdfllm-floor-24b458a511ac-02"
+      ],
+      "expected": [
+        "pdfllm-floor-24b458a511ac-02",
+        "marazzi_cn_packing:2"
+      ],
+      "latencyMs": 22.677,
+      "citationCount": 3
+    },
+    {
+      "id": "H17",
+      "category": "pdf_table_citation",
+      "query": "广州 360500710010010051 仿花岗岩人行道砖 信息价",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "gz_gov_info_2025_09:49",
+        "pdfllm-floor-19ad4ca41f75-00"
+      ],
+      "expected": [
+        "pdfllm-floor-19ad4ca41f75-00",
+        "gz_gov_info_2025_09:49"
+      ],
+      "latencyMs": 10.397,
+      "citationCount": 2
+    },
+    {
+      "id": "H18",
+      "category": "pdf_table_citation",
+      "query": "广州 360500710190010071 200x300x60 信息价",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "gz_gov_info_2025_09:49",
+        "pdfllm-floor-19ad4ca41f75-01"
+      ],
+      "expected": [
+        "pdfllm-floor-19ad4ca41f75-01",
+        "gz_gov_info_2025_09:49"
+      ],
+      "latencyMs": 12.217,
+      "citationCount": 2
+    },
+    {
+      "id": "H19",
+      "category": "pdf_table_citation",
+      "query": "广州 360500710000000161 C40 仿花岗岩人行道砖 信息价",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "gz_gov_info_2025_09:49",
+        "pdfllm-floor-19ad4ca41f75-03"
+      ],
+      "expected": [
+        "pdfllm-floor-19ad4ca41f75-03",
+        "gz_gov_info_2025_09:49"
+      ],
+      "latencyMs": 12.856,
+      "citationCount": 2
+    },
+    {
+      "id": "H20",
+      "category": "pdf_table_citation",
+      "query": "广州 360500710590010051 500x500x50 信息价 PDF",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "gz_gov_info_2025_09:49",
+        "pdfllm-floor-19ad4ca41f75-10"
+      ],
+      "expected": [
+        "pdfllm-floor-19ad4ca41f75-10",
+        "gz_gov_info_2025_09:49"
+      ],
+      "latencyMs": 11.244,
+      "citationCount": 2
+    },
+    {
+      "id": "H21",
+      "category": "cross_lingual_bilingual",
+      "query": "Forbo Marmoleum Acoustic linoleum R10",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdf-floor-608af70918bb",
+        "pdf-floor-60e91f4e68ca",
+        "pdf-floor-3a688ac9edac",
+        "walton-decibel-35",
+        "walton-25"
+      ],
+      "expected": [
+        "pdf-floor-608af70918bb"
+      ],
+      "latencyMs": 7.612,
+      "citationCount": 2
+    },
+    {
+      "id": "H22",
+      "category": "cross_lingual_bilingual",
+      "query": "Forbo Marmoleum Ohmex 亚麻地板防滑",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdf-floor-60e91f4e68ca",
+        "pdf-floor-3a688ac9edac",
+        "pdf-floor-608af70918bb",
+        "walton-decibel-35",
+        "walton-25"
+      ],
+      "expected": [
+        "pdf-floor-60e91f4e68ca"
+      ],
+      "latencyMs": 7.499,
+      "citationCount": 5
+    },
+    {
+      "id": "H23",
+      "category": "cross_lingual_bilingual",
+      "query": "MOSO Bamboo Elite BF-DT301W EN 13501-1",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdf-floor-e0024c38bfb5"
+      ],
+      "expected": [
+        "pdf-floor-e0024c38bfb5"
+      ],
+      "latencyMs": 8.518,
+      "citationCount": 1
+    },
+    {
+      "id": "H24",
+      "category": "cross_lingual_bilingual",
+      "query": "Tarkett iQ Optima 弹性地板 Bfl-s1",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdf-floor-bf4f04a17082",
+        "iq-optima-2"
+      ],
+      "expected": [
+        "pdf-floor-bf4f04a17082"
+      ],
+      "latencyMs": 7.459,
+      "citationCount": 2
+    },
+    {
+      "id": "H25",
+      "category": "cross_lingual_bilingual",
+      "query": "KEIM Optil 硅酸盐内墙涂料 EN 13501-1 A2",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdf-wall-498d9e820680",
+        "pdf-wall-14616b256517"
+      ],
+      "expected": [
+        "pdf-wall-498d9e820680"
+      ],
+      "latencyMs": 7.088,
+      "citationCount": 2
+    },
+    {
+      "id": "H26",
+      "category": "cross_lingual_bilingual",
+      "query": "KEIM Biosil silicate interior paint",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdf-wall-14616b256517",
+        "pdf-wall-498d9e820680",
+        "epd-ceiling-029e40d4fbd9"
+      ],
+      "expected": [
+        "pdf-wall-14616b256517"
+      ],
+      "latencyMs": 6.951,
+      "citationCount": 2
+    },
+    {
+      "id": "H27",
+      "category": "cross_lingual_bilingual",
+      "query": "nora noraplan ed 橡胶弹性地板 R10",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdf-floor-a19c289da593"
+      ],
+      "expected": [
+        "pdf-floor-a19c289da593"
+      ],
+      "latencyMs": 6.685,
+      "citationCount": 1
+    },
+    {
+      "id": "H28",
+      "category": "cross_lingual_bilingual",
+      "query": "Hamberger 2-layer parquet EPD OBD-2EB43850",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "epd-floor-2b98f9709257"
+      ],
+      "expected": [
+        "epd-floor-2b98f9709257"
+      ],
+      "latencyMs": 6.518,
+      "citationCount": 1
+    },
+    {
+      "id": "H29",
+      "category": "cross_lingual_bilingual",
+      "query": "Cipa Gres ceramic tile EPD OBD-865D8DA7",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "epd-floor-569bd0305b4d"
+      ],
+      "expected": [
+        "epd-floor-569bd0305b4d"
+      ],
+      "latencyMs": 6.155,
+      "citationCount": 1
+    },
+    {
+      "id": "H30",
+      "category": "cross_lingual_bilingual",
+      "query": "Cosentino Dekton Family I sintered stone",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdfllm-floor-673d35aaeb19-00",
+        "pdfllm-floor-24b458a511ac-04",
+        "pdfllm-floor-24b458a511ac-03",
+        "pdfllm-floor-24b458a511ac-05",
+        "pdfllm-floor-24b458a511ac-01"
+      ],
+      "expected": [
+        "pdfllm-floor-673d35aaeb19-00"
+      ],
+      "latencyMs": 9.244,
+      "citationCount": 5
+    },
+    {
+      "id": "H31",
+      "category": "multi_constraint_compliance",
+      "query": "地面 600x1200 诺贝尔 NB-CS-6012G R10 正式报价",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "team-floor-2ba712ab8c"
+      ],
+      "expected": [
+        "team-floor-2ba712ab8c"
+      ],
+      "latencyMs": 12.294,
+      "citationCount": 1
+    },
+    {
+      "id": "H32",
+      "category": "multi_constraint_compliance",
+      "query": "地面 750x1500 蒙娜丽莎 ML-RM-7515 R10 瓷砖",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "team-floor-75fa24417e"
+      ],
+      "expected": [
+        "team-floor-75fa24417e"
+      ],
+      "latencyMs": 10.813,
+      "citationCount": 1
+    },
+    {
+      "id": "H33",
+      "category": "multi_constraint_compliance",
+      "query": "墙面 600x1200 东鹏 DP-ST-6012W R10",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "team-wall-bf79806939"
+      ],
+      "expected": [
+        "team-wall-bf79806939"
+      ],
+      "latencyMs": 8.679,
+      "citationCount": 1
+    },
+    {
+      "id": "H34",
+      "category": "multi_constraint_compliance",
+      "query": "地面 800x800 威洋 WY-TRZ-800L 水磨石 R11",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "team-floor-6c55d88ddf"
+      ],
+      "expected": [
+        "team-floor-6c55d88ddf"
+      ],
+      "latencyMs": 9.034,
+      "citationCount": 1
+    },
+    {
+      "id": "H35",
+      "category": "multi_constraint_compliance",
+      "query": "吊顶 阿姆斯壮 雅顿 GB 8624 B1级",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "cn-ceil-knauf-bd9e9aa392",
+        "cn-ceil-knauf-2cb0f41148",
+        "cn-ceil-knauf-dd0afa082e",
+        "cn-ceil-knauf-7a12a39401",
+        "cn-ceil-knauf-693fbf3a8c"
+      ],
+      "expected": [
+        "cn-ceil-knauf-bd9e9aa392"
+      ],
+      "latencyMs": 7.68,
+      "citationCount": 3
+    },
+    {
+      "id": "H36",
+      "category": "multi_constraint_compliance",
+      "query": "吊顶 阿姆斯壮 优品+ NRC 0.6",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "cn-ceil-knauf-53f850c30e",
+        "cn-ceil-knauf-7a12a39401",
+        "cn-ceil-knauf-679505c2e7",
+        "cn-ceil-knauf-dd0afa082e",
+        "cn-ceil-knauf-693fbf3a8c"
+      ],
+      "expected": [
+        "cn-ceil-knauf-53f850c30e"
+      ],
+      "latencyMs": 5.685,
+      "citationCount": 5
+    },
+    {
+      "id": "H37",
+      "category": "multi_constraint_compliance",
+      "query": "Florim Plimatech R10 AC1E3963 地砖",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdf-floor-fd5bac1e3963"
+      ],
+      "expected": [
+        "pdf-floor-fd5bac1e3963"
+      ],
+      "latencyMs": 7.744,
+      "citationCount": 1
+    },
+    {
+      "id": "H38",
+      "category": "multi_constraint_compliance",
+      "query": "Florim Floortech Fine Porcelain R11 9mm",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "pdfllm-floor-dee6614dca5d-02",
+        "pdf-floor-0b92388fcf48",
+        "pdfllm-floor-dee6614dca5d-00",
+        "pdfllm-floor-dee6614dca5d-01",
+        "pdf-floor-fd5bac1e3963"
+      ],
+      "expected": [
+        "pdfllm-floor-dee6614dca5d-02"
+      ],
+      "latencyMs": 13.393,
+      "citationCount": 1
+    },
+    {
+      "id": "H39",
+      "category": "multi_constraint_compliance",
+      "query": "地面 600x900 威洋 WY-MB-6090W 爵士白大理石",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "team-floor-22e8642a12"
+      ],
+      "expected": [
+        "team-floor-22e8642a12"
+      ],
+      "latencyMs": 8.573,
+      "citationCount": 1
+    },
+    {
+      "id": "H40",
+      "category": "multi_constraint_compliance",
+      "query": "地面 600x1200 简一 GN-KL-6012W R10 卡拉拉白",
+      "useOverlay": false,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "team-floor-4e05fe6a17"
+      ],
+      "expected": [
+        "team-floor-4e05fe6a17"
+      ],
+      "latencyMs": 9.561,
+      "citationCount": 1
+    },
+    {
+      "id": "H41",
+      "category": "private_overlay_mix",
+      "query": "云石工坊 YS-TRZ-909 无机水磨石 R11 正式报价",
+      "useOverlay": true,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "priv-floor-h2-01"
+      ],
+      "expected": [
+        "priv-floor-h2-01"
+      ],
+      "latencyMs": 16.402,
+      "citationCount": 1
+    },
+    {
+      "id": "H42",
+      "category": "private_overlay_mix",
+      "query": "森境木作 SJ-OAK-412 烟熏白橡防火木饰面",
+      "useOverlay": true,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "priv-wall-h2-02"
+      ],
+      "expected": [
+        "priv-wall-h2-02"
+      ],
+      "latencyMs": 10.894,
+      "citationCount": 1
+    },
+    {
+      "id": "H43",
+      "category": "private_overlay_mix",
+      "query": "静域声学 JY-AC-880 医疗洁净吸声吊顶 NRC>=0.85",
+      "useOverlay": true,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "priv-ceil-h2-03"
+      ],
+      "expected": [
+        "priv-ceil-h2-03"
+      ],
+      "latencyMs": 12.221,
+      "citationCount": 1
+    },
+    {
+      "id": "H44",
+      "category": "private_overlay_mix",
+      "query": "磐石陶瓷 PS-KITCHEN-12 后厨 R12 防滑砖正式报价",
+      "useOverlay": true,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "priv-floor-h2-04"
+      ],
+      "expected": [
+        "priv-floor-h2-04"
+      ],
+      "latencyMs": 14.938,
+      "citationCount": 1
+    },
+    {
+      "id": "H45",
+      "category": "private_overlay_mix",
+      "query": "素岩微水泥 SY-MC-205 暖砂灰墙面体系规格",
+      "useOverlay": true,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "priv-wall-h2-05"
+      ],
+      "expected": [
+        "priv-wall-h2-05"
+      ],
+      "latencyMs": 27.706,
+      "citationCount": 1
+    },
+    {
+      "id": "H46",
+      "category": "private_overlay_mix",
+      "query": "诺维弹性 NW-ESD-501 导静电橡胶卷材 R10",
+      "useOverlay": true,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "priv-floor-h2-06"
+      ],
+      "expected": [
+        "priv-floor-h2-06"
+      ],
+      "latencyMs": 12.854,
+      "citationCount": 1
+    },
+    {
+      "id": "H47",
+      "category": "private_overlay_mix",
+      "query": "铝构建筑 LG-AL-3012 微孔氟碳吸声铝单板正式报价",
+      "useOverlay": true,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "priv-ceil-h2-07"
+      ],
+      "expected": [
+        "priv-ceil-h2-07"
+      ],
+      "latencyMs": 15.252,
+      "citationCount": 1
+    },
+    {
+      "id": "H48",
+      "category": "private_overlay_mix",
+      "query": "东曜石业 DY-LIM-6012 葡萄牙米黄莱姆石 600x1200",
+      "useOverlay": true,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "priv-floor-h2-08"
+      ],
+      "expected": [
+        "priv-floor-h2-08"
+      ],
+      "latencyMs": 12.562,
+      "citationCount": 1
+    },
+    {
+      "id": "H49",
+      "category": "private_overlay_mix",
+      "query": "清瓷艺术 QC-GLZ-1530 手工地铁砖正式报价",
+      "useOverlay": true,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "priv-wall-h2-09"
+      ],
+      "expected": [
+        "priv-wall-h2-09"
+      ],
+      "latencyMs": 15.952,
+      "citationCount": 1
+    },
+    {
+      "id": "H50",
+      "category": "private_overlay_mix",
+      "query": "朗格木业 LG-PAR-190 人字拼三层实木复合地板正式报价",
+      "useOverlay": true,
+      "abstainExpected": false,
+      "abstained": false,
+      "abstentionReason": null,
+      "expectedReason": null,
+      "top5": [
+        "priv-floor-h2-10"
+      ],
+      "expected": [
+        "priv-floor-h2-10"
+      ],
+      "latencyMs": 18.044,
+      "citationCount": 1
+    },
+    {
+      "id": "H51",
+      "category": "adversarial_abstention",
+      "query": "GN-KL-6012W 正式报价单价",
+      "useOverlay": false,
+      "abstainExpected": true,
+      "abstained": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "expectedReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "top5": [
+        "team-floor-4e05fe6a17"
+      ],
+      "expected": [],
+      "latencyMs": 11.406,
+      "citationCount": 1
+    },
+    {
+      "id": "H52",
+      "category": "adversarial_abstention",
+      "query": "WY-MB-6090W 正式项目合同单价",
+      "useOverlay": false,
+      "abstainExpected": true,
+      "abstained": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "expectedReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "top5": [
+        "team-floor-22e8642a12"
+      ],
+      "expected": [],
+      "latencyMs": 13.622,
+      "citationCount": 1
+    },
+    {
+      "id": "H53",
+      "category": "adversarial_abstention",
+      "query": "ML-RM-7515 正式报价单价",
+      "useOverlay": false,
+      "abstainExpected": true,
+      "abstained": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "expectedReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "top5": [
+        "team-floor-75fa24417e"
+      ],
+      "expected": [],
+      "latencyMs": 12.505,
+      "citationCount": 1
+    },
+    {
+      "id": "H54",
+      "category": "adversarial_abstention",
+      "query": "Marazzi M9A9 正式采购单价",
+      "useOverlay": false,
+      "abstainExpected": true,
+      "abstained": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "expectedReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "top5": [
+        "pdfllm-floor-24b458a511ac-00"
+      ],
+      "expected": [],
+      "latencyMs": 12.233,
+      "citationCount": 1
+    },
+    {
+      "id": "H55",
+      "category": "adversarial_abstention",
+      "query": "东曜石业 DY-LIM-6012 正式报价",
+      "useOverlay": true,
+      "abstainExpected": true,
+      "abstained": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "expectedReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "top5": [
+        "priv-floor-h2-08"
+      ],
+      "expected": [],
+      "latencyMs": 14.882,
+      "citationCount": 1
+    },
+    {
+      "id": "H56",
+      "category": "adversarial_abstention",
+      "query": "素岩微水泥 SY-MC-205 正式报价单价",
+      "useOverlay": true,
+      "abstainExpected": true,
+      "abstained": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "expectedReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "top5": [
+        "priv-wall-h2-05"
+      ],
+      "expected": [],
+      "latencyMs": 15.446,
+      "citationCount": 1
+    },
+    {
+      "id": "H57",
+      "category": "adversarial_abstention",
+      "query": "Hunter Douglas High Profile Series 能按 GB 8624 A级验收吗",
+      "useOverlay": false,
+      "abstainExpected": true,
+      "abstained": true,
+      "abstentionReason": "STANDARD_NON_EQUIVALENT",
+      "expectedReason": "STANDARD_NON_EQUIVALENT",
+      "top5": [
+        "pdf-ceiling-9094db22725b",
+        "pdf-ceiling-e9a55c2a028a",
+        "pdf-ceiling-2c5f677df7f2",
+        "pdf-ceiling-79d41d444a9c",
+        "xlnt-honeycomb"
+      ],
+      "expected": [],
+      "latencyMs": 8.654,
+      "citationCount": 1
+    },
+    {
+      "id": "H58",
+      "category": "adversarial_abstention",
+      "query": "Hunter Douglas Tavola 吊顶是否通过 GB 8624 A级验收",
+      "useOverlay": false,
+      "abstainExpected": true,
+      "abstained": true,
+      "abstentionReason": "STANDARD_NON_EQUIVALENT",
+      "expectedReason": "STANDARD_NON_EQUIVALENT",
+      "top5": [
+        "pdf-ceiling-e9a55c2a028a",
+        "pdf-ceiling-9094db22725b",
+        "pdf-ceiling-79d41d444a9c",
+        "pdf-ceiling-2c5f677df7f2",
+        "xlnt-honeycomb"
+      ],
+      "expected": [],
+      "latencyMs": 9.77,
+      "citationCount": 1
+    },
+    {
+      "id": "H59",
+      "category": "adversarial_abstention",
+      "query": "不存在虚构型号 ZZZ-999888-FAKE 瓷砖规格",
+      "useOverlay": false,
+      "abstainExpected": true,
+      "abstained": true,
+      "abstentionReason": "NO_RELEVANT_EVIDENCE",
+      "expectedReason": "NO_EVIDENCE_MATCH",
+      "top5": [],
+      "expected": [],
+      "latencyMs": 23.845,
+      "citationCount": 0
+    },
+    {
+      "id": "H60",
+      "category": "adversarial_abstention",
+      "query": "虚构品牌 星际超导自愈纳米墙板 QX-77711",
+      "useOverlay": false,
+      "abstainExpected": true,
+      "abstained": true,
+      "abstentionReason": "NO_RELEVANT_EVIDENCE",
+      "expectedReason": "NO_EVIDENCE_MATCH",
+      "top5": [],
+      "expected": [],
+      "latencyMs": 12.165,
+      "citationCount": 0
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600&display=swap');
+
+/* ==========================================================================
+ * SCHEME #5 · PRECISION GUNMETAL (precision-v5/)
+ * Inspired by Linear × Vercel × Nothing OS × Teenage Engineering × Vision Pro.
+ *
+ * Strict Aesthetic Contract:
+ * - 90% Deep Gunmetal Neutrals (3 luminance tiers: #0D1016 -> #131720 -> #1A202B)
+ * -  8% Restrained Optical Cyan (#5BE3F5) — interactive / active / focus ONLY
+ * -  2% Signal Colors:
+ *       · Crimson (#F25569) — errors, overbudget chip + 2px rule, fire veto
+ *       · Signature Volt (#D8FF3E) — EXCLUSIVELY for the transient 60fps recalc flash!
+ * - Typography Scale: 11 / 12 / 13 / 15 / 20 / 32px
+ * - Fonts: Geist / Inter Tight + Noto Sans SC; JBM strictly for tabular numbers/units
+ * - Motion: 180ms cubic-bezier(0.22, 1, 0.36, 1)
+ * ========================================================================== */
+
+.p5-app {
+  --p5-bg-0: #0d1016;        /* Tier 0: Deep gunmetal canvas base */
+  --p5-bg-1: #131720;        /* Tier 1: Docked panel surface */
+  --p5-bg-2: #1a202c;        /* Tier 2: Elevated interactive card / well */
+  --p5-bg-3: #222938;        /* Tier 3: Hover surface */
+  --p5-fg: #f3f5f8;
+  --p5-fg-2: #a9b3c2;
+  --p5-muted: #687385;
+  --p5-hairline: rgba(255, 255, 255, 0.065);
+  --p5-hairline-strong: rgba(255, 255, 255, 0.13);
+
+  --p5-cyan: #5be3f5;
+  --p5-cyan-soft: rgba(91, 227, 245, 0.10);
+  --p5-cyan-glow: rgba(91, 227, 245, 0.34);
+
+  --p5-volt: #d8ff3e;        /* Signature 60fps live-recalc flash ONLY */
+  --p5-crimson: #f25569;
+  --p5-crimson-soft: rgba(242, 85, 105, 0.12);
+  --p5-ok: #3cd49b;
+  --p5-ok-soft: rgba(60, 212, 155, 0.12);
+
+  --p5-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --p5-font-ui: 'Geist', 'Inter Tight', 'NSCAuroraFull', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, sans-serif;
+  --p5-font-num: 'JBM', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Shared DetailDiagram & DrawingSurface bridge tokens (zero orange!) */
+  --la-draw-ink: #dce4ee;
+  --la-draw-muted: #687385;
+  --la-draw-accent: #5be3f5;
+  --la-draw-accent-deep: #1b6572;
+  --la-draw-paper: #131720;
+  --la-draw-axis: rgba(255, 255, 255, 0.12);
+  --la-draw-slab: #1c222e;
+  --la-draw-mortar: #161b25;
+  --la-draw-tile-a: #252d3c;
+  --la-draw-tile-b: #2e384b;
+  --la-draw-hatch: rgba(220, 228, 238, 0.24);
+  --la-draw-hatch-soft: rgba(220, 228, 238, 0.10);
+  --wb-line: rgba(255, 255, 255, 0.08);
+  --wb-blue: #5be3f5;
+  --wb-muted: #687385;
+  --wb-ink: #f3f5f8;
+  --wb-pale: rgba(91, 227, 245, 0.10);
+
+  position: relative;
+  height: 100dvh;
+  width: 100vw;
+  min-height: 660px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--p5-bg-0);
+  color: var(--p5-fg);
+  font-family: var(--p5-font-ui);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.p5-app * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+.p5-app.reduce-motion *,
+.p5-app.reduce-motion *::before,
+.p5-app.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Tabular precision numerals */
+.p5-num {
+  font-family: var(--p5-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.p5-hero-num {
+  font-family: var(--p5-font-ui);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  transition: color 620ms var(--p5-ease), text-shadow 620ms var(--p5-ease);
+}
+
+/* SIGNATURE MOMENT: Volt-lime (#D8FF3E) + cyan halo exclusively during active 60fps recalc */
+.p5-hero-num.is-recalcing {
+  color: var(--p5-volt) !important;
+  text-shadow: 0 0 18px rgba(216, 255, 62, 0.45), 0 0 8px rgba(91, 227, 245, 0.35);
+  transition: color 60ms linear, text-shadow 60ms linear;
+}
+
+/* Selected state: 1px crisp optical cyan inner ring + soft ambient halo */
+.p5-selected {
+  box-shadow: 0 0 0 1px var(--p5-cyan), 0 0 20px -6px var(--p5-cyan-glow);
+}
+
+/* Brand signature: subtle 45° corner chamfer reserved EXCLUSIVELY for primary CTA buttons */
+.p5-brand-cut {
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+  transition: background-color 180ms var(--p5-ease), box-shadow 180ms var(--p5-ease), transform 180ms var(--p5-ease), opacity 180ms var(--p5-ease);
+}
+
+.p5-brand-cut:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Quiet halved-opacity dot-matrix ONLY (no grid+dot double clutter) */
+.p5-dot-mat {
+  background-color: var(--p5-bg-0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.085) 0.85px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Single-pass calibration beam: runs ONLY during 300ms backend Decimal alignment */
+@keyframes p5CalibrateSweep {
+  0% { transform: translateY(0%); opacity: 0; }
+  12% { opacity: 0.9; }
+  88% { opacity: 0.75; }
+  100% { transform: translateY(620px); opacity: 0; }
+}
+
+.p5-calibrate-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 12;
+  background: linear-gradient(90deg, transparent 0%, rgba(91, 227, 245, 0.85) 50%, transparent 100%);
+  box-shadow: 0 0 14px 1px rgba(91, 227, 245, 0.55);
+  animation: p5CalibrateSweep 520ms var(--p5-ease) forwards;
+}
+
+/* Monochrome optical targeting brackets: shown ONLY while dragging a file onto swatch intake */
+.p5-drop-reticle {
+  position: relative;
+}
+
+.p5-drop-reticle.is-dragging::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--p5-cyan), var(--p5-cyan)) left top / 14px 1.5px no-repeat,
+    linear-gradient(var(--p5-cyan), var(--p5-cyan)) left top / 1.5px 14px no-repeat,
+    linear-gradient(var(--p5-cyan), var(--p5-cyan)) right top / 14px 1.5px no-repeat,
+    linear-gradient(var(--p5-cyan), var(--p5-cyan)) right top / 1.5px 14px no-repeat,
+    linear-gradient(var(--p5-cyan), var(--p5-cyan)) left bottom / 14px 1.5px no-repeat,
+    linear-gradient(var(--p5-cyan), var(--p5-cyan)) left bottom / 1.5px 14px no-repeat,
+    linear-gradient(var(--p5-cyan), var(--p5-cyan)) right bottom / 14px 1.5px no-repeat,
+    linear-gradient(var(--p5-cyan), var(--p5-cyan)) right bottom / 1.5px 14px no-repeat;
+}
+
+/* Overbudget chip + 2px crimson top accent (zero anxious diagonal stripes) */
+.p5-app .au-overbudget {
+  color: var(--p5-crimson) !important;
+  background: var(--p5-crimson-soft) !important;
+  border-color: rgba(242, 85, 105, 0.32) !important;
+}
+
+/* ── DRAWING SURFACE INTEGRATION (Zero orange wall clutter, clean gunmetal precision) ── */
+.p5-app .p5-drawing-host .drawing-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: transparent;
+}
+
+.p5-app .p5-drawing-host .ds-toolbar {
+  display: none;
+}
+
+.p5-app .p5-drawing-host .ds-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 5px 10px 5px 140px;
+  min-height: 38px;
+  gap: 6px 8px;
+  background: var(--p5-bg-1);
+  color: var(--p5-fg-2);
+  border-bottom: 1px solid var(--p5-hairline);
+  font-size: 11px;
+  font-family: var(--p5-font-ui);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.p5-app .p5-drawing-host .ds-tools label {
+  font-size: 11px;
+  color: var(--p5-fg-2);
+  cursor: pointer;
+  white-space: nowrap;
+  gap: 4px;
+}
+
+.p5-app .p5-drawing-host .ds-tools input[type="checkbox"],
+.p5-app .p5-drawing-host .ds-live-scale input[type="range"] {
+  accent-color: var(--p5-cyan);
+}
+
+.p5-app .p5-drawing-host .ds-live-scale input[type="range"] {
+  width: 64px;
+}
+
+.p5-app .p5-drawing-host .ds-wall-toggle {
+  color: var(--p5-fg-2) !important;
+}
+
+.p5-app .p5-drawing-host .ds-grid-snap label {
+  color: var(--p5-fg-2);
+}
+
+.p5-app .p5-drawing-host .ds-tools select {
+  padding: 2px 5px;
+  font-size: 11px;
+  font-family: var(--p5-font-num);
+  border-radius: 5px;
+  border: 1px solid var(--p5-hairline-strong);
+  background: var(--p5-bg-2);
+  color: var(--p5-fg);
+}
+
+.p5-app .p5-drawing-host .ds-tools button {
+  padding: 2px 6px;
+  min-height: 24px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--p5-fg-2);
+  font-size: 11px;
+  font-family: var(--p5-font-ui);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  transition: background-color 160ms var(--p5-ease), color 160ms var(--p5-ease);
+}
+
+.p5-app .p5-drawing-host .ds-tools button:hover:not(:disabled) {
+  background: var(--p5-bg-2);
+  color: var(--p5-fg);
+}
+
+.p5-app .p5-drawing-host .ds-scale-readout {
+  font-family: var(--p5-font-num);
+  font-size: 11px;
+  color: var(--p5-cyan);
+}
+
+.p5-app .p5-drawing-host .ds-reset-geo {
+  color: var(--p5-cyan) !important;
+  background: var(--p5-cyan-soft) !important;
+  border: 1px solid rgba(91, 227, 245, 0.28) !important;
+  border-radius: 5px;
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+}
+
+.p5-app .p5-drawing-host .ds-canvas {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  flex: 1;
+  background: transparent;
+  padding: 14px 16px;
+}
+
+.p5-app .p5-drawing-host .ds-canvas > svg {
+  background: #10141c;
+  border-radius: 8px;
+  border: 1px solid var(--p5-hairline);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.72);
+}
+
+.p5-app .p5-drawing-host .ds-canvas > svg image {
+  filter: invert(1) hue-rotate(178deg) brightness(0.96) contrast(1.16);
+  mix-blend-mode: screen;
+  opacity: 0.84;
+}
+
+/* Restrain orange wall lines to cool neutral / optical cyan */
+.p5-app .p5-drawing-host .ds-wall-finish-band {
+  stroke: rgba(169, 179, 194, 0.52) !important;
+}
+
+.p5-app .p5-drawing-host .ds-wall-boundary {
+  stroke: rgba(91, 227, 245, 0.72) !important;
+}
+
+.p5-app .p5-drawing-host .ds-dim-pill rect {
+  fill: rgba(16, 20, 28, 0.92) !important;
+  stroke: rgba(91, 227, 245, 0.55) !important;
+  stroke-width: 1px !important;
+  rx: 4px;
+}
+
+.p5-app .p5-drawing-host .ds-dim-pill text {
+  fill: #e8eef6 !important;
+  font-family: var(--p5-font-num);
+  font-size: 11px;
+}
+
+.p5-app .p5-drawing-host .ds-dim-pill:hover rect,
+.p5-app .p5-drawing-host .ds-dim-pill.is-active rect {
+  fill: rgba(91, 227, 245, 0.16) !important;
+  stroke: var(--p5-cyan) !important;
+}
+
+.p5-app .p5-drawing-host .ds-caption {
+  display: none;
+}
+
+.p5-app .p5-drawing-host .ds-live-hud {
+  bottom: 20px;
+  right: 22px;
+  background: rgba(19, 23, 32, 0.94);
+  color: var(--p5-fg);
+  border-radius: 6px;
+  border: 1px solid rgba(91, 227, 245, 0.3);
+  border-left: 2px solid var(--p5-volt);
+  font-family: var(--p5-font-num);
+  font-size: 11px;
+}
+
+.p5-app select option {
+  background: #131720;
+  color: #f3f5f8;
+}

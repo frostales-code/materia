@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "content_type": "application/dxf",
+  "bytes": 19212,
+  "hatches": 1,
+  "hatch_colors": [
+    [
+      86,
+      120,
+      255
+    ]
+  ],
+  "patterns": [
+    "MATYAN_CROSS"
+  ],
+  "entities": [
+    "LWPOLYLINE",
+    "HATCH",
+    "TEXT"
+  ],
+  "browser_download_event": "timeout; attachment persistence not verified"
+}

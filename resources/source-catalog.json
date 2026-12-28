@@ -1,0 +1,62 @@
+[
+  {
+    "id": "bsdd",
+    "name": "buildingSMART Data Dictionary",
+    "url": "https://www.buildingsmart.org/users/services/buildingsmart-data-dictionary/",
+    "kind": "reference",
+    "rights": "link_only",
+    "check_interval_days": 90,
+    "notes": "分类与属性字典入口；不是价格库。具体字典及API使用权利需逐项核实。",
+    "last_researched_on": "2026-09-30",
+    "last_checked_at": null,
+    "status": "reference_entry_not_ingested"
+  },
+  {
+    "id": "jotun",
+    "name": "Jotun 技术资料入口",
+    "url": "https://www.jotun.com/ww-en/products-and-services/technical-documents",
+    "kind": "manufacturer",
+    "rights": "link_only",
+    "check_interval_days": 30,
+    "notes": "TDS、SDS与施工指南入口；选择对应销售地区和准确产品。登记入口不等于取得中国价格或具体产品性能。",
+    "last_researched_on": "2026-09-30",
+    "last_checked_at": null,
+    "status": "reference_entry_not_ingested"
+  },
+  {
+    "id": "shanghai-price",
+    "name": "上海人工材料机械信息价",
+    "url": "https://ciac.zjw.sh.gov.cn/JGBXMGCZJInterWeb/pc/#/HyxxHynr?bmCode=003002",
+    "kind": "reference",
+    "rights": "link_only",
+    "check_interval_days": 30,
+    "notes": "月度地区成本参考；文件税费口径与批量使用权需核实。动态页面可能需要人工下载后导入。",
+    "last_researched_on": "2026-09-30",
+    "last_checked_at": null,
+    "status": "reference_entry_not_ingested"
+  },
+  {
+    "id": "glodon",
+    "name": "广材数据服务",
+    "url": "https://www.glodon.com/product/209.html",
+    "kind": "reference",
+    "rights": "link_only",
+    "check_interval_days": 30,
+    "notes": "商业数据合作入口；没有取得接口或数据许可，不能据此自动抓取价格库。",
+    "last_researched_on": "2026-09-30",
+    "last_checked_at": null,
+    "status": "reference_entry_not_ingested"
+  },
+  {
+    "id": "material-bank",
+    "name": "Material Bank 工作流程",
+    "url": "https://help.materialbank.com/en/articles/14489450-how-material-bank-works",
+    "kind": "reference",
+    "rights": "link_only",
+    "check_interval_days": 90,
+    "notes": "选材、样品与品牌协作参考；不代表中国供货渠道。申请样品涉及对外共享资料。",
+    "last_researched_on": "2026-09-30",
+    "last_checked_at": null,
+    "status": "reference_entry_not_ingested"
+  }
+]

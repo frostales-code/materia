@@ -1,0 +1,29 @@
+.pdf-review, .pdf-crop { color: var(--ed-ink); background: var(--ed-surface); font: inherit; }
+.pdf-review header, .pdf-crop header, .pdf-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.pdf-review header, .pdf-crop header { justify-content: space-between; }
+.pdf-review h3, .pdf-crop h3 { margin: 0; font-size: 1rem; }
+.pdf-review article { display: grid; grid-template-columns: auto 5rem minmax(0,1fr); align-items: start; gap: .8rem; border-top: 1px solid var(--ed-line); padding: 1rem 0; }
+.pdf-review article img, .pdf-empty { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--ed-surface-2); }
+.pdf-empty { display: grid; place-items: center; font-size: .8rem; }
+.pdf-review dl { margin: .5rem 0; overflow-wrap: anywhere; }
+.pdf-review dl div { display: grid; grid-template-columns: 7rem 1fr; gap: .4rem; }
+.pdf-review dd { margin: 0; }
+.pdf-review p, .pdf-crop p { margin: .4rem 0; }
+.pdf-review button, .pdf-crop button, .pdf-crop select, .pdf-crop input { background: var(--ed-surface); color: var(--ed-ink); border: 1px solid currentColor; padding: .4rem .6rem; font: inherit; }
+.pdf-review button:disabled, .pdf-crop button:disabled { opacity: .6; }
+.pdf-crop { margin: auto; width: min(48rem, 94vw); max-height: 94dvh; box-sizing: border-box; padding: 1rem; border: 1px solid var(--ed-line-strong); overflow: auto; }
+.pdf-crop::backdrop { background: rgb(0 0 0 / .65); }
+.pdf-crop fieldset { min-width: 0; margin: .6rem 0 0; padding: 0; border: none; }
+.pdf-page-scroll { max-height: 55dvh; overflow: auto; border: 1px solid var(--ed-line); }
+.pdf-page { width: fit-content; max-width: 100%; margin: auto; position: relative; touch-action: none; cursor: crosshair; }
+.pdf-page img { display: block; max-width: 100%; max-height: 55dvh; width: auto; user-select: none; }
+.pdf-box { position: absolute; pointer-events: none; box-sizing: border-box; border: 2px solid white; outline: 1px solid black; box-shadow: inset 0 0 0 1px black; }
+.pdf-coordinates { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .5rem; margin: .6rem 0; }
+.pdf-coordinates input { width: 100%; box-sizing: border-box; }
+@media (max-width: 540px) {
+  .pdf-review article { grid-template-columns: auto 3rem minmax(0,1fr); gap: .5rem; }
+  .pdf-review dl div { display: block; margin-bottom: .4rem; }
+}
+.pdf-zoom { margin-inline-start: .6rem; }
+.pdf-page.is-zoomed { max-width: none; }
+.pdf-page.is-zoomed img { max-height: none; max-width: none; }

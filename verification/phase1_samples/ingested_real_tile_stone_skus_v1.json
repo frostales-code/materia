@@ -1,0 +1,6216 @@
+{
+  "generatedAt": "2026-12-14T12:46:31.462376+00:00",
+  "count": 42,
+  "items": [
+    {
+      "id": "pdfllm-floor-4aff789353c8-00",
+      "material_id": "pdfllm-floor-4aff789353c8-00",
+      "applyToken": "pdfllm-floor-4aff789353c8-00",
+      "domain": "floor",
+      "name": "Concept Bianco 60x60",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "R284",
+      "materialType": "gres porcellanato",
+      "spec": "60x60cm",
+      "thickness": "9.5 mm",
+      "packSizeM2": 1.08,
+      "packUnit": "box",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": 3,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": null,
+      "brochureTitle": "marazzi_it_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Concept Bianco 60x60",
+          "url": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "R10",
+      "slipEvidence": "cited",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 40 boxes/pallet, 43.20 m²/pallet, 923.87 kg/pallet.",
+      "notes": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 40 boxes/pallet, 43.20 m²/pallet, 923.87 kg/pallet.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "4aff789353c83741",
+        "docSha256": "4aff789353c837414297cc5bbcb40f14c24f450d3852eff7cb2fc9586d553f68",
+        "page": 3,
+        "pageCount": 5,
+        "extractedPages": [
+          2,
+          3
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 3,
+            "snippet": "R284",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 3,
+            "snippet": "Concept Bianco 60x60",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 3,
+            "snippet": "60x60cm",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 3,
+            "snippet": "MM 9,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packSizeM2": {
+            "page": 3,
+            "snippet": "1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packPiecesPerBox": {
+            "page": 3,
+            "snippet": "3 1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 3,
+            "snippet": "R10",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-4aff789353c8-01",
+      "material_id": "pdfllm-floor-4aff789353c8-01",
+      "applyToken": "pdfllm-floor-4aff789353c8-01",
+      "domain": "floor",
+      "name": "Concept Bianco 30x60",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "R28D",
+      "materialType": "gres porcellanato",
+      "spec": "30x60cm",
+      "thickness": "9.5 mm",
+      "packSizeM2": 1.08,
+      "packUnit": "box",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": 6,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#7C7F84",
+      "brochureUrl": null,
+      "brochureTitle": "marazzi_it_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Concept Bianco 30x60",
+          "url": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "R10",
+      "slipEvidence": "cited",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 48 boxes/pallet, 51.84 m²/pallet, 1,102.74 kg/pallet.",
+      "notes": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 48 boxes/pallet, 51.84 m²/pallet, 1,102.74 kg/pallet.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "4aff789353c83741",
+        "docSha256": "4aff789353c837414297cc5bbcb40f14c24f450d3852eff7cb2fc9586d553f68",
+        "page": 3,
+        "pageCount": 5,
+        "extractedPages": [
+          2,
+          3
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 3,
+            "snippet": "R28D",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 3,
+            "snippet": "Concept Bianco 30x60",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 3,
+            "snippet": "30x60cm",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 3,
+            "snippet": "MM 9,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packSizeM2": {
+            "page": 3,
+            "snippet": "1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packPiecesPerBox": {
+            "page": 3,
+            "snippet": "6 1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 3,
+            "snippet": "R10",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-4aff789353c8-02",
+      "material_id": "pdfllm-floor-4aff789353c8-02",
+      "applyToken": "pdfllm-floor-4aff789353c8-02",
+      "domain": "floor",
+      "name": "Concept Grigio 60x60",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "R288",
+      "materialType": "gres porcellanato",
+      "spec": "60x60cm",
+      "thickness": "9.5 mm",
+      "packSizeM2": 1.08,
+      "packUnit": "box",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": 3,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#7C7F84",
+      "brochureUrl": null,
+      "brochureTitle": "marazzi_it_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Concept Grigio 60x60",
+          "url": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "R10",
+      "slipEvidence": "cited",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 40 boxes/pallet, 43.20 m²/pallet, 881.99 kg/pallet.",
+      "notes": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 40 boxes/pallet, 43.20 m²/pallet, 881.99 kg/pallet.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "4aff789353c83741",
+        "docSha256": "4aff789353c837414297cc5bbcb40f14c24f450d3852eff7cb2fc9586d553f68",
+        "page": 3,
+        "pageCount": 5,
+        "extractedPages": [
+          2,
+          3
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 3,
+            "snippet": "R288",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 3,
+            "snippet": "Concept Grigio 60x60",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 3,
+            "snippet": "60x60cm",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 3,
+            "snippet": "MM 9,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packSizeM2": {
+            "page": 3,
+            "snippet": "1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packPiecesPerBox": {
+            "page": 3,
+            "snippet": "3 1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 3,
+            "snippet": "R10",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-4aff789353c8-03",
+      "material_id": "pdfllm-floor-4aff789353c8-03",
+      "applyToken": "pdfllm-floor-4aff789353c8-03",
+      "domain": "floor",
+      "name": "Concept Grigio 30x60",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "R28G",
+      "materialType": "gres porcellanato",
+      "spec": "30x60cm",
+      "thickness": "9.5 mm",
+      "packSizeM2": 1.08,
+      "packUnit": "box",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": 6,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#9B978E",
+      "brochureUrl": null,
+      "brochureTitle": "marazzi_it_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Concept Grigio 30x60",
+          "url": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "R10",
+      "slipEvidence": "cited",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 48 boxes/pallet, 51.84 m²/pallet, 1,054.30 kg/pallet.",
+      "notes": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 48 boxes/pallet, 51.84 m²/pallet, 1,054.30 kg/pallet.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "4aff789353c83741",
+        "docSha256": "4aff789353c837414297cc5bbcb40f14c24f450d3852eff7cb2fc9586d553f68",
+        "page": 3,
+        "pageCount": 5,
+        "extractedPages": [
+          2,
+          3
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 3,
+            "snippet": "R28G",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 3,
+            "snippet": "Concept Grigio 30x60",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 3,
+            "snippet": "30x60cm",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 3,
+            "snippet": "MM 9,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packSizeM2": {
+            "page": 3,
+            "snippet": "1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packPiecesPerBox": {
+            "page": 3,
+            "snippet": "6 1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 3,
+            "snippet": "R10",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-4aff789353c8-04",
+      "material_id": "pdfllm-floor-4aff789353c8-04",
+      "applyToken": "pdfllm-floor-4aff789353c8-04",
+      "domain": "floor",
+      "name": "Concept Nero 60x60",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "R28C",
+      "materialType": "gres porcellanato",
+      "spec": "60x60cm",
+      "thickness": "9.5 mm",
+      "packSizeM2": 1.08,
+      "packUnit": "box",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": 3,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#C4BDB2",
+      "brochureUrl": null,
+      "brochureTitle": "marazzi_it_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Concept Nero 60x60",
+          "url": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "R10",
+      "slipEvidence": "cited",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 40 boxes/pallet, 43.20 m²/pallet, 891.46 kg/pallet.",
+      "notes": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 40 boxes/pallet, 43.20 m²/pallet, 891.46 kg/pallet.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "4aff789353c83741",
+        "docSha256": "4aff789353c837414297cc5bbcb40f14c24f450d3852eff7cb2fc9586d553f68",
+        "page": 3,
+        "pageCount": 5,
+        "extractedPages": [
+          2,
+          3
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 3,
+            "snippet": "R28C",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 3,
+            "snippet": "Concept Nero 60x60",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 3,
+            "snippet": "60x60cm",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 3,
+            "snippet": "MM 9,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packSizeM2": {
+            "page": 3,
+            "snippet": "1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packPiecesPerBox": {
+            "page": 3,
+            "snippet": "3 1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 3,
+            "snippet": "R10",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-4aff789353c8-05",
+      "material_id": "pdfllm-floor-4aff789353c8-05",
+      "applyToken": "pdfllm-floor-4aff789353c8-05",
+      "domain": "floor",
+      "name": "Concept Nero 30x60",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "R28J",
+      "materialType": "gres porcellanato",
+      "spec": "30x60cm",
+      "thickness": "9.5 mm",
+      "packSizeM2": 1.08,
+      "packUnit": "box",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": 6,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#C4BDB2",
+      "brochureUrl": null,
+      "brochureTitle": "marazzi_it_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Concept Nero 30x60",
+          "url": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "R10",
+      "slipEvidence": "cited",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 48 boxes/pallet, 51.84 m²/pallet, 1,054.30 kg/pallet.",
+      "notes": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF · P.3 · Natural surface; DCOF > 0.40; PTV >36; Class 1; 48 boxes/pallet, 51.84 m²/pallet, 1,054.30 kg/pallet.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "Marazzi Group / Ragno Concept 官方规格与装箱手册 PDF p.3"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzi.it/pdf_generator/?id_website=4&id_collection=434"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "4aff789353c83741",
+        "docSha256": "4aff789353c837414297cc5bbcb40f14c24f450d3852eff7cb2fc9586d553f68",
+        "page": 3,
+        "pageCount": 5,
+        "extractedPages": [
+          2,
+          3
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 3,
+            "snippet": "R28J",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 3,
+            "snippet": "Concept Nero 30x60",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 3,
+            "snippet": "30x60cm",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 3,
+            "snippet": "MM 9,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packSizeM2": {
+            "page": 3,
+            "snippet": "1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packPiecesPerBox": {
+            "page": 3,
+            "snippet": "6 1,08",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 3,
+            "snippet": "R10",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-24b458a511ac-00",
+      "material_id": "pdfllm-floor-24b458a511ac-00",
+      "applyToken": "pdfllm-floor-24b458a511ac-00",
+      "domain": "floor",
+      "name": "Plaza White Rett.",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "M9A9",
+      "materialType": "Porcelain Stoneware / 瓷质砖",
+      "spec": "60x120",
+      "thickness": "8.5 mm",
+      "packSizeM2": 1.44,
+      "packUnit": "box",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": 2,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E7E5DF",
+      "brochureUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "brochureTitle": "marazzi_cn_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Plaza White Rett.",
+          "url": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": "μ > 0,40 Classe 2 Classe 3",
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Rectified monocaliber; pendulum μ > 0.40; UNI EN 14411 - G BIa; 36 boxes/pallet, 51.84 m²/pallet, 1,007.97 kg/pallet.",
+      "notes": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Rectified monocaliber; pendulum μ > 0.40; UNI EN 14411 - G BIa; 36 boxes/pallet, 51.84 m²/pallet, 1,007.97 kg/pallet.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "24b458a511acdf4a",
+        "docSha256": "24b458a511acdf4a3863997f27d02bdaa94defc468e4637dee4330ffb69c08a3",
+        "page": 2,
+        "pageCount": 2,
+        "extractedPages": [
+          2
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 2,
+            "snippet": "M9A9 • Plaza White Rett.",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 2,
+            "snippet": "M9A9 • Plaza White Rett.",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 2,
+            "snippet": "60x120",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 2,
+            "snippet": "60x120 Rettificato 2 1,44 28 36 51,84 1.007,97 8,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packSizeM2": {
+            "page": 2,
+            "snippet": "60x120 Rettificato 2 1,44 28 36 51,84 1.007,97 8,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packPiecesPerBox": {
+            "page": 2,
+            "snippet": "60x120 Rettificato 2 1,44 28 36 51,84 1.007,97 8,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 2,
+            "snippet": "μ > 0,40 Classe 2 Classe 3",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-24b458a511ac-01",
+      "material_id": "pdfllm-floor-24b458a511ac-01",
+      "applyToken": "pdfllm-floor-24b458a511ac-01",
+      "domain": "floor",
+      "name": "Plaza Grey Rett.",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "M9AA",
+      "materialType": "Porcelain Stoneware / 瓷质砖",
+      "spec": "60x120",
+      "thickness": "8.5 mm",
+      "packSizeM2": 1.44,
+      "packUnit": "box",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": 2,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#C4BDB2",
+      "brochureUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "brochureTitle": "marazzi_cn_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Plaza Grey Rett.",
+          "url": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": "μ > 0,40 Classe 2 Classe 3",
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Rectified monocaliber; pendulum μ > 0.40; UNI EN 14411 - G BIa; 36 boxes/pallet, 51.84 m²/pallet, 1,007.97 kg/pallet.",
+      "notes": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Rectified monocaliber; pendulum μ > 0.40; UNI EN 14411 - G BIa; 36 boxes/pallet, 51.84 m²/pallet, 1,007.97 kg/pallet.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "24b458a511acdf4a",
+        "docSha256": "24b458a511acdf4a3863997f27d02bdaa94defc468e4637dee4330ffb69c08a3",
+        "page": 2,
+        "pageCount": 2,
+        "extractedPages": [
+          2
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 2,
+            "snippet": "M9AA • Plaza Grey Rett.",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 2,
+            "snippet": "M9AA • Plaza Grey Rett.",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 2,
+            "snippet": "60x120",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 2,
+            "snippet": "60x120 Rettificato 2 1,44 28 36 51,84 1.007,97 8,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packSizeM2": {
+            "page": 2,
+            "snippet": "60x120 Rettificato 2 1,44 28 36 51,84 1.007,97 8,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packPiecesPerBox": {
+            "page": 2,
+            "snippet": "60x120 Rettificato 2 1,44 28 36 51,84 1.007,97 8,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 2,
+            "snippet": "μ > 0,40 Classe 2 Classe 3",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-24b458a511ac-02",
+      "material_id": "pdfllm-floor-24b458a511ac-02",
+      "applyToken": "pdfllm-floor-24b458a511ac-02",
+      "domain": "floor",
+      "name": "Plaza Multicolor Rett.",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "M9AD",
+      "materialType": "Porcelain Stoneware / 瓷质砖",
+      "spec": "60x120",
+      "thickness": "8.5 mm",
+      "packSizeM2": 1.44,
+      "packUnit": "box",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": 2,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#C4BDB2",
+      "brochureUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "brochureTitle": "marazzi_cn_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Plaza Multicolor Rett.",
+          "url": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": "μ > 0,40 Classe 2 Classe 3",
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Rectified monocaliber; pendulum μ > 0.40; UNI EN 14411 - G BIa; 36 boxes/pallet, 51.84 m²/pallet, 1,007.97 kg/pallet.",
+      "notes": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Rectified monocaliber; pendulum μ > 0.40; UNI EN 14411 - G BIa; 36 boxes/pallet, 51.84 m²/pallet, 1,007.97 kg/pallet.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "24b458a511acdf4a",
+        "docSha256": "24b458a511acdf4a3863997f27d02bdaa94defc468e4637dee4330ffb69c08a3",
+        "page": 2,
+        "pageCount": 2,
+        "extractedPages": [
+          2
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 2,
+            "snippet": "M9AD • Plaza Multicolor Rett.",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 2,
+            "snippet": "M9AD • Plaza Multicolor Rett.",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 2,
+            "snippet": "60x120",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 2,
+            "snippet": "60x120 Rettificato 2 1,44 28 36 51,84 1.007,97 8,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packSizeM2": {
+            "page": 2,
+            "snippet": "60x120 Rettificato 2 1,44 28 36 51,84 1.007,97 8,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "packPiecesPerBox": {
+            "page": 2,
+            "snippet": "60x120 Rettificato 2 1,44 28 36 51,84 1.007,97 8,5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 2,
+            "snippet": "μ > 0,40 Classe 2 Classe 3",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-24b458a511ac-03",
+      "material_id": "pdfllm-floor-24b458a511ac-03",
+      "applyToken": "pdfllm-floor-24b458a511ac-03",
+      "domain": "floor",
+      "name": "Plaza White Gradone Elemento ad Elle",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "M9GV",
+      "materialType": "Porcelain Stoneware / 瓷质砖",
+      "spec": "32,5x120x4",
+      "thickness": "4 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E7E5DF",
+      "brochureUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "brochureTitle": "marazzi_cn_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Plaza White Gradone Elemento ad Elle",
+          "url": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Special trim / Gradone Elemento ad Elle; textured surface.",
+      "notes": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Special trim / Gradone Elemento ad Elle; textured surface.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "24b458a511acdf4a",
+        "docSha256": "24b458a511acdf4a3863997f27d02bdaa94defc468e4637dee4330ffb69c08a3",
+        "page": 2,
+        "pageCount": 2,
+        "extractedPages": [
+          2
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 2,
+            "snippet": "Plaza White M9GV M9H0 M9H5",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 2,
+            "snippet": "GRADONE ELEMENTO AD ELLE BATTISCOPA",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 2,
+            "snippet": "32,5X120X4 15x60X4* 8x60 (7)",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 2,
+            "snippet": "32,5X120X4 15x60X4* 8x60 (7)",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-24b458a511ac-04",
+      "material_id": "pdfllm-floor-24b458a511ac-04",
+      "applyToken": "pdfllm-floor-24b458a511ac-04",
+      "domain": "floor",
+      "name": "Plaza Grey Gradone Elemento ad Elle",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "M9GX",
+      "materialType": "Porcelain Stoneware / 瓷质砖",
+      "spec": "32,5x120x4",
+      "thickness": "4 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#C4BDB2",
+      "brochureUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "brochureTitle": "marazzi_cn_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Plaza Grey Gradone Elemento ad Elle",
+          "url": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Special trim / Gradone Elemento ad Elle; textured surface.",
+      "notes": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Special trim / Gradone Elemento ad Elle; textured surface.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "24b458a511acdf4a",
+        "docSha256": "24b458a511acdf4a3863997f27d02bdaa94defc468e4637dee4330ffb69c08a3",
+        "page": 2,
+        "pageCount": 2,
+        "extractedPages": [
+          2
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 2,
+            "snippet": "Plaza Grey M9GX M9H2 M9H7",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 2,
+            "snippet": "GRADONE ELEMENTO AD ELLE BATTISCOPA",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 2,
+            "snippet": "32,5X120X4 15x60X4* 8x60 (7)",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 2,
+            "snippet": "32,5X120X4 15x60X4* 8x60 (7)",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-24b458a511ac-05",
+      "material_id": "pdfllm-floor-24b458a511ac-05",
+      "applyToken": "pdfllm-floor-24b458a511ac-05",
+      "domain": "floor",
+      "name": "Plaza Beige Gradone Elemento ad Elle",
+      "sourceKind": "team_private",
+      "brand": "Marazzi",
+      "sku": "M9GW",
+      "materialType": "Porcelain Stoneware / 瓷质砖",
+      "spec": "32,5x120x4",
+      "thickness": "4 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#7C7F84",
+      "brochureUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "brochureTitle": "marazzi_cn_packing.pdf",
+      "sources": [
+        {
+          "title": "Marazzi · Plaza Beige Gradone Elemento ad Elle",
+          "url": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Special trim / Gradone Elemento ad Elle; textured surface.",
+      "notes": "Marazzi China Puro Plaza 2021 官方中英画册 PDF · P.2 · Special trim / Gradone Elemento ad Elle; textured surface.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Marazzi China Puro Plaza 2021 官方中英画册 PDF p.2"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.marazzichina.cn/media/documenticollezioni/Marazzi_China_Plaza_2021.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "24b458a511acdf4a",
+        "docSha256": "24b458a511acdf4a3863997f27d02bdaa94defc468e4637dee4330ffb69c08a3",
+        "page": 2,
+        "pageCount": 2,
+        "extractedPages": [
+          2
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 2,
+            "snippet": "Plaza Beige M9GW M9H1 M9H6",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 2,
+            "snippet": "GRADONE ELEMENTO AD ELLE BATTISCOPA",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 2,
+            "snippet": "32,5X120X4 15x60X4* 8x60 (7)",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 2,
+            "snippet": "32,5X120X4 15x60X4* 8x60 (7)",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-00",
+      "material_id": "pdfllm-floor-19ad4ca41f75-00",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-00",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710010010051",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "100×200×50 C35",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 77.77,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-48c3ae6996",
+          "priceKind": "gov_info",
+          "amount": 77.77,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "m² 77.77",
+          "verbatimLine": "m² 77.77"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710010010051 仿花岗岩人行道砖 100×200×50 C35 m² 77.77",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "100×200×50 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "100×200×50 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "m² 77.77",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "m² 77.77",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-01",
+      "material_id": "pdfllm-floor-19ad4ca41f75-01",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-01",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710190010071",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "200×300×60 C35",
+      "thickness": "60 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 85.29,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-6de695f1ec",
+          "priceKind": "gov_info",
+          "amount": 85.29,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "m² 85.29",
+          "verbatimLine": "m² 85.29"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710190010071 仿花岗岩人行道砖 200×300×60 C35 m² 85.29",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "200×300×60 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "200×300×60 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "m² 85.29",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "m² 85.29",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-02",
+      "material_id": "pdfllm-floor-19ad4ca41f75-02",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-02",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710400010071",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "300×300×60 C35",
+      "thickness": "60 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 82.11,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-1d56e7cf11",
+          "priceKind": "gov_info",
+          "amount": 82.11,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "m² 82.11",
+          "verbatimLine": "m² 82.11"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710400010071 仿花岗岩人行道砖 300×300×60 C35 m² 82.11",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "300×300×60 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "300×300×60 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "m² 82.11",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "m² 82.11",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-03",
+      "material_id": "pdfllm-floor-19ad4ca41f75-03",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-03",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710000000161",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "200×200×50 C40",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 85.79,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-41a5720040",
+          "priceKind": "gov_info",
+          "amount": 85.79,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "㎡ 85.79",
+          "verbatimLine": "㎡ 85.79"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710000000161 仿花岗岩人行道砖 200×200×50 C40 ㎡ 85.79",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "200×200×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "200×200×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "㎡ 85.79",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "㎡ 85.79",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-04",
+      "material_id": "pdfllm-floor-19ad4ca41f75-04",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-04",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710000000171",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "250×250×50 C40",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 84.94,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-7c212f6932",
+          "priceKind": "gov_info",
+          "amount": 84.94,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "㎡ 84.94",
+          "verbatimLine": "㎡ 84.94"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710000000171 仿花岗岩人行道砖 250×250×50 C40 ㎡ 84.94",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "250×250×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "250×250×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "㎡ 84.94",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "㎡ 84.94",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-05",
+      "material_id": "pdfllm-floor-19ad4ca41f75-05",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-05",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710000000181",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "300×150×50 C40",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 86.59,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-b0c88a4b78",
+          "priceKind": "gov_info",
+          "amount": 86.59,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "㎡ 86.59",
+          "verbatimLine": "㎡ 86.59"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710000000181 仿花岗岩人行道砖 300×150×50 C40 ㎡ 86.59",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "300×150×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "300×150×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "㎡ 86.59",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "㎡ 86.59",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-06",
+      "material_id": "pdfllm-floor-19ad4ca41f75-06",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-06",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710530010051",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "300×250×50 C40",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 85.89,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-69b661c0e0",
+          "priceKind": "gov_info",
+          "amount": 85.89,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "㎡ 85.89",
+          "verbatimLine": "㎡ 85.89"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710530010051 仿花岗岩人行道砖 300×250×50 C40 ㎡ 85.89",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "300×250×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "300×250×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "㎡ 85.89",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "㎡ 85.89",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-07",
+      "material_id": "pdfllm-floor-19ad4ca41f75-07",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-07",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710000000191",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "300×300×50 C40",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 85.78,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-e59cdc05f4",
+          "priceKind": "gov_info",
+          "amount": 85.78,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "㎡ 85.78",
+          "verbatimLine": "㎡ 85.78"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710000000191 仿花岗岩人行道砖 300×300×50 C40 ㎡ 85.78",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "300×300×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "300×300×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "㎡ 85.78",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "㎡ 85.78",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-08",
+      "material_id": "pdfllm-floor-19ad4ca41f75-08",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-08",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710000000201",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "400×250×50 C40",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 85.71,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-501b3ac245",
+          "priceKind": "gov_info",
+          "amount": 85.71,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "㎡ 85.71",
+          "verbatimLine": "㎡ 85.71"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710000000201 仿花岗岩人行道砖 400×250×50 C40 ㎡ 85.71",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "400×250×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "400×250×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "㎡ 85.71",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "㎡ 85.71",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-09",
+      "material_id": "pdfllm-floor-19ad4ca41f75-09",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-09",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710000000211",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "400×400×50 C40",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 85.81,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-000fa4cd41",
+          "priceKind": "gov_info",
+          "amount": 85.81,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "㎡ 85.81",
+          "verbatimLine": "㎡ 85.81"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710000000211 仿花岗岩人行道砖 400×400×50 C40 ㎡ 85.81",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "400×400×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "400×400×50 C40",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "㎡ 85.81",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "㎡ 85.81",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-10",
+      "material_id": "pdfllm-floor-19ad4ca41f75-10",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-10",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710590010051",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "500×500×50 C35",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 75.43,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-9ba51fe098",
+          "priceKind": "gov_info",
+          "amount": 75.43,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "m² 75.43",
+          "verbatimLine": "m² 75.43"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710590010051 仿花岗岩人行道砖 500×500×50 C35 m² 75.43",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "500×500×50 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "500×500×50 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "m² 75.43",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "m² 75.43",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-11",
+      "material_id": "pdfllm-floor-19ad4ca41f75-11",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-11",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710570010051",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "500×300×50 C35",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 76.42,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-88601cb243",
+          "priceKind": "gov_info",
+          "amount": 76.42,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "m² 76.42",
+          "verbatimLine": "m² 76.42"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710570010051 仿花岗岩人行道砖 500×300×50 C35 m² 76.42",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "500×300×50 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "500×300×50 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "m² 76.42",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "m² 76.42",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-12",
+      "material_id": "pdfllm-floor-19ad4ca41f75-12",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-12",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710000000101",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "400×400×50 C35",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 76.32,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-156ab96891",
+          "priceKind": "gov_info",
+          "amount": 76.32,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "m² 76.32",
+          "verbatimLine": "m² 76.32"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710000000101 仿花岗岩人行道砖 400×400×50 C35 m² 76.32",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "400×400×50 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "400×400×50 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "m² 76.32",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "m² 76.32",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-19ad4ca41f75-13",
+      "material_id": "pdfllm-floor-19ad4ca41f75-13",
+      "applyToken": "pdfllm-floor-19ad4ca41f75-13",
+      "domain": "floor",
+      "name": "仿花岗岩人行道砖",
+      "sourceKind": "team_private",
+      "brand": "广州市建设工程造价管理站",
+      "sku": "360500710000000111",
+      "materialType": "仿花岗岩人行道砖",
+      "spec": "400×250×50 C35",
+      "thickness": "50 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 75.67,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "priceBasis": "政府信息价(广州·除税)",
+      "priceQuotes": [
+        {
+          "id": "pq-ff78696aaa",
+          "priceKind": "gov_info",
+          "amount": 75.67,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "广州",
+          "quotedOn": "2025-09",
+          "quotedOnExplicit": true,
+          "validUntil": null,
+          "taxMode": "excluded",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49",
+          "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "comparableM2": true,
+          "note": "m² 75.67",
+          "verbatimLine": "m² 75.67"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#707A74",
+      "brochureUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "brochureTitle": "gz_gov_info_2025_09.pdf",
+      "sources": [
+        {
+          "title": "广州市建设工程造价管理站 · 仿花岗岩人行道砖",
+          "url": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+          "date": "2026-12-14",
+          "kind": "政府信息价"
+        }
+      ],
+      "sourceUrl": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "notes": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) · P.49 · 税前综合价格",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "广州市建设工程造价管理站 2025-09 信息价(穗建造价〔2025〕131号) p.49"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://zfcj.gz.gov.cn/attachment/7/7915/7915462/10497230.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "19ad4ca41f752287",
+        "docSha256": "19ad4ca41f7522870ee5ec81be54406af716970ba73d6e7d8077b6dc076fa0ed",
+        "page": 49,
+        "pageCount": 60,
+        "extractedPages": [
+          49,
+          50
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 49,
+            "snippet": "360500710000000111 仿花岗岩人行道砖 400×250×50 C35 m² 75.67",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "spec": {
+            "page": 49,
+            "snippet": "400×250×50 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 49,
+            "snippet": "400×250×50 C35",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "unitPrice": {
+            "page": 49,
+            "snippet": "m² 75.67",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "priceUnit": {
+            "page": 49,
+            "snippet": "m² 75.67",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-dee6614dca5d-00",
+      "material_id": "pdfllm-floor-dee6614dca5d-00",
+      "applyToken": "pdfllm-floor-dee6614dca5d-00",
+      "domain": "floor",
+      "name": "Floortech Fine Porcelain Stoneware - MATTE",
+      "sourceKind": "team_private",
+      "brand": "Florim",
+      "sku": "PDFLLM-FLOOR-DEE6614DCA5D-00",
+      "materialType": "Fine porcelain stoneware",
+      "spec": "9 mm",
+      "thickness": "9 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#9B978E",
+      "brochureUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "brochureTitle": "florim_floortech.pdf",
+      "sources": [
+        {
+          "title": "Florim · Floortech Fine Porcelain Stoneware - MATTE",
+          "url": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "DIN-EN-16165- R10\nSlip resistance with shoes -\nANNEX-B MATTE",
+      "slipEvidence": "cited",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Florim Floortech 9mm 官方技术参数 PDF · P.1 · DCOF >0.42 wet; DIN-EN-16165 Annex A Cl. A+B barefoot slip resistance; DIN-EN-16165 Annex B R10 slip resistance with shoes; UHA acid/alkali resistance; ULA low concentration acid/alkali resistance.",
+      "notes": "Florim Floortech 9mm 官方技术参数 PDF · P.1 · DCOF >0.42 wet; DIN-EN-16165 Annex A Cl. A+B barefoot slip resistance; DIN-EN-16165 Annex B R10 slip resistance with shoes; UHA acid/alkali resistance; ULA low concentration acid/alkali resistance.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Florim Floortech 9mm 官方技术参数 PDF p.1"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Florim Floortech 9mm 官方技术参数 PDF p.1"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Florim Floortech 9mm 官方技术参数 PDF p.1"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "DIN-EN-16165- R10\nSlip resistance with shoes -\nANNEX-B MATTE"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "dee6614dca5d3346",
+        "docSha256": "dee6614dca5d33469938cf73cc976aad14f8d3145b74a8ded1218a274a30854b",
+        "page": 1,
+        "pageCount": 2,
+        "extractedPages": [
+          1,
+          2
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "name": {
+            "page": 1,
+            "snippet": "Floortech / Architectural design",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "materialType": {
+            "page": 1,
+            "snippet": "FINE PORCELAIN STONEWARE",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 1,
+            "snippet": "9 mm / FINE PORCELAIN STONEWARE",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 1,
+            "snippet": "DIN-EN-16165- R10\nSlip resistance with shoes -\nANNEX-B MATTE",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-dee6614dca5d-01",
+      "material_id": "pdfllm-floor-dee6614dca5d-01",
+      "applyToken": "pdfllm-floor-dee6614dca5d-01",
+      "domain": "floor",
+      "name": "Floortech Fine Porcelain Stoneware - SOFT",
+      "sourceKind": "team_private",
+      "brand": "Florim",
+      "sku": "PDFLLM-FLOOR-DEE6614DCA5D-01",
+      "materialType": "Fine porcelain stoneware",
+      "spec": "9 mm",
+      "thickness": "9 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#A9927D",
+      "brochureUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "brochureTitle": "florim_floortech.pdf",
+      "sources": [
+        {
+          "title": "Florim · Floortech Fine Porcelain Stoneware - SOFT",
+          "url": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "R9",
+      "slipRating": "R9",
+      "slipCite": "DIN-EN-16165- R9\nSlip resistance with shoes -\nANNEX-B SOFT",
+      "slipEvidence": "cited",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Florim Floortech 9mm 官方技术参数 PDF · P.1 · DCOF >0.42 wet; DIN-EN-16165 Annex B R9 slip resistance with shoes; UHB acid/alkali resistance; ULB low concentration acid/alkali resistance.",
+      "notes": "Florim Floortech 9mm 官方技术参数 PDF · P.1 · DCOF >0.42 wet; DIN-EN-16165 Annex B R9 slip resistance with shoes; UHB acid/alkali resistance; ULB low concentration acid/alkali resistance.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Florim Floortech 9mm 官方技术参数 PDF p.1"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Florim Floortech 9mm 官方技术参数 PDF p.1"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Florim Floortech 9mm 官方技术参数 PDF p.1"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "DIN-EN-16165- R9\nSlip resistance with shoes -\nANNEX-B SOFT"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "dee6614dca5d3346",
+        "docSha256": "dee6614dca5d33469938cf73cc976aad14f8d3145b74a8ded1218a274a30854b",
+        "page": 1,
+        "pageCount": 2,
+        "extractedPages": [
+          1,
+          2
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "name": {
+            "page": 1,
+            "snippet": "Floortech / Architectural design",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "materialType": {
+            "page": 1,
+            "snippet": "FINE PORCELAIN STONEWARE",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 1,
+            "snippet": "9 mm / FINE PORCELAIN STONEWARE",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 1,
+            "snippet": "DIN-EN-16165- R9\nSlip resistance with shoes -\nANNEX-B SOFT",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-dee6614dca5d-02",
+      "material_id": "pdfllm-floor-dee6614dca5d-02",
+      "applyToken": "pdfllm-floor-dee6614dca5d-02",
+      "domain": "floor",
+      "name": "Floortech Fine Porcelain Stoneware - SLATE-HAMMERED",
+      "sourceKind": "team_private",
+      "brand": "Florim",
+      "sku": "PDFLLM-FLOOR-DEE6614DCA5D-02",
+      "materialType": "Fine porcelain stoneware",
+      "spec": "9 mm",
+      "thickness": "9 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#B6B1A8",
+      "brochureUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "brochureTitle": "florim_floortech.pdf",
+      "sources": [
+        {
+          "title": "Florim · Floortech Fine Porcelain Stoneware - SLATE-HAMMERED",
+          "url": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "R11",
+      "slipRating": "R11",
+      "slipCite": "DIN-EN-16165- R11\nSlip resistance with shoes -\nANNEX-B SLATE-HAMMERED",
+      "slipEvidence": "cited",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Florim Floortech 9mm 官方技术参数 PDF · P.1 · DCOF >0.42 wet; DIN-EN-16165 Annex A Cl. A+B+C barefoot slip resistance; DIN-EN-16165 Annex B R11 slip resistance with shoes; UHA acid/alkali resistance; ULA low concentration acid/alkali resistance.",
+      "notes": "Florim Floortech 9mm 官方技术参数 PDF · P.1 · DCOF >0.42 wet; DIN-EN-16165 Annex A Cl. A+B+C barefoot slip resistance; DIN-EN-16165 Annex B R11 slip resistance with shoes; UHA acid/alkali resistance; ULA low concentration acid/alkali resistance.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Florim Floortech 9mm 官方技术参数 PDF p.1"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "Florim Floortech 9mm 官方技术参数 PDF p.1"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "Florim Floortech 9mm 官方技术参数 PDF p.1"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "DIN-EN-16165- R11\nSlip resistance with shoes -\nANNEX-B SLATE-HAMMERED"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://ceramicmatrix-media.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/Architectural_design_Floortech_en.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "dee6614dca5d3346",
+        "docSha256": "dee6614dca5d33469938cf73cc976aad14f8d3145b74a8ded1218a274a30854b",
+        "page": 1,
+        "pageCount": 2,
+        "extractedPages": [
+          1,
+          2
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "name": {
+            "page": 1,
+            "snippet": "Floortech / Architectural design",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "materialType": {
+            "page": 1,
+            "snippet": "FINE PORCELAIN STONEWARE",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "thickness": {
+            "page": 1,
+            "snippet": "9 mm / FINE PORCELAIN STONEWARE",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 1,
+            "snippet": "DIN-EN-16165- R11\nSlip resistance with shoes -\nANNEX-B SLATE-HAMMERED",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "pdfllm-floor-673d35aaeb19-00",
+      "material_id": "pdfllm-floor-673d35aaeb19-00",
+      "applyToken": "pdfllm-floor-673d35aaeb19-00",
+      "domain": "floor",
+      "name": "Dekton® Family I (Domoos, Sirius, Sirocco, Kadum, Strato, Keranium, Ananke, Vegha, Kelya, Valterra, Aldem, Borea, Keon, Odin, Galema, Korus, Ventus)",
+      "sourceKind": "team_private",
+      "brand": "Cosentino",
+      "sku": "Family I",
+      "materialType": "sintered stone / ultracompact surface",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf",
+      "priceBasis": "待询价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#B6B1A8",
+      "brochureUrl": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf",
+      "brochureTitle": "cosentino_dekton.pdf",
+      "sources": [
+        {
+          "title": "Cosentino · Dekton® Family I (Domoos, Sirius, Sirocco, Kadum, Strato, Keranium, Ananke, Ve",
+          "url": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": "Wet dynamic coefficient of frictipn (DCOF) Average DCOF - 0.57",
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "Cosentino Dekton 岩板官方技术参数 PDF · P.2 · Technical datasheet only; no dimensions, packaging or pricing printed. Water absorption 0.03% (impervious); breaking strength 3,963 lbf; MOR 10,828 psi.",
+      "notes": "Cosentino Dekton 岩板官方技术参数 PDF · P.2 · Technical datasheet only; no dimensions, packaging or pricing printed. Water absorption 0.03% (impervious); breaking strength 3,963 lbf; MOR 10,828 psi.",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "Cosentino Dekton 岩板官方技术参数 PDF p.2"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://content.cosentino.com/alldocuments/dekton/technical-info/technical-datasheet/Dekton-technical-datasheet-ASTM-EN.pdf"
+        }
+      },
+      "moq": null,
+      "pdfEvidence": {
+        "docId": "673d35aaeb193905",
+        "docSha256": "673d35aaeb193905310417f839dede6ccf0431a8b0bcbe222bc619a4e2007daf",
+        "page": 2,
+        "pageCount": 5,
+        "extractedPages": [
+          1,
+          2
+        ],
+        "layoutKind": "llm_structured_pdf",
+        "reviewStatus": "ready",
+        "fieldCitations": {
+          "sku": {
+            "page": 2,
+            "snippet": "TECHNICAL INFORMATION DEKTON - FAMILY I",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "name": {
+            "page": 2,
+            "snippet": "(Domoos, Sirius, Sirocco, Kadum, Strato, Keranium, Ananke, Vegha, Kelya, Valterra, Aldem, Borea, Keon, Odin, Galema,",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "brand": {
+            "page": 1,
+            "snippet": "Company: Cosentino S.A",
+            "matchMode": "exact_normalized",
+            "verified": true
+          },
+          "slipGrade": {
+            "page": 2,
+            "snippet": "Wet dynamic coefficient of frictipn (DCOF) Average DCOF - 0.57",
+            "matchMode": "exact_normalized",
+            "verified": true
+          }
+        },
+        "unverifiedFields": []
+      }
+    },
+    {
+      "id": "team-floor-b318594d68",
+      "material_id": "team-floor-b318594d68",
+      "applyToken": "team-floor-b318594d68",
+      "domain": "floor",
+      "name": "东鹏 尊石卡拉拉白哑光通体砖",
+      "sourceKind": "team_private",
+      "brand": "东鹏",
+      "sku": "DP-ZS-6012W",
+      "materialType": "哑光瓷砖",
+      "spec": "600×1200 mm",
+      "thickness": "10 mm",
+      "packSizeM2": 1.44,
+      "packUnit": "箱",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 148.0,
+      "priceTier": "formal",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.dongpeng.net/",
+      "priceBasis": "已核验报价",
+      "priceQuotes": [
+        {
+          "id": "pq-0b9fe98dce",
+          "priceKind": "project_quote",
+          "amount": 148.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "上海",
+          "quotedOn": "2026-12-01",
+          "quotedOnExplicit": true,
+          "validUntil": "2027-03-31",
+          "taxMode": "included",
+          "freightIncluded": null,
+          "minOrderQty": "30 m²",
+          "sourceLabel": "团队报价表 · tile_stone_merchant_quotes_v1.csv",
+          "sourceUrl": "https://www.dongpeng.net/",
+          "comparableM2": true,
+          "note": "",
+          "tiers": [
+            {
+              "min_quantity": "50",
+              "unit_price": "138"
+            },
+            {
+              "min_quantity": "120",
+              "unit_price": "126"
+            }
+          ]
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E7E5DF",
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "东鹏 · 东鹏 尊石卡拉拉白哑光通体砖",
+          "url": "https://www.dongpeng.net/",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.dongpeng.net/",
+      "fireClass": "A",
+      "fireRating": "A1",
+      "fireStandard": null,
+      "fireCite": "团队表填报 · A1",
+      "fireCiteUrl": null,
+      "fireEvidence": "unverified",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "团队表填报 · R10",
+      "slipEvidence": "unverified",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "小B工装渠道已核验报价（2片/箱=1.44m²）",
+      "notes": "小B工装渠道已核验报价（2片/箱=1.44m²）",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "团队表填报 · A1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "团队表填报 · R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.dongpeng.net/"
+        }
+      }
+    },
+    {
+      "id": "team-floor-2ba712ab8c",
+      "material_id": "team-floor-2ba712ab8c",
+      "applyToken": "team-floor-2ba712ab8c",
+      "domain": "floor",
+      "name": "诺贝尔 塞尚灰柔光通体大理石砖",
+      "sourceKind": "team_private",
+      "brand": "诺贝尔",
+      "sku": "NB-CS-6012G",
+      "materialType": "哑光瓷砖",
+      "spec": "600×1200 mm",
+      "thickness": "10 mm",
+      "packSizeM2": 1.44,
+      "packUnit": "箱",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 168.0,
+      "priceTier": "formal",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.nabel.cc/",
+      "priceBasis": "已核验报价",
+      "priceQuotes": [
+        {
+          "id": "pq-724dec5ba0",
+          "priceKind": "project_quote",
+          "amount": 168.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "上海",
+          "quotedOn": "2026-12-05",
+          "quotedOnExplicit": true,
+          "validUntil": "2027-03-31",
+          "taxMode": "included",
+          "freightIncluded": null,
+          "minOrderQty": "20 m²",
+          "sourceLabel": "团队报价表 · tile_stone_merchant_quotes_v1.csv",
+          "sourceUrl": "https://www.nabel.cc/",
+          "comparableM2": true,
+          "note": "",
+          "tiers": [
+            {
+              "min_quantity": "80",
+              "unit_price": "155"
+            },
+            {
+              "min_quantity": "150",
+              "unit_price": "142"
+            }
+          ]
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#7C7F84",
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "诺贝尔 · 诺贝尔 塞尚灰柔光通体大理石砖",
+          "url": "https://www.nabel.cc/",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.nabel.cc/",
+      "fireClass": "A",
+      "fireRating": "A1",
+      "fireStandard": null,
+      "fireCite": "团队表填报 · A1",
+      "fireCiteUrl": null,
+      "fireEvidence": "unverified",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "团队表填报 · R10",
+      "slipEvidence": "unverified",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "小B工作室已核验供应商含税料价",
+      "notes": "小B工作室已核验供应商含税料价",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "团队表填报 · A1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "团队表填报 · R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.nabel.cc/"
+        }
+      }
+    },
+    {
+      "id": "team-floor-25e4a05593",
+      "material_id": "team-floor-25e4a05593",
+      "applyToken": "team-floor-25e4a05593",
+      "domain": "floor",
+      "name": "马可波罗 波特兰水泥灰防滑地砖",
+      "sourceKind": "team_private",
+      "brand": "马可波罗 1295",
+      "sku": "MP-PT-800G",
+      "materialType": "仿古瓷砖",
+      "spec": "800×800 mm",
+      "thickness": "10.5 mm",
+      "packSizeM2": 1.92,
+      "packUnit": "箱",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 112.0,
+      "priceTier": "formal",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://1295.marcopolo.com.cn/catalogue/bo-te-lan_21/",
+      "priceBasis": "已核验报价",
+      "priceQuotes": [
+        {
+          "id": "pq-15ef8603a7",
+          "priceKind": "project_quote",
+          "amount": 112.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "上海",
+          "quotedOn": "2026-12-02",
+          "quotedOnExplicit": true,
+          "validUntil": "2027-03-31",
+          "taxMode": "included",
+          "freightIncluded": null,
+          "minOrderQty": "15 m²",
+          "sourceLabel": "团队报价表 · tile_stone_merchant_quotes_v1.csv",
+          "sourceUrl": "https://1295.marcopolo.com.cn/catalogue/bo-te-lan_21/",
+          "comparableM2": true,
+          "note": "",
+          "tiers": [
+            {
+              "min_quantity": "60",
+              "unit_price": "104"
+            }
+          ]
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#7C7F84",
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "马可波罗 1295 · 马可波罗 波特兰水泥灰防滑地砖",
+          "url": "https://1295.marcopolo.com.cn/catalogue/bo-te-lan_21/",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://1295.marcopolo.com.cn/catalogue/bo-te-lan_21/",
+      "fireClass": "A",
+      "fireRating": "A1",
+      "fireStandard": null,
+      "fireCite": "团队表填报 · A1",
+      "fireCiteUrl": null,
+      "fireEvidence": "unverified",
+      "slipGrade": "R11",
+      "slipRating": "R11",
+      "slipCite": "团队表填报 · R11",
+      "slipEvidence": "unverified",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "3片/箱=1.92m²；商铺高人流防滑已核验报价",
+      "notes": "3片/箱=1.92m²；商铺高人流防滑已核验报价",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "团队表填报 · A1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "团队表填报 · R11"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://1295.marcopolo.com.cn/catalogue/bo-te-lan_21/"
+        }
+      }
+    },
+    {
+      "id": "team-floor-cd1f233577",
+      "material_id": "team-floor-cd1f233577",
+      "applyToken": "team-floor-cd1f233577",
+      "domain": "floor",
+      "name": "威洋 奶白细骨料无机水磨石",
+      "sourceKind": "team_private",
+      "brand": "威洋石材",
+      "sku": "WY-TRZ-600W",
+      "materialType": "无机水磨石",
+      "spec": "600×600 mm",
+      "thickness": "18 mm",
+      "packSizeM2": 1.44,
+      "packUnit": "箱",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 215.0,
+      "priceTier": "formal",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.wayonstone.com/",
+      "priceBasis": "已核验报价",
+      "priceQuotes": [
+        {
+          "id": "pq-751aeab707",
+          "priceKind": "project_quote",
+          "amount": 215.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "上海",
+          "quotedOn": "2026-12-03",
+          "quotedOnExplicit": true,
+          "validUntil": "2027-03-31",
+          "taxMode": "included",
+          "freightIncluded": null,
+          "minOrderQty": "25 m²",
+          "sourceLabel": "团队报价表 · tile_stone_merchant_quotes_v1.csv",
+          "sourceUrl": "https://www.wayonstone.com/",
+          "comparableM2": true,
+          "note": "",
+          "tiers": [
+            {
+              "min_quantity": "60",
+              "unit_price": "198"
+            },
+            {
+              "min_quantity": "120",
+              "unit_price": "185"
+            }
+          ]
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E7E5DF",
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "威洋石材 · 威洋 奶白细骨料无机水磨石",
+          "url": "https://www.wayonstone.com/",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.wayonstone.com/",
+      "fireClass": "A",
+      "fireRating": "A1",
+      "fireStandard": null,
+      "fireCite": "团队表填报 · A1",
+      "fireCiteUrl": null,
+      "fireEvidence": "unverified",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "团队表填报 · R10",
+      "slipEvidence": "unverified",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "4片/箱=1.44m²；项目已核验材料单价",
+      "notes": "4片/箱=1.44m²；项目已核验材料单价",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "团队表填报 · A1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "团队表填报 · R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.wayonstone.com/"
+        }
+      }
+    },
+    {
+      "id": "team-floor-68678b11f7",
+      "material_id": "team-floor-68678b11f7",
+      "applyToken": "team-floor-68678b11f7",
+      "domain": "floor",
+      "name": "简一 塞阿拉米灰密缝大理石瓷砖",
+      "sourceKind": "team_private",
+      "brand": "简一大理石瓷砖",
+      "sku": "GN-SAL-9015",
+      "materialType": "大理石瓷砖",
+      "spec": "900×1500 mm",
+      "thickness": "11 mm",
+      "packSizeM2": 2.7,
+      "packUnit": "箱",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 368.0,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0",
+      "priceBasis": "公开参考价",
+      "priceQuotes": [
+        {
+          "id": "pq-ca3f1f2843",
+          "priceKind": "wholesale_reference",
+          "amount": 368.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "上海",
+          "quotedOn": "2026-12-01",
+          "quotedOnExplicit": true,
+          "validUntil": "2027-06-30",
+          "taxMode": "included",
+          "freightIncluded": null,
+          "minOrderQty": "10 m²",
+          "sourceLabel": "团队报价表 · tile_stone_merchant_quotes_v1.csv",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0",
+          "comparableM2": true,
+          "note": "",
+          "tiers": [
+            {
+              "min_quantity": "100",
+              "unit_price": "345"
+            }
+          ]
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#A9927D",
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "简一大理石瓷砖 · 简一 塞阿拉米灰密缝大理石瓷砖",
+          "url": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0",
+      "fireClass": "A",
+      "fireRating": "A1",
+      "fireStandard": null,
+      "fireCite": "团队表填报 · A1",
+      "fireCiteUrl": null,
+      "fireEvidence": "unverified",
+      "slipGrade": "R9",
+      "slipRating": "R9",
+      "slipCite": "团队表填报 · R9",
+      "slipEvidence": "unverified",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "2片/箱=2.70m²；公开渠道参考价（非合同实价）",
+      "notes": "2片/箱=2.70m²；公开渠道参考价（非合同实价）",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "团队表填报 · A1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "团队表填报 · R9"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0"
+        }
+      }
+    },
+    {
+      "id": "team-floor-75fa24417e",
+      "material_id": "team-floor-75fa24417e",
+      "applyToken": "team-floor-75fa24417e",
+      "domain": "floor",
+      "name": "蒙娜丽莎 罗马大石代云灰瓷砖",
+      "sourceKind": "team_private",
+      "brand": "蒙娜丽莎瓷砖",
+      "sku": "ML-RM-7515",
+      "materialType": "全抛釉瓷砖",
+      "spec": "750×1500 mm",
+      "thickness": "10.5 mm",
+      "packSizeM2": 2.25,
+      "packUnit": "箱",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": 135.0,
+      "priceTier": "public",
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.monalisa.com.cn/",
+      "priceBasis": "公开参考价",
+      "priceQuotes": [
+        {
+          "id": "pq-0cf1de7aa4",
+          "priceKind": "manufacturer_list",
+          "amount": 135.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "上海",
+          "quotedOn": "2026-12-01",
+          "quotedOnExplicit": true,
+          "validUntil": "2027-06-30",
+          "taxMode": "included",
+          "freightIncluded": null,
+          "minOrderQty": "18 m²",
+          "sourceLabel": "团队报价表 · tile_stone_merchant_quotes_v1.csv",
+          "sourceUrl": "https://www.monalisa.com.cn/",
+          "comparableM2": true,
+          "note": ""
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#9B978E",
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "蒙娜丽莎瓷砖 · 蒙娜丽莎 罗马大石代云灰瓷砖",
+          "url": "https://www.monalisa.com.cn/",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.monalisa.com.cn/",
+      "fireClass": "A",
+      "fireRating": "A1",
+      "fireStandard": null,
+      "fireCite": "团队表填报 · A1",
+      "fireCiteUrl": null,
+      "fireEvidence": "unverified",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "团队表填报 · R10",
+      "slipEvidence": "unverified",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "2片/箱=2.25m²；公开挂牌目录参考价",
+      "notes": "2片/箱=2.25m²；公开挂牌目录参考价",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "团队表填报 · A1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "团队表填报 · R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.monalisa.com.cn/"
+        }
+      }
+    },
+    {
+      "id": "team-floor-22e8642a12",
+      "material_id": "team-floor-22e8642a12",
+      "applyToken": "team-floor-22e8642a12",
+      "domain": "floor",
+      "name": "威洋 爵士白天然大理石地砖",
+      "sourceKind": "team_private",
+      "brand": "威洋石材",
+      "sku": "WY-MB-6090W",
+      "materialType": "天然大理石",
+      "spec": "600×900 mm",
+      "thickness": "18 mm",
+      "packSizeM2": 1.62,
+      "packUnit": "箱",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": "range",
+      "priceRangeLow": 320.0,
+      "priceRangeHigh": 480.0,
+      "priceRangeNote": "¥320–480/m²",
+      "priceSourceUrl": "https://www.wayonstone.com/",
+      "priceBasis": "参考区间 · ¥320–480/m²",
+      "priceQuotes": [
+        {
+          "id": "pq-b2df81e15a",
+          "priceKind": "reference_range",
+          "amount": null,
+          "priceLow": 320.0,
+          "priceHigh": 480.0,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "上海",
+          "quotedOn": "2026-12-01",
+          "quotedOnExplicit": true,
+          "validUntil": "2027-06-30",
+          "taxMode": "included",
+          "freightIncluded": null,
+          "minOrderQty": "20 m²",
+          "sourceLabel": "团队报价表 · tile_stone_merchant_quotes_v1.csv",
+          "sourceUrl": "https://www.wayonstone.com/",
+          "comparableM2": false,
+          "note": "原始报价：320-480/m²（非人民币元/m²，未自动参与算量）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E7E5DF",
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "威洋石材 · 威洋 爵士白天然大理石地砖",
+          "url": "https://www.wayonstone.com/",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.wayonstone.com/",
+      "fireClass": "A",
+      "fireRating": "A1",
+      "fireStandard": null,
+      "fireCite": "团队表填报 · A1",
+      "fireCiteUrl": null,
+      "fireEvidence": "unverified",
+      "slipGrade": "R9",
+      "slipRating": "R9",
+      "slipCite": "团队表填报 · R9",
+      "slipEvidence": "unverified",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "3片/箱=1.62m²；因荒料纹路分级仅给参考区间（严禁入正式总账）",
+      "notes": "3片/箱=1.62m²；因荒料纹路分级仅给参考区间（严禁入正式总账）",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "团队表填报 · A1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "团队表填报 · R9"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.wayonstone.com/"
+        }
+      }
+    },
+    {
+      "id": "team-wall-bf79806939",
+      "material_id": "team-wall-bf79806939",
+      "applyToken": "team-wall-bf79806939",
+      "domain": "wall",
+      "name": "东鹏 生态石微哑光瓷质墙砖",
+      "sourceKind": "team_private",
+      "brand": "东鹏",
+      "sku": "DP-ST-6012W",
+      "materialType": "生态石瓷砖",
+      "spec": "600×1200 mm",
+      "thickness": "9.5 mm",
+      "packSizeM2": 1.44,
+      "packUnit": "箱",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": "range",
+      "priceRangeLow": 118.0,
+      "priceRangeHigh": 145.0,
+      "priceRangeNote": "¥118–145/m²",
+      "priceSourceUrl": "https://www.dongpeng.net/",
+      "priceBasis": "参考区间 · ¥118–145/m²",
+      "priceQuotes": [
+        {
+          "id": "pq-288044ae10",
+          "priceKind": "reference_range",
+          "amount": null,
+          "priceLow": 118.0,
+          "priceHigh": 145.0,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "上海",
+          "quotedOn": "2026-12-01",
+          "quotedOnExplicit": true,
+          "validUntil": "2027-06-30",
+          "taxMode": "included",
+          "freightIncluded": null,
+          "minOrderQty": "20 m²",
+          "sourceLabel": "团队报价表 · tile_stone_merchant_quotes_v1.csv",
+          "sourceUrl": "https://www.dongpeng.net/",
+          "comparableM2": false,
+          "note": "原始报价：118-145/m²（非人民币元/m²，未自动参与算量）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#B6B1A8",
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "东鹏 · 东鹏 生态石微哑光瓷质墙砖",
+          "url": "https://www.dongpeng.net/",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.dongpeng.net/",
+      "fireClass": "A",
+      "fireRating": "A1",
+      "fireStandard": null,
+      "fireCite": "团队表填报 · A1",
+      "fireCiteUrl": null,
+      "fireEvidence": "unverified",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "团队表填报 · R10",
+      "slipEvidence": "unverified",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "仅公开市场参考区间，须按实际批次封样核价",
+      "notes": "仅公开市场参考区间，须按实际批次封样核价",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "团队表填报 · A1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "团队表填报 · R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.dongpeng.net/"
+        }
+      }
+    },
+    {
+      "id": "team-floor-4e05fe6a17",
+      "material_id": "team-floor-4e05fe6a17",
+      "applyToken": "team-floor-4e05fe6a17",
+      "domain": "floor",
+      "name": "简一 卡拉拉白柔光大理石瓷砖",
+      "sourceKind": "team_private",
+      "brand": "简一大理石瓷砖",
+      "sku": "GN-KL-6012W",
+      "materialType": "大理石瓷砖",
+      "spec": "600×1200 mm",
+      "thickness": "10 mm",
+      "packSizeM2": 1.44,
+      "packUnit": "箱",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.gani.com.cn/",
+      "priceBasis": "待补价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E7E5DF",
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "简一大理石瓷砖 · 简一 卡拉拉白柔光大理石瓷砖",
+          "url": "https://www.gani.com.cn/",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/",
+      "fireClass": "A",
+      "fireRating": "A1",
+      "fireStandard": null,
+      "fireCite": "团队表填报 · A1",
+      "fireCiteUrl": null,
+      "fireEvidence": "unverified",
+      "slipGrade": "R10",
+      "slipRating": "R10",
+      "slipCite": "团队表填报 · R10",
+      "slipEvidence": "unverified",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "故意保留缺价样本：验证待询价 null 严格阻断总计",
+      "notes": "故意保留缺价样本：验证待询价 null 严格阻断总计",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "团队表填报 · A1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "团队表填报 · R10"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/"
+        }
+      }
+    },
+    {
+      "id": "team-floor-6c55d88ddf",
+      "material_id": "team-floor-6c55d88ddf",
+      "applyToken": "team-floor-6c55d88ddf",
+      "domain": "floor",
+      "name": "威洋 定制大骨料水磨石板",
+      "sourceKind": "team_private",
+      "brand": "威洋石材",
+      "sku": "WY-TRZ-800L",
+      "materialType": "无机水磨石",
+      "spec": "800×800 mm",
+      "thickness": "20 mm",
+      "packSizeM2": 1.92,
+      "packUnit": "箱",
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "unitPrice": null,
+      "priceTier": null,
+      "priceRangeLow": null,
+      "priceRangeHigh": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": "https://www.wayonstone.com/",
+      "priceBasis": "待补价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#C4BDB2",
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "威洋石材 · 威洋 定制大骨料水磨石板",
+          "url": "https://www.wayonstone.com/",
+          "date": "2026-12-14",
+          "kind": "团队报价表"
+        }
+      ],
+      "sourceUrl": "https://www.wayonstone.com/",
+      "fireClass": "A",
+      "fireRating": "A1",
+      "fireStandard": null,
+      "fireCite": "团队表填报 · A1",
+      "fireCiteUrl": null,
+      "fireEvidence": "unverified",
+      "slipGrade": "R11",
+      "slipRating": "R11",
+      "slipCite": "团队表填报 · R11",
+      "slipEvidence": "unverified",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "故意保留缺价样本：非标骨料配色待供应商实报",
+      "notes": "故意保留缺价样本：非标骨料配色待供应商实报",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "团队报价表 · tile_stone_merchant_quotes_v1.csv"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "团队表填报 · A1"
+        },
+        "slipGrade": {
+          "state": "researched",
+          "basis": "团队表填报 · R11"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.wayonstone.com/"
+        }
+      }
+    },
+    {
+      "id": "web-floor-78cfb195b290",
+      "material_id": "web-floor-78cfb195b290",
+      "applyToken": "web-floor-78cfb195b290",
+      "domain": "floor",
+      "name": "波特兰 | 马可波罗1295",
+      "sourceKind": "web_manufacturer",
+      "brand": "马可波罗 1295",
+      "sku": "B195B290",
+      "hasProductSource": false,
+      "materialType": "瓷砖",
+      "materialComposition": "",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "priceScope": "material_only",
+      "priceTaxMode": "unknown",
+      "priceQuotes": [],
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#B8B4AC",
+      "finishes": [],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "波特兰 | 马可波罗1295",
+          "url": "https://1295.marcopolo.com.cn/catalogue/bo-te-lan_21/",
+          "date": "2026-12-14",
+          "kind": "官方官网",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://1295.marcopolo.com.cn/catalogue/bo-te-lan_21/",
+      "wearAndJoint": "已从网页直接抽取原文参数，正式采购前请核对封样报价。",
+      "notes": "已从网页直接抽取原文参数，正式采购前请核对封样报价。",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方官网 · 1295.marcopolo.com.cn"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方官网 · 1295.marcopolo.com.cn"
+        }
+      },
+      "priceTier": null
+    },
+    {
+      "id": "web-floor-5443560c7c7d",
+      "material_id": "web-floor-5443560c7c7d",
+      "applyToken": "web-floor-5443560c7c7d",
+      "domain": "floor",
+      "name": "塞阿拉米灰 - GANI简一 | 大理石瓷砖开创者",
+      "sourceKind": "web_manufacturer",
+      "brand": "简一大理石瓷砖",
+      "sku": "560C7C7D",
+      "hasProductSource": false,
+      "materialType": "大理石瓷砖",
+      "materialComposition": "",
+      "spec": "待补充",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "priceScope": "material_only",
+      "priceTaxMode": "unknown",
+      "priceQuotes": [],
+      "packSizeDerived": false,
+      "packSizeFormula": null,
+      "packPiecesPerBox": null,
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#B8B4AC",
+      "finishes": [],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "塞阿拉米灰 - GANI简一 | 大理石瓷砖开创者",
+          "url": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0",
+          "date": "2026-12-14",
+          "kind": "官方官网",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0",
+      "wearAndJoint": "已从网页直接抽取原文参数，正式采购前请核对封样报价。",
+      "notes": "已从网页直接抽取原文参数，正式采购前请核对封样报价。",
+      "recommendedDetailId": "",
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "官方官网 · www.gani.com.cn"
+        },
+        "spec": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "官方官网 · www.gani.com.cn"
+        }
+      },
+      "priceTier": null
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+material_name,supplier_name,unit_price,price_unit,price_kind,quoted_on,valid_until,currency,region,moq,tax_mode,freight,scope,locator
+合成样本 · 浅灰哑光地砖,合成样本供应商 B（非真实厂商）,79.50,m2,reference,2026-10-03,2026-12-31,CNY,示例地区,0,included,0,material,合成浏览器验收报价（非市场价）

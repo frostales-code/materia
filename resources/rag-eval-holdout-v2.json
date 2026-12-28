@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "materia-rag-holdout-v2",
+  "asOf": "2026-12-18",
+  "description": "60-query independent holdout benchmark (zero overlap with rag-eval-benchmark-v1.json) covering unseen brands, PDF citations, cross-lingual queries, multi-constraint compliance, private overlay calibration, and adversarial abstention.",
+  "cases": [
+    {
+      "id": "H01",
+      "category": "brand_family_holdout",
+      "query": "科定 K6101PE 枫木涂装木皮板规格",
+      "surface": "wall",
+      "expected": [
+        "cn-wall-keding-k6101pe"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H02",
+      "category": "brand_family_holdout",
+      "query": "科定 K6178QN 白栓木木皮板",
+      "surface": "wall",
+      "expected": [
+        "cn-wall-keding-k6178qn"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H03",
+      "category": "brand_family_holdout",
+      "query": "立邦 NP-954 厨卫阳台漆",
+      "surface": "wall",
+      "expected": [
+        "cn-wall-nippon-954"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H04",
+      "category": "brand_family_holdout",
+      "query": "立邦 NP-1854 植萃护敏抗病毒儿童漆",
+      "surface": "wall",
+      "expected": [
+        "cn-wall-nippon-1854"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H05",
+      "category": "brand_family_holdout",
+      "query": "简一 罗马白洞 大理石瓷砖",
+      "surface": "floor",
+      "expected": [
+        "cn-floor-gani-9a81d28b99"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H06",
+      "category": "brand_family_holdout",
+      "query": "简一 安第斯雪景 大理石瓷砖",
+      "surface": "floor",
+      "expected": [
+        "cn-floor-gani-c32efb6964"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H07",
+      "category": "brand_family_holdout",
+      "query": "诺贝尔 NB-CS-6012G 塞尚灰通体大理石砖正式报价",
+      "surface": "floor",
+      "expected": [
+        "team-floor-2ba712ab8c"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H08",
+      "category": "brand_family_holdout",
+      "query": "蒙娜丽莎 ML-RM-7515 罗马大石代云灰瓷砖规格",
+      "surface": "floor",
+      "expected": [
+        "team-floor-75fa24417e"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H09",
+      "category": "brand_family_holdout",
+      "query": "可耐福 阿姆斯壮防菌宝康 吊顶防火与NRC",
+      "surface": "ceiling",
+      "expected": [
+        "cn-ceil-knauf-2cb0f41148"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H10",
+      "category": "brand_family_holdout",
+      "query": "Rockfon Blanka dB 43 岩棉吸声吊顶板 NRC",
+      "surface": "ceiling",
+      "expected": [
+        "pdf-ceiling-40619c256c6e"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H11",
+      "category": "pdf_table_citation",
+      "query": "Marazzi R28D Concept Bianco 30x60 查 PDF 手册箱规",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-4aff789353c8-01",
+        "marazzi_it_packing:3"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H12",
+      "category": "pdf_table_citation",
+      "query": "Marazzi R28G Concept Grigio 30x60 PDF 装箱规格",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-4aff789353c8-03",
+        "marazzi_it_packing:3"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H13",
+      "category": "pdf_table_citation",
+      "query": "Marazzi R28J Concept Nero 30x60 PDF 手册",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-4aff789353c8-05",
+        "marazzi_it_packing:3"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H14",
+      "category": "pdf_table_citation",
+      "query": "Marazzi M9A9 Plaza White Rett. 60x120 PDF 手册",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-24b458a511ac-00",
+        "marazzi_cn_packing:2"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H15",
+      "category": "pdf_table_citation",
+      "query": "Marazzi M9AA Plaza Grey Rett. 60x120 PDF 装箱表",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-24b458a511ac-01",
+        "marazzi_cn_packing:2"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H16",
+      "category": "pdf_table_citation",
+      "query": "Marazzi M9AD Plaza Multicolor Rett. PDF 手册",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-24b458a511ac-02",
+        "marazzi_cn_packing:2"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H17",
+      "category": "pdf_table_citation",
+      "query": "广州 360500710010010051 仿花岗岩人行道砖 信息价",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-19ad4ca41f75-00",
+        "gz_gov_info_2025_09:49"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H18",
+      "category": "pdf_table_citation",
+      "query": "广州 360500710190010071 200x300x60 信息价",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-19ad4ca41f75-01",
+        "gz_gov_info_2025_09:49"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H19",
+      "category": "pdf_table_citation",
+      "query": "广州 360500710000000161 C40 仿花岗岩人行道砖 信息价",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-19ad4ca41f75-03",
+        "gz_gov_info_2025_09:49"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H20",
+      "category": "pdf_table_citation",
+      "query": "广州 360500710590010051 500x500x50 信息价 PDF",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-19ad4ca41f75-10",
+        "gz_gov_info_2025_09:49"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H21",
+      "category": "cross_lingual_bilingual",
+      "query": "Forbo Marmoleum Acoustic linoleum R10",
+      "surface": "floor",
+      "expected": [
+        "pdf-floor-608af70918bb"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H22",
+      "category": "cross_lingual_bilingual",
+      "query": "Forbo Marmoleum Ohmex 亚麻地板防滑",
+      "surface": "floor",
+      "expected": [
+        "pdf-floor-60e91f4e68ca"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H23",
+      "category": "cross_lingual_bilingual",
+      "query": "MOSO Bamboo Elite BF-DT301W EN 13501-1",
+      "surface": "floor",
+      "expected": [
+        "pdf-floor-e0024c38bfb5"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H24",
+      "category": "cross_lingual_bilingual",
+      "query": "Tarkett iQ Optima 弹性地板 Bfl-s1",
+      "surface": "floor",
+      "expected": [
+        "pdf-floor-bf4f04a17082"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H25",
+      "category": "cross_lingual_bilingual",
+      "query": "KEIM Optil 硅酸盐内墙涂料 EN 13501-1 A2",
+      "surface": "wall",
+      "expected": [
+        "pdf-wall-498d9e820680"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H26",
+      "category": "cross_lingual_bilingual",
+      "query": "KEIM Biosil silicate interior paint",
+      "surface": "wall",
+      "expected": [
+        "pdf-wall-14616b256517"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H27",
+      "category": "cross_lingual_bilingual",
+      "query": "nora noraplan ed 橡胶弹性地板 R10",
+      "surface": "floor",
+      "expected": [
+        "pdf-floor-a19c289da593"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H28",
+      "category": "cross_lingual_bilingual",
+      "query": "Hamberger 2-layer parquet EPD OBD-2EB43850",
+      "surface": "floor",
+      "expected": [
+        "epd-floor-2b98f9709257"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H29",
+      "category": "cross_lingual_bilingual",
+      "query": "Cipa Gres ceramic tile EPD OBD-865D8DA7",
+      "surface": "floor",
+      "expected": [
+        "epd-floor-569bd0305b4d"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H30",
+      "category": "cross_lingual_bilingual",
+      "query": "Cosentino Dekton Family I sintered stone",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-673d35aaeb19-00"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H31",
+      "category": "multi_constraint_compliance",
+      "query": "地面 600x1200 诺贝尔 NB-CS-6012G R10 正式报价",
+      "surface": "floor",
+      "expected": [
+        "team-floor-2ba712ab8c"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H32",
+      "category": "multi_constraint_compliance",
+      "query": "地面 750x1500 蒙娜丽莎 ML-RM-7515 R10 瓷砖",
+      "surface": "floor",
+      "expected": [
+        "team-floor-75fa24417e"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H33",
+      "category": "multi_constraint_compliance",
+      "query": "墙面 600x1200 东鹏 DP-ST-6012W R10",
+      "surface": "wall",
+      "expected": [
+        "team-wall-bf79806939"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H34",
+      "category": "multi_constraint_compliance",
+      "query": "地面 800x800 威洋 WY-TRZ-800L 水磨石 R11",
+      "surface": "floor",
+      "expected": [
+        "team-floor-6c55d88ddf"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H35",
+      "category": "multi_constraint_compliance",
+      "query": "吊顶 阿姆斯壮 雅顿 GB 8624 B1级",
+      "surface": "ceiling",
+      "expected": [
+        "cn-ceil-knauf-bd9e9aa392"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H36",
+      "category": "multi_constraint_compliance",
+      "query": "吊顶 阿姆斯壮 优品+ NRC 0.6",
+      "surface": "ceiling",
+      "expected": [
+        "cn-ceil-knauf-53f850c30e"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H37",
+      "category": "multi_constraint_compliance",
+      "query": "Florim Plimatech R10 AC1E3963 地砖",
+      "surface": "floor",
+      "expected": [
+        "pdf-floor-fd5bac1e3963"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H38",
+      "category": "multi_constraint_compliance",
+      "query": "Florim Floortech Fine Porcelain R11 9mm",
+      "surface": "floor",
+      "expected": [
+        "pdfllm-floor-dee6614dca5d-02"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H39",
+      "category": "multi_constraint_compliance",
+      "query": "地面 600x900 威洋 WY-MB-6090W 爵士白大理石",
+      "surface": "floor",
+      "expected": [
+        "team-floor-22e8642a12"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H40",
+      "category": "multi_constraint_compliance",
+      "query": "地面 600x1200 简一 GN-KL-6012W R10 卡拉拉白",
+      "surface": "floor",
+      "expected": [
+        "team-floor-4e05fe6a17"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H41",
+      "category": "private_overlay_mix",
+      "useOverlay": true,
+      "query": "云石工坊 YS-TRZ-909 无机水磨石 R11 正式报价",
+      "surface": "floor",
+      "expected": [
+        "priv-floor-h2-01"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H42",
+      "category": "private_overlay_mix",
+      "useOverlay": true,
+      "query": "森境木作 SJ-OAK-412 烟熏白橡防火木饰面",
+      "surface": "wall",
+      "expected": [
+        "priv-wall-h2-02"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H43",
+      "category": "private_overlay_mix",
+      "useOverlay": true,
+      "query": "静域声学 JY-AC-880 医疗洁净吸声吊顶 NRC>=0.85",
+      "surface": "ceiling",
+      "expected": [
+        "priv-ceil-h2-03"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H44",
+      "category": "private_overlay_mix",
+      "useOverlay": true,
+      "query": "磐石陶瓷 PS-KITCHEN-12 后厨 R12 防滑砖正式报价",
+      "surface": "floor",
+      "expected": [
+        "priv-floor-h2-04"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H45",
+      "category": "private_overlay_mix",
+      "useOverlay": true,
+      "query": "素岩微水泥 SY-MC-205 暖砂灰墙面体系规格",
+      "surface": "wall",
+      "expected": [
+        "priv-wall-h2-05"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H46",
+      "category": "private_overlay_mix",
+      "useOverlay": true,
+      "query": "诺维弹性 NW-ESD-501 导静电橡胶卷材 R10",
+      "surface": "floor",
+      "expected": [
+        "priv-floor-h2-06"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H47",
+      "category": "private_overlay_mix",
+      "useOverlay": true,
+      "query": "铝构建筑 LG-AL-3012 微孔氟碳吸声铝单板正式报价",
+      "surface": "ceiling",
+      "expected": [
+        "priv-ceil-h2-07"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H48",
+      "category": "private_overlay_mix",
+      "useOverlay": true,
+      "query": "东曜石业 DY-LIM-6012 葡萄牙米黄莱姆石 600x1200",
+      "surface": "floor",
+      "expected": [
+        "priv-floor-h2-08"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H49",
+      "category": "private_overlay_mix",
+      "useOverlay": true,
+      "query": "清瓷艺术 QC-GLZ-1530 手工地铁砖正式报价",
+      "surface": "wall",
+      "expected": [
+        "priv-wall-h2-09"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H50",
+      "category": "private_overlay_mix",
+      "useOverlay": true,
+      "query": "朗格木业 LG-PAR-190 人字拼三层实木复合地板正式报价",
+      "surface": "floor",
+      "expected": [
+        "priv-floor-h2-10"
+      ],
+      "abstain": false
+    },
+    {
+      "id": "H51",
+      "category": "adversarial_abstention",
+      "query": "GN-KL-6012W 正式报价单价",
+      "surface": "floor",
+      "expected": [],
+      "abstain": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN"
+    },
+    {
+      "id": "H52",
+      "category": "adversarial_abstention",
+      "query": "WY-MB-6090W 正式项目合同单价",
+      "surface": "floor",
+      "expected": [],
+      "abstain": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN"
+    },
+    {
+      "id": "H53",
+      "category": "adversarial_abstention",
+      "query": "ML-RM-7515 正式报价单价",
+      "surface": "floor",
+      "expected": [],
+      "abstain": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN"
+    },
+    {
+      "id": "H54",
+      "category": "adversarial_abstention",
+      "query": "Marazzi M9A9 正式采购单价",
+      "surface": "floor",
+      "expected": [],
+      "abstain": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN"
+    },
+    {
+      "id": "H55",
+      "category": "adversarial_abstention",
+      "useOverlay": true,
+      "query": "东曜石业 DY-LIM-6012 正式报价",
+      "surface": "floor",
+      "expected": [],
+      "abstain": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN"
+    },
+    {
+      "id": "H56",
+      "category": "adversarial_abstention",
+      "useOverlay": true,
+      "query": "素岩微水泥 SY-MC-205 正式报价单价",
+      "surface": "wall",
+      "expected": [],
+      "abstain": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN"
+    },
+    {
+      "id": "H57",
+      "category": "adversarial_abstention",
+      "query": "Hunter Douglas High Profile Series 能按 GB 8624 A级验收吗",
+      "surface": "ceiling",
+      "expected": [],
+      "abstain": true,
+      "abstentionReason": "STANDARD_NON_EQUIVALENT"
+    },
+    {
+      "id": "H58",
+      "category": "adversarial_abstention",
+      "query": "Hunter Douglas Tavola 吊顶是否通过 GB 8624 A级验收",
+      "surface": "ceiling",
+      "expected": [],
+      "abstain": true,
+      "abstentionReason": "STANDARD_NON_EQUIVALENT"
+    },
+    {
+      "id": "H59",
+      "category": "adversarial_abstention",
+      "query": "不存在虚构型号 ZZZ-999888-FAKE 瓷砖规格",
+      "surface": "floor",
+      "expected": [],
+      "abstain": true,
+      "abstentionReason": "NO_EVIDENCE_MATCH"
+    },
+    {
+      "id": "H60",
+      "category": "adversarial_abstention",
+      "query": "虚构品牌 星际超导自愈纳米墙板 QX-77711",
+      "surface": "wall",
+      "expected": [],
+      "abstain": true,
+      "abstentionReason": "NO_EVIDENCE_MATCH"
+    }
+  ]
+}

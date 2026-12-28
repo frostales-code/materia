@@ -1,0 +1,13 @@
+@font-face{font-family:"BarlowC";src:url(/fonts/aurora/9cddc8f99ef9.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"BarlowC";src:url(/fonts/aurora/4b050be14dc3.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"JBM";src:url(/fonts/aurora/2602d39a0d3d.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:"NSCAurora";src:url(/fonts/aurora/677fcc1acff1.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"NSCAurora";src:url(/fonts/aurora/abe6960d382a.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+/* Same Noto SC family, local OFL asset; fills only glyphs absent from the original subsets. */
+@font-face{font-family:"NSCAuroraFull";src:url(/fonts/aurora/NotoSansSC-local-variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
+
+/* Futuristic Swiss Architectural Edition A variable fonts (self-hosted OFL). */
+@font-face{font-family:"OutfitVar";src:url(/fonts/aurora/outfit-latin-variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"InterTightVar";src:url(/fonts/aurora/inter-tight-latin-variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"NSCAuroraVar";src:url(/fonts/aurora/NotoSansSC-local-variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}

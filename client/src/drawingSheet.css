@@ -1,0 +1,1438 @@
+/* ==========================================================================
+ * AURORA ARCHITECTURAL DRAWING SHEET ("图纸即界面" · Drawing Sheet as Interface)
+ *
+ * Philosophy:
+ *   "少一点界面，多一点图；少一点颜色，多一点材料；少一点框，多一点对齐。"
+ *   - Warm architectural drawing paper (#F4F1EC) + 2% subtle cotton grain
+ *   - Near-achromatic chrome (#1C1C1C ink, #6E6B65 warm grey, 0.5px hairlines)
+ *   - One quiet architectural terracotta/ochre accent (#B5633A)
+ *   - Materials themselves carry the color — mounted as true 1:1 square specimens
+ *   - 3 type sizes (11px / 13px / 22-24px Light-300 tabular numbers)
+ *   - Hairline Finish & Compliance Schedule Matrix + ⊖ Detail Index
+ *   - Light Architectural Drawing Title Block (浅色工程图签栏)
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 1. SHARED STRUCTURAL BASE RULES (For New Components Across All 3 Skins)
+ * -------------------------------------------------------------------------- */
+.mcb-more-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 248px;
+  background: #FAF8F5;
+  border: 1px solid rgba(28, 28, 28, 0.2);
+  box-shadow: 0 12px 28px rgba(28, 28, 28, 0.14);
+  border-radius: 4px;
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+  z-index: 60;
+}
+
+.mcb-more-popover button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #1C1C1C;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mcb-more-popover button:hover {
+  background: rgba(28, 28, 28, 0.06);
+}
+
+.mcb-rec-star {
+  margin-left: 6px;
+  color: #B5633A;
+  font-size: 13px;
+  vertical-align: 1px;
+}
+
+.mcb-disclosure-wrap {
+  display: grid;
+  gap: 8px;
+}
+
+.mcb-spec-summary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 0;
+  border: 0;
+  border-top: 0.5px solid rgba(28, 28, 28, 0.16);
+  border-bottom: 0.5px solid rgba(28, 28, 28, 0.16);
+  background: transparent;
+  color: #46433E;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mcb-spec-summary-btn:hover {
+  color: #1C1C1C;
+}
+
+.mcb-spec-edit-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #6E6B65;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.mcb-spec-summary-btn.is-open .mcb-spec-edit-cue svg {
+  transform: rotate(180deg);
+}
+
+.mcb-custom-price-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid rgba(28, 28, 28, 0.22);
+  background: #FFFFFF;
+  color: #1C1C1C;
+  font-size: 12px;
+}
+
+.mcb-custom-price-inline input {
+  width: 68px;
+  border: 0;
+  background: transparent;
+  color: #1C1C1C;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+
+/* Schedule Matrix Table (Right Rail) */
+.mcb-schedule-table {
+  display: grid;
+  border-top: 1px solid rgba(28, 28, 28, 0.28);
+  border-bottom: 1px solid rgba(28, 28, 28, 0.28);
+}
+
+.mcb-sch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) 54px 56px 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-top: 0.5px solid rgba(28, 28, 28, 0.14);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.mcb-sch-row:first-child {
+  border-top: 0;
+}
+
+.mcb-sch-row.is-head {
+  padding: 6px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #6E6B65;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(28, 28, 28, 0.22);
+  cursor: default;
+}
+
+.mcb-sch-row:not(.is-head):hover {
+  background: rgba(28, 28, 28, 0.035);
+}
+
+.mcb-sch-row.is-focused {
+  background: rgba(181, 99, 58, 0.07);
+}
+
+.mcb-sch-row.tone-blocked {
+  background: rgba(163, 48, 37, 0.06);
+}
+
+.mcb-sch-mat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mcb-sch-mat em {
+  font-style: normal;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  color: #6E6B65;
+  flex-shrink: 0;
+}
+
+.mcb-sch-mat b {
+  font-weight: 500;
+  color: #1C1C1C;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcb-sch-cell {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: #3D3B37;
+}
+
+.mcb-sch-cell.gate-hard_fail {
+  color: #A33025;
+  font-weight: 700;
+}
+
+.mcb-sch-cell.gate-verified_pass {
+  color: #216B46;
+}
+
+.mcb-sch-sym {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mcb-sch-sym.level-verified {
+  color: #216B46;
+  border: 1px solid rgba(33, 107, 70, 0.4);
+}
+
+.mcb-sch-sym.level-caution {
+  color: #9E650C;
+  border: 1px solid rgba(158, 101, 12, 0.42);
+}
+
+.mcb-sch-sym.level-blocked {
+  color: #FFFFFF;
+  background: #A33025;
+}
+
+.mcb-sch-veto-list {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-left: 2px solid #A33025;
+  background: rgba(163, 48, 37, 0.06);
+}
+
+/* Inline ⊖ Detail Index Block inside Schedule Rail */
+.mcb-sch-detail {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 0.5px solid rgba(28, 28, 28, 0.18);
+}
+
+.mcb-sch-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mcb-idx-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #1C1C1C;
+  background: #FAF8F5;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.mcb-idx-circle::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  height: 0.75px;
+  background: #1C1C1C;
+}
+
+.mcb-idx-circle b {
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #B5633A;
+  line-height: 1;
+}
+
+.mcb-idx-circle i {
+  font-style: normal;
+  font-family: var(--font-mono, monospace);
+  font-size: 8px;
+  color: #1C1C1C;
+  line-height: 1;
+}
+
+.mcb-sch-detail-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1C1C1C;
+}
+
+.mcb-sch-detail-sub {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: #6E6B65;
+  margin-top: 2px;
+}
+
+.mcb-sch-detail-svg {
+  border: 0.5px solid rgba(28, 28, 28, 0.16);
+  background: #FFFFFF;
+  padding: 6px;
+}
+
+.mcb-sch-detail-svg svg {
+  width: 100%;
+  height: 112px;
+  display: block;
+}
+
+.mcb-sch-detail-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #5C5954;
+}
+
+.mcb-hud-gap {
+  font-size: 11.5px;
+  color: #216B46;
+  font-weight: 500;
+}
+
+.mcb-hud-gap.is-over {
+  color: #A33025;
+}
+
+.mcb-sheet-code {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1C1C1C;
+  margin-right: 6px;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. ARCHITECTURAL DRAWING SHEET SKIN (DEFAULT: data-ui-skin="drawing-sheet")
+ * -------------------------------------------------------------------------- */
+.aurora-study[data-ui-skin="drawing-sheet"] {
+  --ds-paper: #F4F1EC;
+  --ds-vellum: #FAF8F5;
+  --ds-tray: #ECE8E0;
+  --ds-ink: #1C1C1C;
+  --ds-ink-soft: #4A4843;
+  --ds-muted: #6E6B65;
+  --ds-line: rgba(28, 28, 28, 0.16);
+  --ds-line-strong: rgba(28, 28, 28, 0.34);
+  --ds-line-faint: rgba(28, 28, 28, 0.06);
+  --ds-accent: #B5633A;
+  --ds-save: #216B46;
+  --ds-caution: #9E650C;
+  --ds-veto: #A33025;
+  --ds-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', -apple-system, sans-serif;
+  --ds-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  position: relative;
+  background: var(--ds-paper) !important;
+  color: var(--ds-ink);
+  font-family: var(--ds-sans);
+}
+
+/* Subtle 2% Cotton Paper Grain (Zero Blurry Room Photo!) */
+.aurora-study[data-ui-skin="drawing-sheet"]::before {
+  content: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"]::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.022;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] > .au-suite-bar,
+.aurora-study[data-ui-skin="drawing-sheet"] > .au-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+ * HOME WORKSPACE (#poc) IN ARCHITECTURAL DRAWING SHEET HARMONY
+ * ============================================================ */
+.aurora-study[data-ui-skin="drawing-sheet"] .au-suite-bar {
+  background: var(--ds-vellum);
+  border-bottom: 1px solid var(--ds-ink);
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-brand,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-header h1 {
+  color: var(--ds-ink);
+  letter-spacing: -0.01em;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-toolstrip,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-header,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-viewport,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-inspector,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-modal {
+  background: var(--ds-vellum);
+  border: 0.5px solid var(--ds-line-strong);
+  box-shadow: none;
+  border-radius: 2px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-viewport.active {
+  border-color: var(--ds-ink);
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-regions {
+  background: var(--ds-paper);
+  border-right: 0.5px solid var(--ds-line-strong);
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-drawing.decision-workbench .ds-canvas {
+  background: var(--ds-paper);
+  border: 0.5px solid var(--ds-line);
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-drawing.decision-workbench .ds-canvas > svg {
+  background: #FFFFFF;
+  border-radius: 0;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-project-tabs {
+  background: transparent;
+  border: 0.5px solid var(--ds-line-strong);
+  box-shadow: none;
+  border-radius: 2px;
+  padding: 2px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-project-tabs a {
+  border-radius: 1px;
+  color: var(--ds-muted);
+  font-size: 12px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-project-tabs a[aria-current] {
+  background: var(--ds-ink);
+  color: var(--ds-vellum);
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-compare-nav-btn {
+  border-radius: 2px;
+  background: var(--ds-ink);
+  border: 1px solid var(--ds-ink);
+  color: var(--ds-vellum);
+  box-shadow: none;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-compare-nav-btn:hover {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-skin-toggle {
+  border-radius: 2px;
+  background: transparent;
+  border: 0.5px solid var(--ds-line-strong);
+  color: var(--ds-ink);
+  box-shadow: none;
+  font-weight: 500;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-skin-toggle:hover {
+  border-color: var(--ds-ink);
+  background: rgba(28, 28, 28, 0.04);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-region,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-catalog-view .au-candidates button,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-wall-card,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-detail-card,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-cost-grid > div,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-area-input,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-edge-cell,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-command-row {
+  background: #FFFFFF;
+  border: 0.5px solid var(--ds-line);
+  box-shadow: none;
+  border-radius: 2px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .au-region.selected,
+.aurora-study[data-ui-skin="drawing-sheet"] .au-catalog-view .au-candidates button.selected {
+  background: var(--ds-vellum);
+  border-color: var(--ds-ink);
+  border-left: 2.5px solid var(--ds-accent);
+}
+
+/* ============================================================
+ * COMPARE BOARD / INFINITE CANVAS AS AN ARCHITECTURAL SHEET
+ * ============================================================ */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-overlay {
+  background: var(--ds-paper);
+  color: var(--ds-ink);
+  font-family: var(--ds-sans);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-overlay::before,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-overlay::after {
+  content: none;
+}
+
+/* 1. ULTRA-MINIMAL ARCHITECTURAL TOP BAR (No Pill Clutter) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-topbar {
+  margin: 0;
+  padding: 0 24px;
+  height: 48px;
+  min-height: 48px;
+  border-radius: 0;
+  background: var(--ds-vellum);
+  border: 0;
+  border-bottom: 1px solid var(--ds-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-topbar::before,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-canvas-hud::before,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-compliance-artifact::before,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-seam-loupe::before,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-minimap::before,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-picker-popover::before,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-present-floating::before {
+  content: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-sep {
+  width: 0.5px;
+  height: 18px;
+  background: var(--ds-line-strong);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-back-btn,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-ghost-btn {
+  border-radius: 2px;
+  background: transparent;
+  border: 0.5px solid transparent;
+  color: var(--ds-ink);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 10px;
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-back-btn:hover,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-ghost-btn:hover:not(:disabled),
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-ghost-btn.is-active {
+  background: rgba(28, 28, 28, 0.05);
+  border-color: var(--ds-line);
+}
+
+/* Segmented Text Tabs (No Bubbles!) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-nav-pills {
+  background: transparent;
+  border: 0;
+  border-left: 0.5px solid var(--ds-line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 0 0 12px;
+  gap: 4px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-nav-pills button {
+  border-radius: 2px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  box-shadow: none;
+  color: var(--ds-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 8px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-nav-pills button:hover {
+  color: var(--ds-ink);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-nav-pills button.active {
+  background: transparent;
+  color: var(--ds-ink);
+  font-weight: 600;
+  border-bottom-color: var(--ds-ink);
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-nav-pills button.active.is-warm {
+  color: var(--ds-accent);
+  border-bottom-color: var(--ds-accent);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-nav-pills button.active.is-save {
+  color: var(--ds-save);
+  border-bottom-color: var(--ds-save);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-present-btn {
+  border-radius: 2px;
+  background: var(--ds-ink);
+  color: var(--ds-vellum);
+  border: 1px solid var(--ds-ink);
+  box-shadow: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 14px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-present-btn:hover {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+}
+
+/* 2. FULL-BLEED ARCHITECTURAL PAPER WORKSPACE + FLUSH SCHEDULE RAIL */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-workspace {
+  padding: 0;
+  gap: 0;
+  background: var(--ds-paper);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-canvas-viewport {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  background-color: var(--ds-paper);
+  /* Ultra-subtle 1m architectural module grid on warm cotton paper */
+  background-image:
+    linear-gradient(rgba(28, 28, 28, 0.055) 0.5px, transparent 0.5px),
+    linear-gradient(90deg, rgba(28, 28, 28, 0.055) 0.5px, transparent 0.5px),
+    linear-gradient(rgba(28, 28, 28, 0.022) 0.5px, transparent 0.5px),
+    linear-gradient(90deg, rgba(28, 28, 28, 0.022) 0.5px, transparent 0.5px);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-ruler-top {
+  font-family: var(--ds-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ds-muted);
+  padding: 10px 24px 0;
+}
+
+/* Crisp Architectural Sheet Crop Marks (Corner L-ticks) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-corner-mark {
+  border-color: rgba(28, 28, 28, 0.35);
+  width: 12px;
+  height: 12px;
+}
+
+/* 3. SPATIAL DRAWING NODE (PLAN + AXONOMETRIC SHEET BLOCK — NO BOXINESS!) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-spatial-node {
+  background: var(--ds-vellum);
+  border: 0.5px solid var(--ds-line-strong);
+  border-top: 1.5px solid var(--ds-ink);
+  border-radius: 0;
+  box-shadow: 2px 4px 14px rgba(28, 28, 28, 0.045);
+  backdrop-filter: none;
+  padding: 0;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-spatial-node.is-dragging {
+  box-shadow: 4px 12px 28px rgba(28, 28, 28, 0.12);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-root {
+  background: transparent;
+  color: var(--ds-ink);
+  gap: 0;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-head {
+  padding: 10px 18px;
+  border-bottom: 0.5px solid var(--ds-line);
+  background: transparent;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-kicker {
+  font-family: var(--ds-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ds-ink);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-sub {
+  font-family: var(--ds-mono);
+  font-size: 11px;
+  color: var(--ds-muted);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-mode-tabs {
+  background: transparent;
+  border: 0.5px solid var(--ds-line-strong);
+  border-radius: 2px;
+  padding: 2px;
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-mode-tabs button {
+  border-radius: 1px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ds-muted);
+  padding: 3px 9px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-mode-tabs button.active {
+  background: var(--ds-ink);
+  color: var(--ds-vellum);
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-orbit {
+  background: transparent;
+  border: 0.5px solid var(--ds-line);
+  border-radius: 2px;
+  color: var(--ds-muted);
+  font-family: var(--ds-mono);
+  font-size: 11px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-orbit input[type="range"] {
+  accent-color: var(--ds-ink);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-stage {
+  gap: 0;
+  padding: 0;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-pane {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 14px 10px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-pane.is-3d {
+  border-left: 0.5px solid var(--ds-line);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-pane-tag {
+  font-family: var(--ds-mono);
+  font-size: 10.5px;
+  color: var(--ds-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-svg {
+  height: 264px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .srp-veto-banner {
+  margin: 0;
+  border-radius: 0;
+  background: rgba(163, 48, 37, 0.08);
+  border-top: 1px solid var(--ds-veto);
+  color: var(--ds-veto);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 18px;
+}
+
+/* 4. MATERIAL SPECIMEN BOARD (De-Boxed Paper Columns + True 1:1 Square Mounted Swatches!) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-spec-col {
+  background: var(--ds-vellum);
+  border: 0;
+  border-top: 1px solid var(--ds-line-strong);
+  border-bottom: 0.5px solid var(--ds-line);
+  border-radius: 0;
+  box-shadow: 1px 3px 10px rgba(28, 28, 28, 0.038);
+  padding: 14px 18px 16px;
+  gap: 12px;
+  backdrop-filter: none;
+  transform: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-spec-col::after,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-spec-col.tone-recommended::before {
+  content: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-spec-col.is-focused {
+  border-top: 2px solid var(--ds-ink);
+  box-shadow: 2px 6px 18px rgba(28, 28, 28, 0.075);
+}
+
+/* Recommended card wins with RESTRAINT: crisp 2px ochre architectural rule + ★, ZERO orange glow! */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-spec-col.tone-recommended {
+  background: #FCFBF9;
+  border-top: 2.5px solid var(--ds-accent);
+  transform: none;
+  box-shadow: 2px 6px 20px rgba(28, 28, 28, 0.07);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-spec-col.tone-veto {
+  border-top: 2.5px solid var(--ds-veto);
+  background: #FBF7F6;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-spec-col.is-dragging {
+  box-shadow: 6px 16px 32px rgba(28, 28, 28, 0.14);
+}
+
+/* Top Number & Quiet Text Tag (No Colored Pill Boxes!) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-col-top {
+  padding-bottom: 6px;
+  border-bottom: 0.5px solid var(--ds-line);
+  gap: 8px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-drag-grip {
+  color: rgba(28, 28, 28, 0.28);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-col-num {
+  font-family: var(--ds-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ds-ink);
+  background: transparent;
+  padding: 0;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-pill {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ds-muted);
+  letter-spacing: 0.03em;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-pill.tone-recommended {
+  color: var(--ds-accent);
+  font-weight: 600;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-pill.tone-savings {
+  color: var(--ds-save);
+  font-weight: 600;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-pill.tone-veto {
+  color: var(--ds-veto);
+  font-weight: 700;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-col-tools button {
+  background: transparent;
+  border: 0.5px solid var(--ds-line);
+  border-radius: 2px;
+  color: var(--ds-muted);
+  font-size: 11px;
+  padding: 2px 6px;
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-col-tools button:hover {
+  border-color: var(--ds-ink);
+  color: var(--ds-ink);
+}
+
+/* HERO 1:1 SQUARE PHYSICAL MATERIAL SPECIMEN MOUNTED ON LINEN PAPER MAT */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-swatch-stage {
+  height: 214px;
+  border-radius: 0;
+  background: var(--ds-tray);
+  border: 0.5px solid var(--ds-line-faint);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-swatch-2d {
+  width: 190px;
+  height: 190px;
+  border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+  /* Physical specimen resting on cotton drawing sheet: directional studio shadow */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(28, 28, 28, 0.16),
+    3px 6px 14px rgba(28, 28, 28, 0.16),
+    0 1px 2px rgba(28, 28, 28, 0.12);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-swatch-3d-wrap {
+  width: 190px;
+  height: 190px;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-swatch-veto-stamp {
+  font-family: var(--ds-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  background: rgba(163, 48, 37, 0.92);
+  color: #FFFFFF;
+  border-radius: 0;
+}
+
+/* 3-Size Architectural Typography Hierarchy */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-identity {
+  gap: 3px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ds-ink);
+  letter-spacing: -0.005em;
+  display: flex;
+  align-items: baseline;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-card-sub {
+  font-size: 11.5px;
+  color: var(--ds-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-src-mini {
+  font-family: var(--ds-mono);
+  font-size: 10.5px;
+  color: var(--ds-muted);
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-src-mini:hover {
+  color: var(--ds-accent);
+}
+
+/* Light-300 Tabular Hero Price (No Box Around Price!) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-cost-block {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 4px 0 2px;
+  gap: 4px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hero-price {
+  font-family: var(--ds-sans);
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  color: var(--ds-ink);
+  line-height: 1.1;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hero-price .mcb-currency {
+  font-size: 0.6em;
+  font-weight: 400;
+  color: var(--ds-muted);
+  margin-right: 2px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-delta-chip {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--ds-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-delta-chip.is-base {
+  color: var(--ds-muted);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-delta-chip.is-save {
+  color: var(--ds-save);
+  font-weight: 600;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-delta-chip.is-up {
+  color: var(--ds-muted);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-telemetry-line {
+  font-family: var(--ds-mono);
+  font-size: 11px;
+  color: var(--ds-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Click-to-Edit Spec Disclosure Controls (Quiet Hairline Controls) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-controls-stack {
+  background: var(--ds-paper);
+  border: 0.5px solid var(--ds-line);
+  border-radius: 2px;
+  padding: 10px;
+  gap: 8px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-ctrl-k {
+  font-size: 11px;
+  color: var(--ds-muted);
+  font-weight: 500;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-seg-group {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-seg-btn {
+  border-radius: 2px;
+  background: #FFFFFF;
+  border: 0.5px solid var(--ds-line-strong);
+  color: var(--ds-ink-soft);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 8px;
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-seg-btn.is-on {
+  background: var(--ds-ink);
+  border-color: var(--ds-ink);
+  color: var(--ds-vellum);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-seg-btn.is-danger {
+  border-color: rgba(163, 48, 37, 0.45);
+  color: var(--ds-veto);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-seg-btn.is-danger.is-on {
+  background: var(--ds-veto);
+  border-color: var(--ds-veto);
+  color: #FFFFFF;
+}
+
+/* Minimal Architectural Action Button (No Loud Colored Block Except Subtle Accent/Ink) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-adopt-btn {
+  border-radius: 2px;
+  background: transparent;
+  border: 1px solid var(--ds-ink);
+  color: var(--ds-ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 8px 12px;
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-adopt-btn:hover:not(:disabled) {
+  background: var(--ds-ink);
+  color: var(--ds-vellum);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-adopt-btn.is-warm {
+  background: var(--ds-ink);
+  border-color: var(--ds-ink);
+  color: var(--ds-vellum);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-adopt-btn.is-warm:hover:not(:disabled) {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-adopt-btn.is-veto {
+  background: rgba(163, 48, 37, 0.08);
+  border-color: var(--ds-veto);
+  color: var(--ds-veto);
+}
+
+/* 5. PINNED CAD DETAIL & NOTE NODES ON DRAWING PAPER */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-detail-node,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-note-node {
+  background: var(--ds-vellum);
+  border: 0.5px solid var(--ds-line-strong);
+  border-top: 1.5px solid var(--ds-ink);
+  border-radius: 0;
+  box-shadow: 2px 4px 12px rgba(28, 28, 28, 0.06);
+  backdrop-filter: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-note-node.tone-warm {
+  border-top-color: var(--ds-accent);
+  background: #FAF6EE;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-note-node.tone-alert {
+  border-top-color: var(--ds-veto);
+  background: #FAF3F2;
+}
+
+/* 6. QUIET CANVAS DOCK & SEAM LOUPE */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-canvas-hud {
+  border-radius: 2px;
+  background: rgba(250, 248, 245, 0.94);
+  border: 0.5px solid var(--ds-line-strong);
+  box-shadow: 0 2px 8px rgba(28, 28, 28, 0.06);
+  backdrop-filter: none;
+  padding: 5px 10px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-canvas-hud button {
+  border-radius: 2px;
+  background: transparent;
+  border: 0.5px solid transparent;
+  color: var(--ds-ink-soft);
+  font-size: 11.5px;
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-canvas-hud button:hover {
+  background: rgba(28, 28, 28, 0.06);
+  color: var(--ds-ink);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-canvas-hud button.is-on {
+  background: var(--ds-ink);
+  color: var(--ds-vellum);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-zoom-val {
+  font-family: var(--ds-mono);
+  font-size: 11px;
+  color: var(--ds-ink);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-canvas-tip {
+  font-size: 11px;
+  color: var(--ds-muted);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-seam-loupe,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-minimap,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-picker-popover,
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-present-floating {
+  background: var(--ds-vellum);
+  border: 0.5px solid var(--ds-line-strong);
+  border-radius: 2px;
+  box-shadow: 2px 8px 22px rgba(28, 28, 28, 0.1);
+  backdrop-filter: none;
+}
+
+/* 7. RIGHT RAIL: FLUSH ARCHITECTURAL SCHEDULE MATRIX (NO BOXES, PURE HAIRLINES) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-compliance-artifact {
+  width: 348px;
+  flex-shrink: 0;
+  border-radius: 0;
+  background: var(--ds-vellum);
+  border: 0;
+  border-left: 1px solid var(--ds-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 18px 20px;
+  gap: 14px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-kicker {
+  font-family: var(--ds-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ds-muted);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-head h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ds-ink);
+  margin: 2px 0 0;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-ring {
+  border-radius: 2px;
+  padding: 4px 9px;
+  font-family: var(--ds-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: transparent;
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-ring.status-caution {
+  border: 1px solid rgba(158, 101, 12, 0.45);
+  color: var(--ds-caution);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-ring.status-alert {
+  border: 1px solid var(--ds-veto);
+  background: rgba(163, 48, 37, 0.08);
+  color: var(--ds-veto);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-ring.status-clear {
+  border: 1px solid rgba(33, 107, 70, 0.45);
+  color: var(--ds-save);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-scenarios {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-sc-btn {
+  border-radius: 2px;
+  background: transparent;
+  border: 0.5px solid var(--ds-line);
+  color: var(--ds-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 6px 8px;
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-sc-btn:hover {
+  border-color: var(--ds-ink);
+  color: var(--ds-ink);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-sc-btn.is-active {
+  background: var(--ds-ink);
+  border-color: var(--ds-ink);
+  color: var(--ds-vellum);
+  font-weight: 600;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-sc-btn.is-active.is-strict {
+  background: var(--ds-veto);
+  border-color: var(--ds-veto);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-rulebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 0.5px solid var(--ds-line);
+  border-bottom: 0.5px solid var(--ds-line);
+  background: transparent;
+  border-radius: 0;
+  font-family: var(--ds-mono);
+  font-size: 11px;
+  color: var(--ds-ink-soft);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-rulebar .is-strict {
+  color: var(--ds-veto);
+  font-weight: 600;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-coderef {
+  font-family: var(--ds-mono);
+  font-size: 10.5px;
+  color: var(--ds-muted);
+  margin-top: -6px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-veto-msg {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ds-veto);
+  font-weight: 500;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-verdict {
+  background: transparent;
+  border: 0;
+  border-top: 0.5px solid var(--ds-line-strong);
+  border-radius: 0;
+  padding: 12px 0 0;
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-verdict-k {
+  font-family: var(--ds-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ds-muted);
+  margin-bottom: 4px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-art-verdict p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ds-ink-soft);
+}
+
+/* 8. BOTTOM LIGHT ARCHITECTURAL DRAWING TITLE BLOCK (浅色工程图签栏 — NO HEAVY BLACK BAR!) */
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-budget-hud {
+  margin: 0;
+  border-radius: 0;
+  background: var(--ds-vellum);
+  color: var(--ds-ink);
+  border: 0;
+  border-top: 1.5px solid var(--ds-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr 1.6fr 1.05fr 1.15fr;
+  align-items: stretch;
+  min-height: 54px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-group {
+  padding: 8px 18px;
+  border-right: 0.5px solid var(--ds-line-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-group:last-child {
+  border-right: 0;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-group.is-focus {
+  background: rgba(181, 99, 58, 0.055);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-k {
+  font-family: var(--ds-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ds-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-v {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ds-ink);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-v.is-warm {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--ds-ink);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-inline {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-delta {
+  font-family: var(--ds-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: transparent;
+  padding: 0;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-delta.is-save {
+  color: var(--ds-save);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-delta.is-up {
+  color: var(--ds-muted);
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: transparent;
+  border: 0.5px solid var(--ds-line-strong);
+  color: var(--ds-ink);
+  font-family: var(--ds-mono);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.aurora-study[data-ui-skin="drawing-sheet"] .mcb-hud-actions button:hover {
+  background: var(--ds-ink);
+  border-color: var(--ds-ink);
+  color: var(--ds-vellum);
+}

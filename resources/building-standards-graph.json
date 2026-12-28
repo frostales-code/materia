@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "materia-standards-graph-v1",
+  "principle": "跨国家/跨体系建筑标准仅可作为初筛近似参考，严禁直接替代目标法域验收证明；涉及国内消防/防滑验收须按目标国标送检。",
+  "fireStandards": {
+    "systems": {
+      "GB8624": {
+        "displayName": "GB 8624-2012",
+        "jurisdiction": "CN",
+        "grades": {
+          "A": { "rank": 4, "combustibility": "non_combustible", "label": "不燃材料 A级 (A1/A2)" },
+          "A1": { "rank": 5, "combustibility": "non_combustible", "label": "不燃材料 A1级" },
+          "A2": { "rank": 4, "combustibility": "limited_combustible", "label": "不燃材料 A2级" },
+          "B1": { "rank": 3, "combustibility": "flame_retardant", "label": "难燃材料 B1级" },
+          "B2": { "rank": 2, "combustibility": "combustible", "label": "可燃材料 B2级" }
+        }
+      },
+      "EN13501": {
+        "displayName": "EN 13501-1",
+        "jurisdiction": "EU",
+        "grades": {
+          "A1": { "rank": 5, "combustibility": "non_combustible", "label": "Euroclass A1" },
+          "A1FL": { "rank": 5, "combustibility": "non_combustible", "label": "Euroclass A1fl (地面)" },
+          "A2": { "rank": 4, "combustibility": "limited_combustible", "label": "Euroclass A2-s1,d0" },
+          "A2FL": { "rank": 4, "combustibility": "limited_combustible", "label": "Euroclass A2fl-s1 (地面)" },
+          "A2FL-S1": { "rank": 4, "combustibility": "limited_combustible", "label": "Euroclass A2fl-s1 (地面)" },
+          "A2FL-S2": { "rank": 3, "combustibility": "limited_combustible", "label": "Euroclass A2fl-s2 (地面)" },
+          "B": { "rank": 3, "combustibility": "flame_retardant", "label": "Euroclass B-s1,d0" },
+          "B-S1": { "rank": 3, "combustibility": "flame_retardant", "label": "Euroclass B-s1,d0" },
+          "B-S2": { "rank": 2, "combustibility": "flame_retardant", "label": "Euroclass B-s2" },
+          "BFL": { "rank": 3, "combustibility": "flame_retardant", "label": "Euroclass Bfl-s1 (地面)" },
+          "BFL-S1": { "rank": 3, "combustibility": "flame_retardant", "label": "Euroclass Bfl-s1 (地面)" },
+          "BFL-S2": { "rank": 2, "combustibility": "flame_retardant", "label": "Euroclass Bfl-s2 (地面)" },
+          "CFL": { "rank": 2, "combustibility": "combustible", "label": "Euroclass Cfl-s1 (地面)" },
+          "CFL-S1": { "rank": 2, "combustibility": "combustible", "label": "Euroclass Cfl-s1 (地面)" },
+          "CFL-S2": { "rank": 1, "combustibility": "combustible", "label": "Euroclass Cfl-s2 (地面)" }
+        }
+      },
+      "ASTME84": {
+        "displayName": "ASTM E84 / UL 723",
+        "jurisdiction": "US",
+        "grades": {
+          "CLASS A": { "rank": 3, "combustibility": "surface_flame_spread_only", "label": "ASTM E84 Class A (FSI<=25, SDI<=450)" },
+          "A": { "rank": 3, "combustibility": "surface_flame_spread_only", "label": "ASTM E84 Class A (FSI<=25, SDI<=450)" },
+          "CLASS B": { "rank": 2, "combustibility": "surface_flame_spread_only", "label": "ASTM E84 Class B (FSI 26-75)" },
+          "CLASS C": { "rank": 1, "combustibility": "surface_flame_spread_only", "label": "ASTM E84 Class C (FSI 76-200)" }
+        }
+      },
+      "UL723": {
+        "displayName": "UL 723 (ASTM E84 等效美标隧道试验)",
+        "jurisdiction": "US",
+        "aliasOf": "ASTME84"
+      }
+    },
+    "crossSystemEdges": [
+      {
+        "sourceSystem": "EN13501",
+        "sourceGrades": ["A1", "A1FL"],
+        "targetSystem": "GB8624",
+        "targetGrades": ["A", "A1"],
+        "equivalenceType": "screening_reference_only",
+        "canSubstituteAcceptance": false,
+        "requiresLocalReinspection": true,
+        "screeningNote": "初筛参考：EN 13501-1 A1/A1fl 与 GB 8624 A(A1) 同属无机不燃级别，试验体系高度接近，但无 CNAS/CMA 国标报告不可直接用于国内消防验收。",
+        "domesticAction": "需按 GB 8624-2012 委托国内具备 CMA/CNAS 资质实验室送检并出具检验报告。",
+        "rationale": "EN 13501-1 与 GB 8624-2012 虽同源 ISO 1182/1716，但中国消防验收强制要求国内有效 GB 8624 型式检验报告。"
+      },
+      {
+        "sourceSystem": "EN13501",
+        "sourceGrades": ["A2", "A2FL"],
+        "targetSystem": "GB8624",
+        "targetGrades": ["A", "A2"],
+        "equivalenceType": "screening_reference_only",
+        "canSubstituteAcceptance": false,
+        "requiresLocalReinspection": true,
+        "screeningNote": "初筛参考：EN 13501-1 A2/A2fl 近似对应 GB 8624 A(A2) 级，需核对产烟毒性与燃烧滴落物分级，不可直接替代国标验收。",
+        "domesticAction": "需按 GB 8624-2012 补测 A2 级全项（含产烟毒性 t 级与滴落物 d 级）。",
+        "rationale": "GB 8624 对公共建筑 A2 级附加烟毒(t0/t1)与产烟(s1)要求，欧标单证不能自动替代。"
+      },
+      {
+        "sourceSystem": "EN13501",
+        "sourceGrades": ["B", "BFL"],
+        "targetSystem": "GB8624",
+        "targetGrades": ["B1"],
+        "equivalenceType": "screening_reference_only",
+        "canSubstituteAcceptance": false,
+        "requiresLocalReinspection": true,
+        "screeningNote": "初筛参考：EN 13501-1 B/Bfl-s1 近似对应 GB 8624 B1 级（难燃），不能用于要求 A 级不燃的疏散部位，且须国内复检。",
+        "domesticAction": "需按 GB 8624-2012 送检确认 B1 级及 s1/t1 附加分级。",
+        "rationale": "阻燃铺地/墙面材料配方批次敏感，须以国内有效 GB 8624 报告为准。"
+      },
+      {
+        "sourceSystem": "ASTME84",
+        "sourceGrades": ["CLASS A", "A"],
+        "targetSystem": "GB8624",
+        "targetGrades": ["A", "A1", "A2"],
+        "equivalenceType": "non_equivalent_acceptance",
+        "canSubstituteAcceptance": false,
+        "requiresLocalReinspection": true,
+        "screeningNote": "不可等效：ASTM E84 Class A 仅测表面火焰传播指数（FSI<=25），不测试不燃性/总热值，严禁等同 GB 8624 A级不燃（部分 B1 难燃材料亦可通过 Class A）。",
+        "domesticAction": "必须按 GB 8624-2012 重新进行不燃炉(ISO 1182)与热值(ISO 1716)国内送检。",
+        "rationale": "Steiner 隧道法与不燃炉法物理机理完全不同，Class A 常见对应仅为难燃级而非 A 级不燃。"
+      },
+      {
+        "sourceSystem": "ASTME84",
+        "sourceGrades": ["CLASS A", "A"],
+        "targetSystem": "EN13501",
+        "targetGrades": ["A1", "A1FL", "A2", "A2FL"],
+        "equivalenceType": "non_equivalent_acceptance",
+        "canSubstituteAcceptance": false,
+        "requiresLocalReinspection": true,
+        "screeningNote": "不可等效：ASTM E84 Class A 仅表征表面火焰传播，不能证明满足 EN 13501-1 A1/A2 不燃分级。",
+        "domesticAction": "需按 EN 13501-1（EN ISO 1182 / 1716 / EN 13823）补充欧标认证报告。",
+        "rationale": "美标隧道试验不含单体燃烧(SBI)与不燃炉测试，与 Euroclass A1/A2 不存在法定换算关系。"
+      },
+      {
+        "sourceSystem": "GB8624",
+        "sourceGrades": ["A", "A1"],
+        "targetSystem": "EN13501",
+        "targetGrades": ["A1", "A1FL"],
+        "equivalenceType": "screening_reference_only",
+        "canSubstituteAcceptance": false,
+        "requiresLocalReinspection": true,
+        "screeningNote": "初筛参考：GB 8624 A(A1) 级无机材料初筛接近 EN 13501-1 A1/A1fl，但出口或外资项目欧标验收仍需独立 CE/EN 检测证书。",
+        "domesticAction": "如项目强制要求欧标验收，须补充欧盟公告机构出具的 EN 13501-1 报告。",
+        "rationale": "标准体系法域不同，不可跨体系直接签认验收。"
+      }
+    ]
+  },
+  "slipStandards": {
+    "systems": {
+      "DIN51130": {
+        "displayName": "DIN 51130 (斜坡油面防滑 R9–R13)",
+        "jurisdiction": "DE/EU",
+        "grades": {
+          "R9": { "rank": 1, "angleRange": "6°-10°", "typicalDcofRange": [0.35, 0.44], "typicalPtvRange": [25, 34] },
+          "R10": { "rank": 2, "angleRange": "10°-19°", "typicalDcofRange": [0.42, 0.55], "typicalPtvRange": [32, 42] },
+          "R11": { "rank": 3, "angleRange": "19°-27°", "typicalDcofRange": [0.50, 0.65], "typicalPtvRange": [36, 50] },
+          "R12": { "rank": 4, "angleRange": "27°-35°", "typicalDcofRange": [0.60, 0.75], "typicalPtvRange": [45, 60] },
+          "R13": { "rank": 5, "angleRange": ">35°", "typicalDcofRange": [0.70, 0.85], "typicalPtvRange": [55, 70] }
+        }
+      },
+      "DCOF": {
+        "displayName": "ANSI A326.3 Wet DCOF (动摩擦系数)",
+        "jurisdiction": "US",
+        "thresholds": {
+          "interior_level_wet": 0.42,
+          "commercial_wet_high": 0.50,
+          "ramp_or_kitchen": 0.60
+        }
+      },
+      "PTV": {
+        "displayName": "BS 7976-2 / EN 16165 Pendulum Test Value (摆锤值)",
+        "jurisdiction": "UK/EU",
+        "thresholds": {
+          "moderate_slip_potential": 25,
+          "low_slip_potential": 36
+        }
+      },
+      "DIN51097": {
+        "displayName": "DIN 51097 (赤脚涉水防滑 A/B/C)",
+        "jurisdiction": "DE/EU",
+        "grades": {
+          "A": { "rank": 1, "angleRange": ">=12°" },
+          "B": { "rank": 2, "angleRange": ">=18°" },
+          "C": { "rank": 3, "angleRange": ">=24°" }
+        }
+      }
+    },
+    "crossSystemNote": "DIN 51130 (机油穿鞋斜坡法)、ANSI A326.3 DCOF (SLS水溶液滑块动摩擦) 与 BS 7976 PTV (湿摆锤) 测试介质与物理量纲不同，区间对照仅作选型初筛参考，严禁相互替代验收。"
+  }
+}

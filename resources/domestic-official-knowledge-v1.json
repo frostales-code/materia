@@ -1,0 +1,5100 @@
+{
+  "schemaVersion": "domestic-official-knowledge-v2",
+  "source": "Chinese Benchmark Manufacturers Direct Official Fetch (科定 KD + 简一 GANI + 立邦 Nippon + 可耐福/阿姆斯壮中国)",
+  "syncedAt": "2026-11-26",
+  "byBrand": {
+    "科定木饰面 KD": 10,
+    "简一大理石瓷砖": 10,
+    "立邦": 8,
+    "阿姆斯壮 Armstrong": 8
+  },
+  "count": 36,
+  "items": [
+    {
+      "id": "cn-wall-keding-k6101pe",
+      "material_id": "cn-wall-keding-k6101pe",
+      "applyToken": "cn-wall-keding-k6101pe",
+      "domain": "wall",
+      "name": "科定 K6101PE 枫木涂装木皮板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "科定木饰面 KD",
+      "sku": "K6101PE",
+      "materialType": "涂装木皮板",
+      "materialComposition": "天然枫木木皮 + 夹板基材（支持 6/8/12/18mm 加厚多层板/欧松板）",
+      "spec": "1220×2440 mm（价表加厚可选 1220×3050 mm）",
+      "thickness": "待补充",
+      "packSizeM2": 2.9768,
+      "packUnit": "张",
+      "unitPrice": null,
+      "priceRangeNote": "木皮板 ¥1560/张 · 无纺布 ¥870/张（官方价表）",
+      "priceSourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "priceBasis": "官网标价 · 木皮板 ¥1560/张 · 无纺布 ¥870/张（官方价表）",
+      "priceQuotes": [
+        {
+          "id": "pq-e62680e4e3",
+          "priceKind": "manufacturer_list",
+          "amount": 1560.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（木皮板列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6101PE 木皮板 1220×2440mm 厂家表价 ¥1560/张（约 ¥524/m² 参考，以项目报价为准）"
+        },
+        {
+          "id": "pq-2121e1d528",
+          "priceKind": "manufacturer_list",
+          "amount": 870.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（无纺布列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6101PE 无纺布背底厂家表价 ¥870/张"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#CDBEA8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "科定 K6101PE 枫木涂装木皮板",
+          "code": "K6101PE",
+          "color": "#CDBEA8",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "涂装木皮板"
+        }
+      ],
+      "brochureUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+      "brochureTitle": "科定涂装木皮板官方型号价格表 PDF",
+      "sources": [
+        {
+          "title": "科定中国官方下载中心 · 涂装木皮板价格表",
+          "url": "https://www.cnkeding.com/zh-CN/download_list.php",
+          "date": "2026-11-26",
+          "kind": "官方价表 PDF",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "科定涂装木皮板官方型号价格表 PDF",
+          "url": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1560/张 与无纺布 ¥870/张。",
+      "notes": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1560/张 与无纺布 ¥870/张。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF · 2.9768 m²/张"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · 木皮板 ¥1560/张 · 无纺布 ¥870/张（官方价表）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.cnkeding.com/zh-CN/download_list.php"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-keding-k6178qn",
+      "material_id": "cn-wall-keding-k6178qn",
+      "applyToken": "cn-wall-keding-k6178qn",
+      "domain": "wall",
+      "name": "科定 K6178QN 白栓木涂装木皮板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "科定木饰面 KD",
+      "sku": "K6178QN",
+      "materialType": "涂装木皮板",
+      "materialComposition": "天然白栓木木皮 + 夹板基材（支持 6/8/12/18mm 加厚多层板/欧松板）",
+      "spec": "1220×2440 mm（价表加厚可选 1220×3050 mm）",
+      "thickness": "待补充",
+      "packSizeM2": 2.9768,
+      "packUnit": "张",
+      "unitPrice": null,
+      "priceRangeNote": "木皮板 ¥1440/张 · 无纺布 ¥810/张（官方价表）",
+      "priceSourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "priceBasis": "官网标价 · 木皮板 ¥1440/张 · 无纺布 ¥810/张（官方价表）",
+      "priceQuotes": [
+        {
+          "id": "pq-ba8c24f526",
+          "priceKind": "manufacturer_list",
+          "amount": 1440.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（木皮板列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6178QN 木皮板 1220×2440mm 厂家表价 ¥1440/张（约 ¥484/m² 参考，以项目报价为准）"
+        },
+        {
+          "id": "pq-9a544b9b69",
+          "priceKind": "manufacturer_list",
+          "amount": 810.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（无纺布列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6178QN 无纺布背底厂家表价 ¥810/张"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E6E3DC",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "科定 K6178QN 白栓木涂装木皮板",
+          "code": "K6178QN",
+          "color": "#E6E3DC",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "涂装木皮板"
+        }
+      ],
+      "brochureUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+      "brochureTitle": "科定涂装木皮板官方型号价格表 PDF",
+      "sources": [
+        {
+          "title": "科定中国官方下载中心 · 涂装木皮板价格表",
+          "url": "https://www.cnkeding.com/zh-CN/download_list.php",
+          "date": "2026-11-26",
+          "kind": "官方价表 PDF",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "科定涂装木皮板官方型号价格表 PDF",
+          "url": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1440/张 与无纺布 ¥810/张。",
+      "notes": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1440/张 与无纺布 ¥810/张。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF · 2.9768 m²/张"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · 木皮板 ¥1440/张 · 无纺布 ¥810/张（官方价表）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.cnkeding.com/zh-CN/download_list.php"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-keding-k6196dn",
+      "material_id": "cn-wall-keding-k6196dn",
+      "applyToken": "cn-wall-keding-k6196dn",
+      "domain": "wall",
+      "name": "科定 K6196DN 桧木涂装木皮板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "科定木饰面 KD",
+      "sku": "K6196DN",
+      "materialType": "涂装木皮板",
+      "materialComposition": "天然桧木木皮 + 夹板基材（支持 6/8/12/18mm 加厚多层板/欧松板）",
+      "spec": "1220×2440 mm（价表加厚可选 1220×3050 mm）",
+      "thickness": "待补充",
+      "packSizeM2": 2.9768,
+      "packUnit": "张",
+      "unitPrice": null,
+      "priceRangeNote": "木皮板 ¥1400/张 · 无纺布 ¥790/张（官方价表）",
+      "priceSourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "priceBasis": "官网标价 · 木皮板 ¥1400/张 · 无纺布 ¥790/张（官方价表）",
+      "priceQuotes": [
+        {
+          "id": "pq-49afe350d9",
+          "priceKind": "manufacturer_list",
+          "amount": 1400.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（木皮板列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6196DN 木皮板 1220×2440mm 厂家表价 ¥1400/张（约 ¥470/m² 参考，以项目报价为准）"
+        },
+        {
+          "id": "pq-50fa79506d",
+          "priceKind": "manufacturer_list",
+          "amount": 790.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（无纺布列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6196DN 无纺布背底厂家表价 ¥790/张"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#CDBEA8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "科定 K6196DN 桧木涂装木皮板",
+          "code": "K6196DN",
+          "color": "#CDBEA8",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "涂装木皮板"
+        }
+      ],
+      "brochureUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+      "brochureTitle": "科定涂装木皮板官方型号价格表 PDF",
+      "sources": [
+        {
+          "title": "科定中国官方下载中心 · 涂装木皮板价格表",
+          "url": "https://www.cnkeding.com/zh-CN/download_list.php",
+          "date": "2026-11-26",
+          "kind": "官方价表 PDF",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "科定涂装木皮板官方型号价格表 PDF",
+          "url": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1400/张 与无纺布 ¥790/张。",
+      "notes": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1400/张 与无纺布 ¥790/张。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF · 2.9768 m²/张"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · 木皮板 ¥1400/张 · 无纺布 ¥790/张（官方价表）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.cnkeding.com/zh-CN/download_list.php"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-keding-k6179bs",
+      "material_id": "cn-wall-keding-k6179bs",
+      "applyToken": "cn-wall-keding-k6179bs",
+      "domain": "wall",
+      "name": "科定 K6179BS 榆木涂装木皮板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "科定木饰面 KD",
+      "sku": "K6179BS",
+      "materialType": "涂装木皮板",
+      "materialComposition": "天然榆木木皮 + 夹板基材（支持 6/8/12/18mm 加厚多层板/欧松板）",
+      "spec": "1220×2440 mm（价表加厚可选 1220×3050 mm）",
+      "thickness": "待补充",
+      "packSizeM2": 2.9768,
+      "packUnit": "张",
+      "unitPrice": null,
+      "priceRangeNote": "木皮板 ¥1330/张 · 无纺布 ¥750/张（官方价表）",
+      "priceSourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "priceBasis": "官网标价 · 木皮板 ¥1330/张 · 无纺布 ¥750/张（官方价表）",
+      "priceQuotes": [
+        {
+          "id": "pq-dbf96af28f",
+          "priceKind": "manufacturer_list",
+          "amount": 1330.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（木皮板列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6179BS 木皮板 1220×2440mm 厂家表价 ¥1330/张（约 ¥447/m² 参考，以项目报价为准）"
+        },
+        {
+          "id": "pq-e050d5ffbb",
+          "priceKind": "manufacturer_list",
+          "amount": 750.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（无纺布列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6179BS 无纺布背底厂家表价 ¥750/张"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#8A694C",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "科定 K6179BS 榆木涂装木皮板",
+          "code": "K6179BS",
+          "color": "#8A694C",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "涂装木皮板"
+        }
+      ],
+      "brochureUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+      "brochureTitle": "科定涂装木皮板官方型号价格表 PDF",
+      "sources": [
+        {
+          "title": "科定中国官方下载中心 · 涂装木皮板价格表",
+          "url": "https://www.cnkeding.com/zh-CN/download_list.php",
+          "date": "2026-11-26",
+          "kind": "官方价表 PDF",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "科定涂装木皮板官方型号价格表 PDF",
+          "url": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1330/张 与无纺布 ¥750/张。",
+      "notes": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1330/张 与无纺布 ¥750/张。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF · 2.9768 m²/张"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · 木皮板 ¥1330/张 · 无纺布 ¥750/张（官方价表）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.cnkeding.com/zh-CN/download_list.php"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-keding-k6197as",
+      "material_id": "cn-wall-keding-k6197as",
+      "applyToken": "cn-wall-keding-k6197as",
+      "domain": "wall",
+      "name": "科定 K6197AS 栓木涂装木皮板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "科定木饰面 KD",
+      "sku": "K6197AS",
+      "materialType": "涂装木皮板",
+      "materialComposition": "天然栓木木皮 + 夹板基材（支持 6/8/12/18mm 加厚多层板/欧松板）",
+      "spec": "1220×2440 mm（价表加厚可选 1220×3050 mm）",
+      "thickness": "待补充",
+      "packSizeM2": 2.9768,
+      "packUnit": "张",
+      "unitPrice": null,
+      "priceRangeNote": "木皮板 ¥1330/张 · 无纺布 ¥750/张（官方价表）",
+      "priceSourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "priceBasis": "官网标价 · 木皮板 ¥1330/张 · 无纺布 ¥750/张（官方价表）",
+      "priceQuotes": [
+        {
+          "id": "pq-dbf96af28f",
+          "priceKind": "manufacturer_list",
+          "amount": 1330.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（木皮板列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6197AS 木皮板 1220×2440mm 厂家表价 ¥1330/张（约 ¥447/m² 参考，以项目报价为准）"
+        },
+        {
+          "id": "pq-e050d5ffbb",
+          "priceKind": "manufacturer_list",
+          "amount": 750.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（无纺布列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6197AS 无纺布背底厂家表价 ¥750/张"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#A98967",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "科定 K6197AS 栓木涂装木皮板",
+          "code": "K6197AS",
+          "color": "#A98967",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "涂装木皮板"
+        }
+      ],
+      "brochureUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+      "brochureTitle": "科定涂装木皮板官方型号价格表 PDF",
+      "sources": [
+        {
+          "title": "科定中国官方下载中心 · 涂装木皮板价格表",
+          "url": "https://www.cnkeding.com/zh-CN/download_list.php",
+          "date": "2026-11-26",
+          "kind": "官方价表 PDF",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "科定涂装木皮板官方型号价格表 PDF",
+          "url": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1330/张 与无纺布 ¥750/张。",
+      "notes": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1330/张 与无纺布 ¥750/张。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF · 2.9768 m²/张"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · 木皮板 ¥1330/张 · 无纺布 ¥750/张（官方价表）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.cnkeding.com/zh-CN/download_list.php"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-keding-k6118an",
+      "material_id": "cn-wall-keding-k6118an",
+      "applyToken": "cn-wall-keding-k6118an",
+      "domain": "wall",
+      "name": "科定 K6118AN 柚木涂装木皮板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "科定木饰面 KD",
+      "sku": "K6118AN",
+      "materialType": "涂装木皮板",
+      "materialComposition": "天然柚木木皮 + 夹板基材（支持 6/8/12/18mm 加厚多层板/欧松板）",
+      "spec": "1220×2440 mm（价表加厚可选 1220×3050 mm）",
+      "thickness": "待补充",
+      "packSizeM2": 2.9768,
+      "packUnit": "张",
+      "unitPrice": null,
+      "priceRangeNote": "木皮板 ¥1220/张 · 无纺布 ¥690/张（官方价表）",
+      "priceSourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "priceBasis": "官网标价 · 木皮板 ¥1220/张 · 无纺布 ¥690/张（官方价表）",
+      "priceQuotes": [
+        {
+          "id": "pq-a61e5f0b29",
+          "priceKind": "manufacturer_list",
+          "amount": 1220.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（木皮板列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6118AN 木皮板 1220×2440mm 厂家表价 ¥1220/张（约 ¥410/m² 参考，以项目报价为准）"
+        },
+        {
+          "id": "pq-1fefa91e51",
+          "priceKind": "manufacturer_list",
+          "amount": 690.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（无纺布列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6118AN 无纺布背底厂家表价 ¥690/张"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#8A694C",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "科定 K6118AN 柚木涂装木皮板",
+          "code": "K6118AN",
+          "color": "#8A694C",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "涂装木皮板"
+        }
+      ],
+      "brochureUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+      "brochureTitle": "科定涂装木皮板官方型号价格表 PDF",
+      "sources": [
+        {
+          "title": "科定中国官方下载中心 · 涂装木皮板价格表",
+          "url": "https://www.cnkeding.com/zh-CN/download_list.php",
+          "date": "2026-11-26",
+          "kind": "官方价表 PDF",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "科定涂装木皮板官方型号价格表 PDF",
+          "url": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1220/张 与无纺布 ¥690/张。",
+      "notes": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1220/张 与无纺布 ¥690/张。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF · 2.9768 m²/张"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · 木皮板 ¥1220/张 · 无纺布 ¥690/张（官方价表）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.cnkeding.com/zh-CN/download_list.php"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-keding-k6181an",
+      "material_id": "cn-wall-keding-k6181an",
+      "applyToken": "cn-wall-keding-k6181an",
+      "domain": "wall",
+      "name": "科定 K6181AN 胡桃木涂装木皮板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "科定木饰面 KD",
+      "sku": "K6181AN",
+      "materialType": "涂装木皮板",
+      "materialComposition": "天然胡桃木木皮 + 夹板基材（支持 6/8/12/18mm 加厚多层板/欧松板）",
+      "spec": "1220×2440 mm（价表加厚可选 1220×3050 mm）",
+      "thickness": "待补充",
+      "packSizeM2": 2.9768,
+      "packUnit": "张",
+      "unitPrice": null,
+      "priceRangeNote": "木皮板 ¥1400/张 · 无纺布 ¥790/张（官方价表）",
+      "priceSourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "priceBasis": "官网标价 · 木皮板 ¥1400/张 · 无纺布 ¥790/张（官方价表）",
+      "priceQuotes": [
+        {
+          "id": "pq-49afe350d9",
+          "priceKind": "manufacturer_list",
+          "amount": 1400.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（木皮板列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6181AN 木皮板 1220×2440mm 厂家表价 ¥1400/张（约 ¥470/m² 参考，以项目报价为准）"
+        },
+        {
+          "id": "pq-50fa79506d",
+          "priceKind": "manufacturer_list",
+          "amount": 790.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（无纺布列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6181AN 无纺布背底厂家表价 ¥790/张"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#8A694C",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "科定 K6181AN 胡桃木涂装木皮板",
+          "code": "K6181AN",
+          "color": "#8A694C",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "涂装木皮板"
+        }
+      ],
+      "brochureUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+      "brochureTitle": "科定涂装木皮板官方型号价格表 PDF",
+      "sources": [
+        {
+          "title": "科定中国官方下载中心 · 涂装木皮板价格表",
+          "url": "https://www.cnkeding.com/zh-CN/download_list.php",
+          "date": "2026-11-26",
+          "kind": "官方价表 PDF",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "科定涂装木皮板官方型号价格表 PDF",
+          "url": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1400/张 与无纺布 ¥790/张。",
+      "notes": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1400/张 与无纺布 ¥790/张。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF · 2.9768 m²/张"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · 木皮板 ¥1400/张 · 无纺布 ¥790/张（官方价表）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.cnkeding.com/zh-CN/download_list.php"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-keding-k6201",
+      "material_id": "cn-wall-keding-k6201",
+      "applyToken": "cn-wall-keding-k6201",
+      "domain": "wall",
+      "name": "科定 K6201 铁刀木涂装木皮板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "科定木饰面 KD",
+      "sku": "K6201",
+      "materialType": "涂装木皮板",
+      "materialComposition": "天然铁刀木木皮 + 夹板基材（支持 6/8/12/18mm 加厚多层板/欧松板）",
+      "spec": "1220×2440 mm（价表加厚可选 1220×3050 mm）",
+      "thickness": "待补充",
+      "packSizeM2": 2.9768,
+      "packUnit": "张",
+      "unitPrice": null,
+      "priceRangeNote": "木皮板 ¥590/张 · 无纺布 ¥360/张（官方价表）",
+      "priceSourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "priceBasis": "官网标价 · 木皮板 ¥590/张 · 无纺布 ¥360/张（官方价表）",
+      "priceQuotes": [
+        {
+          "id": "pq-55981471d6",
+          "priceKind": "manufacturer_list",
+          "amount": 590.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（木皮板列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6201 木皮板 1220×2440mm 厂家表价 ¥590/张（约 ¥198/m² 参考，以项目报价为准）"
+        },
+        {
+          "id": "pq-2f44714bad",
+          "priceKind": "manufacturer_list",
+          "amount": 360.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（无纺布列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6201 无纺布背底厂家表价 ¥360/张"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#A98967",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "科定 K6201 铁刀木涂装木皮板",
+          "code": "K6201",
+          "color": "#A98967",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "涂装木皮板"
+        }
+      ],
+      "brochureUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+      "brochureTitle": "科定涂装木皮板官方型号价格表 PDF",
+      "sources": [
+        {
+          "title": "科定中国官方下载中心 · 涂装木皮板价格表",
+          "url": "https://www.cnkeding.com/zh-CN/download_list.php",
+          "date": "2026-11-26",
+          "kind": "官方价表 PDF",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "科定涂装木皮板官方型号价格表 PDF",
+          "url": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥590/张 与无纺布 ¥360/张。",
+      "notes": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥590/张 与无纺布 ¥360/张。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF · 2.9768 m²/张"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · 木皮板 ¥590/张 · 无纺布 ¥360/张（官方价表）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.cnkeding.com/zh-CN/download_list.php"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-keding-k6204",
+      "material_id": "cn-wall-keding-k6204",
+      "applyToken": "cn-wall-keding-k6204",
+      "domain": "wall",
+      "name": "科定 K6204 白橡木涂装木皮板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "科定木饰面 KD",
+      "sku": "K6204",
+      "materialType": "涂装木皮板",
+      "materialComposition": "天然白橡木木皮 + 夹板基材（支持 6/8/12/18mm 加厚多层板/欧松板）",
+      "spec": "1220×2440 mm（价表加厚可选 1220×3050 mm）",
+      "thickness": "待补充",
+      "packSizeM2": 2.9768,
+      "packUnit": "张",
+      "unitPrice": null,
+      "priceRangeNote": "木皮板 ¥590/张 · 无纺布 ¥360/张（官方价表）",
+      "priceSourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "priceBasis": "官网标价 · 木皮板 ¥590/张 · 无纺布 ¥360/张（官方价表）",
+      "priceQuotes": [
+        {
+          "id": "pq-55981471d6",
+          "priceKind": "manufacturer_list",
+          "amount": 590.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（木皮板列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6204 木皮板 1220×2440mm 厂家表价 ¥590/张（约 ¥198/m² 参考，以项目报价为准）"
+        },
+        {
+          "id": "pq-2f44714bad",
+          "priceKind": "manufacturer_list",
+          "amount": 360.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（无纺布列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6204 无纺布背底厂家表价 ¥360/张"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E6E3DC",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "科定 K6204 白橡木涂装木皮板",
+          "code": "K6204",
+          "color": "#E6E3DC",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "涂装木皮板"
+        }
+      ],
+      "brochureUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+      "brochureTitle": "科定涂装木皮板官方型号价格表 PDF",
+      "sources": [
+        {
+          "title": "科定中国官方下载中心 · 涂装木皮板价格表",
+          "url": "https://www.cnkeding.com/zh-CN/download_list.php",
+          "date": "2026-11-26",
+          "kind": "官方价表 PDF",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "科定涂装木皮板官方型号价格表 PDF",
+          "url": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥590/张 与无纺布 ¥360/张。",
+      "notes": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥590/张 与无纺布 ¥360/张。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF · 2.9768 m²/张"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · 木皮板 ¥590/张 · 无纺布 ¥360/张（官方价表）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.cnkeding.com/zh-CN/download_list.php"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-keding-k6157fn",
+      "material_id": "cn-wall-keding-k6157fn",
+      "applyToken": "cn-wall-keding-k6157fn",
+      "domain": "wall",
+      "name": "科定 K6157FN 檀木涂装木皮板",
+      "sourceKind": "pdf_knowledge",
+      "brand": "科定木饰面 KD",
+      "sku": "K6157FN",
+      "materialType": "涂装木皮板",
+      "materialComposition": "天然檀木木皮 + 夹板基材（支持 6/8/12/18mm 加厚多层板/欧松板）",
+      "spec": "1220×2440 mm（价表加厚可选 1220×3050 mm）",
+      "thickness": "待补充",
+      "packSizeM2": 2.9768,
+      "packUnit": "张",
+      "unitPrice": null,
+      "priceRangeNote": "木皮板 ¥1220/张 · 无纺布 ¥690/张（官方价表）",
+      "priceSourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "priceBasis": "官网标价 · 木皮板 ¥1220/张 · 无纺布 ¥690/张（官方价表）",
+      "priceQuotes": [
+        {
+          "id": "pq-a61e5f0b29",
+          "priceKind": "manufacturer_list",
+          "amount": 1220.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（木皮板列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6157FN 木皮板 1220×2440mm 厂家表价 ¥1220/张（约 ¥410/m² 参考，以项目报价为准）"
+        },
+        {
+          "id": "pq-1fefa91e51",
+          "priceKind": "manufacturer_list",
+          "amount": 690.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "sheet",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "科定官方涂装木皮板价表（无纺布列）",
+          "sourceUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "comparableM2": false,
+          "note": "品号 K6157FN 无纺布背底厂家表价 ¥690/张"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#A98967",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "科定 K6157FN 檀木涂装木皮板",
+          "code": "K6157FN",
+          "color": "#A98967",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "涂装木皮板"
+        }
+      ],
+      "brochureUrl": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+      "brochureTitle": "科定涂装木皮板官方型号价格表 PDF",
+      "sources": [
+        {
+          "title": "科定中国官方下载中心 · 涂装木皮板价格表",
+          "url": "https://www.cnkeding.com/zh-CN/download_list.php",
+          "date": "2026-11-26",
+          "kind": "官方价表 PDF",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "科定涂装木皮板官方型号价格表 PDF",
+          "url": "https://www.cnkeding.com/data/goods/series/file/pricelist/1793337538588539623.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.cnkeding.com/zh-CN/download_list.php",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1220/张 与无纺布 ¥690/张。",
+      "notes": "直采自科定官方型号价格表 PDF：标准板 1220×2440mm（2.98 m²/张），同品号分列木皮板 ¥1220/张 与无纺布 ¥690/张。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "researched",
+          "basis": "科定木饰面 KD 官网直采 · 官方价表 PDF · 2.9768 m²/张"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · 木皮板 ¥1220/张 · 无纺布 ¥690/张（官方价表）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.cnkeding.com/zh-CN/download_list.php"
+        }
+      }
+    },
+    {
+      "id": "cn-floor-gani-fadb81cde8",
+      "material_id": "cn-floor-gani-fadb81cde8",
+      "applyToken": "cn-floor-gani-fadb81cde8",
+      "domain": "floor",
+      "name": "简一 塞阿拉米灰 大理石瓷砖",
+      "sourceKind": "official_catalog",
+      "brand": "简一大理石瓷砖",
+      "sku": "",
+      "materialType": "大理石瓷砖 · 理石面",
+      "materialComposition": "全通体瓷质大理石瓷砖 · 理石面 · 随机连纹",
+      "spec": "900×1500 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥428/m²（简一官网明码标价）",
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0",
+      "priceBasis": "官网标价 · ¥428/m²（简一官网明码标价）",
+      "priceQuotes": [
+        {
+          "id": "pq-4e9570a53f",
+          "priceKind": "manufacturer_list",
+          "amount": 428.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "简一官网明码实价",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0",
+          "comparableM2": true,
+          "note": "官网标示零售指导价 428 元/m²（工程集采以项目报价为准）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#CDBEA8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "简一 塞阿拉米灰 大理石瓷砖",
+          "code": "",
+          "color": "#CDBEA8",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "大理石瓷砖 · 理石面"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "GANI 简一官网 · 塞阿拉米灰",
+          "url": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自简一官网：规格 900×1500 mm，理石面，随机连纹，色系 米色系。",
+      "notes": "直采自简一官网：规格 900×1500 mm，理石面，随机连纹，色系 米色系。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥428/m²（简一官网明码标价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E5%A1%9E%E9%98%BF%E6%8B%89%E7%B1%B3%E7%81%B0"
+        }
+      }
+    },
+    {
+      "id": "cn-floor-gani-6407e8f8fb",
+      "material_id": "cn-floor-gani-6407e8f8fb",
+      "applyToken": "cn-floor-gani-6407e8f8fb",
+      "domain": "floor",
+      "name": "简一 马其顿白 大理石瓷砖",
+      "sourceKind": "official_catalog",
+      "brand": "简一大理石瓷砖",
+      "sku": "",
+      "materialType": "大理石瓷砖 · 理石面",
+      "materialComposition": "全通体瓷质大理石瓷砖 · 理石面 · 随机连纹",
+      "spec": "900×1500 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥398/m²（简一官网明码标价）",
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E9%A9%AC%E5%85%B6%E9%A1%BF%E7%99%BD",
+      "priceBasis": "官网标价 · ¥398/m²（简一官网明码标价）",
+      "priceQuotes": [
+        {
+          "id": "pq-abdd7afedc",
+          "priceKind": "manufacturer_list",
+          "amount": 398.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "简一官网明码实价",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E9%A9%AC%E5%85%B6%E9%A1%BF%E7%99%BD",
+          "comparableM2": true,
+          "note": "官网标示零售指导价 398 元/m²（工程集采以项目报价为准）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E6E3DC",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "简一 马其顿白 大理石瓷砖",
+          "code": "",
+          "color": "#E6E3DC",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "大理石瓷砖 · 理石面"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "GANI 简一官网 · 马其顿白",
+          "url": "https://www.gani.com.cn/ProductDetails/%E9%A9%AC%E5%85%B6%E9%A1%BF%E7%99%BD",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E9%A9%AC%E5%85%B6%E9%A1%BF%E7%99%BD",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自简一官网：规格 900×1500 mm，理石面，随机连纹，色系 白色系。",
+      "notes": "直采自简一官网：规格 900×1500 mm，理石面，随机连纹，色系 白色系。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥398/m²（简一官网明码标价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E9%A9%AC%E5%85%B6%E9%A1%BF%E7%99%BD"
+        }
+      }
+    },
+    {
+      "id": "cn-floor-gani-9a81d28b99",
+      "material_id": "cn-floor-gani-9a81d28b99",
+      "applyToken": "cn-floor-gani-9a81d28b99",
+      "domain": "floor",
+      "name": "简一 罗马白洞 大理石瓷砖",
+      "sourceKind": "official_catalog",
+      "brand": "简一大理石瓷砖",
+      "sku": "",
+      "materialType": "大理石瓷砖 · 缎光面",
+      "materialComposition": "全通体瓷质大理石瓷砖 · 缎光面 · 随机连纹",
+      "spec": "900×1500 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥398/m²（简一官网明码标价）",
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E7%BD%97%E9%A9%AC%E7%99%BD%E6%B4%9E",
+      "priceBasis": "官网标价 · ¥398/m²（简一官网明码标价）",
+      "priceQuotes": [
+        {
+          "id": "pq-153bfe7e2d",
+          "priceKind": "manufacturer_list",
+          "amount": 398.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "简一官网明码实价",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E7%BD%97%E9%A9%AC%E7%99%BD%E6%B4%9E",
+          "comparableM2": true,
+          "note": "官网标示零售指导价 398 元/m²（工程集采以项目报价为准）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E6E3DC",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "简一 罗马白洞 大理石瓷砖",
+          "code": "",
+          "color": "#E6E3DC",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "大理石瓷砖 · 缎光面"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "GANI 简一官网 · 罗马白洞",
+          "url": "https://www.gani.com.cn/ProductDetails/%E7%BD%97%E9%A9%AC%E7%99%BD%E6%B4%9E",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E7%BD%97%E9%A9%AC%E7%99%BD%E6%B4%9E",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自简一官网：规格 900×1500 mm，缎光面，随机连纹，色系 米色系。",
+      "notes": "直采自简一官网：规格 900×1500 mm，缎光面，随机连纹，色系 米色系。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥398/m²（简一官网明码标价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E7%BD%97%E9%A9%AC%E7%99%BD%E6%B4%9E"
+        }
+      }
+    },
+    {
+      "id": "cn-floor-gani-63a4678846",
+      "material_id": "cn-floor-gani-63a4678846",
+      "applyToken": "cn-floor-gani-63a4678846",
+      "domain": "floor",
+      "name": "简一 流光月影 大理石瓷砖",
+      "sourceKind": "official_catalog",
+      "brand": "简一大理石瓷砖",
+      "sku": "",
+      "materialType": "大理石瓷砖 · 丝滑面",
+      "materialComposition": "全通体瓷质大理石瓷砖 · 丝滑面 · 随机连纹",
+      "spec": "900×1500 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥398/m²（简一官网明码标价）",
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E6%B5%81%E5%85%89%E6%9C%88%E5%BD%B1",
+      "priceBasis": "官网标价 · ¥398/m²（简一官网明码标价）",
+      "priceQuotes": [
+        {
+          "id": "pq-04765bc711",
+          "priceKind": "manufacturer_list",
+          "amount": 398.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "简一官网明码实价",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E6%B5%81%E5%85%89%E6%9C%88%E5%BD%B1",
+          "comparableM2": true,
+          "note": "官网标示零售指导价 398 元/m²（工程集采以项目报价为准）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E6E3DC",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "简一 流光月影 大理石瓷砖",
+          "code": "",
+          "color": "#E6E3DC",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "大理石瓷砖 · 丝滑面"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "GANI 简一官网 · 流光月影",
+          "url": "https://www.gani.com.cn/ProductDetails/%E6%B5%81%E5%85%89%E6%9C%88%E5%BD%B1",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E6%B5%81%E5%85%89%E6%9C%88%E5%BD%B1",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自简一官网：规格 900×1500 mm，丝滑面，随机连纹，色系 白色系。",
+      "notes": "直采自简一官网：规格 900×1500 mm，丝滑面，随机连纹，色系 白色系。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥398/m²（简一官网明码标价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E6%B5%81%E5%85%89%E6%9C%88%E5%BD%B1"
+        }
+      }
+    },
+    {
+      "id": "cn-floor-gani-8bd8b4e69c",
+      "material_id": "cn-floor-gani-8bd8b4e69c",
+      "applyToken": "cn-floor-gani-8bd8b4e69c",
+      "domain": "floor",
+      "name": "简一 冰原灰 大理石瓷砖",
+      "sourceKind": "official_catalog",
+      "brand": "简一大理石瓷砖",
+      "sku": "",
+      "materialType": "大理石瓷砖 · 缎光面",
+      "materialComposition": "全通体瓷质大理石瓷砖 · 缎光面 · 随机连纹",
+      "spec": "900×1500 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥428/m²（简一官网明码标价）",
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%86%B0%E5%8E%9F%E7%81%B0",
+      "priceBasis": "官网标价 · ¥428/m²（简一官网明码标价）",
+      "priceQuotes": [
+        {
+          "id": "pq-ef77acf244",
+          "priceKind": "manufacturer_list",
+          "amount": 428.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "简一官网明码实价",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%86%B0%E5%8E%9F%E7%81%B0",
+          "comparableM2": true,
+          "note": "官网标示零售指导价 428 元/m²（工程集采以项目报价为准）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#A8A7A2",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "简一 冰原灰 大理石瓷砖",
+          "code": "",
+          "color": "#A8A7A2",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "大理石瓷砖 · 缎光面"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "GANI 简一官网 · 冰原灰",
+          "url": "https://www.gani.com.cn/ProductDetails/%E5%86%B0%E5%8E%9F%E7%81%B0",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%86%B0%E5%8E%9F%E7%81%B0",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自简一官网：规格 900×1500 mm，缎光面，随机连纹，色系 灰色系。",
+      "notes": "直采自简一官网：规格 900×1500 mm，缎光面，随机连纹，色系 灰色系。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥428/m²（简一官网明码标价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E5%86%B0%E5%8E%9F%E7%81%B0"
+        }
+      }
+    },
+    {
+      "id": "cn-floor-gani-c745e16e04",
+      "material_id": "cn-floor-gani-c745e16e04",
+      "applyToken": "cn-floor-gani-c745e16e04",
+      "domain": "floor",
+      "name": "简一 宝格丽米灰 大理石瓷砖",
+      "sourceKind": "official_catalog",
+      "brand": "简一大理石瓷砖",
+      "sku": "",
+      "materialType": "大理石瓷砖 · 细哑面",
+      "materialComposition": "全通体瓷质大理石瓷砖 · 细哑面 · 随机连纹",
+      "spec": "900×1500 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥398/m²（简一官网明码标价）",
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%AE%9D%E6%A0%BC%E4%B8%BD%E7%B1%B3%E7%81%B0",
+      "priceBasis": "官网标价 · ¥398/m²（简一官网明码标价）",
+      "priceQuotes": [
+        {
+          "id": "pq-2a788a3471",
+          "priceKind": "manufacturer_list",
+          "amount": 398.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "简一官网明码实价",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%AE%9D%E6%A0%BC%E4%B8%BD%E7%B1%B3%E7%81%B0",
+          "comparableM2": true,
+          "note": "官网标示零售指导价 398 元/m²（工程集采以项目报价为准）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#CDBEA8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "简一 宝格丽米灰 大理石瓷砖",
+          "code": "",
+          "color": "#CDBEA8",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "大理石瓷砖 · 细哑面"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "GANI 简一官网 · 宝格丽米灰",
+          "url": "https://www.gani.com.cn/ProductDetails/%E5%AE%9D%E6%A0%BC%E4%B8%BD%E7%B1%B3%E7%81%B0",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%AE%9D%E6%A0%BC%E4%B8%BD%E7%B1%B3%E7%81%B0",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自简一官网：规格 900×1500 mm，细哑面，随机连纹，色系 米色系。",
+      "notes": "直采自简一官网：规格 900×1500 mm，细哑面，随机连纹，色系 米色系。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥398/m²（简一官网明码标价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E5%AE%9D%E6%A0%BC%E4%B8%BD%E7%B1%B3%E7%81%B0"
+        }
+      }
+    },
+    {
+      "id": "cn-floor-gani-89505f0959",
+      "material_id": "cn-floor-gani-89505f0959",
+      "applyToken": "cn-floor-gani-89505f0959",
+      "domain": "floor",
+      "name": "简一 白露岩 大理石瓷砖",
+      "sourceKind": "official_catalog",
+      "brand": "简一大理石瓷砖",
+      "sku": "",
+      "materialType": "大理石瓷砖 · 缎光面",
+      "materialComposition": "全通体瓷质大理石瓷砖 · 缎光面 · 随机连纹",
+      "spec": "900×1500 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥398/m²（简一官网明码标价）",
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E7%99%BD%E9%9C%B2%E5%B2%A9",
+      "priceBasis": "官网标价 · ¥398/m²（简一官网明码标价）",
+      "priceQuotes": [
+        {
+          "id": "pq-c12cf814e3",
+          "priceKind": "manufacturer_list",
+          "amount": 398.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "简一官网明码实价",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E7%99%BD%E9%9C%B2%E5%B2%A9",
+          "comparableM2": true,
+          "note": "官网标示零售指导价 398 元/m²（工程集采以项目报价为准）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#E6E3DC",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "简一 白露岩 大理石瓷砖",
+          "code": "",
+          "color": "#E6E3DC",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "大理石瓷砖 · 缎光面"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "GANI 简一官网 · 白露岩",
+          "url": "https://www.gani.com.cn/ProductDetails/%E7%99%BD%E9%9C%B2%E5%B2%A9",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E7%99%BD%E9%9C%B2%E5%B2%A9",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自简一官网：规格 900×1500 mm，缎光面，随机连纹，色系 米色系。",
+      "notes": "直采自简一官网：规格 900×1500 mm，缎光面，随机连纹，色系 米色系。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥398/m²（简一官网明码标价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E7%99%BD%E9%9C%B2%E5%B2%A9"
+        }
+      }
+    },
+    {
+      "id": "cn-floor-gani-d161a1b33e",
+      "material_id": "cn-floor-gani-d161a1b33e",
+      "applyToken": "cn-floor-gani-d161a1b33e",
+      "domain": "floor",
+      "name": "简一 桃李春风 大理石瓷砖",
+      "sourceKind": "official_catalog",
+      "brand": "简一大理石瓷砖",
+      "sku": "",
+      "materialType": "大理石瓷砖 · 理石面",
+      "materialComposition": "全通体瓷质大理石瓷砖 · 理石面 · 有序连纹",
+      "spec": "900×3000 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥1588/m²（简一官网明码标价）",
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E6%A1%83%E6%9D%8E%E6%98%A5%E9%A3%8E",
+      "priceBasis": "官网标价 · ¥1588/m²（简一官网明码标价）",
+      "priceQuotes": [
+        {
+          "id": "pq-87bcea7b98",
+          "priceKind": "manufacturer_list",
+          "amount": 1588.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "简一官网明码实价",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E6%A1%83%E6%9D%8E%E6%98%A5%E9%A3%8E",
+          "comparableM2": true,
+          "note": "官网标示零售指导价 1588 元/m²（工程集采以项目报价为准）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#C2BEB6",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "简一 桃李春风 大理石瓷砖",
+          "code": "",
+          "color": "#C2BEB6",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "大理石瓷砖 · 理石面"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "GANI 简一官网 · 桃李春风",
+          "url": "https://www.gani.com.cn/ProductDetails/%E6%A1%83%E6%9D%8E%E6%98%A5%E9%A3%8E",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E6%A1%83%E6%9D%8E%E6%98%A5%E9%A3%8E",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自简一官网：规格 900×3000 mm，理石面，有序连纹，色系 红色系。",
+      "notes": "直采自简一官网：规格 900×3000 mm，理石面，有序连纹，色系 红色系。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥1588/m²（简一官网明码标价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E6%A1%83%E6%9D%8E%E6%98%A5%E9%A3%8E"
+        }
+      }
+    },
+    {
+      "id": "cn-floor-gani-3bc1abc886",
+      "material_id": "cn-floor-gani-3bc1abc886",
+      "applyToken": "cn-floor-gani-3bc1abc886",
+      "domain": "floor",
+      "name": "简一 宇宙金 大理石瓷砖",
+      "sourceKind": "official_catalog",
+      "brand": "简一大理石瓷砖",
+      "sku": "",
+      "materialType": "大理石瓷砖 · 理石面",
+      "materialComposition": "全通体瓷质大理石瓷砖 · 理石面 · 有序连纹",
+      "spec": "900×3000 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥1588/m²（简一官网明码标价）",
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%AE%87%E5%AE%99%E9%87%91",
+      "priceBasis": "官网标价 · ¥1588/m²（简一官网明码标价）",
+      "priceQuotes": [
+        {
+          "id": "pq-a8e27d38e5",
+          "priceKind": "manufacturer_list",
+          "amount": 1588.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "简一官网明码实价",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%AE%87%E5%AE%99%E9%87%91",
+          "comparableM2": true,
+          "note": "官网标示零售指导价 1588 元/m²（工程集采以项目报价为准）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#4B4E54",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "简一 宇宙金 大理石瓷砖",
+          "code": "",
+          "color": "#4B4E54",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "大理石瓷砖 · 理石面"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "GANI 简一官网 · 宇宙金",
+          "url": "https://www.gani.com.cn/ProductDetails/%E5%AE%87%E5%AE%99%E9%87%91",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%AE%87%E5%AE%99%E9%87%91",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自简一官网：规格 900×3000 mm，理石面，有序连纹，色系 黑色系。",
+      "notes": "直采自简一官网：规格 900×3000 mm，理石面，有序连纹，色系 黑色系。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥1588/m²（简一官网明码标价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E5%AE%87%E5%AE%99%E9%87%91"
+        }
+      }
+    },
+    {
+      "id": "cn-floor-gani-c32efb6964",
+      "material_id": "cn-floor-gani-c32efb6964",
+      "applyToken": "cn-floor-gani-c32efb6964",
+      "domain": "floor",
+      "name": "简一 安第斯雪景 大理石瓷砖",
+      "sourceKind": "official_catalog",
+      "brand": "简一大理石瓷砖",
+      "sku": "",
+      "materialType": "大理石瓷砖 · 缎光面",
+      "materialComposition": "全通体瓷质大理石瓷砖 · 缎光面 · 有序连纹",
+      "spec": "900×3000 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥1198/m²（简一官网明码标价）",
+      "priceSourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%AE%89%E7%AC%AC%E6%96%AF%E9%9B%AA%E6%99%AF",
+      "priceBasis": "官网标价 · ¥1198/m²（简一官网明码标价）",
+      "priceQuotes": [
+        {
+          "id": "pq-ee1fc56911",
+          "priceKind": "manufacturer_list",
+          "amount": 1198.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "m2",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "简一官网明码实价",
+          "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%AE%89%E7%AC%AC%E6%96%AF%E9%9B%AA%E6%99%AF",
+          "comparableM2": true,
+          "note": "官网标示零售指导价 1198 元/m²（工程集采以项目报价为准）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#A8A7A2",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "简一 安第斯雪景 大理石瓷砖",
+          "code": "",
+          "color": "#A8A7A2",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "大理石瓷砖 · 缎光面"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "GANI 简一官网 · 安第斯雪景",
+          "url": "https://www.gani.com.cn/ProductDetails/%E5%AE%89%E7%AC%AC%E6%96%AF%E9%9B%AA%E6%99%AF",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.gani.com.cn/ProductDetails/%E5%AE%89%E7%AC%AC%E6%96%AF%E9%9B%AA%E6%99%AF",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自简一官网：规格 900×3000 mm，缎光面，有序连纹，色系 灰色系。",
+      "notes": "直采自简一官网：规格 900×3000 mm，缎光面，有序连纹，色系 灰色系。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "简一大理石瓷砖 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥1198/m²（简一官网明码标价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.gani.com.cn/ProductDetails/%E5%AE%89%E7%AC%AC%E6%96%AF%E9%9B%AA%E6%99%AF"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-nippon-954",
+      "material_id": "cn-wall-nippon-954",
+      "applyToken": "cn-wall-nippon-954",
+      "domain": "wall",
+      "name": "立邦 厨卫阳台漆",
+      "sourceKind": "official_catalog",
+      "brand": "立邦",
+      "sku": "NP-954",
+      "materialType": "内墙乳胶漆",
+      "materialComposition": "水性丙烯酸乳胶漆（施工涂布率须按涂刷遍数换算）",
+      "spec": "包装 1L / 3KG",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥275–502/桶（官网建议零售价）",
+      "priceSourceUrl": "https://www.nipponpaint.com.cn/product/954",
+      "priceBasis": "官网标价 · ¥275–502/桶（官网建议零售价）",
+      "priceQuotes": [
+        {
+          "id": "pq-487b72e820",
+          "priceKind": "manufacturer_list",
+          "amount": null,
+          "priceLow": 275.0,
+          "priceHigh": 502.0,
+          "priceUnit": "bucket",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "立邦中国官网产品级建议零售价",
+          "sourceUrl": "https://www.nipponpaint.com.cn/product/954",
+          "comparableM2": false,
+          "note": "产品级价格区间（包装 1L / 3KG，未逐一对应单桶规格）；理论耗漆量 12-13平方米/升/单遍（干膜30微米计）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#F2F0EB",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "立邦 厨卫阳台漆",
+          "code": "NP-954",
+          "color": "#F2F0EB",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "内墙乳胶漆"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "立邦中国官网 · 立邦 厨卫阳台漆",
+          "url": "https://www.nipponpaint.com.cn/product/954",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.nipponpaint.com.cn/product/954",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": "12-13平方米/升/单遍（干膜30微米计）",
+      "wearAndJoint": "直采自立邦中国官网：包装 1L / 3KG；理论涂布率 12-13平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "notes": "直采自立邦中国官网：包装 1L / 3KG；理论涂布率 12-13平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采 · 12-13平方米/升/单遍（干膜30微米计）"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥275–502/桶（官网建议零售价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.nipponpaint.com.cn/product/954"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-nippon-1854",
+      "material_id": "cn-wall-nippon-1854",
+      "applyToken": "cn-wall-nippon-1854",
+      "domain": "wall",
+      "name": "立邦植萃护敏抗病毒儿童漆",
+      "sourceKind": "pdf_knowledge",
+      "brand": "立邦",
+      "sku": "NP-1854",
+      "materialType": "内墙乳胶漆",
+      "materialComposition": "水性丙烯酸乳胶漆（施工涂布率须按涂刷遍数换算）",
+      "spec": "包装 4.5L",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥1858/桶（官网建议零售价）",
+      "priceSourceUrl": "https://www.nipponpaint.com.cn/product/1854",
+      "priceBasis": "官网标价 · ¥1858/桶（官网建议零售价）",
+      "priceQuotes": [
+        {
+          "id": "pq-226c28ce49",
+          "priceKind": "manufacturer_list",
+          "amount": 1858.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "bucket",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "立邦中国官网产品级建议零售价",
+          "sourceUrl": "https://www.nipponpaint.com.cn/product/1854",
+          "comparableM2": false,
+          "note": "产品级价格区间（包装 4.5L，未逐一对应单桶规格）；理论耗漆量 13-14平方米/升/单遍（干膜30微米计）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#F2F0EB",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "立邦植萃护敏抗病毒儿童漆",
+          "code": "NP-1854",
+          "color": "#F2F0EB",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "内墙乳胶漆"
+        }
+      ],
+      "brochureUrl": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482287261-H86420001286420001130200001.000001立邦装饰材料（广州）有限公司.pdf",
+      "brochureTitle": "立邦植萃护敏抗病毒儿童漆 官方技术/安全文件 PDF",
+      "sources": [
+        {
+          "title": "立邦中国官网 · 立邦植萃护敏抗病毒儿童漆",
+          "url": "https://www.nipponpaint.com.cn/product/1854",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "立邦植萃护敏抗病毒儿童漆 官方技术/安全文件 PDF",
+          "url": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482287261-H86420001286420001130200001.000001立邦装饰材料（广州）有限公司.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.nipponpaint.com.cn/product/1854",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": "13-14平方米/升/单遍（干膜30微米计）",
+      "wearAndJoint": "直采自立邦中国官网：包装 4.5L；理论涂布率 13-14平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "notes": "直采自立邦中国官网：包装 4.5L；理论涂布率 13-14平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采 · 13-14平方米/升/单遍（干膜30微米计）"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥1858/桶（官网建议零售价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.nipponpaint.com.cn/product/1854"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-nippon-1709",
+      "material_id": "cn-wall-nippon-1709",
+      "applyToken": "cn-wall-nippon-1709",
+      "domain": "wall",
+      "name": "立邦原生植萃全效内墙乳胶漆",
+      "sourceKind": "pdf_knowledge",
+      "brand": "立邦",
+      "sku": "NP-1709",
+      "materialType": "内墙乳胶漆",
+      "materialComposition": "水性丙烯酸乳胶漆（施工涂布率须按涂刷遍数换算）",
+      "spec": "包装 4.5L",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥2025/桶（官网建议零售价）",
+      "priceSourceUrl": "https://www.nipponpaint.com.cn/product/1709",
+      "priceBasis": "官网标价 · ¥2025/桶（官网建议零售价）",
+      "priceQuotes": [
+        {
+          "id": "pq-e22d219c81",
+          "priceKind": "manufacturer_list",
+          "amount": 2025.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "bucket",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "立邦中国官网产品级建议零售价",
+          "sourceUrl": "https://www.nipponpaint.com.cn/product/1709",
+          "comparableM2": false,
+          "note": "产品级价格区间（包装 4.5L，未逐一对应单桶规格）；理论耗漆量 13-14平方米/升/单遍（干膜30微米计）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#F2F0EB",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "立邦原生植萃全效内墙乳胶漆",
+          "code": "NP-1709",
+          "color": "#F2F0EB",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "内墙乳胶漆"
+        }
+      ],
+      "brochureUrl": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482275308-H8D46000128D460001130200001.000001立邦装饰材料（广州）有限公司.pdf",
+      "brochureTitle": "立邦原生植萃全效内墙乳胶漆 官方技术/安全文件 PDF",
+      "sources": [
+        {
+          "title": "立邦中国官网 · 立邦原生植萃全效内墙乳胶漆",
+          "url": "https://www.nipponpaint.com.cn/product/1709",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "立邦原生植萃全效内墙乳胶漆 官方技术/安全文件 PDF",
+          "url": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482275308-H8D46000128D460001130200001.000001立邦装饰材料（广州）有限公司.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.nipponpaint.com.cn/product/1709",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": "13-14平方米/升/单遍（干膜30微米计）",
+      "wearAndJoint": "直采自立邦中国官网：包装 4.5L；理论涂布率 13-14平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "notes": "直采自立邦中国官网：包装 4.5L；理论涂布率 13-14平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采 · 13-14平方米/升/单遍（干膜30微米计）"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥2025/桶（官网建议零售价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.nipponpaint.com.cn/product/1709"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-nippon-1710",
+      "material_id": "cn-wall-nippon-1710",
+      "applyToken": "cn-wall-nippon-1710",
+      "domain": "wall",
+      "name": "立邦原生植萃全效无添加底漆",
+      "sourceKind": "pdf_knowledge",
+      "brand": "立邦",
+      "sku": "NP-1710",
+      "materialType": "内墙乳胶漆",
+      "materialComposition": "水性丙烯酸乳胶漆（施工涂布率须按涂刷遍数换算）",
+      "spec": "包装 5L",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥1056/桶（官网建议零售价）",
+      "priceSourceUrl": "https://www.nipponpaint.com.cn/product/1710",
+      "priceBasis": "官网标价 · ¥1056/桶（官网建议零售价）",
+      "priceQuotes": [
+        {
+          "id": "pq-b971acaa8e",
+          "priceKind": "manufacturer_list",
+          "amount": 1056.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "bucket",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "立邦中国官网产品级建议零售价",
+          "sourceUrl": "https://www.nipponpaint.com.cn/product/1710",
+          "comparableM2": false,
+          "note": "产品级价格区间（包装 5L，未逐一对应单桶规格）；理论耗漆量 11-12平方米/升/单遍（干膜30微米计）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#F2F0EB",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "立邦原生植萃全效无添加底漆",
+          "code": "NP-1710",
+          "color": "#F2F0EB",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "内墙乳胶漆"
+        }
+      ],
+      "brochureUrl": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482282800-H8D47000128D470001140200001.000001立邦装饰材料（广州）有限公司.pdf",
+      "brochureTitle": "立邦原生植萃全效无添加底漆 官方技术/安全文件 PDF",
+      "sources": [
+        {
+          "title": "立邦中国官网 · 立邦原生植萃全效无添加底漆",
+          "url": "https://www.nipponpaint.com.cn/product/1710",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "立邦原生植萃全效无添加底漆 官方技术/安全文件 PDF",
+          "url": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482282800-H8D47000128D470001140200001.000001立邦装饰材料（广州）有限公司.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.nipponpaint.com.cn/product/1710",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": "11-12平方米/升/单遍（干膜30微米计）",
+      "wearAndJoint": "直采自立邦中国官网：包装 5L；理论涂布率 11-12平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "notes": "直采自立邦中国官网：包装 5L；理论涂布率 11-12平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采 · 11-12平方米/升/单遍（干膜30微米计）"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥1056/桶（官网建议零售价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.nipponpaint.com.cn/product/1710"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-nippon-1856",
+      "material_id": "cn-wall-nippon-1856",
+      "applyToken": "cn-wall-nippon-1856",
+      "domain": "wall",
+      "name": "立邦抗病毒全效儿童漆",
+      "sourceKind": "pdf_knowledge",
+      "brand": "立邦",
+      "sku": "NP-1856",
+      "materialType": "内墙乳胶漆",
+      "materialComposition": "水性丙烯酸乳胶漆（施工涂布率须按涂刷遍数换算）",
+      "spec": "包装 4.5L",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥1488/桶（官网建议零售价）",
+      "priceSourceUrl": "https://www.nipponpaint.com.cn/product/1856",
+      "priceBasis": "官网标价 · ¥1488/桶（官网建议零售价）",
+      "priceQuotes": [
+        {
+          "id": "pq-7a4bfbf289",
+          "priceKind": "manufacturer_list",
+          "amount": 1488.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "bucket",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "立邦中国官网产品级建议零售价",
+          "sourceUrl": "https://www.nipponpaint.com.cn/product/1856",
+          "comparableM2": false,
+          "note": "产品级价格区间（包装 4.5L，未逐一对应单桶规格）；理论耗漆量 13-14平方米/升/单遍（干膜30微米计）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#F2F0EB",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "立邦抗病毒全效儿童漆",
+          "code": "NP-1856",
+          "color": "#F2F0EB",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "内墙乳胶漆"
+        }
+      ],
+      "brochureUrl": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482285418-H8X14000128X140001680200001.000001立邦装饰材料（广州）有限公司.pdf",
+      "brochureTitle": "立邦抗病毒全效儿童漆 官方技术/安全文件 PDF",
+      "sources": [
+        {
+          "title": "立邦中国官网 · 立邦抗病毒全效儿童漆",
+          "url": "https://www.nipponpaint.com.cn/product/1856",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "立邦抗病毒全效儿童漆 官方技术/安全文件 PDF",
+          "url": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482285418-H8X14000128X140001680200001.000001立邦装饰材料（广州）有限公司.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.nipponpaint.com.cn/product/1856",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": "13-14平方米/升/单遍（干膜30微米计）",
+      "wearAndJoint": "直采自立邦中国官网：包装 4.5L；理论涂布率 13-14平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "notes": "直采自立邦中国官网：包装 4.5L；理论涂布率 13-14平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采 · 13-14平方米/升/单遍（干膜30微米计）"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥1488/桶（官网建议零售价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.nipponpaint.com.cn/product/1856"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-nippon-1855",
+      "material_id": "cn-wall-nippon-1855",
+      "applyToken": "cn-wall-nippon-1855",
+      "domain": "wall",
+      "name": "立邦儿童底漆",
+      "sourceKind": "pdf_knowledge",
+      "brand": "立邦",
+      "sku": "NP-1855",
+      "materialType": "内墙乳胶漆",
+      "materialComposition": "水性丙烯酸乳胶漆（施工涂布率须按涂刷遍数换算）",
+      "spec": "包装 5L",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥828/桶（官网建议零售价）",
+      "priceSourceUrl": "https://www.nipponpaint.com.cn/product/1855",
+      "priceBasis": "官网标价 · ¥828/桶（官网建议零售价）",
+      "priceQuotes": [
+        {
+          "id": "pq-ce86eaf695",
+          "priceKind": "manufacturer_list",
+          "amount": 828.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "bucket",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "立邦中国官网产品级建议零售价",
+          "sourceUrl": "https://www.nipponpaint.com.cn/product/1855",
+          "comparableM2": false,
+          "note": "产品级价格区间（包装 5L，未逐一对应单桶规格）；理论耗漆量 11-12平方米/升/单遍（干膜30微米计）"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#F2F0EB",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "立邦儿童底漆",
+          "code": "NP-1855",
+          "color": "#F2F0EB",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "内墙乳胶漆"
+        }
+      ],
+      "brochureUrl": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482295096-H8C17000328C170003630200001.000001立邦装饰材料（广州）有限公司.pdf",
+      "brochureTitle": "立邦儿童底漆 官方技术/安全文件 PDF",
+      "sources": [
+        {
+          "title": "立邦中国官网 · 立邦儿童底漆",
+          "url": "https://www.nipponpaint.com.cn/product/1855",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "立邦儿童底漆 官方技术/安全文件 PDF",
+          "url": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482295096-H8C17000328C170003630200001.000001立邦装饰材料（广州）有限公司.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.nipponpaint.com.cn/product/1855",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": "11-12平方米/升/单遍（干膜30微米计）",
+      "wearAndJoint": "直采自立邦中国官网：包装 5L；理论涂布率 11-12平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "notes": "直采自立邦中国官网：包装 5L；理论涂布率 11-12平方米/升/单遍（干膜30微米计）（施工估算请结合涂刷遍数）。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采 · 11-12平方米/升/单遍（干膜30微米计）"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥828/桶（官网建议零售价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.nipponpaint.com.cn/product/1855"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-nippon-1711",
+      "material_id": "cn-wall-nippon-1711",
+      "applyToken": "cn-wall-nippon-1711",
+      "domain": "wall",
+      "name": "立邦 竹炭瓷净抗病毒抗甲醛净味全效内墙乳胶漆",
+      "sourceKind": "official_catalog",
+      "brand": "立邦",
+      "sku": "NP-1711",
+      "materialType": "内墙乳胶漆",
+      "materialComposition": "水性丙烯酸乳胶漆（施工涂布率须按涂刷遍数换算）",
+      "spec": "包装 4.5L",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥1390/桶（官网建议零售价）",
+      "priceSourceUrl": "https://www.nipponpaint.com.cn/product/1711",
+      "priceBasis": "官网标价 · ¥1390/桶（官网建议零售价）",
+      "priceQuotes": [
+        {
+          "id": "pq-0f494cbcda",
+          "priceKind": "manufacturer_list",
+          "amount": 1390.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "bucket",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "立邦中国官网产品级建议零售价",
+          "sourceUrl": "https://www.nipponpaint.com.cn/product/1711",
+          "comparableM2": false,
+          "note": "产品级价格区间（包装 4.5L，未逐一对应单桶规格）；理论耗漆量 见详情页"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#F2F0EB",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "立邦 竹炭瓷净抗病毒抗甲醛净味全效内墙乳胶漆",
+          "code": "NP-1711",
+          "color": "#F2F0EB",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "内墙乳胶漆"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "立邦中国官网 · 立邦 竹炭瓷净抗病毒抗甲醛净味全效内墙乳胶漆",
+          "url": "https://www.nipponpaint.com.cn/product/1711",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.nipponpaint.com.cn/product/1711",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自立邦中国官网：包装 4.5L；理论涂布率 待核（施工估算请结合涂刷遍数）。",
+      "notes": "直采自立邦中国官网：包装 4.5L；理论涂布率 待核（施工估算请结合涂刷遍数）。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥1390/桶（官网建议零售价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.nipponpaint.com.cn/product/1711"
+        }
+      }
+    },
+    {
+      "id": "cn-wall-nippon-1712",
+      "material_id": "cn-wall-nippon-1712",
+      "applyToken": "cn-wall-nippon-1712",
+      "domain": "wall",
+      "name": "立邦 竹炭抗病毒抗甲醛净味全效内墙乳胶漆",
+      "sourceKind": "pdf_knowledge",
+      "brand": "立邦",
+      "sku": "NP-1712",
+      "materialType": "内墙乳胶漆",
+      "materialComposition": "水性丙烯酸乳胶漆（施工涂布率须按涂刷遍数换算）",
+      "spec": "包装 4.5L",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": "¥1235/桶（官网建议零售价）",
+      "priceSourceUrl": "https://www.nipponpaint.com.cn/product/1712",
+      "priceBasis": "官网标价 · ¥1235/桶（官网建议零售价）",
+      "priceQuotes": [
+        {
+          "id": "pq-d13e26fa4f",
+          "priceKind": "manufacturer_list",
+          "amount": 1235.0,
+          "priceLow": null,
+          "priceHigh": null,
+          "priceUnit": "bucket",
+          "currency": "CNY",
+          "region": "全国",
+          "quotedOn": "2026-11-26",
+          "validUntil": null,
+          "taxMode": "unknown",
+          "freightIncluded": null,
+          "minOrderQty": null,
+          "sourceLabel": "立邦中国官网产品级建议零售价",
+          "sourceUrl": "https://www.nipponpaint.com.cn/product/1712",
+          "comparableM2": false,
+          "note": "产品级价格区间（包装 4.5L，未逐一对应单桶规格）；理论耗漆量 见详情页"
+        }
+      ],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#F2F0EB",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "立邦 竹炭抗病毒抗甲醛净味全效内墙乳胶漆",
+          "code": "NP-1712",
+          "color": "#F2F0EB",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "内墙乳胶漆"
+        }
+      ],
+      "brochureUrl": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482275690-H89960001289960002700200001.000001立邦装饰材料（广州）有限公司.pdf",
+      "brochureTitle": "立邦 竹炭抗病毒抗甲醛净味全效内墙乳胶漆 官方技术/安全文件 PDF",
+      "sources": [
+        {
+          "title": "立邦中国官网 · 立邦 竹炭抗病毒抗甲醛净味全效内墙乳胶漆",
+          "url": "https://www.nipponpaint.com.cn/product/1712",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "立邦 竹炭抗病毒抗甲醛净味全效内墙乳胶漆 官方技术/安全文件 PDF",
+          "url": "https://cdn-distest.nipponpaint.com.cn/2026-06-03/1780482275690-H89960001289960002700200001.000001立邦装饰材料（广州）有限公司.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.nipponpaint.com.cn/product/1712",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自立邦中国官网：包装 4.5L；理论涂布率 待核（施工估算请结合涂刷遍数）。",
+      "notes": "直采自立邦中国官网：包装 4.5L；理论涂布率 待核（施工估算请结合涂刷遍数）。",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "立邦 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "researched",
+          "basis": "官网公开标价 · ¥1235/桶（官网建议零售价）"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.nipponpaint.com.cn/product/1712"
+        }
+      }
+    },
+    {
+      "id": "cn-ceil-knauf-bd9e9aa392",
+      "material_id": "cn-ceil-knauf-bd9e9aa392",
+      "applyToken": "cn-ceil-knauf-bd9e9aa392",
+      "domain": "ceiling",
+      "name": "可耐福天花 · 阿姆斯壮雅顿",
+      "sourceKind": "pdf_knowledge",
+      "brand": "阿姆斯壮 Armstrong",
+      "sku": "",
+      "materialType": "矿棉吸音天花板",
+      "materialComposition": "矿物纤维声学吊顶板（可耐福天花解决方案中国区）",
+      "spec": "600×600 mm / 1200×600 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "priceQuotes": [],
+      "evidenceItems": [
+        {
+          "field": "fireRating",
+          "value": "GB8624-2012 B1级",
+          "unit": "",
+          "page": null,
+          "quote": "GB8624-2012中国标准B1级",
+          "method": "html",
+          "derived": false
+        }
+      ],
+      "evidenceConflicts": [
+        {
+          "field": "nrc",
+          "values": [
+            "0.7",
+            "0.5"
+          ],
+          "candidates": [
+            {
+              "value": "0.7",
+              "quote": "级 技术规格 产品特色 吸音系数高达NRC 0.70，隔音系数高达CAC 33 良好的反"
+            },
+            {
+              "value": "0.5",
+              "quote": "零售、教育环境 产品参数 吸音性能 NRC = 0.50 隔音性能 CAC = 33 dB"
+            }
+          ],
+          "note": "同一文档存在多个 NRC 值（0.7 / 0.5），可能对应不同厚度或安装构造，须人工核对原件"
+        }
+      ],
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "可耐福天花 · 阿姆斯壮雅顿",
+          "code": "",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "矿棉吸音天花板"
+        }
+      ],
+      "brochureUrl": "https://www.knaufceilingsolutions.cn/fileadmin/knaufceilingsolutions/01_products/01_mineral/datasheets/china/DS_Dune_CN.pdf",
+      "brochureTitle": "阿姆斯壮雅顿 中文技术数据表 PDF",
+      "sources": [
+        {
+          "title": "可耐福天花中国 · 阿姆斯壮雅顿",
+          "url": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-dune/",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "阿姆斯壮雅顿 中文技术数据表 PDF",
+          "url": "https://www.knaufceilingsolutions.cn/fileadmin/knaufceilingsolutions/01_products/01_mineral/datasheets/china/DS_Dune_CN.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-dune/",
+      "fireClass": "B1",
+      "fireRating": "B1级 (GB8624-2012)",
+      "fireStandard": "GB8624-2012",
+      "fireCite": "GB8624-2012 B1级（原文：GB8624-2012中国标准B1级）",
+      "fireCiteUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-dune/",
+      "fireEvidence": "cited",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自可耐福天花中国官网：阿姆斯壮雅顿 · 同一文档存在多个 NRC 值（0.7 / 0.5），可能对应不同厚度或安装构造，须人工核对原件 · GB8624-2012 B1级（原文：GB8624-2012中国标准B1级）",
+      "notes": "直采自可耐福天花中国官网：阿姆斯壮雅顿 · 同一文档存在多个 NRC 值（0.7 / 0.5），可能对应不同厚度或安装构造，须人工核对原件 · GB8624-2012 B1级（原文：GB8624-2012中国标准B1级）",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "官网原文核验 · GB8624-2012 B1级（原文：GB8624-2012中国标准B1级）"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "同一文档存在多个 NRC 值（0.7 / 0.5），可能对应不同厚度或安装构造，须人工核对原件"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-dune/"
+        }
+      }
+    },
+    {
+      "id": "cn-ceil-knauf-7a12a39401",
+      "material_id": "cn-ceil-knauf-7a12a39401",
+      "applyToken": "cn-ceil-knauf-7a12a39401",
+      "domain": "ceiling",
+      "name": "可耐福天花 · 阿姆斯壮高吸音雅顿",
+      "sourceKind": "pdf_knowledge",
+      "brand": "阿姆斯壮 Armstrong",
+      "sku": "",
+      "materialType": "矿棉吸音天花板",
+      "materialComposition": "矿物纤维声学吊顶板（可耐福天花解决方案中国区）",
+      "spec": "600×600 mm / 1200×600 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "priceQuotes": [],
+      "evidenceItems": [
+        {
+          "field": "nrc",
+          "value": "0.7",
+          "unit": "",
+          "page": null,
+          "quote": "级 技术规格 产品特色 吸音系数高达NRC 0.70，隔音系数高达CAC 33 良好的反",
+          "method": "html",
+          "derived": false
+        }
+      ],
+      "evidenceConflicts": [],
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "可耐福天花 · 阿姆斯壮高吸音雅顿",
+          "code": "",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "矿棉吸音天花板"
+        }
+      ],
+      "brochureUrl": "https://www.knaufceilingsolutions.cn/fileadmin/knaufceilingsolutions/01_products/01_mineral/datasheets/china/DS_Dune_Max_CN.pdf",
+      "brochureTitle": "阿姆斯壮高吸音雅顿 中文技术数据表 PDF",
+      "sources": [
+        {
+          "title": "可耐福天花中国 · 阿姆斯壮高吸音雅顿",
+          "url": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-dune-max/",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "阿姆斯壮高吸音雅顿 中文技术数据表 PDF",
+          "url": "https://www.knaufceilingsolutions.cn/fileadmin/knaufceilingsolutions/01_products/01_mineral/datasheets/china/DS_Dune_Max_CN.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-dune-max/",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": "0.7",
+      "coverage": null,
+      "wearAndJoint": "直采自可耐福天花中国官网：阿姆斯壮高吸音雅顿 · NRC 0.7",
+      "notes": "直采自可耐福天花中国官网：阿姆斯壮高吸音雅顿 · NRC 0.7",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官网原文核验 · NRC 0.7"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-dune-max/"
+        }
+      }
+    },
+    {
+      "id": "cn-ceil-knauf-679505c2e7",
+      "material_id": "cn-ceil-knauf-679505c2e7",
+      "applyToken": "cn-ceil-knauf-679505c2e7",
+      "domain": "ceiling",
+      "name": "可耐福天花 · 阿姆斯壮极品+",
+      "sourceKind": "official_catalog",
+      "brand": "阿姆斯壮 Armstrong",
+      "sku": "",
+      "materialType": "矿棉吸音天花板",
+      "materialComposition": "矿物纤维声学吊顶板（可耐福天花解决方案中国区）",
+      "spec": "600×600 mm / 1200×600 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "priceQuotes": [],
+      "evidenceItems": [
+        {
+          "field": "nrc",
+          "value": "0.7",
+          "unit": "",
+          "page": null,
+          "quote": "的反光度 (88%) 杰出的吸音效果NRC0.70 杰出的隔音效果CAC 35 应用场",
+          "method": "html",
+          "derived": false
+        }
+      ],
+      "evidenceConflicts": [],
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "可耐福天花 · 阿姆斯壮极品+",
+          "code": "",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "矿棉吸音天花板"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "可耐福天花中国 · 阿姆斯壮极品+",
+          "url": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-ultima/",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-ultima/",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": "0.7",
+      "coverage": null,
+      "wearAndJoint": "直采自可耐福天花中国官网：阿姆斯壮极品+ · NRC 0.7",
+      "notes": "直采自可耐福天花中国官网：阿姆斯壮极品+ · NRC 0.7",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官网原文核验 · NRC 0.7"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-ultima/"
+        }
+      }
+    },
+    {
+      "id": "cn-ceil-knauf-53f850c30e",
+      "material_id": "cn-ceil-knauf-53f850c30e",
+      "applyToken": "cn-ceil-knauf-53f850c30e",
+      "domain": "ceiling",
+      "name": "可耐福天花 · 阿姆斯壮优品+",
+      "sourceKind": "pdf_knowledge",
+      "brand": "阿姆斯壮 Armstrong",
+      "sku": "",
+      "materialType": "矿棉吸音天花板",
+      "materialComposition": "矿物纤维声学吊顶板（可耐福天花解决方案中国区）",
+      "spec": "600×600 mm / 1200×600 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "priceQuotes": [],
+      "evidenceItems": [
+        {
+          "field": "nrc",
+          "value": "0.6",
+          "unit": "",
+          "page": null,
+          "quote": "医疗、教育环境 产品参数 吸音性能 NRC = 0.60 隔音等级 CAC 33/35 (平",
+          "method": "html",
+          "derived": false
+        }
+      ],
+      "evidenceConflicts": [],
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "可耐福天花 · 阿姆斯壮优品+",
+          "code": "",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "矿棉吸音天花板"
+        }
+      ],
+      "brochureUrl": "https://www.knaufceilingsolutions.cn/fileadmin/knaufceilingsolutions/01_products/01_mineral/datasheets/china/DS_Suprema__CN.pdf",
+      "brochureTitle": "阿姆斯壮优品+ 中文技术数据表 PDF",
+      "sources": [
+        {
+          "title": "可耐福天花中国 · 阿姆斯壮优品+",
+          "url": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-suprema/",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        },
+        {
+          "title": "阿姆斯壮优品+ 中文技术数据表 PDF",
+          "url": "https://www.knaufceilingsolutions.cn/fileadmin/knaufceilingsolutions/01_products/01_mineral/datasheets/china/DS_Suprema__CN.pdf",
+          "date": "2026-11-26",
+          "kind": "官方手册 PDF",
+          "verified": true,
+          "isPdf": true
+        }
+      ],
+      "sourceUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-suprema/",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": "0.6",
+      "coverage": null,
+      "wearAndJoint": "直采自可耐福天花中国官网：阿姆斯壮优品+ · NRC 0.6",
+      "notes": "直采自可耐福天花中国官网：阿姆斯壮优品+ · NRC 0.6",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官网原文核验 · NRC 0.6"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-suprema/"
+        }
+      }
+    },
+    {
+      "id": "cn-ceil-knauf-05a0577dd1",
+      "material_id": "cn-ceil-knauf-05a0577dd1",
+      "applyToken": "cn-ceil-knauf-05a0577dd1",
+      "domain": "ceiling",
+      "name": "可耐福天花 · 阿姆斯壮升级防菌板",
+      "sourceKind": "official_catalog",
+      "brand": "阿姆斯壮 Armstrong",
+      "sku": "",
+      "materialType": "矿棉吸音天花板",
+      "materialComposition": "矿物纤维声学吊顶板（可耐福天花解决方案中国区）",
+      "spec": "600×600 mm / 1200×600 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "priceQuotes": [],
+      "evidenceItems": [],
+      "evidenceConflicts": [],
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "可耐福天花 · 阿姆斯壮升级防菌板",
+          "code": "",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "矿棉吸音天花板"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "可耐福天花中国 · 阿姆斯壮升级防菌板",
+          "url": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-bioguard/",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-bioguard/",
+      "fireClass": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "fireEvidence": "unknown",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": null,
+      "coverage": null,
+      "wearAndJoint": "直采自可耐福天花中国官网：阿姆斯壮升级防菌板",
+      "notes": "直采自可耐福天花中国官网：阿姆斯壮升级防菌板",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-bioguard/"
+        }
+      }
+    },
+    {
+      "id": "cn-ceil-knauf-693fbf3a8c",
+      "material_id": "cn-ceil-knauf-693fbf3a8c",
+      "applyToken": "cn-ceil-knauf-693fbf3a8c",
+      "domain": "ceiling",
+      "name": "可耐福天花 · 阿姆斯壮凌云医疗专用",
+      "sourceKind": "official_catalog",
+      "brand": "阿姆斯壮 Armstrong",
+      "sku": "",
+      "materialType": "矿棉吸音天花板",
+      "materialComposition": "矿物纤维声学吊顶板（可耐福天花解决方案中国区）",
+      "spec": "600×600 mm / 1200×600 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "priceQuotes": [],
+      "evidenceItems": [
+        {
+          "field": "fireRating",
+          "value": "GB 8624-2012 Class A",
+          "unit": "",
+          "page": null,
+          "quote": "Class A（China standard –GB 8624-2012",
+          "method": "html",
+          "derived": false
+        },
+        {
+          "field": "nrc",
+          "value": "0.9",
+          "unit": "",
+          "page": null,
+          "quote": "技术规格 产品特色 出色的吸音性能(NRC=0.90 ) 出色的反光度 (88%) 防潮",
+          "method": "html",
+          "derived": false
+        }
+      ],
+      "evidenceConflicts": [],
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "可耐福天花 · 阿姆斯壮凌云医疗专用",
+          "code": "",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "矿棉吸音天花板"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "可耐福天花中国 · 阿姆斯壮凌云医疗专用",
+          "url": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-thermatex-aquatec-hygena/",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-thermatex-aquatec-hygena/",
+      "fireClass": "A",
+      "fireRating": "Class A (GB 8624-2012)",
+      "fireStandard": "GB 8624-2012",
+      "fireCite": "GB 8624-2012 Class A（原文：Class A（China standard –GB 8624-2012）",
+      "fireCiteUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-thermatex-aquatec-hygena/",
+      "fireEvidence": "cited",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": "0.9",
+      "coverage": null,
+      "wearAndJoint": "直采自可耐福天花中国官网：阿姆斯壮凌云医疗专用 · NRC 0.9 · GB 8624-2012 Class A（原文：Class A（China standard –GB 8624-2012）",
+      "notes": "直采自可耐福天花中国官网：阿姆斯壮凌云医疗专用 · NRC 0.9 · GB 8624-2012 Class A（原文：Class A（China standard –GB 8624-2012）",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "官网原文核验 · GB 8624-2012 Class A（原文：Class A（China standard –GB 8624-2012）"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官网原文核验 · NRC 0.9"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-thermatex-aquatec-hygena/"
+        }
+      }
+    },
+    {
+      "id": "cn-ceil-knauf-dd0afa082e",
+      "material_id": "cn-ceil-knauf-dd0afa082e",
+      "applyToken": "cn-ceil-knauf-dd0afa082e",
+      "domain": "ceiling",
+      "name": "可耐福天花 · 阿姆斯壮思韵",
+      "sourceKind": "official_catalog",
+      "brand": "阿姆斯壮 Armstrong",
+      "sku": "",
+      "materialType": "矿棉吸音天花板",
+      "materialComposition": "矿物纤维声学吊顶板（可耐福天花解决方案中国区）",
+      "spec": "600×600 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "priceQuotes": [],
+      "evidenceItems": [
+        {
+          "field": "fireRating",
+          "value": "GB8624-2012 B1",
+          "unit": "",
+          "page": null,
+          "quote": "GB8624-2012 B1",
+          "method": "html",
+          "derived": false
+        },
+        {
+          "field": "nrc",
+          "value": "0.6",
+          "unit": "",
+          "page": null,
+          "quote": "技术规格 产品特色 良好的吸音效果 NRC 0.60 良好的反光度 (85%) 应用场合",
+          "method": "html",
+          "derived": false
+        }
+      ],
+      "evidenceConflicts": [],
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "可耐福天花 · 阿姆斯壮思韵",
+          "code": "",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "矿棉吸音天花板"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "可耐福天花中国 · 阿姆斯壮思韵",
+          "url": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-school-zone-smart/",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-school-zone-smart/",
+      "fireClass": "B1",
+      "fireRating": "B1 (GB8624-2012)",
+      "fireStandard": "GB8624-2012",
+      "fireCite": "GB8624-2012 B1（原文：GB8624-2012 B1）",
+      "fireCiteUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-school-zone-smart/",
+      "fireEvidence": "cited",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": "0.6",
+      "coverage": null,
+      "wearAndJoint": "直采自可耐福天花中国官网：阿姆斯壮思韵 · NRC 0.6 · GB8624-2012 B1（原文：GB8624-2012 B1）",
+      "notes": "直采自可耐福天花中国官网：阿姆斯壮思韵 · NRC 0.6 · GB8624-2012 B1（原文：GB8624-2012 B1）",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "官网原文核验 · GB8624-2012 B1（原文：GB8624-2012 B1）"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官网原文核验 · NRC 0.6"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-school-zone-smart/"
+        }
+      }
+    },
+    {
+      "id": "cn-ceil-knauf-2cb0f41148",
+      "material_id": "cn-ceil-knauf-2cb0f41148",
+      "applyToken": "cn-ceil-knauf-2cb0f41148",
+      "domain": "ceiling",
+      "name": "可耐福天花 · 阿姆斯壮防菌宝康",
+      "sourceKind": "official_catalog",
+      "brand": "阿姆斯壮 Armstrong",
+      "sku": "",
+      "materialType": "矿棉吸音天花板",
+      "materialComposition": "矿物纤维声学吊顶板（可耐福天花解决方案中国区）",
+      "spec": "600×600 mm",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "priceQuotes": [],
+      "evidenceItems": [
+        {
+          "field": "fireRating",
+          "value": "GB8624-2012 B1",
+          "unit": "",
+          "page": null,
+          "quote": "GB8624-2012 B1",
+          "method": "html",
+          "derived": false
+        },
+        {
+          "field": "nrc",
+          "value": "0.55",
+          "unit": "",
+          "page": null,
+          "quote": "技术规格 产品特色 良好的吸音效果 NRC 0.55 良好的反光度 (85%) 应用场合",
+          "method": "html",
+          "derived": false
+        }
+      ],
+      "evidenceConflicts": [],
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "可耐福天花 · 阿姆斯壮防菌宝康",
+          "code": "",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "矿棉吸音天花板"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "可耐福天花中国 · 阿姆斯壮防菌宝康",
+          "url": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-hz-panel/",
+          "date": "2026-11-26",
+          "kind": "品牌官网直采",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "sourceUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-hz-panel/",
+      "fireClass": "B1",
+      "fireRating": "B1 (GB8624-2012)",
+      "fireStandard": "GB8624-2012",
+      "fireCite": "GB8624-2012 B1（原文：GB8624-2012 B1）",
+      "fireCiteUrl": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-hz-panel/",
+      "fireEvidence": "cited",
+      "slipGrade": "unknown",
+      "slipRating": "待补充",
+      "slipCite": null,
+      "slipEvidence": "unknown",
+      "nrc": "0.55",
+      "coverage": null,
+      "wearAndJoint": "直采自可耐福天花中国官网：阿姆斯壮防菌宝康 · NRC 0.55 · GB8624-2012 B1（原文：GB8624-2012 B1）",
+      "notes": "直采自可耐福天花中国官网：阿姆斯壮防菌宝康 · NRC 0.55 · GB8624-2012 B1（原文：GB8624-2012 B1）",
+      "recommendedDetailId": "",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "阿姆斯壮 Armstrong 官网直采 · 品牌官网直采"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "researched",
+          "basis": "官网原文核验 · GB8624-2012 B1（原文：GB8624-2012 B1）"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "researched",
+          "basis": "官网原文核验 · NRC 0.55"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://www.knaufceilingsolutions.cn/zh/products1/armstrong-hz-panel/"
+        }
+      }
+    }
+  ]
+}

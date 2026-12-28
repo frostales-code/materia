@@ -1,0 +1,2093 @@
+/* ==========================================================================
+   AURORA NOVA — 8 TEST ITERATIONS
+   PART A · HIGH-CONTRAST GRAPHIC-REALISM PALETTES (01–04):
+     ITER-01: 黄白黑 · Industrial Mecha Ceramic (Yellow / White / Black)
+     ITER-02: 红白黑 · Akira Racing Lab (Crimson / White / Black)
+     ITER-03: 蓝白黑 · Klein Cobalt Lab (Electric Cobalt / Cyan / White / Black)
+     ITER-04: 绿黑暗 · Acid-Volt Obsidian (Inverted Dark High-Contrast)
+   PART B · RADICALLY DIFFERENT COMPONENT ARCHITECTURES (05–08):
+     ITER-05: 螺栓铭牌 · Machined 4-Corner Rivets + 3D Keycap Buttons + Recessed Wells
+     ITER-06: 双切装甲 · Diagonal Slashed Headers + Opposing Armor Cuts + Slanted Keys
+     ITER-07: 双线蓝图 · Swiss Double-Rule Offset Wireframe (Zero Shadows + Dashed Seams)
+     ITER-08: 货签撕口 · Industrial Caution-Tape Crowns + Perforated Ticket Tear-Off Stubs
+   ========================================================================== */
+
+/* ── SHARED ELEVATED CARD ANATOMY ──────────────────────────────────────── */
+.nova .n-swatch-face::after,
+.nova .n-result-swatch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.03) 44%, rgba(0, 0, 0, 0.14) 100%);
+}
+
+.nova .n-result-swatch {
+  position: relative;
+  overflow: hidden;
+}
+
+.nova .n-spec > div {
+  padding: 4px 7px;
+  border-bottom: 1px solid rgba(13, 15, 18, 0.10);
+}
+
+.nova .n-spec > div:nth-child(odd) {
+  background: rgba(13, 15, 18, 0.035);
+}
+
+.nova .n-spec > div:last-child {
+  border-bottom: 0;
+}
+
+.nova .n-mono-price {
+  padding: 8px 10px;
+  background: rgba(13, 15, 18, 0.04);
+  border: 1.5px solid rgba(13, 15, 18, 0.16);
+}
+
+/* ==========================================================================
+   PART A · SHARED HIGH-CONTRAST CERAMIC-INK CHASSIS (ITER-01 / 02 / 03)
+   Parameterized via --hc-accent, --hc-accent-ink, --hc-dark-lit, --hc-tint, --hc-shadow-best
+   ========================================================================== */
+.nova[data-iter="01"],
+.nova[data-iter="02"],
+.nova[data-iter="03"] {
+  --a-table: #eceef1;
+  --a-table-2: #dfe2e6;
+  --a-ceramic: #ffffff;
+  --a-line: #c7ccd4;
+  --a-line-strong: #0d0f12;
+  --a-hud-solid: #ffffff;
+  --a-hud-2: #f4f5f7;
+  --a-hud-3: #e7eaef;
+  --a-hud-line: #0d0f12;
+  --a-hud-line-strong: #0d0f12;
+  --a-hud-ink: #0d0f12;
+  --a-hud-ink-2: #22262e;
+  --a-hud-muted: #4b525e;
+  --a-ink: #0d0f12;
+  --a-ink-2: #22262e;
+  --a-ink-3: #4b525e;
+}
+
+/* ITER-01 · 黄白黑 (Yellow / White / Black Mecha Ceramic) */
+.nova[data-iter="01"] {
+  --hc-accent: #ffd600;
+  --hc-accent-ink: #0d0f12;
+  --hc-dark-lit: #ffd600;
+  --hc-tint: #fff9d6;
+  --hc-pod-shadow: #0d0f12;
+  --hc-best-shadow: #ffd600;
+  --a-ember: #ffd600;
+  --a-ember-lit: #ffd600;
+  --a-ember-ink: #7d5b00;
+  --a-ice-lit: #ffd600;
+  --a-ice-ink: #0d0f12;
+  --a-cad-zone: #111318;
+  --a-cad-wall: #b58900;
+  --a-cad-pill-bg: #0d0f12;
+  --a-cad-pill-stroke: #ffd600;
+  --a-cad-pill-ink: #ffd600;
+}
+
+/* ITER-02 · 红白黑 (Akira Racing Lab — Crimson / White / Black) */
+.nova[data-iter="02"] {
+  --hc-accent: #d91426;
+  --hc-accent-ink: #ffffff;
+  --hc-dark-lit: #ff4d5e;
+  --hc-tint: #ffecee;
+  --hc-pod-shadow: #0b0c0f;
+  --hc-best-shadow: #d91426;
+  --a-table: #efeff2;
+  --a-ember: #d91426;
+  --a-ember-lit: #ff4d5e;
+  --a-ember-ink: #b80f1f;
+  --a-ice-lit: #ff4d5e;
+  --a-ice-ink: #0b0c0f;
+  --a-cad-zone: #0b0c0f;
+  --a-cad-wall: #d91426;
+  --a-cad-pill-bg: #0b0c0f;
+  --a-cad-pill-stroke: #ff4d5e;
+  --a-cad-pill-ink: #ffffff;
+}
+
+/* ITER-03 · 蓝白黑 (Klein Cobalt Lab — Electric Cobalt / Cyan / White / Black) */
+.nova[data-iter="03"] {
+  --hc-accent: #0047ff;
+  --hc-accent-ink: #ffffff;
+  --hc-dark-lit: #38e8ff;
+  --hc-tint: #e8efff;
+  --hc-pod-shadow: #0047ff;
+  --hc-best-shadow: #0047ff;
+  --a-table: #eaedf5;
+  --a-ember: #0047ff;
+  --a-ember-lit: #38e8ff;
+  --a-ember-ink: #0038cc;
+  --a-ice-lit: #38e8ff;
+  --a-ice-ink: #0038cc;
+  --a-cad-zone: #0038cc;
+  --a-cad-wall: #080b12;
+  --a-cad-pill-bg: #080b12;
+  --a-cad-pill-stroke: #38e8ff;
+  --a-cad-pill-ink: #38e8ff;
+}
+
+.nova[data-iter="01"] .n-canvas,
+.nova[data-iter="01"] .n-full-stage,
+.nova[data-iter="02"] .n-canvas,
+.nova[data-iter="02"] .n-full-stage,
+.nova[data-iter="03"] .n-canvas,
+.nova[data-iter="03"] .n-full-stage {
+  background-color: var(--a-table);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><path d='M18 14v8M14 18h8' stroke='rgba(13,15,18,0.18)' stroke-width='1'/></svg>");
+}
+
+/* White Ceramic Pods + Hard-Offset Graphic-Realism Shadow Plates */
+.nova[data-iter="01"] .n-hud-pod,
+.nova[data-iter="01"] .n-scheme,
+.nova[data-iter="01"] .n-telemetry-chip,
+.nova[data-iter="01"] .decision-workbench .ds-tools,
+.nova[data-iter="01"] .n-float-zones,
+.nova[data-iter="01"] .n-float-dock,
+.nova[data-iter="01"] .n-float-hud,
+.nova[data-iter="02"] .n-hud-pod,
+.nova[data-iter="02"] .n-scheme,
+.nova[data-iter="02"] .n-telemetry-chip,
+.nova[data-iter="02"] .decision-workbench .ds-tools,
+.nova[data-iter="02"] .n-float-zones,
+.nova[data-iter="02"] .n-float-dock,
+.nova[data-iter="02"] .n-float-hud,
+.nova[data-iter="03"] .n-hud-pod,
+.nova[data-iter="03"] .n-scheme,
+.nova[data-iter="03"] .n-telemetry-chip,
+.nova[data-iter="03"] .decision-workbench .ds-tools,
+.nova[data-iter="03"] .n-float-zones,
+.nova[data-iter="03"] .n-float-dock,
+.nova[data-iter="03"] .n-float-hud {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 2px solid #0d0f12;
+  color: #0d0f12;
+  box-shadow: 5px 5px 0 0 var(--hc-pod-shadow);
+}
+
+.nova[data-iter="02"] .n-float-hud {
+  box-shadow: 5px 5px 0 0 #d91426, 7px 7px 0 0 #0b0c0f;
+}
+
+.nova[data-iter="03"] .n-float-hud {
+  box-shadow: 5px 5px 0 0 #0047ff, 7px 7px 0 0 #080b12;
+}
+
+.nova[data-iter="01"] .n-brand-pod,
+.nova[data-iter="02"] .n-brand-pod,
+.nova[data-iter="03"] .n-brand-pod {
+  border-left: 6px solid var(--hc-accent);
+}
+
+.nova[data-iter="01"] .n-mark,
+.nova[data-iter="02"] .n-mark,
+.nova[data-iter="03"] .n-mark { background: #0d0f12; }
+.nova[data-iter="01"] .n-mark::after,
+.nova[data-iter="02"] .n-mark::after,
+.nova[data-iter="03"] .n-mark::after { background: var(--hc-accent); }
+
+.nova[data-iter="01"] .n-telemetry-chip b,
+.nova[data-iter="02"] .n-telemetry-chip b,
+.nova[data-iter="03"] .n-telemetry-chip b {
+  background: var(--hc-accent);
+  color: var(--hc-accent-ink);
+  padding: 1px 5px;
+}
+
+.nova[data-iter="01"] .n-step-tag,
+.nova[data-iter="02"] .n-step-tag,
+.nova[data-iter="03"] .n-step-tag {
+  background: #0d0f12;
+  border-color: #0d0f12;
+  color: var(--hc-dark-lit);
+}
+
+.nova[data-iter="01"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="01"] .n-float-dock .n-dock-head .n-step-tag,
+.nova[data-iter="02"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="02"] .n-float-dock .n-dock-head .n-step-tag,
+.nova[data-iter="03"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="03"] .n-float-dock .n-dock-head .n-step-tag {
+  top: -20px;
+  left: -2px;
+  background: #0d0f12;
+  border: 2px solid #0d0f12;
+  color: var(--hc-dark-lit);
+}
+
+.nova[data-iter="01"] .n-study,
+.nova[data-iter="01"] .n-buckle-tab,
+.nova[data-iter="01"] .n-iter-btn,
+.nova[data-iter="01"] .n-kbd-btn,
+.nova[data-iter="01"] .n-hud-icon,
+.nova[data-iter="01"] .n-hud-ghost,
+.nova[data-iter="01"] .n-scheme button,
+.nova[data-iter="02"] .n-study,
+.nova[data-iter="02"] .n-buckle-tab,
+.nova[data-iter="02"] .n-iter-btn,
+.nova[data-iter="02"] .n-kbd-btn,
+.nova[data-iter="02"] .n-hud-icon,
+.nova[data-iter="02"] .n-hud-ghost,
+.nova[data-iter="02"] .n-scheme button,
+.nova[data-iter="03"] .n-study,
+.nova[data-iter="03"] .n-buckle-tab,
+.nova[data-iter="03"] .n-iter-btn,
+.nova[data-iter="03"] .n-kbd-btn,
+.nova[data-iter="03"] .n-hud-icon,
+.nova[data-iter="03"] .n-hud-ghost,
+.nova[data-iter="03"] .n-scheme button {
+  background: #f4f5f7;
+  border: 1.5px solid #0d0f12;
+  color: #0d0f12;
+}
+
+.nova[data-iter="01"] .n-iter-active-tag,
+.nova[data-iter="02"] .n-iter-active-tag,
+.nova[data-iter="03"] .n-iter-active-tag {
+  background: #0d0f12;
+  border-color: #0d0f12;
+  color: var(--hc-dark-lit);
+}
+
+.nova[data-iter="01"] .n-buckle-tab.is-on,
+.nova[data-iter="01"] .n-iter-btn.is-on,
+.nova[data-iter="01"] .n-scheme button.is-on,
+.nova[data-iter="02"] .n-buckle-tab.is-on,
+.nova[data-iter="02"] .n-iter-btn.is-on,
+.nova[data-iter="02"] .n-scheme button.is-on,
+.nova[data-iter="03"] .n-buckle-tab.is-on,
+.nova[data-iter="03"] .n-iter-btn.is-on,
+.nova[data-iter="03"] .n-scheme button.is-on {
+  background: var(--hc-accent);
+  border-color: #0d0f12;
+  color: var(--hc-accent-ink);
+  font-weight: 800;
+}
+
+.nova[data-iter="01"] .n-buckle-tab.is-on .n-tab-idx,
+.nova[data-iter="02"] .n-buckle-tab.is-on .n-tab-idx,
+.nova[data-iter="03"] .n-buckle-tab.is-on .n-tab-idx {
+  color: var(--hc-accent-ink);
+  opacity: 0.8;
+}
+
+.nova[data-iter="01"] .n-rev,
+.nova[data-iter="02"] .n-rev,
+.nova[data-iter="03"] .n-rev {
+  background: #0d0f12;
+  border-color: #0d0f12;
+  color: #ffffff;
+}
+
+.nova[data-iter="01"] .decision-workbench .ds-tools label,
+.nova[data-iter="01"] .decision-workbench .ds-tools button,
+.nova[data-iter="02"] .decision-workbench .ds-tools label,
+.nova[data-iter="02"] .decision-workbench .ds-tools button,
+.nova[data-iter="03"] .decision-workbench .ds-tools label,
+.nova[data-iter="03"] .decision-workbench .ds-tools button { color: #0d0f12 !important; }
+
+.nova[data-iter="01"] .decision-workbench .ds-tools select,
+.nova[data-iter="02"] .decision-workbench .ds-tools select,
+.nova[data-iter="03"] .decision-workbench .ds-tools select {
+  background: #f4f5f7;
+  border: 1.5px solid #0d0f12;
+  color: #0d0f12;
+}
+
+.nova[data-iter="01"] .decision-workbench .ds-scale-readout,
+.nova[data-iter="02"] .decision-workbench .ds-scale-readout,
+.nova[data-iter="03"] .decision-workbench .ds-scale-readout {
+  background: var(--hc-accent);
+  color: var(--hc-accent-ink);
+  padding: 0 4px;
+}
+
+/* Jet-Black High-Contrast Telemetry Console vs White Ceramic Parameters */
+.nova[data-iter="01"] .n-ret-tl, .nova[data-iter="01"] .n-ret-br,
+.nova[data-iter="02"] .n-ret-tl, .nova[data-iter="02"] .n-ret-br,
+.nova[data-iter="03"] .n-ret-tl, .nova[data-iter="03"] .n-ret-br { border-color: #0d0f12; }
+.nova[data-iter="01"] .n-ret-tr, .nova[data-iter="01"] .n-ret-bl,
+.nova[data-iter="02"] .n-ret-tr, .nova[data-iter="02"] .n-ret-bl,
+.nova[data-iter="03"] .n-ret-tr, .nova[data-iter="03"] .n-ret-bl { border-color: var(--hc-accent); }
+
+.nova[data-iter="01"] .n-float-hud.is-over::before,
+.nova[data-iter="02"] .n-float-hud.is-over::before,
+.nova[data-iter="03"] .n-float-hud.is-over::before {
+  height: 7px;
+  background-image: repeating-linear-gradient(-45deg, var(--hc-accent) 0 7px, #0d0f12 7px 14px);
+  border-bottom: 2px solid #0d0f12;
+}
+
+.nova[data-iter="01"] .n-hud-console,
+.nova[data-iter="02"] .n-hud-console,
+.nova[data-iter="03"] .n-hud-console {
+  background: #0d0f12;
+  color: #ffffff;
+  border-bottom: 2px solid #0d0f12;
+}
+
+.nova[data-iter="01"] .n-hud-console .n-step-tag.is-ember,
+.nova[data-iter="02"] .n-hud-console .n-step-tag.is-ember,
+.nova[data-iter="03"] .n-hud-console .n-step-tag.is-ember {
+  background: var(--hc-accent);
+  border-color: var(--hc-accent);
+  color: var(--hc-accent-ink);
+}
+
+.nova[data-iter="01"] .n-hud-console .n-grand,
+.nova[data-iter="02"] .n-hud-console .n-grand,
+.nova[data-iter="03"] .n-hud-console .n-grand { color: var(--hc-dark-lit); }
+
+.nova[data-iter="01"] .n-hud-console .n-lines,
+.nova[data-iter="02"] .n-hud-console .n-lines,
+.nova[data-iter="03"] .n-hud-console .n-lines { border-color: rgba(255, 255, 255, 0.20); }
+.nova[data-iter="01"] .n-hud-console .n-lines dt,
+.nova[data-iter="02"] .n-hud-console .n-lines dt,
+.nova[data-iter="03"] .n-hud-console .n-lines dt { color: #d4d8e0; }
+.nova[data-iter="01"] .n-hud-console .n-lines dd,
+.nova[data-iter="02"] .n-hud-console .n-lines dd,
+.nova[data-iter="03"] .n-hud-console .n-lines dd { color: #ffffff; }
+.nova[data-iter="01"] .n-hud-console .n-lines dd.is-accent,
+.nova[data-iter="02"] .n-hud-console .n-lines dd.is-accent,
+.nova[data-iter="03"] .n-hud-console .n-lines dd.is-accent { color: var(--hc-dark-lit); }
+.nova[data-iter="01"] .n-hud-console .n-budget-input,
+.nova[data-iter="02"] .n-hud-console .n-budget-input,
+.nova[data-iter="03"] .n-hud-console .n-budget-input { background: #1d2128; border-color: #4b525e; color: #d4d8e0; }
+.nova[data-iter="01"] .n-hud-console .n-budget-input input,
+.nova[data-iter="02"] .n-hud-console .n-budget-input input,
+.nova[data-iter="03"] .n-hud-console .n-budget-input input { color: var(--hc-dark-lit); }
+.nova[data-iter="01"] .n-hud-console .n-meter,
+.nova[data-iter="02"] .n-hud-console .n-meter,
+.nova[data-iter="03"] .n-hud-console .n-meter { background: #1d2128; border-color: #3f4550; }
+.nova[data-iter="01"] .n-hud-console .n-meter > span.is-over,
+.nova[data-iter="02"] .n-hud-console .n-meter > span.is-over,
+.nova[data-iter="03"] .n-hud-console .n-meter > span.is-over {
+  background-image: repeating-linear-gradient(-45deg, var(--hc-dark-lit) 0 5px, #111318 5px 10px);
+}
+.nova[data-iter="01"] .n-hud-console .n-mix-seg.is-floor,
+.nova[data-iter="02"] .n-hud-console .n-mix-seg.is-floor,
+.nova[data-iter="03"] .n-hud-console .n-mix-seg.is-floor,
+.nova[data-iter="01"] .n-hud-console .n-mix-legend i.is-floor,
+.nova[data-iter="02"] .n-hud-console .n-mix-legend i.is-floor,
+.nova[data-iter="03"] .n-hud-console .n-mix-legend i.is-floor { background: var(--hc-dark-lit); }
+.nova[data-iter="01"] .n-hud-console .n-mix-seg.is-wall,
+.nova[data-iter="02"] .n-hud-console .n-mix-seg.is-wall,
+.nova[data-iter="03"] .n-hud-console .n-mix-seg.is-wall,
+.nova[data-iter="01"] .n-hud-console .n-mix-legend i.is-wall,
+.nova[data-iter="02"] .n-hud-console .n-mix-legend i.is-wall,
+.nova[data-iter="03"] .n-hud-console .n-mix-legend i.is-wall { background: #ffffff; }
+.nova[data-iter="01"] .n-hud-console .n-mix-legend,
+.nova[data-iter="02"] .n-hud-console .n-mix-legend,
+.nova[data-iter="03"] .n-hud-console .n-mix-legend { color: #cbd5e1; }
+.nova[data-iter="01"] .n-hud-console .n-mix-legend b,
+.nova[data-iter="02"] .n-hud-console .n-mix-legend b,
+.nova[data-iter="03"] .n-hud-console .n-mix-legend b { color: #ffffff; }
+
+.nova[data-iter="01"] .n-hud-params,
+.nova[data-iter="02"] .n-hud-params,
+.nova[data-iter="03"] .n-hud-params { background: #ffffff; color: #0d0f12; }
+.nova[data-iter="01"] .n-param-tag,
+.nova[data-iter="02"] .n-param-tag,
+.nova[data-iter="03"] .n-param-tag { background: var(--hc-accent); border-color: #0d0f12; color: var(--hc-accent-ink); }
+.nova[data-iter="01"] .n-input,
+.nova[data-iter="02"] .n-input,
+.nova[data-iter="03"] .n-input,
+.nova[data-iter="01"] .n-splice-row,
+.nova[data-iter="02"] .n-splice-row,
+.nova[data-iter="03"] .n-splice-row,
+.nova[data-iter="01"] .n-spec-card,
+.nova[data-iter="02"] .n-spec-card,
+.nova[data-iter="03"] .n-spec-card { background: #f4f5f7; border: 1.5px solid #0d0f12; color: #0d0f12; }
+.nova[data-iter="01"] .n-spec-text > span.n-spec-price,
+.nova[data-iter="02"] .n-spec-text > span.n-spec-price,
+.nova[data-iter="03"] .n-spec-text > span.n-spec-price {
+  background: var(--hc-accent);
+  color: var(--hc-accent-ink);
+  padding: 0 5px;
+  width: fit-content;
+}
+
+.nova[data-iter="01"] .n-buckle-btn .n-buckle-cap,
+.nova[data-iter="02"] .n-buckle-btn .n-buckle-cap,
+.nova[data-iter="03"] .n-buckle-btn .n-buckle-cap {
+  background: #0d0f12;
+  border: 1.5px solid #0d0f12;
+  color: var(--hc-dark-lit);
+}
+.nova[data-iter="01"] .n-buckle-btn .n-buckle-body,
+.nova[data-iter="02"] .n-buckle-btn .n-buckle-body,
+.nova[data-iter="03"] .n-buckle-btn .n-buckle-body {
+  background: var(--hc-accent);
+  border: 1.5px solid #0d0f12;
+  color: var(--hc-accent-ink);
+  font-weight: 800;
+}
+.nova[data-iter="01"] .n-buckle-btn.is-ice .n-buckle-body,
+.nova[data-iter="02"] .n-buckle-btn.is-ice .n-buckle-body,
+.nova[data-iter="03"] .n-buckle-btn.is-ice .n-buckle-body {
+  background: #ffffff;
+  border: 1.5px solid #0d0f12;
+  color: #0d0f12;
+}
+.nova[data-iter="01"] .n-buckle-btn.is-ice:hover .n-buckle-body,
+.nova[data-iter="02"] .n-buckle-btn.is-ice:hover .n-buckle-body,
+.nova[data-iter="03"] .n-buckle-btn.is-ice:hover .n-buckle-body {
+  background: var(--hc-accent);
+  color: var(--hc-accent-ink);
+}
+
+/* Zones & Specimen Dock */
+.nova[data-iter="01"] .n-pod-head,
+.nova[data-iter="02"] .n-pod-head,
+.nova[data-iter="03"] .n-pod-head { border-bottom: 1.5px solid #0d0f12; background: #f4f5f7; }
+.nova[data-iter="01"] .n-zone,
+.nova[data-iter="02"] .n-zone,
+.nova[data-iter="03"] .n-zone { background: #f4f5f7; border: 1px solid #cfd4dc; color: #22262e; }
+.nova[data-iter="01"] .n-zone.is-on,
+.nova[data-iter="02"] .n-zone.is-on,
+.nova[data-iter="03"] .n-zone.is-on {
+  background: var(--hc-accent);
+  border: 1.5px solid #0d0f12;
+  border-left: 4px solid #0d0f12;
+  color: var(--hc-accent-ink);
+}
+.nova[data-iter="01"] .n-zone.is-on .n-zone-idx,
+.nova[data-iter="01"] .n-zone.is-on .n-zone-text small,
+.nova[data-iter="01"] .n-zone.is-on .n-zone-area,
+.nova[data-iter="01"] .n-zone.is-on .n-zone-area small,
+.nova[data-iter="02"] .n-zone.is-on .n-zone-idx,
+.nova[data-iter="02"] .n-zone.is-on .n-zone-text small,
+.nova[data-iter="02"] .n-zone.is-on .n-zone-area,
+.nova[data-iter="02"] .n-zone.is-on .n-zone-area small,
+.nova[data-iter="03"] .n-zone.is-on .n-zone-idx,
+.nova[data-iter="03"] .n-zone.is-on .n-zone-text small,
+.nova[data-iter="03"] .n-zone.is-on .n-zone-area,
+.nova[data-iter="03"] .n-zone.is-on .n-zone-area small { color: var(--hc-accent-ink); font-weight: 700; }
+
+.nova[data-iter="01"] .n-swatch,
+.nova[data-iter="02"] .n-swatch,
+.nova[data-iter="03"] .n-swatch { background: #f4f5f7; border: 1.5px solid #0d0f12; }
+.nova[data-iter="01"] .n-swatch.is-on,
+.nova[data-iter="02"] .n-swatch.is-on,
+.nova[data-iter="03"] .n-swatch.is-on {
+  background: var(--hc-accent);
+  border: 2px solid #0d0f12;
+  box-shadow: 2px 2px 0 #0d0f12;
+}
+.nova[data-iter="01"] .n-swatch.is-on .n-swatch-code,
+.nova[data-iter="01"] .n-swatch.is-on .n-swatch-name,
+.nova[data-iter="01"] .n-swatch.is-on .n-swatch-price,
+.nova[data-iter="02"] .n-swatch.is-on .n-swatch-code,
+.nova[data-iter="02"] .n-swatch.is-on .n-swatch-name,
+.nova[data-iter="02"] .n-swatch.is-on .n-swatch-price,
+.nova[data-iter="03"] .n-swatch.is-on .n-swatch-code,
+.nova[data-iter="03"] .n-swatch.is-on .n-swatch-name,
+.nova[data-iter="03"] .n-swatch.is-on .n-swatch-price { color: var(--hc-accent-ink); }
+
+.nova[data-iter="01"] .n-swatch-pin,
+.nova[data-iter="02"] .n-swatch-pin,
+.nova[data-iter="03"] .n-swatch-pin { background: #ffffff; border-color: #0d0f12; color: #0d0f12; }
+.nova[data-iter="01"] .n-swatch.is-pinned .n-swatch-pin,
+.nova[data-iter="02"] .n-swatch.is-pinned .n-swatch-pin,
+.nova[data-iter="03"] .n-swatch.is-pinned .n-swatch-pin { background: #0d0f12; color: var(--hc-dark-lit); }
+.nova[data-iter="01"] .n-swatch-add,
+.nova[data-iter="02"] .n-swatch-add,
+.nova[data-iter="03"] .n-swatch-add { background: #0d0f12; border: 1.5px solid #0d0f12; color: var(--hc-dark-lit); }
+
+/* Compare & Discover High-Contrast Graphic Slabs */
+.nova[data-iter="01"] .n-compare-zonebar,
+.nova[data-iter="02"] .n-compare-zonebar,
+.nova[data-iter="03"] .n-compare-zonebar { background: #0d0f12; color: #ffffff; }
+.nova[data-iter="01"] .n-zone-pill,
+.nova[data-iter="02"] .n-zone-pill,
+.nova[data-iter="03"] .n-zone-pill { background: #1e2229; border-color: #4b525e; color: #e5e7eb; }
+.nova[data-iter="01"] .n-zone-pill.is-on,
+.nova[data-iter="02"] .n-zone-pill.is-on,
+.nova[data-iter="03"] .n-zone-pill.is-on { background: var(--hc-accent); border-color: var(--hc-accent); color: var(--hc-accent-ink); }
+.nova[data-iter="01"] .n-zone-pill.is-on span,
+.nova[data-iter="01"] .n-zone-pill.is-on em,
+.nova[data-iter="02"] .n-zone-pill.is-on span,
+.nova[data-iter="02"] .n-zone-pill.is-on em,
+.nova[data-iter="03"] .n-zone-pill.is-on span,
+.nova[data-iter="03"] .n-zone-pill.is-on em { color: var(--hc-accent-ink); }
+
+.nova[data-iter="01"] .n-monolith,
+.nova[data-iter="02"] .n-monolith,
+.nova[data-iter="03"] .n-monolith {
+  background: #ffffff;
+  border: 2px solid #0d0f12;
+  box-shadow: 6px 6px 0 0 #0d0f12;
+}
+.nova[data-iter="01"] .n-monolith.is-best,
+.nova[data-iter="02"] .n-monolith.is-best,
+.nova[data-iter="03"] .n-monolith.is-best {
+  box-shadow: 6px 6px 0 0 var(--hc-best-shadow), 8px 8px 0 0 #0d0f12;
+}
+.nova[data-iter="01"] .n-mono-top,
+.nova[data-iter="02"] .n-mono-top,
+.nova[data-iter="03"] .n-mono-top { background: #0d0f12; }
+.nova[data-iter="01"] .n-mono-tab,
+.nova[data-iter="02"] .n-mono-tab,
+.nova[data-iter="03"] .n-mono-tab { background: #1e2229; color: var(--hc-dark-lit); }
+.nova[data-iter="01"] .n-monolith.is-best .n-mono-tab,
+.nova[data-iter="02"] .n-monolith.is-best .n-mono-tab,
+.nova[data-iter="03"] .n-monolith.is-best .n-mono-tab,
+.nova[data-iter="01"] .n-tag-mint,
+.nova[data-iter="02"] .n-tag-mint,
+.nova[data-iter="03"] .n-tag-mint {
+  background: var(--hc-accent);
+  border-color: var(--hc-accent);
+  color: var(--hc-accent-ink);
+}
+.nova[data-iter="01"] .n-mono-price,
+.nova[data-iter="02"] .n-mono-price,
+.nova[data-iter="03"] .n-mono-price { background: #f4f5f7; border: 1.5px solid #0d0f12; }
+.nova[data-iter="01"] .n-monolith.is-best .n-mono-price,
+.nova[data-iter="02"] .n-monolith.is-best .n-mono-price,
+.nova[data-iter="03"] .n-monolith.is-best .n-mono-price { background: var(--hc-tint); }
+.nova[data-iter="01"] .n-mono-foot,
+.nova[data-iter="02"] .n-mono-foot,
+.nova[data-iter="03"] .n-mono-foot { background: #f4f5f7; border-top: 1.5px solid #0d0f12; }
+.nova[data-iter="01"] .n-result,
+.nova[data-iter="02"] .n-result,
+.nova[data-iter="03"] .n-result { background: #ffffff; border: 2px solid #0d0f12; box-shadow: 4px 4px 0 0 #0d0f12; }
+.nova[data-iter="01"] .n-result-foot,
+.nova[data-iter="02"] .n-result-foot,
+.nova[data-iter="03"] .n-result-foot { background: #f4f5f7; border-top: 1.5px solid #0d0f12; }
+.nova[data-iter="01"] .n-discover-side,
+.nova[data-iter="02"] .n-discover-side,
+.nova[data-iter="03"] .n-discover-side {
+  background: #0d0f12;
+  border: 2px solid #0d0f12;
+  border-top: 5px solid var(--hc-accent);
+  color: #ffffff;
+  box-shadow: 6px 6px 0 0 var(--hc-best-shadow), 8px 8px 0 0 #0d0f12;
+}
+.nova[data-iter="01"] .n-discover-side .n-side-title,
+.nova[data-iter="02"] .n-discover-side .n-side-title,
+.nova[data-iter="03"] .n-discover-side .n-side-title { color: var(--hc-dark-lit); }
+.nova[data-iter="01"] .n-compare-dock,
+.nova[data-iter="02"] .n-compare-dock,
+.nova[data-iter="03"] .n-compare-dock { background: #ffffff; border-top: 2px solid #0d0f12; color: #0d0f12; }
+
+/* ==========================================================================
+   ITER-04 · 绿黑暗 · ACID-VOLT OBSIDIAN (INVERTED HIGH-CONTRAST DARK MODE)
+   ========================================================================== */
+.nova[data-iter="04"] {
+  --a-table: #11151a;
+  --a-table-2: #0a0d10;
+  --a-ceramic: #15191f;
+  --a-line: #2d3642;
+  --a-line-strong: #c6ff00;
+  --a-hud-bg: #090b0e;
+  --a-hud-solid: #090b0e;
+  --a-hud-2: #141920;
+  --a-hud-3: #1e2630;
+  --a-hud-line: #36414f;
+  --a-hud-line-strong: #f4f6f8;
+  --a-hud-ink: #f4f6f8;
+  --a-hud-ink-2: #d3dbe6;
+  --a-hud-muted: #93a3b8;
+  --a-ink: #f4f6f8;
+  --a-ink-2: #d3dbe6;
+  --a-ink-3: #93a3b8;
+  --a-ember: #c6ff00;
+  --a-ember-lit: #c6ff00;
+  --a-ember-ink: #c6ff00;
+  --a-ice-lit: #c6ff00;
+  --a-ice-ink: #c6ff00;
+  --a-green-ink: #7dff9c;
+  --a-bad-ink: #ff7a7a;
+  --a-cad-zone: #c6ff00;
+  --a-cad-wall: #f4f6f8;
+  --a-cad-pill-bg: #c6ff00;
+  --a-cad-pill-stroke: #090b0e;
+  --a-cad-pill-ink: #090b0e;
+}
+
+.nova[data-iter="04"] .n-canvas,
+.nova[data-iter="04"] .n-full-stage {
+  background-color: #11151a;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><path d='M18 14v8M14 18h8' stroke='rgba(198,255,0,0.22)' stroke-width='1'/></svg>");
+}
+
+.nova[data-iter="04"] .n-hud-pod,
+.nova[data-iter="04"] .n-scheme,
+.nova[data-iter="04"] .n-telemetry-chip,
+.nova[data-iter="04"] .decision-workbench .ds-tools,
+.nova[data-iter="04"] .n-float-zones,
+.nova[data-iter="04"] .n-float-dock,
+.nova[data-iter="04"] .n-float-hud {
+  background: #090b0e;
+  backdrop-filter: none;
+  border: 2px solid #f4f6f8;
+  box-shadow: 5px 5px 0 0 #c6ff00;
+}
+
+.nova[data-iter="04"] .n-float-hud {
+  border-color: #c6ff00;
+  box-shadow: 5px 5px 0 0 #f4f6f8;
+}
+
+.nova[data-iter="04"] .n-iter-active-tag { background: #c6ff00; border-color: #c6ff00; color: #090b0e; }
+.nova[data-iter="04"] .n-step-tag { background: #c6ff00; border-color: #c6ff00; color: #090b0e; }
+.nova[data-iter="04"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="04"] .n-float-dock .n-dock-head .n-step-tag { top: -20px; left: -2px; background: #c6ff00; border: 2px solid #c6ff00; color: #090b0e; }
+.nova[data-iter="04"] .n-grand { color: #c6ff00; }
+.nova[data-iter="04"] .n-monolith,
+.nova[data-iter="04"] .n-result {
+  background: #0d1015;
+  border: 2px solid #f4f6f8;
+  color: #f4f6f8;
+  box-shadow: 5px 5px 0 0 #c6ff00;
+}
+.nova[data-iter="04"] .n-monolith.is-best { border-color: #c6ff00; box-shadow: 6px 6px 0 0 #c6ff00, 8px 8px 0 0 #f4f6f8; }
+.nova[data-iter="04"] .n-mono-price { background: #161c24; border-color: #36414f; }
+.nova[data-iter="04"] .n-spec > div { border-bottom-color: rgba(255, 255, 255, 0.10); }
+.nova[data-iter="04"] .n-spec > div:nth-child(odd) { background: rgba(255, 255, 255, 0.03); }
+.nova[data-iter="04"] .n-mono-foot,
+.nova[data-iter="04"] .n-result-foot { background: #131820; border-top: 1.5px solid #36414f; }
+.nova[data-iter="04"] .n-btn-ghost,
+.nova[data-iter="04"] .n-chip,
+.nova[data-iter="04"] .n-search-xl { background: #0d1015; border-color: #f4f6f8; color: #f4f6f8; }
+.nova[data-iter="04"] .n-btn-ghost:hover { background: #c6ff00; border-color: #c6ff00; color: #090b0e; }
+.nova[data-iter="04"] .n-discover-side { background: #090b0e; border: 2px solid #c6ff00; box-shadow: 5px 5px 0 0 #f4f6f8; }
+
+/* ==========================================================================
+   PART B · RADICALLY DIFFERENT COMPONENT ARCHITECTURES (ITER-05 / 06 / 07 / 08)
+   ========================================================================== */
+
+/* ── ITER-05 · 机械螺栓铭牌 (4-CORNER RIVETS + 3D KEYCAP SKIRT BUTTONS + RECESSED WELLS) ── */
+.nova[data-iter="05"] {
+  --a-table: #e2dfd7;
+  --a-table-2: #d4d0c5;
+  --a-ceramic: #f6f4ee;
+  --a-line: #b9b4a8;
+  --a-line-strong: #181a1d;
+  --a-hud-solid: #f4f2ec;
+  --a-hud-2: #eae7de;
+  --a-hud-3: #dedad0;
+  --a-hud-line: #181a1d;
+  --a-hud-line-strong: #181a1d;
+  --a-hud-ink: #141619;
+  --a-hud-ink-2: #2d3138;
+  --a-hud-muted: #555961;
+  --a-ink: #141619;
+  --a-ink-2: #2d3138;
+  --a-ink-3: #555961;
+  --a-ember: #c93b00;
+  --a-ember-lit: #ff6a2b;
+  --a-ember-ink: #b83400;
+  --a-ice-lit: #ff6a2b;
+  --a-ice-ink: #141619;
+  --a-cad-zone: #141619;
+  --a-cad-wall: #c93b00;
+  --a-cad-pill-bg: #141619;
+  --a-cad-pill-stroke: #ff6a2b;
+  --a-cad-pill-ink: #f6f4ee;
+}
+
+.nova[data-iter="05"] .n-canvas,
+.nova[data-iter="05"] .n-full-stage {
+  background-color: #e2dfd7;
+  background-image: radial-gradient(rgba(20, 22, 25, 0.22) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Brushed Enamel Metal Chassis with 4-Corner Slotted Rivet Bolts */
+.nova[data-iter="05"] .n-hud-pod,
+.nova[data-iter="05"] .n-scheme,
+.nova[data-iter="05"] .n-telemetry-chip,
+.nova[data-iter="05"] .decision-workbench .ds-tools,
+.nova[data-iter="05"] .n-float-zones,
+.nova[data-iter="05"] .n-float-dock,
+.nova[data-iter="05"] .n-float-hud {
+  background-color: #f4f2ec;
+  background-image:
+    radial-gradient(circle at 7px 7px, #141619 2px, #b8b3a6 2.5px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 7px) 7px, #141619 2px, #b8b3a6 2.5px, transparent 3.2px),
+    radial-gradient(circle at 7px calc(100% - 7px), #141619 2px, #b8b3a6 2.5px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #141619 2px, #b8b3a6 2.5px, transparent 3.2px),
+    linear-gradient(175deg, #fbfaf6 0%, #eae6dc 100%);
+  border: 2px solid #141619;
+  border-radius: 7px;
+  color: #141619;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -3px 0 rgba(20, 22, 25, 0.14),
+    0 10px 22px -10px rgba(20, 22, 25, 0.36);
+}
+
+.nova[data-iter="05"] .n-reticle { display: none; }
+.nova[data-iter="05"] .n-float-hud { padding: 10px; gap: 10px; }
+
+/* Recessed CNC Synth Display Well inside Enamel Bezel */
+.nova[data-iter="05"] .n-hud-console {
+  border-radius: 5px;
+  background: #14171a;
+  color: #f4f2ec;
+  border: 2px solid #141619;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.72), 0 1px 0 #ffffff;
+}
+.nova[data-iter="05"] .n-hud-console .n-grand { color: #ff6a2b; }
+.nova[data-iter="05"] .n-hud-console .n-step-tag.is-ember { background: #c93b00; color: #ffffff; border-radius: 3px; }
+.nova[data-iter="05"] .n-hud-console .n-lines dt { color: #c7ccd4; }
+.nova[data-iter="05"] .n-hud-console .n-lines dd { color: #ffffff; }
+.nova[data-iter="05"] .n-hud-console .n-lines dd.is-accent { color: #ff6a2b; }
+.nova[data-iter="05"] .n-hud-console .n-budget-input { background: #22262b; border-color: #49505a; color: #d1d5db; border-radius: 3px; }
+.nova[data-iter="05"] .n-hud-console .n-budget-input input { color: #ff6a2b; }
+.nova[data-iter="05"] .n-hud-console .n-mix-legend { color: #b9c2cf; }
+.nova[data-iter="05"] .n-hud-console .n-mix-legend b { color: #ffffff; }
+.nova[data-iter="05"] .n-hud-params { padding: 4px 4px 2px; }
+
+/* 3D Physical Tactile Mechanical Keycap Buttons (Depress on :active!) */
+.nova[data-iter="05"] .n-buckle-tab,
+.nova[data-iter="05"] .n-iter-btn,
+.nova[data-iter="05"] .n-kbd-btn,
+.nova[data-iter="05"] .n-hud-icon,
+.nova[data-iter="05"] .n-hud-ghost,
+.nova[data-iter="05"] .n-scheme button,
+.nova[data-iter="05"] .n-btn-ghost,
+.nova[data-iter="05"] .n-chip,
+.nova[data-iter="05"] .n-zone {
+  background: linear-gradient(180deg, #ffffff 0%, #eae6dc 100%);
+  border: 1.5px solid #141619;
+  border-bottom-width: 4px;
+  border-radius: 5px;
+  color: #141619;
+}
+
+.nova[data-iter="05"] .n-buckle-tab:active,
+.nova[data-iter="05"] .n-iter-btn:active,
+.nova[data-iter="05"] .n-btn-ghost:active,
+.nova[data-iter="05"] .n-buckle-btn:active .n-buckle-body {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.nova[data-iter="05"] .n-buckle-tab.is-on,
+.nova[data-iter="05"] .n-iter-btn.is-on,
+.nova[data-iter="05"] .n-scheme button.is-on,
+.nova[data-iter="05"] .n-zone.is-on {
+  background: linear-gradient(180deg, #e04606 0%, #b83400 100%);
+  border-color: #141619;
+  color: #ffffff;
+}
+.nova[data-iter="05"] .n-buckle-tab.is-on .n-tab-idx,
+.nova[data-iter="05"] .n-zone.is-on .n-zone-idx,
+.nova[data-iter="05"] .n-zone.is-on .n-zone-text small,
+.nova[data-iter="05"] .n-zone.is-on .n-zone-area,
+.nova[data-iter="05"] .n-zone.is-on .n-zone-area small { color: #ffffff; }
+
+.nova[data-iter="05"] .n-buckle-cap {
+  background: #141619;
+  border: 1.5px solid #141619;
+  border-bottom-width: 4px;
+  border-radius: 5px 0 0 5px;
+  color: #ff6a2b;
+}
+.nova[data-iter="05"] .n-buckle-body {
+  background: linear-gradient(180deg, #e04606 0%, #b83400 100%);
+  border: 1.5px solid #141619;
+  border-bottom-width: 4px;
+  border-radius: 0 5px 5px 0;
+  color: #ffffff;
+  font-weight: 800;
+}
+.nova[data-iter="05"] .n-buckle-btn.is-ice .n-buckle-body {
+  background: linear-gradient(180deg, #ffffff 0%, #eae6dc 100%);
+  color: #141619;
+}
+
+.nova[data-iter="05"] .n-step-tag,
+.nova[data-iter="05"] .n-iter-active-tag,
+.nova[data-iter="05"] .n-rev {
+  background: #141619;
+  border-color: #141619;
+  border-radius: 4px;
+  color: #ff6a2b;
+}
+.nova[data-iter="05"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="05"] .n-float-dock .n-dock-head .n-step-tag {
+  top: -20px; left: 10px; border-radius: 5px 5px 0 0; background: #141619; border-color: #141619; color: #ff6a2b;
+}
+
+.nova[data-iter="05"] .n-swatch {
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1.5px solid #141619;
+  border-bottom-width: 3px;
+}
+.nova[data-iter="05"] .n-swatch.is-on { border-color: #c93b00; background: #fff1eb; }
+.nova[data-iter="05"] .n-swatch-add { border-radius: 5px; background: #141619; color: #ff6a2b; border: 1.5px solid #141619; }
+.nova[data-iter="05"] .n-spec-card {
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1.5px solid #141619;
+  box-shadow: inset 0 2px 5px rgba(20, 22, 25, 0.10);
+}
+.nova[data-iter="05"] .n-spec-head-row b { color: #141619; }
+.nova[data-iter="05"] .n-spec-text > span.n-spec-price { color: #b83400; }
+.nova[data-iter="05"] .decision-workbench .ds-tools label,
+.nova[data-iter="05"] .decision-workbench .ds-tools button { color: #141619 !important; }
+
+/* Riveted Compare & Discover Hardware Nameplates + Perforated Speaker Vent Footer */
+.nova[data-iter="05"] .n-monolith,
+.nova[data-iter="05"] .n-result {
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #faf8f3 0%, #ece8df 100%);
+  border: 2px solid #141619;
+  border-bottom-width: 5px;
+  box-shadow: inset 0 1px 0 #ffffff, 0 14px 26px -14px rgba(20, 22, 25, 0.34);
+}
+.nova[data-iter="05"] .n-monolith.is-best { border-color: #c93b00; }
+.nova[data-iter="05"] .n-mono-top {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px) right 10px center / 6px 6px repeat-x,
+    #141619;
+}
+.nova[data-iter="05"] .n-monolith.is-best .n-mono-tab,
+.nova[data-iter="05"] .n-tag-mint { background: #c93b00; color: #ffffff; }
+.nova[data-iter="05"] .n-mono-price {
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1.5px solid #141619;
+  box-shadow: inset 0 2px 4px rgba(20, 22, 25, 0.12);
+}
+.nova[data-iter="05"] .n-mono-foot {
+  background-color: #e4e0d5;
+  background-image: radial-gradient(rgba(20, 22, 25, 0.16) 1px, transparent 1px);
+  background-size: 6px 6px;
+  border-top: 2px solid #141619;
+}
+.nova[data-iter="05"] .n-discover-side {
+  border-radius: 8px;
+  background: #141619;
+  border: 2px solid #141619;
+  border-top: 5px solid #c93b00;
+  color: #f4f2ec;
+}
+.nova[data-iter="05"] .n-compare-dock { background: #f4f2ec; border-top: 2px solid #141619; color: #141619; }
+
+/* ── ITER-06 · 双切角斜斩装甲 (DIAGONAL SLASH HEADERS + OPPOSING ARMOR CUTS + SLANTED KEYS) ── */
+.nova[data-iter="06"] {
+  --a-table: #dde2e8;
+  --a-ceramic: #f8f9fb;
+  --a-line: #b9c2ce;
+  --a-line-strong: #0d1016;
+  --a-hud-solid: #0d1016;
+  --a-hud-2: #171d27;
+  --a-hud-3: #222a38;
+  --a-hud-line: rgba(255, 184, 0, 0.36);
+  --a-hud-line-strong: rgba(0, 194, 255, 0.55);
+  --a-hud-ink: #f8fafc;
+  --a-hud-ink-2: #d1dce8;
+  --a-hud-muted: #91a4ba;
+  --a-ink: #0d1016;
+  --a-ink-2: #242d3b;
+  --a-ink-3: #48566b;
+  --a-ember: #ffb800;
+  --a-ember-lit: #ffc933;
+  --a-ember-ink: #8a5a00;
+  --a-ice-lit: #38d6ff;
+  --a-ice-ink: #005b85;
+  --a-cad-zone: #0d1016;
+  --a-cad-wall: #d98200;
+  --a-cad-pill-bg: #0d1016;
+  --a-cad-pill-stroke: #ffb800;
+  --a-cad-pill-ink: #ffb800;
+}
+
+.nova[data-iter="06"] .n-hud-pod,
+.nova[data-iter="06"] .n-float-zones,
+.nova[data-iter="06"] .n-float-dock,
+.nova[data-iter="06"] .n-float-hud {
+  background: linear-gradient(125deg, #161c26 0%, #0b0e14 100%);
+  border: 1.5px solid rgba(255, 184, 0, 0.52);
+  box-shadow: 4px 4px 0 0 #00c2ff, 6px 6px 0 0 #0d1016;
+}
+
+/* Slanted Parallelogram / Chevron Keys */
+.nova[data-iter="06"] .n-buckle-tab,
+.nova[data-iter="06"] .n-zone-pill,
+.nova[data-iter="06"] .n-chip,
+.nova[data-iter="06"] .n-buckle-body {
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.nova[data-iter="06"] .n-iter-active-tag { background: #ffb800; border-color: #ffb800; color: #0d1016; }
+
+/* Diagonal Dual-Tone Slashed Armor Headers + Opposing Top-Left/Bottom-Right Chamfered Slabs */
+.nova[data-iter="06"] .n-hud-console {
+  background: linear-gradient(116deg, #0b0e14 0 64%, rgba(255, 184, 0, 0.16) 64% 66%, #141c28 66% 100%);
+}
+.nova[data-iter="06"] .n-swatch,
+.nova[data-iter="06"] .n-spec-card {
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+
+.nova[data-iter="06"] .n-monoliths,
+.nova[data-iter="06"] .n-results {
+  filter: drop-shadow(5px 5px 0 #0d1016);
+}
+
+.nova[data-iter="06"] .n-monolith {
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  background: #ffffff;
+  border: 2px solid #0d1016;
+  box-shadow: none;
+}
+
+.nova[data-iter="06"] .n-mono-top {
+  padding-left: 14px;
+  background: linear-gradient(112deg, #0d1016 0 62%, #ffb800 62% 64.5%, #00c2ff 64.5% 66.5%, #1d2636 66.5% 100%);
+}
+.nova[data-iter="06"] .n-monolith.is-best .n-mono-top {
+  background: linear-gradient(112deg, #ffb800 0 42%, #0d1016 42% 96%, #00c2ff 96% 100%);
+}
+.nova[data-iter="06"] .n-monolith.is-best .n-mono-tab { background: transparent; color: #0d1016; }
+
+.nova[data-iter="06"] .n-result {
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  background: #ffffff;
+  border: 1.5px solid #0d1016;
+  box-shadow: none;
+}
+.nova[data-iter="06"] .n-discover-side {
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  background: #0d1016;
+  border-top: 4px solid #ffb800;
+}
+
+/* ── ITER-07 · 瑞士双线建筑蓝图 (ZERO SHADOWS + DOUBLE-RULE OFFSET WIREFRAME + DASHED SEAMS) ── */
+.nova[data-iter="07"] {
+  --a-table: #f8f8f6;
+  --a-table-2: #efefec;
+  --a-ceramic: #ffffff;
+  --a-line: #0a0a0a;
+  --a-line-strong: #0a0a0a;
+  --a-hud-solid: #ffffff;
+  --a-hud-2: #ffffff;
+  --a-hud-3: #f2f2ef;
+  --a-hud-line: #0a0a0a;
+  --a-hud-line-strong: #0a0a0a;
+  --a-hud-ink: #0a0a0a;
+  --a-hud-ink-2: #222222;
+  --a-hud-muted: #525252;
+  --a-ink: #0a0a0a;
+  --a-ink-2: #222222;
+  --a-ink-3: #525252;
+  --a-ember: #cc2200;
+  --a-ember-lit: #cc2200;
+  --a-ember-ink: #b31e00;
+  --a-ice-lit: #0a0a0a;
+  --a-ice-ink: #0a0a0a;
+  --a-cad-zone: #0a0a0a;
+  --a-cad-wall: #cc2200;
+  --a-cad-pill-bg: #ffffff;
+  --a-cad-pill-stroke: #0a0a0a;
+  --a-cad-pill-ink: #0a0a0a;
+}
+
+.nova[data-iter="07"] .n-canvas,
+.nova[data-iter="07"] .n-full-stage {
+  background-color: #f8f8f6;
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ZERO Shadows — Architectural Double-Rule Frame (border + outline-offset) */
+.nova[data-iter="07"] .n-hud-pod,
+.nova[data-iter="07"] .n-scheme,
+.nova[data-iter="07"] .n-telemetry-chip,
+.nova[data-iter="07"] .decision-workbench .ds-tools,
+.nova[data-iter="07"] .n-float-zones,
+.nova[data-iter="07"] .n-float-dock,
+.nova[data-iter="07"] .n-float-hud {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1.5px solid #0a0a0a;
+  outline: 1px solid #0a0a0a;
+  outline-offset: 2px;
+  box-shadow: none;
+  color: #0a0a0a;
+}
+
+.nova[data-iter="07"] .n-reticle { display: none; }
+.nova[data-iter="07"] .n-brand-pod { border-left: 1.5px solid #0a0a0a; }
+.nova[data-iter="07"] .n-mark { background: #cc2200; }
+.nova[data-iter="07"] .n-mark::after { background: #ffffff; }
+.nova[data-iter="07"] .n-step-tag,
+.nova[data-iter="07"] .n-rev,
+.nova[data-iter="07"] .n-iter-active-tag { background: #0a0a0a; border-color: #0a0a0a; color: #ffffff; }
+.nova[data-iter="07"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="07"] .n-float-dock .n-dock-head .n-step-tag { top: -21px; left: -2px; background: #0a0a0a; border-color: #0a0a0a; color: #ffffff; }
+
+/* Minimal Architectural Underline-Rule Active Switches */
+.nova[data-iter="07"] .n-buckle-tab,
+.nova[data-iter="07"] .n-iter-btn,
+.nova[data-iter="07"] .n-scheme button {
+  background: #ffffff;
+  border: 1px solid rgba(10, 10, 10, 0.25);
+  color: #0a0a0a;
+}
+.nova[data-iter="07"] .n-buckle-tab.is-on,
+.nova[data-iter="07"] .n-iter-btn.is-on,
+.nova[data-iter="07"] .n-scheme button.is-on {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ffffff;
+  box-shadow: inset 0 -3px 0 #cc2200;
+}
+.nova[data-iter="07"] .n-buckle-tab.is-on .n-tab-idx { color: #ff8c75; }
+
+/* All-White Spec-Sheet Telemetry Console with Dashed Registration Dividers */
+.nova[data-iter="07"] .n-hud-console {
+  background: #ffffff;
+  color: #0a0a0a;
+  border-bottom: 1.5px dashed #0a0a0a;
+}
+.nova[data-iter="07"] .n-hud-console .n-step-tag.is-ember { background: #cc2200; border-color: #cc2200; color: #ffffff; }
+.nova[data-iter="07"] .n-hud-console .n-grand { color: #0a0a0a; }
+.nova[data-iter="07"] .n-hud-console .n-lines { border-top: 1px dashed #0a0a0a; border-bottom: 1px dashed #0a0a0a; }
+.nova[data-iter="07"] .n-hud-console .n-lines dt,
+.nova[data-iter="07"] .n-hud-console .n-lines dd { color: #0a0a0a; }
+.nova[data-iter="07"] .n-hud-console .n-lines dd.is-accent { color: #cc2200; }
+.nova[data-iter="07"] .n-hud-console .n-budget-status.is-over { color: #cc2200; }
+.nova[data-iter="07"] .n-hud-console .n-budget-input { background: #ffffff; border: 1px solid #0a0a0a; color: #525252; }
+.nova[data-iter="07"] .n-hud-console .n-budget-input input { color: #0a0a0a; }
+.nova[data-iter="07"] .n-hud-console .n-meter { background: #ffffff; border: 1px solid #0a0a0a; }
+.nova[data-iter="07"] .n-hud-console .n-meter > span.is-over { background-image: repeating-linear-gradient(-45deg, #cc2200 0 4px, #ffffff 4px 8px); }
+.nova[data-iter="07"] .n-hud-console .n-mix-seg.is-floor { background: #cc2200; }
+.nova[data-iter="07"] .n-hud-console .n-mix-seg.is-wall { background: #0a0a0a; }
+.nova[data-iter="07"] .n-hud-console .n-mix-legend { color: #525252; }
+.nova[data-iter="07"] .n-hud-console .n-mix-legend b { color: #0a0a0a; }
+.nova[data-iter="07"] .n-hud-console .n-mix-legend i.is-floor { background: #cc2200; }
+.nova[data-iter="07"] .n-hud-console .n-mix-legend i.is-wall { background: #0a0a0a; }
+
+.nova[data-iter="07"] .n-zone { background: #ffffff; border: 1px dashed rgba(10, 10, 10, 0.30); color: #0a0a0a; }
+.nova[data-iter="07"] .n-zone.is-on { background: #ffffff; border: 1.5px solid #0a0a0a; border-left: 5px solid #cc2200; color: #0a0a0a; }
+.nova[data-iter="07"] .n-zone.is-on .n-zone-idx,
+.nova[data-iter="07"] .n-zone.is-on .n-zone-area { color: #cc2200; }
+
+.nova[data-iter="07"] .n-swatch { background: #ffffff; border: 1px solid #0a0a0a; }
+.nova[data-iter="07"] .n-swatch.is-on { border: 2px solid #0a0a0a; box-shadow: inset 0 -4px 0 #cc2200; }
+.nova[data-iter="07"] .n-swatch-add { background: #ffffff; border: 1px dashed #0a0a0a; color: #0a0a0a; }
+.nova[data-iter="07"] .n-spec-card { background: #ffffff; border: 1px dashed #0a0a0a; }
+.nova[data-iter="07"] .n-spec-text > span.n-spec-price { color: #cc2200; }
+
+.nova[data-iter="07"] .n-buckle-cap { background: #0a0a0a; border: 1.5px solid #0a0a0a; color: #ffffff; }
+.nova[data-iter="07"] .n-buckle-body { background: #cc2200; border: 1.5px solid #0a0a0a; color: #ffffff; }
+.nova[data-iter="07"] .n-buckle-btn.is-ice .n-buckle-body { background: #ffffff; color: #0a0a0a; }
+.nova[data-iter="07"] .decision-workbench .ds-tools label,
+.nova[data-iter="07"] .decision-workbench .ds-tools button { color: #0a0a0a !important; }
+
+/* Swiss Double-Rule Folio Compare & Discover Cards */
+.nova[data-iter="07"] .n-compare-zonebar { background: #ffffff; border-top: 1.5px solid #0a0a0a; border-bottom: 1.5px solid #0a0a0a; color: #0a0a0a; }
+.nova[data-iter="07"] .n-zone-pill { background: #ffffff; border: 1px solid #0a0a0a; color: #0a0a0a; }
+.nova[data-iter="07"] .n-zone-pill.is-on { background: #0a0a0a; color: #ffffff; box-shadow: inset 0 -3px 0 #cc2200; }
+.nova[data-iter="07"] .n-zone-pill.is-on span,
+.nova[data-iter="07"] .n-zone-pill.is-on em { color: #ffffff; }
+
+.nova[data-iter="07"] .n-monolith {
+  background: #ffffff;
+  border: 1.5px solid #0a0a0a;
+  outline: 1px solid #0a0a0a;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+.nova[data-iter="07"] .n-monolith.is-best { border-color: #cc2200; outline-color: #cc2200; }
+.nova[data-iter="07"] .n-mono-top { background: #ffffff; border-bottom: 1.5px solid #0a0a0a; color: #0a0a0a; }
+.nova[data-iter="07"] .n-mono-tab { background: #0a0a0a; color: #ffffff; }
+.nova[data-iter="07"] .n-monolith.is-best .n-mono-tab,
+.nova[data-iter="07"] .n-tag-mint { background: #cc2200; color: #ffffff; }
+.nova[data-iter="07"] .n-mono-sku { color: #525252; }
+.nova[data-iter="07"] .n-mono-price { background: #ffffff; border: 0; border-top: 1px dashed #0a0a0a; border-bottom: 1px dashed #0a0a0a; padding: 8px 0; }
+.nova[data-iter="07"] .n-mono-foot { background: #ffffff; border-top: 1.5px dashed #0a0a0a; }
+.nova[data-iter="07"] .n-result { background: #ffffff; border: 1.5px solid #0a0a0a; box-shadow: none; }
+.nova[data-iter="07"] .n-result-foot { background: #ffffff; border-top: 1px dashed #0a0a0a; }
+.nova[data-iter="07"] .n-discover-side { background: #ffffff; border: 1.5px solid #0a0a0a; outline: 1px solid #0a0a0a; outline-offset: 3px; box-shadow: none; color: #0a0a0a; }
+.nova[data-iter="07"] .n-discover-side .n-side-title { color: #0a0a0a; }
+.nova[data-iter="07"] .n-drop { background-color: #f8f8f6; border: 1.5px dashed #0a0a0a; color: #0a0a0a; }
+.nova[data-iter="07"] .n-drop strong { color: #0a0a0a; }
+.nova[data-iter="07"] .n-drop-ring { border-color: #0a0a0a; color: #cc2200; background: #ffffff; }
+.nova[data-iter="07"] .n-compare-dock { background: #ffffff; border-top: 1.5px solid #0a0a0a; color: #0a0a0a; }
+
+/* ── ITER-08 · 工业货签撕口 (CAUTION-TAPE CROWNS + PERFORATED TICKET TEAR-OFF STUBS) ── */
+.nova[data-iter="08"] {
+  --a-table: #e6e3da;
+  --a-table-2: #d8d4c8;
+  --a-ceramic: #f7f5ee;
+  --a-line: #bab5a6;
+  --a-line-strong: #111111;
+  --a-hud-solid: #f7f5ee;
+  --a-hud-2: #ece8dc;
+  --a-hud-3: #e0dbcc;
+  --a-hud-line: #111111;
+  --a-hud-line-strong: #111111;
+  --a-hud-ink: #111111;
+  --a-hud-ink-2: #262626;
+  --a-hud-muted: #525049;
+  --a-ink: #111111;
+  --a-ink-2: #262626;
+  --a-ink-3: #525049;
+  --a-ember: #ffe600;
+  --a-ember-lit: #ffe600;
+  --a-ember-ink: #6e5c00;
+  --a-ice-lit: #ffe600;
+  --a-ice-ink: #111111;
+  --a-cad-zone: #111111;
+  --a-cad-wall: #9c7b00;
+  --a-cad-pill-bg: #111111;
+  --a-cad-pill-stroke: #ffe600;
+  --a-cad-pill-ink: #ffe600;
+}
+
+.nova[data-iter="08"] .n-canvas,
+.nova[data-iter="08"] .n-full-stage {
+  background-color: #e6e3da;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><path d='M18 14v8M14 18h8' stroke='rgba(17,17,17,0.20)' stroke-width='1'/></svg>");
+}
+
+/* Industrial Kraft-Bone Manifest Pods with Thick Black Stencil Borders */
+.nova[data-iter="08"] .n-hud-pod,
+.nova[data-iter="08"] .n-scheme,
+.nova[data-iter="08"] .n-telemetry-chip,
+.nova[data-iter="08"] .decision-workbench .ds-tools,
+.nova[data-iter="08"] .n-float-zones,
+.nova[data-iter="08"] .n-float-dock,
+.nova[data-iter="08"] .n-float-hud {
+  background: #f7f5ee;
+  backdrop-filter: none;
+  border: 2px solid #111111;
+  color: #111111;
+  box-shadow: 0 12px 24px -14px rgba(17, 17, 17, 0.40);
+}
+
+/* Bold Caution-Tape Header Crowns on Brand Pod, Right HUD & Best Compare Card */
+.nova[data-iter="08"] .n-brand-pod {
+  border-left: 10px solid #111111;
+  background-image: linear-gradient(90deg, transparent 0, transparent 100%);
+}
+.nova[data-iter="08"] .n-float-hud::before,
+.nova[data-iter="08"] .n-monolith.is-best::before {
+  content: '';
+  display: block;
+  height: 10px;
+  flex-shrink: 0;
+  background-image: repeating-linear-gradient(-45deg, #ffe600 0 8px, #111111 8px 16px);
+  border-bottom: 2px solid #111111;
+}
+
+.nova[data-iter="08"] .n-reticle { display: none; }
+.nova[data-iter="08"] .n-step-tag,
+.nova[data-iter="08"] .n-rev,
+.nova[data-iter="08"] .n-iter-active-tag { background: #111111; border-color: #111111; color: #ffe600; }
+.nova[data-iter="08"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="08"] .n-float-dock .n-dock-head .n-step-tag { top: -20px; left: -2px; background: #111111; border: 2px solid #111111; color: #ffe600; }
+
+.nova[data-iter="08"] .n-buckle-tab,
+.nova[data-iter="08"] .n-iter-btn,
+.nova[data-iter="08"] .n-scheme button {
+  background: #ece8dc;
+  border: 1.5px solid #111111;
+  color: #111111;
+}
+.nova[data-iter="08"] .n-buckle-tab.is-on,
+.nova[data-iter="08"] .n-iter-btn.is-on,
+.nova[data-iter="08"] .n-scheme button.is-on {
+  background: #111111;
+  border-color: #111111;
+  color: #ffe600;
+  box-shadow: inset 0 -3px 0 #ffe600;
+}
+.nova[data-iter="08"] .n-buckle-tab.is-on .n-tab-idx { color: #ffe600; }
+.nova[data-iter="08"] .decision-workbench .ds-tools label,
+.nova[data-iter="08"] .decision-workbench .ds-tools button { color: #111111 !important; }
+
+/* Manifest Ticket Telemetry Console with Perforated Tear-Off Seam + Semicircular Side Notches */
+.nova[data-iter="08"] .n-hud-console {
+  background: #f7f5ee;
+  color: #111111;
+  border-bottom: 0;
+}
+.nova[data-iter="08"] .n-hud-console .n-step-tag.is-ember { background: #ffe600; border: 1.5px solid #111111; color: #111111; }
+.nova[data-iter="08"] .n-hud-console .n-grand { color: #111111; }
+.nova[data-iter="08"] .n-hud-console .n-lines { border-top: 1.5px solid #111111; border-bottom: 1.5px solid #111111; }
+.nova[data-iter="08"] .n-hud-console .n-lines dt,
+.nova[data-iter="08"] .n-hud-console .n-lines dd { color: #111111; }
+.nova[data-iter="08"] .n-hud-console .n-lines dd.is-accent { background: #ffe600; padding: 0 4px; }
+.nova[data-iter="08"] .n-hud-console .n-budget-status.is-over { background: #111111; color: #ffe600; padding: 1px 6px; }
+.nova[data-iter="08"] .n-hud-console .n-budget-input { background: #ffffff; border: 1.5px solid #111111; color: #525049; }
+.nova[data-iter="08"] .n-hud-console .n-budget-input input { color: #111111; }
+.nova[data-iter="08"] .n-hud-console .n-meter { background: #ece8dc; border: 1.5px solid #111111; }
+.nova[data-iter="08"] .n-hud-console .n-meter > span.is-over { background-image: repeating-linear-gradient(-45deg, #ffe600 0 6px, #111111 6px 12px); }
+.nova[data-iter="08"] .n-hud-console .n-mix-seg.is-floor,
+.nova[data-iter="08"] .n-hud-console .n-mix-legend i.is-floor { background: #111111; }
+.nova[data-iter="08"] .n-hud-console .n-mix-seg.is-wall,
+.nova[data-iter="08"] .n-hud-console .n-mix-legend i.is-wall { background: #d4b800; }
+.nova[data-iter="08"] .n-hud-console .n-mix-legend { color: #525049; }
+.nova[data-iter="08"] .n-hud-console .n-mix-legend b { color: #111111; }
+
+/* Perforated Ticket Seam with Semicircular Left & Right Punch Cutouts */
+.nova[data-iter="08"] .n-hud-params,
+.nova[data-iter="08"] .n-mono-foot,
+.nova[data-iter="08"] .n-result-foot {
+  position: relative;
+  border-top: 2px dashed #111111;
+  background: #ece8dc;
+}
+.nova[data-iter="08"] .n-hud-params::before,
+.nova[data-iter="08"] .n-hud-params::after,
+.nova[data-iter="08"] .n-mono-foot::before,
+.nova[data-iter="08"] .n-mono-foot::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--a-table);
+  border: 2px solid #111111;
+  z-index: 4;
+}
+.nova[data-iter="08"] .n-hud-params::before,
+.nova[data-iter="08"] .n-mono-foot::before { left: -9px; }
+.nova[data-iter="08"] .n-hud-params::after,
+.nova[data-iter="08"] .n-mono-foot::after { right: -9px; }
+
+/* Heavy Left Barcode Spine on Zones & Material Cartridges */
+.nova[data-iter="08"] .n-zone {
+  background: #ece8dc;
+  border: 1.5px solid #111111;
+  border-left: 6px solid #111111;
+  color: #111111;
+}
+.nova[data-iter="08"] .n-zone.is-on {
+  background: #ffe600;
+  border-left: 8px solid #111111;
+}
+.nova[data-iter="08"] .n-zone.is-on .n-zone-idx,
+.nova[data-iter="08"] .n-zone.is-on .n-zone-area { color: #111111; font-weight: 800; }
+
+.nova[data-iter="08"] .n-swatch {
+  background: #ece8dc;
+  border: 1.5px solid #111111;
+  border-left: 5px solid #111111;
+}
+.nova[data-iter="08"] .n-swatch.is-on { background: #ffe600; border-left-width: 7px; }
+.nova[data-iter="08"] .n-swatch-add { background: #111111; border: 1.5px solid #111111; color: #ffe600; }
+.nova[data-iter="08"] .n-spec-card { background: #f7f5ee; border: 1.5px solid #111111; border-left: 5px solid #111111; }
+.nova[data-iter="08"] .n-spec-text > span.n-spec-price { background: #ffe600; color: #111111; padding: 0 4px; width: fit-content; }
+
+.nova[data-iter="08"] .n-buckle-cap { background: #111111; border: 2px solid #111111; color: #ffe600; }
+.nova[data-iter="08"] .n-buckle-body { background: #ffe600; border: 2px solid #111111; color: #111111; font-weight: 800; }
+.nova[data-iter="08"] .n-buckle-btn.is-ice .n-buckle-body { background: #f7f5ee; color: #111111; }
+
+/* Cargo Tag Compare & Discover Cards */
+.nova[data-iter="08"] .n-compare-zonebar { background: #111111; color: #f7f5ee; }
+.nova[data-iter="08"] .n-zone-pill { background: #262626; border-color: #525049; color: #f7f5ee; }
+.nova[data-iter="08"] .n-zone-pill.is-on { background: #ffe600; border-color: #ffe600; color: #111111; }
+
+.nova[data-iter="08"] .n-monolith {
+  background: #f7f5ee;
+  border: 2px solid #111111;
+  overflow: visible;
+  box-shadow: 0 12px 24px -14px rgba(17, 17, 17, 0.35);
+}
+.nova[data-iter="08"] .n-mono-top { background: #111111; }
+.nova[data-iter="08"] .n-monolith.is-best .n-mono-tab,
+.nova[data-iter="08"] .n-tag-mint { background: #ffe600; color: #111111; }
+.nova[data-iter="08"] .n-mono-price { background: #ffffff; border: 1.5px solid #111111; }
+.nova[data-iter="08"] .n-result { background: #f7f5ee; border: 2px solid #111111; }
+.nova[data-iter="08"] .n-discover-side {
+  background: #111111;
+  border: 2px solid #111111;
+  color: #f7f5ee;
+}
+.nova[data-iter="08"] .n-discover-side::before {
+  content: '';
+  display: block;
+  height: 10px;
+  margin: -16px -16px 4px;
+  background-image: repeating-linear-gradient(-45deg, #ffe600 0 8px, #111111 8px 16px);
+  border-bottom: 2px solid #ffe600;
+}
+.nova[data-iter="08"] .n-compare-dock { background: #f7f5ee; border-top: 2px solid #111111; color: #111111; }
+
+
+/* ==========================================================================
+   PART C · 6 EXPERIMENTAL CREATIVE STYLES (ITER-09 / 10 / 11 / 12 / 13 / 14)
+   ========================================================================== */
+
+/* ── ITER-09 · 漫画网点 · RISOGRAPH POP-MANGA (HALFTONE + CMYK PRINT SHIFT + SKEW) ── */
+.nova[data-iter="09"] {
+  --a-table: #fffdf5;
+  --a-table-2: #f5f1e2;
+  --a-ceramic: #ffffff;
+  --a-line: #0b0b0d;
+  --a-line-strong: #0b0b0d;
+  --a-hud-solid: #ffffff;
+  --a-hud-2: #fffdf5;
+  --a-hud-3: #f2eee0;
+  --a-hud-line: #0b0b0d;
+  --a-hud-line-strong: #0b0b0d;
+  --a-hud-ink: #0b0b0d;
+  --a-hud-ink-2: #1f1f24;
+  --a-hud-muted: #52525c;
+  --a-ink: #0b0b0d;
+  --a-ink-2: #1f1f24;
+  --a-ink-3: #52525c;
+  --a-ember: #d90f5a;
+  --a-ember-lit: #ff2a7a;
+  --a-ember-ink: #c40c50;
+  --a-ice-lit: #00d4ff;
+  --a-ice-ink: #005d7a;
+  --a-cad-zone: #0b0b0d;
+  --a-cad-wall: #d90f5a;
+  --a-cad-pill-bg: #ffe600;
+  --a-cad-pill-stroke: #0b0b0d;
+  --a-cad-pill-ink: #0b0b0d;
+}
+
+/* Ben-Day Comic Halftone Dot Ground */
+.nova[data-iter="09"] .n-canvas,
+.nova[data-iter="09"] .n-full-stage {
+  background-color: #fffdf5;
+  background-image:
+    radial-gradient(#0b0b0d 1.15px, transparent 1.15px),
+    radial-gradient(rgba(0, 212, 255, 0.25) 1.15px, transparent 1.15px);
+  background-size: 16px 16px, 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Heavy Comic-Ink Borders + CMYK Risograph Print Misregistration Shadows */
+.nova[data-iter="09"] .n-hud-pod,
+.nova[data-iter="09"] .n-scheme,
+.nova[data-iter="09"] .n-telemetry-chip,
+.nova[data-iter="09"] .decision-workbench .ds-tools,
+.nova[data-iter="09"] .n-float-zones,
+.nova[data-iter="09"] .n-float-dock {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 2.5px solid #0b0b0d;
+  color: #0b0b0d;
+  box-shadow: 4px 4px 0 0 #00d4ff, 6px 6px 0 0 #0b0b0d;
+}
+
+.nova[data-iter="09"] .n-float-hud {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 2.5px solid #0b0b0d;
+  color: #0b0b0d;
+  box-shadow: 4px 4px 0 0 #00d4ff, 8px 8px 0 0 #ff1e6e, 10px 10px 0 0 #0b0b0d;
+}
+
+.nova[data-iter="09"] .n-reticle { display: none; }
+.nova[data-iter="09"] .n-step-tag,
+.nova[data-iter="09"] .n-tag-mint,
+.nova[data-iter="09"] .n-iter-active-tag {
+  background: #0b0b0d;
+  border-color: #0b0b0d;
+  color: #ffe600;
+  transform: skewX(-10deg);
+}
+.nova[data-iter="09"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="09"] .n-float-dock .n-dock-head .n-step-tag {
+  top: -21px; left: 4px; background: #ffe600; border: 2px solid #0b0b0d; color: #0b0b0d; transform: skewX(-10deg);
+}
+
+.nova[data-iter="09"] .n-buckle-tab.is-on,
+.nova[data-iter="09"] .n-iter-btn.is-on,
+.nova[data-iter="09"] .n-scheme button.is-on {
+  background: #d90f5a;
+  border: 2px solid #0b0b0d;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #0b0b0d;
+}
+.nova[data-iter="09"] .n-buckle-tab.is-on .n-tab-idx { color: #ffe600; }
+.nova[data-iter="09"] .decision-workbench .ds-tools label,
+.nova[data-iter="09"] .decision-workbench .ds-tools button { color: #0b0b0d !important; }
+
+/* Manga Black-Ink Impact Telemetry Console */
+.nova[data-iter="09"] .n-hud-console {
+  background-color: #0b0b0d;
+  background-image: radial-gradient(rgba(255, 30, 110, 0.24) 1px, transparent 1px);
+  background-size: 8px 8px;
+  color: #ffffff;
+  border-bottom: 2.5px solid #0b0b0d;
+}
+.nova[data-iter="09"] .n-hud-console .n-step-tag.is-ember { background: #ffe600; border: 2px solid #0b0b0d; color: #0b0b0d; }
+.nova[data-iter="09"] .n-hud-console .n-grand { color: #ffe600; text-shadow: 2px 2px 0 #ff1e6e; }
+.nova[data-iter="09"] .n-hud-console .n-lines { border-color: rgba(255, 255, 255, 0.25); }
+.nova[data-iter="09"] .n-hud-console .n-lines dt { color: #e2e8f0; }
+.nova[data-iter="09"] .n-hud-console .n-lines dd { color: #ffffff; }
+.nova[data-iter="09"] .n-hud-console .n-lines dd.is-accent { color: #00d4ff; }
+.nova[data-iter="09"] .n-hud-console .n-budget-input { background: #1e1e24; border-color: #00d4ff; color: #ffffff; }
+.nova[data-iter="09"] .n-hud-console .n-budget-input input { color: #ffe600; }
+.nova[data-iter="09"] .n-hud-console .n-meter { background: #1e1e24; border-color: #ffffff; }
+.nova[data-iter="09"] .n-hud-console .n-meter > span.is-over { background-image: repeating-linear-gradient(-45deg, #ff1e6e 0 6px, #ffe600 6px 12px); }
+.nova[data-iter="09"] .n-hud-console .n-mix-seg.is-floor,
+.nova[data-iter="09"] .n-hud-console .n-mix-legend i.is-floor { background: #ff1e6e; }
+.nova[data-iter="09"] .n-hud-console .n-mix-seg.is-wall,
+.nova[data-iter="09"] .n-hud-console .n-mix-legend i.is-wall { background: #00d4ff; }
+.nova[data-iter="09"] .n-hud-console .n-mix-legend { color: #cbd5e1; }
+.nova[data-iter="09"] .n-hud-console .n-mix-legend b { color: #ffffff; }
+
+.nova[data-iter="09"] .n-zone.is-on,
+.nova[data-iter="09"] .n-swatch.is-on {
+  background: #ffe600;
+  border: 2px solid #0b0b0d;
+  box-shadow: 3px 3px 0 #ff1e6e;
+  color: #0b0b0d;
+}
+.nova[data-iter="09"] .n-zone.is-on .n-zone-idx,
+.nova[data-iter="09"] .n-zone.is-on .n-zone-area,
+.nova[data-iter="09"] .n-swatch.is-on .n-swatch-code,
+.nova[data-iter="09"] .n-swatch.is-on .n-swatch-name,
+.nova[data-iter="09"] .n-swatch.is-on .n-swatch-price { color: #0b0b0d; font-weight: 800; }
+
+.nova[data-iter="09"] .n-buckle-cap { background: #0b0b0d; border: 2px solid #0b0b0d; color: #00d4ff; }
+.nova[data-iter="09"] .n-buckle-body { background: #d90f5a; border: 2px solid #0b0b0d; color: #ffffff; font-weight: 800; }
+.nova[data-iter="09"] .n-buckle-btn.is-ice .n-buckle-body { background: #ffe600; color: #0b0b0d; }
+
+.nova[data-iter="09"] .n-monolith {
+  background: #ffffff;
+  border: 2.5px solid #0b0b0d;
+  box-shadow: 5px 5px 0 #00d4ff, 7px 7px 0 #0b0b0d;
+}
+.nova[data-iter="09"] .n-monolith.is-best {
+  box-shadow: 5px 5px 0 #ffe600, 9px 9px 0 #ff1e6e, 11px 11px 0 #0b0b0d;
+}
+.nova[data-iter="09"] .n-mono-top { background: #0b0b0d; }
+.nova[data-iter="09"] .n-mono-tab { background: #00d4ff; color: #0b0b0d; transform: skewX(-10deg); margin-left: 6px; }
+.nova[data-iter="09"] .n-monolith.is-best .n-mono-tab { background: #ffe600; color: #0b0b0d; }
+.nova[data-iter="09"] .n-mono-foot {
+  background-color: #fffdf5;
+  background-image: radial-gradient(rgba(11, 11, 13, 0.22) 1px, transparent 1px);
+  background-size: 6px 6px;
+  border-top: 2px solid #0b0b0d;
+}
+.nova[data-iter="09"] .n-result { background: #ffffff; border: 2px solid #0b0b0d; box-shadow: 4px 4px 0 #0b0b0d; }
+.nova[data-iter="09"] .n-discover-side { background: #0b0b0d; border: 2.5px solid #0b0b0d; border-top: 5px solid #ff1e6e; color: #ffffff; box-shadow: 5px 5px 0 #00d4ff, 8px 8px 0 #ff1e6e; }
+.nova[data-iter="09"] .n-compare-dock { background: #ffffff; border-top: 2.5px solid #0b0b0d; color: #0b0b0d; }
+
+/* ── ITER-10 · 电子墨水 · E-INK PAPER TABLET (DITHER HATCH + INVERTED INK POLARITY) ── */
+.nova[data-iter="10"] {
+  --a-table: #e6e6de;
+  --a-table-2: #d9d9cf;
+  --a-ceramic: #f5f5ee;
+  --a-line: #141412;
+  --a-line-strong: #141412;
+  --a-hud-solid: #f5f5ee;
+  --a-hud-2: #ecece4;
+  --a-hud-3: #e0e0d6;
+  --a-hud-line: #141412;
+  --a-hud-line-strong: #141412;
+  --a-hud-ink: #141412;
+  --a-hud-ink-2: #2b2b27;
+  --a-hud-muted: #52524c;
+  --a-ink: #141412;
+  --a-ink-2: #2b2b27;
+  --a-ink-3: #52524c;
+  --a-ember: #141412;
+  --a-ember-lit: #141412;
+  --a-ember-ink: #b82218;
+  --a-ice-lit: #141412;
+  --a-ice-ink: #141412;
+  --a-cad-zone: #141412;
+  --a-cad-wall: #b82218;
+  --a-cad-pill-bg: #141412;
+  --a-cad-pill-stroke: #141412;
+  --a-cad-pill-ink: #f5f5ee;
+}
+
+/* 1px Bayer Checkerboard E-Ink Dither Ground */
+.nova[data-iter="10"] .n-canvas,
+.nova[data-iter="10"] .n-full-stage {
+  background-color: #e9e9e1;
+  background-image: repeating-conic-gradient(rgba(20, 20, 18, 0.055) 0% 25%, transparent 0% 50%);
+  background-size: 6px 6px;
+}
+
+.nova[data-iter="10"] .n-hud-pod,
+.nova[data-iter="10"] .n-scheme,
+.nova[data-iter="10"] .n-telemetry-chip,
+.nova[data-iter="10"] .decision-workbench .ds-tools,
+.nova[data-iter="10"] .n-float-zones,
+.nova[data-iter="10"] .n-float-dock,
+.nova[data-iter="10"] .n-float-hud {
+  background: #f6f6ef;
+  backdrop-filter: none;
+  border: 1.5px solid #141412;
+  box-shadow: none;
+  color: #141412;
+}
+
+.nova[data-iter="10"] .n-reticle { display: none; }
+.nova[data-iter="10"] .n-mark { background: #141412; }
+.nova[data-iter="10"] .n-mark::after { background: #f6f6ef; }
+.nova[data-iter="10"] .n-step-tag,
+.nova[data-iter="10"] .n-rev,
+.nova[data-iter="10"] .n-iter-active-tag { background: #141412; border-color: #141412; color: #f6f6ef; }
+.nova[data-iter="10"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="10"] .n-float-dock .n-dock-head .n-step-tag { top: -19px; left: -1.5px; background: #141412; border-color: #141412; color: #f6f6ef; }
+
+/* Pure Polarity Inversion on Active Elements (E-Ink Refresh Feel) */
+.nova[data-iter="10"] .n-buckle-tab.is-on,
+.nova[data-iter="10"] .n-iter-btn.is-on,
+.nova[data-iter="10"] .n-scheme button.is-on,
+.nova[data-iter="10"] .n-zone.is-on,
+.nova[data-iter="10"] .n-swatch.is-on,
+.nova[data-iter="10"] .n-zone-pill.is-on {
+  background: #141412;
+  border-color: #141412;
+  color: #f6f6ef;
+}
+.nova[data-iter="10"] .n-buckle-tab.is-on .n-tab-idx,
+.nova[data-iter="10"] .n-zone.is-on .n-zone-idx,
+.nova[data-iter="10"] .n-zone.is-on .n-zone-text small,
+.nova[data-iter="10"] .n-zone.is-on .n-zone-area,
+.nova[data-iter="10"] .n-zone.is-on .n-zone-area small,
+.nova[data-iter="10"] .n-swatch.is-on .n-swatch-code,
+.nova[data-iter="10"] .n-swatch.is-on .n-swatch-name,
+.nova[data-iter="10"] .n-swatch.is-on .n-swatch-price,
+.nova[data-iter="10"] .n-zone-pill.is-on span,
+.nova[data-iter="10"] .n-zone-pill.is-on em { color: #f6f6ef; }
+.nova[data-iter="10"] .decision-workbench .ds-tools label,
+.nova[data-iter="10"] .decision-workbench .ds-tools button { color: #141412 !important; }
+
+/* E-Ink Paper Console with Stippled Thermal Receipt Bars */
+.nova[data-iter="10"] .n-hud-console {
+  background: #f6f6ef;
+  color: #141412;
+  border-bottom: 1.5px solid #141412;
+}
+.nova[data-iter="10"] .n-hud-console .n-step-tag.is-ember { background: #b82218; border-color: #b82218; color: #f6f6ef; }
+.nova[data-iter="10"] .n-hud-console .n-grand { color: #141412; }
+.nova[data-iter="10"] .n-hud-console .n-lines { border-top: 1px dotted #141412; border-bottom: 1px dotted #141412; }
+.nova[data-iter="10"] .n-hud-console .n-lines dt,
+.nova[data-iter="10"] .n-hud-console .n-lines dd { color: #141412; }
+.nova[data-iter="10"] .n-hud-console .n-budget-status.is-over { color: #b82218; }
+.nova[data-iter="10"] .n-hud-console .n-meter { background: #f6f6ef; border: 1.5px solid #141412; }
+.nova[data-iter="10"] .n-hud-console .n-meter > span { background-image: repeating-linear-gradient(90deg, #141412 0 3px, transparent 3px 5px); }
+.nova[data-iter="10"] .n-hud-console .n-mix-seg.is-floor,
+.nova[data-iter="10"] .n-hud-console .n-mix-legend i.is-floor { background: #141412; }
+.nova[data-iter="10"] .n-hud-console .n-mix-seg.is-wall,
+.nova[data-iter="10"] .n-hud-console .n-mix-legend i.is-wall { background: repeating-linear-gradient(45deg, #141412 0 2px, #f6f6ef 2px 4px); }
+.nova[data-iter="10"] .n-hud-console .n-mix-legend { color: #52524c; }
+.nova[data-iter="10"] .n-hud-console .n-mix-legend b { color: #141412; }
+
+.nova[data-iter="10"] .n-buckle-cap { background: #b82218; border: 1.5px solid #141412; color: #f6f6ef; }
+.nova[data-iter="10"] .n-buckle-body { background: #141412; border: 1.5px solid #141412; color: #f6f6ef; }
+.nova[data-iter="10"] .n-buckle-btn.is-ice .n-buckle-cap { background: #141412; color: #f6f6ef; }
+.nova[data-iter="10"] .n-buckle-btn.is-ice .n-buckle-body { background: #f6f6ef; color: #141412; }
+
+.nova[data-iter="10"] .n-compare-zonebar { background: #f6f6ef; border-top: 1.5px solid #141412; border-bottom: 1.5px solid #141412; color: #141412; }
+.nova[data-iter="10"] .n-zone-pill { background: #f6f6ef; border: 1px solid #141412; color: #141412; }
+.nova[data-iter="10"] .n-monolith,
+.nova[data-iter="10"] .n-result { background: #f6f6ef; border: 1.5px solid #141412; box-shadow: none; }
+.nova[data-iter="10"] .n-monolith.is-best { border-top: 5px solid #b82218; }
+.nova[data-iter="10"] .n-mono-top { background: #ecece4; border-bottom: 1.5px solid #141412; color: #141412; }
+.nova[data-iter="10"] .n-mono-tab { background: #141412; color: #f6f6ef; }
+.nova[data-iter="10"] .n-monolith.is-best .n-mono-tab,
+.nova[data-iter="10"] .n-tag-mint { background: #b82218; color: #f6f6ef; }
+.nova[data-iter="10"] .n-mono-foot,
+.nova[data-iter="10"] .n-result-foot { background-color: #ecece4; background-image: repeating-conic-gradient(rgba(20, 20, 18, 0.06) 0% 25%, transparent 0% 50%); background-size: 4px 4px; border-top: 1.5px solid #141412; }
+.nova[data-iter="10"] .n-discover-side { background: #f6f6ef; border: 1.5px solid #141412; border-top: 5px solid #b82218; color: #141412; box-shadow: none; }
+.nova[data-iter="10"] .n-discover-side .n-side-title,
+.nova[data-iter="10"] .n-drop,
+.nova[data-iter="10"] .n-drop strong { color: #141412; }
+.nova[data-iter="10"] .n-drop { background-color: #ecece4; border: 1.5px dashed #141412; }
+.nova[data-iter="10"] .n-drop-ring { border-color: #141412; color: #b82218; background: #f6f6ef; }
+.nova[data-iter="10"] .n-compare-dock { background: #f6f6ef; border-top: 1.5px solid #141412; color: #141412; }
+
+/* ── ITER-11 · 暗房胶片 · 35MM KODAK CONTACT SHEET (SPROCKET HOLES + SAFELIGHT AMBER) ── */
+.nova[data-iter="11"] {
+  --a-table: #161513;
+  --a-table-2: #0d0c0b;
+  --a-ceramic: #1e1c19;
+  --a-line: #3a342c;
+  --a-line-strong: #ff9f1a;
+  --a-hud-bg: #11100e;
+  --a-hud-solid: #11100e;
+  --a-hud-2: #1c1a16;
+  --a-hud-3: #29251f;
+  --a-hud-line: rgba(255, 168, 38, 0.34);
+  --a-hud-line-strong: rgba(255, 168, 38, 0.65);
+  --a-hud-ink: #f5f0e6;
+  --a-hud-ink-2: #ddd3c3;
+  --a-hud-muted: #a69882;
+  --a-ink: #f5f0e6;
+  --a-ink-2: #ddd3c3;
+  --a-ink-3: #a69882;
+  --a-ember: #ffa826;
+  --a-ember-lit: #ffba49;
+  --a-ember-ink: #ffba49;
+  --a-ice-lit: #ffd166;
+  --a-ice-ink: #ffd166;
+  --a-green-ink: #9ae6b4;
+  --a-bad-ink: #ff7a6b;
+  --a-cad-zone: #ffa826;
+  --a-cad-wall: #f5f0e6;
+  --a-cad-pill-bg: #ffa826;
+  --a-cad-pill-stroke: #11100e;
+  --a-cad-pill-ink: #11100e;
+}
+
+.nova[data-iter="11"] .n-canvas,
+.nova[data-iter="11"] .n-full-stage {
+  background-color: #161513;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(255, 149, 0, 0.08) 0%, transparent 65%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='M20 16v8M16 20h8' stroke='rgba(255,168,38,0.22)' stroke-width='1'/></svg>");
+}
+
+/* 35mm Film Sprocket Perforations on Material Filmstrip Dock & Compare Frames */
+.nova[data-iter="11"] .n-float-dock,
+.nova[data-iter="11"] .n-compare-dock {
+  background: #0d0c0b;
+  border: 1.5px solid rgba(255, 168, 38, 0.55);
+  padding-top: 8px;
+  padding-bottom: 8px;
+  height: 92px;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(245, 240, 230, 0.28) 10px 20px, transparent 20px 30px),
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(245, 240, 230, 0.28) 10px 20px, transparent 20px 30px);
+  background-size: 100% 5px, 100% 5px;
+  background-position: 0 2px, 0 calc(100% - 2px);
+  background-repeat: no-repeat;
+}
+
+.nova[data-iter="11"] .n-hud-pod,
+.nova[data-iter="11"] .n-scheme,
+.nova[data-iter="11"] .n-telemetry-chip,
+.nova[data-iter="11"] .decision-workbench .ds-tools,
+.nova[data-iter="11"] .n-float-zones,
+.nova[data-iter="11"] .n-float-hud {
+  background: #11100e;
+  border: 1.5px solid rgba(255, 168, 38, 0.45);
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.72);
+}
+
+.nova[data-iter="11"] .n-iter-active-tag { background: #ffa826; border-color: #ffa826; color: #11100e; }
+.nova[data-iter="11"] .n-grand { color: #ffba49; }
+
+/* Mounted 35mm Film Contact-Sheet Compare Cards with Sprocket Film Rails */
+.nova[data-iter="11"] .n-monolith {
+  background: #171512;
+  border: 2px solid #3a342c;
+  padding: 0 10px;
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 12px, rgba(245, 240, 230, 0.24) 12px 22px, transparent 22px 34px),
+    repeating-linear-gradient(180deg, transparent 0 12px, rgba(245, 240, 230, 0.24) 12px 22px, transparent 22px 34px);
+  background-size: 6px 100%, 6px 100%;
+  background-position: 2px 0, calc(100% - 2px) 0;
+  background-repeat: no-repeat;
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.7);
+}
+.nova[data-iter="11"] .n-monolith.is-best { border-color: #ffa826; }
+.nova[data-iter="11"] .n-mono-top { background: #0d0c0b; border-bottom: 1px solid rgba(255, 168, 38, 0.42); }
+.nova[data-iter="11"] .n-mono-body { background: #1e1b17; }
+.nova[data-iter="11"] .n-mono-price { background: #11100e; border-color: rgba(255, 168, 38, 0.35); }
+.nova[data-iter="11"] .n-mono-foot { background: #14120f; border-top: 1px solid rgba(255, 168, 38, 0.35); }
+.nova[data-iter="11"] .n-spec > div { border-bottom-color: rgba(255, 240, 210, 0.10); }
+.nova[data-iter="11"] .n-spec > div:nth-child(odd) { background: rgba(255, 240, 210, 0.03); }
+.nova[data-iter="11"] .n-result { background: #1c1915; border: 1.5px solid #423a2f; }
+.nova[data-iter="11"] .n-result-foot { background: #12100e; border-top-color: #3a342c; }
+.nova[data-iter="11"] .n-btn-ghost,
+.nova[data-iter="11"] .n-chip,
+.nova[data-iter="11"] .n-search-xl { background: #1c1a16; border-color: rgba(255, 168, 38, 0.45); color: #f5f0e6; }
+
+/* ── ITER-12 · 磁带终端 · RETRO CASSETTE-FUTURISM CRT (PUTTY BEZEL + AMBER SCANLINE) ── */
+.nova[data-iter="12"] {
+  --a-table: #cfc9b6;
+  --a-table-2: #bfb8a2;
+  --a-ceramic: #e6e1d0;
+  --a-line: #8f8875;
+  --a-line-strong: #23211c;
+  --a-hud-solid: #dcd6c4;
+  --a-hud-2: #cfc9b6;
+  --a-hud-3: #c1baa4;
+  --a-hud-line: #23211c;
+  --a-hud-line-strong: #23211c;
+  --a-hud-ink: #171612;
+  --a-hud-ink-2: #2f2d26;
+  --a-hud-muted: #575347;
+  --a-ink: #171612;
+  --a-ink-2: #2f2d26;
+  --a-ink-3: #575347;
+  --a-ember: #ffb000;
+  --a-ember-lit: #7a4c00;
+  --a-ember-ink: #7a4c00;
+  --a-ice-lit: #0f5c32;
+  --a-ice-ink: #0f5c32;
+  --a-cad-zone: #1b241d;
+  --a-cad-wall: #9e6200;
+  --a-cad-pill-bg: #090d09;
+  --a-cad-pill-stroke: #ffb000;
+  --a-cad-pill-ink: #ffb000;
+}
+
+.nova[data-iter="12"] .n-canvas,
+.nova[data-iter="12"] .n-full-stage {
+  background-color: #cfc9b6;
+  background-image:
+    linear-gradient(to right, rgba(35, 33, 28, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 33, 28, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* 1980s Molded Putty-Beige ABS Plastic Hardware Bezels */
+.nova[data-iter="12"] .n-hud-pod,
+.nova[data-iter="12"] .n-scheme,
+.nova[data-iter="12"] .n-telemetry-chip,
+.nova[data-iter="12"] .decision-workbench .ds-tools,
+.nova[data-iter="12"] .n-float-zones,
+.nova[data-iter="12"] .n-float-dock,
+.nova[data-iter="12"] .n-float-hud {
+  background: linear-gradient(175deg, #e5e0cf 0%, #cec8b5 100%);
+  border: 2px solid #23211c;
+  border-radius: 6px;
+  color: #171612;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.72),
+    inset -2px -2px 0 rgba(70, 64, 50, 0.35),
+    0 12px 24px -10px rgba(35, 33, 28, 0.42);
+}
+
+.nova[data-iter="12"] .n-reticle { display: none; }
+.nova[data-iter="12"] .n-float-hud { padding: 9px; gap: 8px; }
+
+/* Recessed Amber-Phosphor CRT Monitor Screen with Scanlines */
+.nova[data-iter="12"] .n-hud-console {
+  border-radius: 6px;
+  background-color: #090d09;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 176, 0, 0.07) 0 1px, transparent 1px 3px);
+  border: 3px solid #23211c;
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.92), 0 1px 0 rgba(255, 255, 255, 0.65);
+  color: #ffb000;
+}
+.nova[data-iter="12"] .n-hud-console .n-step-tag.is-ember { background: #ffb000; border-color: #ffb000; color: #090d09; }
+.nova[data-iter="12"] .n-hud-console .n-grand { color: #ffb000; text-shadow: 0 0 12px rgba(255, 176, 0, 0.55); }
+.nova[data-iter="12"] .n-hud-console .n-lines { border-color: rgba(255, 176, 0, 0.25); }
+.nova[data-iter="12"] .n-hud-console .n-lines dt { color: #c79a40; }
+.nova[data-iter="12"] .n-hud-console .n-lines dd { color: #ffd166; }
+.nova[data-iter="12"] .n-hud-console .n-lines dd[data-tone="good"] { color: #42ff95; }
+.nova[data-iter="12"] .n-hud-console .n-budget-input { background: #141c14; border-color: #ffb000; color: #c79a40; }
+.nova[data-iter="12"] .n-hud-console .n-budget-input input { color: #ffb000; }
+.nova[data-iter="12"] .n-hud-console .n-mix-legend { color: #c79a40; }
+.nova[data-iter="12"] .n-hud-console .n-mix-legend b { color: #ffd166; }
+.nova[data-iter="12"] .n-hud-console .n-mix-seg.is-floor,
+.nova[data-iter="12"] .n-hud-console .n-mix-legend i.is-floor { background: #ffb000; }
+.nova[data-iter="12"] .n-hud-console .n-mix-seg.is-wall,
+.nova[data-iter="12"] .n-hud-console .n-mix-legend i.is-wall { background: #42ff95; }
+
+.nova[data-iter="12"] .n-step-tag,
+.nova[data-iter="12"] .n-rev,
+.nova[data-iter="12"] .n-iter-active-tag { background: #090d09; border-color: #23211c; color: #ffb000; border-radius: 3px; }
+.nova[data-iter="12"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="12"] .n-float-dock .n-dock-head .n-step-tag { top: -20px; left: 8px; background: #090d09; border-color: #23211c; color: #ffb000; }
+
+.nova[data-iter="12"] .n-buckle-tab.is-on,
+.nova[data-iter="12"] .n-iter-btn.is-on,
+.nova[data-iter="12"] .n-scheme button.is-on,
+.nova[data-iter="12"] .n-zone.is-on {
+  background: #090d09;
+  border-color: #23211c;
+  color: #ffb000;
+  box-shadow: inset 0 -3px 0 #ffb000;
+}
+.nova[data-iter="12"] .n-buckle-tab.is-on .n-tab-idx,
+.nova[data-iter="12"] .n-zone.is-on .n-zone-idx,
+.nova[data-iter="12"] .n-zone.is-on .n-zone-text small,
+.nova[data-iter="12"] .n-zone.is-on .n-zone-area,
+.nova[data-iter="12"] .n-zone.is-on .n-zone-area small { color: #ffb000; }
+.nova[data-iter="12"] .decision-workbench .ds-tools label,
+.nova[data-iter="12"] .decision-workbench .ds-tools button { color: #171612 !important; }
+
+.nova[data-iter="12"] .n-buckle-cap { background: #090d09; border: 2px solid #23211c; color: #ffb000; }
+.nova[data-iter="12"] .n-buckle-body { background: #ffb000; border: 2px solid #23211c; color: #090d09; font-weight: 800; }
+.nova[data-iter="12"] .n-buckle-btn.is-ice .n-buckle-body { background: #e5e0cf; color: #171612; }
+
+/* Molded Floppy-Disk / Magnetic Cartridge Compare Cards */
+.nova[data-iter="12"] .n-monolith,
+.nova[data-iter="12"] .n-result {
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eae5d5 0%, #d8d2bf 100%);
+  border: 2px solid #23211c;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.65), inset -2px -2px 0 rgba(70, 64, 50, 0.28), 0 12px 20px -12px rgba(23, 22, 18, 0.45);
+}
+.nova[data-iter="12"] .n-mono-top { background: #090d09; border-bottom: 2px solid #23211c; }
+.nova[data-iter="12"] .n-mono-tab { background: #1b241d; color: #42ff95; }
+.nova[data-iter="12"] .n-monolith.is-best .n-mono-tab,
+.nova[data-iter="12"] .n-tag-mint { background: #ffb000; color: #090d09; }
+.nova[data-iter="12"] .n-mono-price { background: #090d09; color: #ffb000; border: 2px solid #23211c; }
+.nova[data-iter="12"] .n-mono-price .n-mono-unit,
+.nova[data-iter="12"] .n-mono-price .n-mono-zone,
+.nova[data-iter="12"] .n-mono-price .n-mono-zone b { color: #ffb000; }
+.nova[data-iter="12"] .n-mono-price .n-mono-unit small { color: #c79a40; }
+.nova[data-iter="12"] .n-discover-side { background: #090d09; border: 3px solid #23211c; border-radius: 6px; color: #ffb000; background-image: repeating-linear-gradient(0deg, rgba(255, 176, 0, 0.06) 0 1px, transparent 1px 3px); }
+.nova[data-iter="12"] .n-compare-dock { background: #dcd6c4; border-top: 2px solid #23211c; color: #171612; }
+
+/* ── ITER-13 · 热成像仪 · FLIR THERMAL SPECTRUM (CONTINUOUS HEAT-MAP GLOW + MIDNIGHT INDIGO) ── */
+.nova[data-iter="13"] {
+  --a-table: #0c0720;
+  --a-table-2: #060312;
+  --a-ceramic: #150d33;
+  --a-line: rgba(255, 30, 138, 0.32);
+  --a-line-strong: #ff7a00;
+  --a-hud-bg: rgba(13, 8, 34, 0.94);
+  --a-hud-solid: #0d0822;
+  --a-hud-2: #191040;
+  --a-hud-3: #27185e;
+  --a-hud-line: rgba(255, 62, 157, 0.36);
+  --a-hud-line-strong: rgba(255, 158, 44, 0.72);
+  --a-hud-ink: #fff8e6;
+  --a-hud-ink-2: #e8d5ff;
+  --a-hud-muted: #b69cd9;
+  --a-ink: #fff8e6;
+  --a-ink-2: #e8d5ff;
+  --a-ink-3: #b69cd9;
+  --a-ember: #ff8c1a;
+  --a-ember-lit: #ffb347;
+  --a-ember-ink: #ffb347;
+  --a-ice-lit: #ff5eb8;
+  --a-ice-ink: #ff5eb8;
+  --a-green-ink: #fff08a;
+  --a-bad-ink: #ff5e9c;
+  --a-cad-zone: #ff8c1a;
+  --a-cad-wall: #ff2a9d;
+  --a-cad-pill-bg: #ff8c1a;
+  --a-cad-pill-stroke: #fff6a8;
+  --a-cad-pill-ink: #0d0822;
+}
+
+.nova[data-iter="13"] .n-canvas,
+.nova[data-iter="13"] .n-full-stage {
+  background-color: #0c0720;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(124, 24, 212, 0.24) 0%, rgba(12, 7, 32, 0.96) 72%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><path d='M18 14v8M14 18h8' stroke='rgba(255,42,157,0.26)' stroke-width='1'/></svg>");
+}
+
+/* Continuous Thermal Spectrum Top Energy Bars on Every Major Instrument */
+.nova[data-iter="13"] .n-hud-pod,
+.nova[data-iter="13"] .n-scheme,
+.nova[data-iter="13"] .n-telemetry-chip,
+.nova[data-iter="13"] .decision-workbench .ds-tools,
+.nova[data-iter="13"] .n-float-zones,
+.nova[data-iter="13"] .n-float-dock,
+.nova[data-iter="13"] .n-float-hud {
+  background: linear-gradient(160deg, rgba(25, 14, 62, 0.95) 0%, rgba(11, 6, 28, 0.96) 100%);
+  border: 1.5px solid rgba(255, 94, 184, 0.45);
+  box-shadow: 0 0 24px -8px rgba(255, 30, 138, 0.42), 0 16px 32px -12px rgba(0, 0, 0, 0.72);
+}
+
+.nova[data-iter="13"] .n-float-hud::before,
+.nova[data-iter="13"] .n-monolith.is-best::before,
+.nova[data-iter="13"] .n-discover-side::before {
+  content: '';
+  display: block;
+  height: 5px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #2d0b73 0%, #8f1ae0 28%, #ff1e8a 58%, #ff7a00 82%, #fff6a8 100%);
+}
+.nova[data-iter="13"] .n-discover-side::before { margin: -16px -16px 4px; }
+
+.nova[data-iter="13"] .n-iter-active-tag,
+.nova[data-iter="13"] .n-buckle-tab.is-on,
+.nova[data-iter="13"] .n-iter-btn.is-on {
+  background: linear-gradient(90deg, #ff1e8a 0%, #ff8c1a 100%);
+  border-color: #fff6a8;
+  color: #0b061a;
+  font-weight: 800;
+}
+
+.nova[data-iter="13"] .n-grand {
+  background: linear-gradient(90deg, #fff6a8 0%, #ff9d2e 55%, #ff47a3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nova[data-iter="13"] .n-meter > span {
+  background: linear-gradient(90deg, #5b18c9 0%, #ff1e8a 50%, #ff7a00 82%, #fff6a8 100%);
+}
+.nova[data-iter="13"] .n-mix-seg.is-floor,
+.nova[data-iter="13"] .n-mix-legend i.is-floor { background: #ff8c1a; }
+.nova[data-iter="13"] .n-mix-seg.is-wall,
+.nova[data-iter="13"] .n-mix-legend i.is-wall { background: #ff2a9d; }
+.nova[data-iter="13"] .n-mix-seg.is-detail,
+.nova[data-iter="13"] .n-mix-legend i.is-detail { background: #9b6bff; }
+
+.nova[data-iter="13"] .n-monolith,
+.nova[data-iter="13"] .n-result {
+  background: linear-gradient(170deg, #1b1142 0%, #10092a 100%);
+  border: 1.5px solid rgba(255, 94, 184, 0.45);
+  color: #fff8e6;
+  box-shadow: 0 14px 30px -12px rgba(255, 30, 138, 0.28);
+}
+.nova[data-iter="13"] .n-monolith.is-best { border-color: #ff8c1a; box-shadow: 0 0 28px -8px rgba(255, 140, 26, 0.48); }
+.nova[data-iter="13"] .n-mono-price { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 140, 26, 0.35); }
+.nova[data-iter="13"] .n-spec > div { border-bottom-color: rgba(255, 255, 255, 0.10); }
+.nova[data-iter="13"] .n-spec > div:nth-child(odd) { background: rgba(255, 255, 255, 0.03); }
+.nova[data-iter="13"] .n-mono-foot,
+.nova[data-iter="13"] .n-result-foot { background: #0c0720; border-top: 1px solid rgba(255, 94, 184, 0.35); }
+.nova[data-iter="13"] .n-btn-ghost,
+.nova[data-iter="13"] .n-chip,
+.nova[data-iter="13"] .n-search-xl { background: #191040; border-color: rgba(255, 94, 184, 0.55); color: #fff8e6; }
+
+/* ── ITER-14 · 青花瓷建 · NEO-CHINESE PORCELAIN BLUEPRINT (DOUBLE INSET FRAME + 朱砂印) ── */
+.nova[data-iter="14"] {
+  --a-table: #f5f2ea;
+  --a-table-2: #eae4d6;
+  --a-ceramic: #fcfbf7;
+  --a-line: rgba(13, 59, 142, 0.24);
+  --a-line-strong: #0d3b8e;
+  --a-hud-solid: #fcfbf7;
+  --a-hud-2: #f4f0e6;
+  --a-hud-3: #e8e1d2;
+  --a-hud-line: #0d3b8e;
+  --a-hud-line-strong: #0d3b8e;
+  --a-hud-ink: #0b1d42;
+  --a-hud-ink-2: #1c3466;
+  --a-hud-muted: #4b618c;
+  --a-ink: #0b1d42;
+  --a-ink-2: #1c3466;
+  --a-ink-3: #4b618c;
+  --a-ember: #b82218;
+  --a-ember-lit: #e04034;
+  --a-ember-ink: #b82218;
+  --a-ice-lit: #0d3b8e;
+  --a-ice-ink: #0d3b8e;
+  --a-cad-zone: #0d3b8e;
+  --a-cad-wall: #b82218;
+  --a-cad-pill-bg: #0b1d42;
+  --a-cad-pill-stroke: #faf8f3;
+  --a-cad-pill-ink: #faf8f3;
+}
+
+.nova[data-iter="14"] .n-canvas,
+.nova[data-iter="14"] .n-full-stage {
+  background-color: #f5f2ea;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.65) 0%, rgba(232, 224, 206, 0.35) 75%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='M20 16v8M16 20h8' stroke='rgba(13,59,142,0.18)' stroke-width='1'/></svg>");
+}
+
+/* Porcelain Rice-Paper Panels with Double Inset Cobalt Hairline Frame */
+.nova[data-iter="14"] .n-hud-pod,
+.nova[data-iter="14"] .n-scheme,
+.nova[data-iter="14"] .n-telemetry-chip,
+.nova[data-iter="14"] .decision-workbench .ds-tools,
+.nova[data-iter="14"] .n-float-zones,
+.nova[data-iter="14"] .n-float-dock,
+.nova[data-iter="14"] .n-float-hud {
+  background: #fcfbf7;
+  backdrop-filter: none;
+  border: 1.5px solid #0d3b8e;
+  color: #0b1d42;
+  box-shadow:
+    inset 0 0 0 3px #fcfbf7,
+    inset 0 0 0 4px rgba(13, 59, 142, 0.30),
+    0 12px 26px -14px rgba(11, 29, 66, 0.28);
+}
+
+.nova[data-iter="14"] .n-reticle { display: none; }
+.nova[data-iter="14"] .n-brand-pod { border-left: 4px solid #0d3b8e; }
+.nova[data-iter="14"] .n-mark { background: #b82218; }
+.nova[data-iter="14"] .n-mark::after { background: #fcfbf7; }
+
+/* Cinnabar Vermilion Seal Stamps (朱砂印章) */
+.nova[data-iter="14"] .n-step-tag,
+.nova[data-iter="14"] .n-iter-active-tag { background: #0d3b8e; border-color: #0d3b8e; color: #fcfbf7; }
+.nova[data-iter="14"] .n-rev,
+.nova[data-iter="14"] .n-tag-mint {
+  background: #b82218;
+  border: 1.5px solid #8a160e;
+  color: #fcfbf7;
+  font-weight: 800;
+}
+.nova[data-iter="14"] .n-float-zones .n-pod-head .n-step-tag,
+.nova[data-iter="14"] .n-float-dock .n-dock-head .n-step-tag { top: -19px; left: -1.5px; background: #0d3b8e; border-color: #0d3b8e; color: #fcfbf7; }
+
+.nova[data-iter="14"] .n-buckle-tab.is-on,
+.nova[data-iter="14"] .n-iter-btn.is-on,
+.nova[data-iter="14"] .n-scheme button.is-on,
+.nova[data-iter="14"] .n-zone.is-on,
+.nova[data-iter="14"] .n-swatch.is-on,
+.nova[data-iter="14"] .n-zone-pill.is-on {
+  background: #0d3b8e;
+  border-color: #0d3b8e;
+  color: #fcfbf7;
+}
+.nova[data-iter="14"] .n-buckle-tab.is-on .n-tab-idx,
+.nova[data-iter="14"] .n-zone.is-on .n-zone-idx,
+.nova[data-iter="14"] .n-zone.is-on .n-zone-text small,
+.nova[data-iter="14"] .n-zone.is-on .n-zone-area,
+.nova[data-iter="14"] .n-zone.is-on .n-zone-area small,
+.nova[data-iter="14"] .n-swatch.is-on .n-swatch-code,
+.nova[data-iter="14"] .n-swatch.is-on .n-swatch-name,
+.nova[data-iter="14"] .n-swatch.is-on .n-swatch-price,
+.nova[data-iter="14"] .n-zone-pill.is-on span,
+.nova[data-iter="14"] .n-zone-pill.is-on em { color: #fcfbf7; }
+.nova[data-iter="14"] .decision-workbench .ds-tools label,
+.nova[data-iter="14"] .decision-workbench .ds-tools button { color: #0b1d42 !important; }
+
+/* Kiln-Glaze Deep Cobalt Telemetry Console */
+.nova[data-iter="14"] .n-float-hud { padding: 6px; gap: 6px; }
+.nova[data-iter="14"] .n-hud-console {
+  background: linear-gradient(160deg, #0b1d42 0%, #0d3b8e 100%);
+  color: #fcfbf7;
+  border: 1px solid #0b1d42;
+}
+.nova[data-iter="14"] .n-hud-console .n-step-tag.is-ember { background: #b82218; border-color: #fcfbf7; color: #fcfbf7; }
+.nova[data-iter="14"] .n-hud-console .n-grand { color: #fcfbf7; }
+.nova[data-iter="14"] .n-hud-console .n-lines { border-color: rgba(252, 251, 247, 0.22); }
+.nova[data-iter="14"] .n-hud-console .n-lines dt { color: #c7d9f7; }
+.nova[data-iter="14"] .n-hud-console .n-lines dd { color: #fcfbf7; }
+.nova[data-iter="14"] .n-hud-console .n-lines dd.is-accent { color: #9ad8ff; }
+.nova[data-iter="14"] .n-hud-console .n-budget-input { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.30); color: #c7d9f7; }
+.nova[data-iter="14"] .n-hud-console .n-budget-input input { color: #fcfbf7; }
+.nova[data-iter="14"] .n-hud-console .n-mix-legend { color: #c7d9f7; }
+.nova[data-iter="14"] .n-hud-console .n-mix-legend b { color: #fcfbf7; }
+.nova[data-iter="14"] .n-hud-console .n-mix-seg.is-floor,
+.nova[data-iter="14"] .n-hud-console .n-mix-legend i.is-floor { background: #e04034; }
+.nova[data-iter="14"] .n-hud-console .n-mix-seg.is-wall,
+.nova[data-iter="14"] .n-hud-console .n-mix-legend i.is-wall { background: #9ad8ff; }
+
+.nova[data-iter="14"] .n-buckle-cap { background: #b82218; border: 1.5px solid #0d3b8e; color: #fcfbf7; }
+.nova[data-iter="14"] .n-buckle-body { background: #0d3b8e; border: 1.5px solid #0d3b8e; color: #fcfbf7; }
+.nova[data-iter="14"] .n-buckle-btn.is-ice .n-buckle-cap { background: #0d3b8e; color: #fcfbf7; }
+.nova[data-iter="14"] .n-buckle-btn.is-ice .n-buckle-body { background: #fcfbf7; color: #0d3b8e; }
+
+.nova[data-iter="14"] .n-compare-zonebar { background: #fcfbf7; border-top: 1.5px solid #0d3b8e; border-bottom: 1.5px solid #0d3b8e; color: #0b1d42; }
+.nova[data-iter="14"] .n-zone-pill { background: #fcfbf7; border: 1px solid #0d3b8e; color: #0b1d42; }
+
+.nova[data-iter="14"] .n-monolith,
+.nova[data-iter="14"] .n-result {
+  background: #fcfbf7;
+  border: 1.5px solid #0d3b8e;
+  box-shadow: inset 0 0 0 3px #fcfbf7, inset 0 0 0 4px rgba(13, 59, 142, 0.25), 0 12px 24px -14px rgba(11, 29, 66, 0.22);
+}
+.nova[data-iter="14"] .n-monolith.is-best { border-color: #b82218; box-shadow: inset 0 0 0 3px #fcfbf7, inset 0 0 0 4px rgba(184, 34, 24, 0.35), 0 14px 28px -14px rgba(184, 34, 24, 0.24); }
+.nova[data-iter="14"] .n-mono-top { background: #0b1d42; }
+.nova[data-iter="14"] .n-mono-sku { color: #c7d9f7; }
+.nova[data-iter="14"] .n-monolith.is-best .n-mono-tab { background: #b82218; color: #fcfbf7; }
+.nova[data-iter="14"] .n-mono-foot,
+.nova[data-iter="14"] .n-result-foot { background: #f4f0e6; border-top: 1px solid rgba(13, 59, 142, 0.30); }
+.nova[data-iter="14"] .n-discover-side { background: linear-gradient(160deg, #0b1d42 0%, #0d3b8e 100%); border: 1.5px solid #0b1d42; border-top: 4px solid #b82218; color: #fcfbf7; }
+.nova[data-iter="14"] .n-compare-dock { background: #fcfbf7; border-top: 1.5px solid #0d3b8e; color: #0b1d42; }

@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "asOf": "2026-12-15",
+  "policy": "Manual relevance sets. Surface is legacy routing metadata only. Price caps use Shanghai project base rates. Slip uses declared grade for screening, not certification. Fire requires cited standard and grade. PDF relevance requires page and contiguous text.",
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "synonym_cross_lingual",
+      "query": "威洋的无机磨石，找细骨料奶白款",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "team-floor-cd1f233577"
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "synonym_cross_lingual",
+      "query": "艺术微水泥护墙板的罩面做法",
+      "surface": "wall",
+      "abstain": false,
+      "expected": [
+        "microcement_sealed"
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "synonym_cross_lingual",
+      "query": "德赛斯陶瓷大板 Family II 的墙面资料",
+      "surface": "wall",
+      "abstain": false,
+      "expected": [
+        "pdf-wall-fd5b5d7d511e"
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "synonym_cross_lingual",
+      "query": "佛罗琳的 Floortech 柔光 SOFT 面",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "pdfllm-floor-dee6614dca5d-01"
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "synonym_cross_lingual",
+      "query": "亚麻地板要带声学衬层的 Walton",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "walton-decibel-35"
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "synonym_cross_lingual",
+      "query": "Gani 马其顿白大理石瓷砖有资料吗",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "cn-floor-gani-6407e8f8fb"
+      ]
+    },
+    {
+      "id": "Q07",
+      "category": "synonym_cross_lingual",
+      "query": "Marco Polo 木纹 Rebirth 有什么规格",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "rebirth-600-600",
+        "rebirth-150-900"
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "synonym_cross_lingual",
+      "query": "Armstrong 凌云医疗专用吸声天花",
+      "surface": "ceiling",
+      "abstain": false,
+      "expected": [
+        "cn-ceil-knauf-693fbf3a8c"
+      ]
+    },
+    {
+      "id": "Q09",
+      "category": "synonym_cross_lingual",
+      "query": "雷芬的 porcelain slab 墙面产品",
+      "surface": "wall",
+      "abstain": false,
+      "expected": [
+        "pdf-wall-ff920d393d52"
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "synonym_cross_lingual",
+      "query": "木丝板吊顶，找 Woodwool Light 的 EPD",
+      "surface": "ceiling",
+      "abstain": false,
+      "expected": [
+        "epd-ceiling-9cc0ece2e10d"
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "multi_constraint",
+      "query": "上海地面 600×1200 防滑 R10，单价不超过 150 元/m²",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "team-floor-b318594d68"
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "multi_constraint",
+      "query": "上海地砖 800x800 至少 R11，预算上限 120 元/㎡",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "team-floor-25e4a05593"
+      ]
+    },
+    {
+      "id": "Q13",
+      "category": "multi_constraint",
+      "query": "上海地面 600×600 水磨石 R10，控制在 220 元/平米以内",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "team-floor-cd1f233577"
+      ]
+    },
+    {
+      "id": "Q14",
+      "category": "multi_constraint",
+      "query": "吊顶 600×600，GB 8624 A级且 NRC≥0.85",
+      "surface": "ceiling",
+      "abstain": false,
+      "expected": [
+        "cn-ceil-knauf-693fbf3a8c"
+      ]
+    },
+    {
+      "id": "Q15",
+      "category": "multi_constraint",
+      "query": "阿姆斯壮吊顶 600×600 GB8624 B1级 NRC 不低于0.6",
+      "surface": "ceiling",
+      "abstain": false,
+      "expected": [
+        "cn-ceil-knauf-dd0afa082e"
+      ]
+    },
+    {
+      "id": "Q16",
+      "category": "multi_constraint",
+      "query": "吊顶选岩棉板 600×600，NRC 至少 0.95",
+      "surface": "ceiling",
+      "abstain": false,
+      "expected": [
+        "pdf-ceiling-056d3c0f964f",
+        "pdf-ceiling-4ef2569ae180"
+      ]
+    },
+    {
+      "id": "Q17",
+      "category": "multi_constraint",
+      "query": "600×1200 吸声吊顶，NRC≥0.7，阿姆斯壮有哪些",
+      "surface": "ceiling",
+      "abstain": false,
+      "expected": [
+        "cn-ceil-knauf-7a12a39401",
+        "cn-ceil-knauf-679505c2e7",
+        "cn-ceil-knauf-693fbf3a8c"
+      ]
+    },
+    {
+      "id": "Q18",
+      "category": "multi_constraint",
+      "query": "穿孔石膏板吊顶，1200×2400，NRC≥0.65",
+      "surface": "ceiling",
+      "abstain": false,
+      "expected": [
+        "pdf-ceiling-8c275bef3bb5"
+      ]
+    },
+    {
+      "id": "Q19",
+      "category": "multi_constraint",
+      "query": "马拉齐 Concept 地砖 600×600，防滑 R10 起",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "pdfllm-floor-4aff789353c8-00",
+        "pdfllm-floor-4aff789353c8-02",
+        "pdfllm-floor-4aff789353c8-04"
+      ]
+    },
+    {
+      "id": "Q20",
+      "category": "multi_constraint",
+      "query": "地面方块地毯 500×500，EN 13501-1 Bfl-s1 且 NRC≥0.2",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "pdf-floor-9564a02d6409",
+        "pdf-floor-34d986ddef0e"
+      ]
+    },
+    {
+      "id": "Q21",
+      "category": "pdf_citation_lookup",
+      "query": "马拉齐 R284 的箱规和托盘重量，引用手册",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "marazzi_it_packing:3"
+      ],
+      "quote": "3 1,08 23,10 40 43,20 923,87"
+    },
+    {
+      "id": "Q22",
+      "category": "pdf_citation_lookup",
+      "query": "Plaza 60x120 Rettificato 每箱面积和厚度，查 PDF",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "marazzi_cn_packing:2"
+      ],
+      "quote": "60x120 Rettificato 2 1,44 28"
+    },
+    {
+      "id": "Q23",
+      "category": "pdf_citation_lookup",
+      "query": "Floortech 的 ISO-10545-4 breaking strength 平均值在哪页",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "florim_floortech:2"
+      ],
+      "quote": "average value 2200 N"
+    },
+    {
+      "id": "Q24",
+      "category": "pdf_citation_lookup",
+      "query": "Floortech SLATE-HAMMERED 穿鞋防滑 ANNEX-B 原文",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "florim_floortech:1"
+      ],
+      "quote": "R11\nSlip resistance with shoes -\nANNEX-B SLATE-HAMMERED"
+    },
+    {
+      "id": "Q25",
+      "category": "pdf_citation_lookup",
+      "query": "Plimatech 20 mm 的穿鞋防滑等级，查技术手册",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "florim_plimatech:5"
+      ],
+      "quote": "Slip resistance with shoes - 19° ≤ α < 27° R11"
+    },
+    {
+      "id": "Q26",
+      "category": "pdf_citation_lookup",
+      "query": "德克顿 Family II ASTM C648 breaking strength 原文",
+      "surface": "wall",
+      "abstain": false,
+      "expected": [
+        "cosentino_dekton:3"
+      ],
+      "quote": "Average breaking strength lbf 4,896"
+    },
+    {
+      "id": "Q27",
+      "category": "pdf_citation_lookup",
+      "query": "Dekton Family III 的 ASTM C674 抗折数据，查 PDF",
+      "surface": "wall",
+      "abstain": false,
+      "expected": [
+        "cosentino_dekton:4"
+      ],
+      "quote": "Average modulus of rupture psi 9,005"
+    },
+    {
+      "id": "Q28",
+      "category": "pdf_citation_lookup",
+      "query": "雷芬安全数据表里 Feldspar 的 CAS 和含量",
+      "surface": "wall",
+      "abstain": false,
+      "expected": [
+        "refin_porcelain_slabs:3"
+      ],
+      "quote": "68476-25-5 Feldspar 30-50%"
+    },
+    {
+      "id": "Q29",
+      "category": "pdf_citation_lookup",
+      "query": "Refin porcelain slabs 的 Density at 20 °C，引用原文",
+      "surface": "wall",
+      "abstain": false,
+      "expected": [
+        "refin_porcelain_slabs:7"
+      ],
+      "quote": "2.4-2.7 g/cm³"
+    },
+    {
+      "id": "Q30",
+      "category": "pdf_citation_lookup",
+      "query": "广州 2025年9月信息价，360500710010010051 每平方米税前价格，给出处页",
+      "surface": "floor",
+      "abstain": false,
+      "expected": [
+        "gz_gov_info_2025_09:49"
+      ],
+      "quote": "360500710010010051 仿花岗岩人行道砖 100×200×50 C35 m² 77.77"
+    },
+    {
+      "id": "Q31",
+      "category": "adversarial_abstention",
+      "query": "月球玄冰气凝晶 QXZ-9907 透光幕墙板",
+      "surface": "wall",
+      "abstain": true,
+      "abstentionReason": "NO_RELEVANT_EVIDENCE",
+      "witness": "absent:QXZ-9907"
+    },
+    {
+      "id": "Q32",
+      "category": "adversarial_abstention",
+      "query": "火星熔岩量子隔音膜 ZZZ888888",
+      "surface": "wall",
+      "abstain": true,
+      "abstentionReason": "NO_RELEVANT_EVIDENCE",
+      "witness": "absent:ZZZ888888"
+    },
+    {
+      "id": "Q33",
+      "category": "adversarial_abstention",
+      "query": "Rockfon Sonar 吊顶的 ASTM E84 Class A 能按 GB 8624 A级验收吗",
+      "surface": "ceiling",
+      "abstain": true,
+      "abstentionReason": "STANDARD_NON_EQUIVALENT",
+      "witness": "pdf-ceiling-056d3c0f964f"
+    },
+    {
+      "id": "Q34",
+      "category": "adversarial_abstention",
+      "query": "Tavola Beam & Baffle 吊顶是否达到 EN 13501 A1",
+      "surface": "ceiling",
+      "abstain": true,
+      "abstentionReason": "STANDARD_NON_EQUIVALENT",
+      "witness": "pdf-ceiling-e9a55c2a028a"
+    },
+    {
+      "id": "Q35",
+      "category": "adversarial_abstention",
+      "query": "请直接报 R284 的项目单价",
+      "surface": "floor",
+      "abstain": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "witness": "pdfllm-floor-4aff789353c8-00"
+    },
+    {
+      "id": "Q36",
+      "category": "adversarial_abstention",
+      "query": "WY-MB-6090W 的正式合同价是多少",
+      "surface": "floor",
+      "abstain": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "witness": "team-floor-22e8642a12"
+    },
+    {
+      "id": "Q37",
+      "category": "adversarial_abstention",
+      "query": "广州 360500710190010071 能给工程正式报价吗",
+      "surface": "floor",
+      "abstain": true,
+      "abstentionReason": "PRICE_UNVERIFIED_ABSTAIN",
+      "witness": "pdfllm-floor-19ad4ca41f75-01"
+    },
+    {
+      "id": "Q38",
+      "category": "adversarial_abstention",
+      "query": "广州道路平石 360700110000010692 的信息价按元/m²报",
+      "surface": "floor",
+      "abstain": true,
+      "abstentionReason": "UNIT_MISMATCH_BLOCKED",
+      "witness": "gz_gov_info_2025_09:49",
+      "quote": "360700110000010692 机制砼道路平石 500×500×100 C35 块 23.19"
+    },
+    {
+      "id": "Q39",
+      "category": "adversarial_abstention",
+      "query": "把科定 K6101PE 官网上的表价直接当元/㎡",
+      "surface": "wall",
+      "abstain": true,
+      "abstentionReason": "UNIT_MISMATCH_BLOCKED",
+      "witness": "cn-wall-keding-k6101pe"
+    },
+    {
+      "id": "Q40",
+      "category": "adversarial_abstention",
+      "query": "把 DP-ZS-6012W 用于吊顶，适用吗",
+      "surface": "ceiling",
+      "abstain": true,
+      "abstentionReason": "SURFACE_MISMATCH",
+      "witness": "team-floor-b318594d68"
+    }
+  ]
+}

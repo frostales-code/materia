@@ -1,0 +1,16 @@
+.venv/
+.cache/
+node_modules/
+client/dist/
+.local/
+.data/
+.data-dev-original/
+.data-qa-before-version-binding/
+backend-loop/.tmp/
+backend-loop/runs/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite3
+.env
+.env.local

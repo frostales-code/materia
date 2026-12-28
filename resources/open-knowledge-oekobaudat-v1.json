@@ -1,0 +1,4773 @@
+{
+  "schemaVersion": "open-knowledge-epd-4nodes-v3",
+  "source": "4-Node EN 15804 Open EPD Federation (ÖKOBAUDAT + Environdec + IBU + EPD Norway) + buildingSMART bSDD",
+  "syncedAt": "2026-11-26",
+  "byNode": {
+    "oekobaudat": 29,
+    "environdec": 0,
+    "ibu": 6,
+    "epdnorway": 5
+  },
+  "nodeDiagnostics": {
+    "oekobaudat": {
+      "queries": 16,
+      "listHits": 93,
+      "listErrors": 0,
+      "detailErrors": 0,
+      "rejectedUnit": 11,
+      "rejectedFilter": 21,
+      "accepted": 29,
+      "lastError": null
+    },
+    "environdec": {
+      "queries": 9,
+      "listHits": 65,
+      "listErrors": 0,
+      "detailErrors": 0,
+      "rejectedUnit": 15,
+      "rejectedFilter": 50,
+      "accepted": 0,
+      "lastError": null
+    },
+    "ibu": {
+      "queries": 7,
+      "listHits": 58,
+      "listErrors": 0,
+      "detailErrors": 0,
+      "rejectedUnit": 15,
+      "rejectedFilter": 19,
+      "accepted": 13,
+      "lastError": null
+    },
+    "epdnorway": {
+      "queries": 5,
+      "listHits": 31,
+      "listErrors": 0,
+      "detailErrors": 0,
+      "rejectedUnit": 14,
+      "rejectedFilter": 7,
+      "accepted": 5,
+      "lastError": null
+    }
+  },
+  "bsddVerified": {
+    "fireRating": {
+      "key": "fireRating",
+      "name": "Fire Rating",
+      "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+      "definition": "Fire rating for this object. It is given according to the national fire safety classification.",
+      "dataType": "String"
+    },
+    "acousticRating": {
+      "key": "acousticRating",
+      "name": "Acoustic Rating",
+      "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating",
+      "definition": "Acoustic rating for this object.; It is provided according to the national building code. It indicates the sound transmission resistance of this object by an index ratio (instead of providing full sound absorption values).",
+      "dataType": "String"
+    },
+    "combustible": {
+      "key": "combustible",
+      "name": "Combustible",
+      "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Combustible",
+      "definition": "Indication whether the object is made from combustible material (TRUE) or not (FALSE).",
+      "dataType": "Boolean"
+    },
+    "surfaceSpreadOfFlame": {
+      "key": "surfaceSpreadOfFlame",
+      "name": "Surface Spread of Flame",
+      "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/SurfaceSpreadOfFlame",
+      "definition": "Indication on how the flames spread around the surface,; It is given according to the national building code that governs the fire behaviour for materials.",
+      "dataType": "String"
+    },
+    "thermalTransmittance": {
+      "key": "thermalTransmittance",
+      "name": "Thermal Transmittance",
+      "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/ThermalTransmittance",
+      "definition": "Thermal transmittance coefficient (U-[[Value]]) of an element, within the direction of the thermal flow (including all materials).",
+      "dataType": "Real"
+    }
+  },
+  "count": 40,
+  "items": [
+    {
+      "id": "epd-floor-2b98f9709257",
+      "material_id": "epd-floor-2b98f9709257",
+      "applyToken": "epd-floor-2b98f9709257",
+      "domain": "floor",
+      "name": "实木复合地板 · 2-layer parquet",
+      "sourceKind": "open_epd",
+      "brand": "Hamberger Flooring GmbH & Co. KG",
+      "sku": "OBD-2EB43850",
+      "materialType": "实木复合地板",
+      "materialComposition": "Holz / Holzböden / Parkett",
+      "spec": "厚 13.5 mm · 7.7 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "13.5 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B79672",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "实木复合地板基准面",
+          "code": "2EB438",
+          "color": "#B79672",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 7.7 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · 2-layer parquet",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=2eb43850-0ab2-4068-afe5-218d69a096f8&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=2eb43850-0ab2-4068-afe5-218d69a096f8&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 6.53 kg CO₂e/m² · 面密度 7.7 kg/m² · Holz / Holzböden / Parkett",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 6.53 kg CO₂e/m² · 面密度 7.7 kg/m² · Holz / Holzböden / Parkett",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "2eb43850-0ab2-4068-afe5-218d69a096f8",
+      "epdGwpA1A3": 6.53,
+      "epdRawGwpA1A3": 6.529,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "7.7 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=2eb43850-0ab2-4068-afe5-218d69a096f8&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-b699e0228662",
+      "material_id": "epd-floor-b699e0228662",
+      "applyToken": "epd-floor-b699e0228662",
+      "domain": "floor",
+      "name": "实木复合地板 · 3-layer parquet",
+      "sourceKind": "open_epd",
+      "brand": "Hamberger Flooring GmbH & Co. KG",
+      "sku": "OBD-C8835AF8",
+      "materialType": "实木复合地板",
+      "materialComposition": "Holz / Holzböden / Parkett",
+      "spec": "厚 18.5 mm · 6.2 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "18.5 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B79672",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "实木复合地板基准面",
+          "code": "C8835A",
+          "color": "#B79672",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 6.2 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · 3-layer parquet",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=c8835af8-44d2-47df-a833-8e823e6ee5cd&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=c8835af8-44d2-47df-a833-8e823e6ee5cd&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: -5.1 kg CO₂e/m² · 面密度 6.2 kg/m² · Holz / Holzböden / Parkett",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: -5.1 kg CO₂e/m² · 面密度 6.2 kg/m² · Holz / Holzböden / Parkett",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "c8835af8-44d2-47df-a833-8e823e6ee5cd",
+      "epdGwpA1A3": -5.1,
+      "epdRawGwpA1A3": -5.099,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "6.2 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=c8835af8-44d2-47df-a833-8e823e6ee5cd&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-fe8e134a75e6",
+      "material_id": "epd-floor-fe8e134a75e6",
+      "applyToken": "epd-floor-fe8e134a75e6",
+      "domain": "floor",
+      "name": "实木复合地板 · JOKA INKU parquet floors 527/535 - parquet floor",
+      "sourceKind": "open_epd",
+      "brand": "W.&L. Jordan GmbH",
+      "sku": "OBD-D0A11FFA",
+      "materialType": "实木复合地板",
+      "materialComposition": "Holz / Holzböden / Parkett",
+      "spec": "厚 15.5 mm · 8.4 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "15.5 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B79672",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "实木复合地板基准面",
+          "code": "D0A11F",
+          "color": "#B79672",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 8.4 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · JOKA INKU parquet floors 527/535 - parquet floor",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=d0a11ffa-3f0f-435b-9f93-ff3821869335&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=d0a11ffa-3f0f-435b-9f93-ff3821869335&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: -6.33 kg CO₂e/m² · 面密度 8.4 kg/m² · Holz / Holzböden / Parkett",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: -6.33 kg CO₂e/m² · 面密度 8.4 kg/m² · Holz / Holzböden / Parkett",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "d0a11ffa-3f0f-435b-9f93-ff3821869335",
+      "epdGwpA1A3": -6.33,
+      "epdRawGwpA1A3": -6.331,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "8.4 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=d0a11ffa-3f0f-435b-9f93-ff3821869335&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-569bd0305b4d",
+      "material_id": "epd-floor-569bd0305b4d",
+      "applyToken": "epd-floor-569bd0305b4d",
+      "domain": "floor",
+      "name": "陶瓷地砖 · ceramic tile",
+      "sourceKind": "open_epd",
+      "brand": "Cipa Gres spa",
+      "sku": "OBD-865D8DA7",
+      "materialType": "陶瓷地砖",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Fliesen und Platten",
+      "spec": "厚 10 mm · 22.1 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "10 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#BEBDB7",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "陶瓷地砖基准面",
+          "code": "865D8D",
+          "color": "#BEBDB7",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 22.1 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · ceramic tile",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=865d8da7-f063-46ab-9896-1580a3baa254&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=865d8da7-f063-46ab-9896-1580a3baa254&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 22.1 kg/m² · Mineralische Baustoffe / Steine und Elemente / Fliesen und Platten",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 22.1 kg/m² · Mineralische Baustoffe / Steine und Elemente / Fliesen und Platten",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "865d8da7-f063-46ab-9896-1580a3baa254",
+      "epdGwpA1A3": null,
+      "epdRawGwpA1A3": null,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "22.1 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=865d8da7-f063-46ab-9896-1580a3baa254&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-e4da358cc1e2",
+      "material_id": "epd-floor-e4da358cc1e2",
+      "applyToken": "epd-floor-e4da358cc1e2",
+      "domain": "floor",
+      "name": "陶瓷地砖 · Italian Ceramic Tiles",
+      "sourceKind": "open_epd",
+      "brand": "Confindustria Ceramica",
+      "sku": "OBD-98A6E52B",
+      "materialType": "陶瓷地砖",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Fliesen und Platten",
+      "spec": "厚 10 mm · 21.4 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "10 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#BEBDB7",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "陶瓷地砖基准面",
+          "code": "98A6E5",
+          "color": "#BEBDB7",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 21.4 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Italian Ceramic Tiles",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=98a6e52b-6e12-4542-afa7-371740748685&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=98a6e52b-6e12-4542-afa7-371740748685&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 11.03 kg CO₂e/m² · 面密度 21.4 kg/m² · Mineralische Baustoffe / Steine und Elemente / Fliesen und Platten",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 11.03 kg CO₂e/m² · 面密度 21.4 kg/m² · Mineralische Baustoffe / Steine und Elemente / Fliesen und Platten",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "98a6e52b-6e12-4542-afa7-371740748685",
+      "epdGwpA1A3": 11.03,
+      "epdRawGwpA1A3": 11.029269,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "21.4 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=98a6e52b-6e12-4542-afa7-371740748685&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-5b29132f6180",
+      "material_id": "epd-floor-5b29132f6180",
+      "applyToken": "epd-floor-5b29132f6180",
+      "domain": "floor",
+      "name": "陶瓷地砖 · Ceramic tiles",
+      "sourceKind": "open_epd",
+      "brand": "Bundesverband Keramische Fliesen e. V.",
+      "sku": "OBD-A2B5B7C9",
+      "materialType": "陶瓷地砖",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Fliesen und Platten",
+      "spec": "厚 7.5 mm · 18.6 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "7.5 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#BEBDB7",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "陶瓷地砖基准面",
+          "code": "A2B5B7",
+          "color": "#BEBDB7",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 18.6 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Ceramic tiles",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=a2b5b7c9-db13-4dbd-be23-b0ff9f0cbd98&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=a2b5b7c9-db13-4dbd-be23-b0ff9f0cbd98&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 18.6 kg/m² · Mineralische Baustoffe / Steine und Elemente / Fliesen und Platten",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 18.6 kg/m² · Mineralische Baustoffe / Steine und Elemente / Fliesen und Platten",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "a2b5b7c9-db13-4dbd-be23-b0ff9f0cbd98",
+      "epdGwpA1A3": null,
+      "epdRawGwpA1A3": null,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "18.6 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=a2b5b7c9-db13-4dbd-be23-b0ff9f0cbd98&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-86886f4066e8",
+      "material_id": "epd-floor-86886f4066e8",
+      "applyToken": "epd-floor-86886f4066e8",
+      "domain": "floor",
+      "name": "亚麻油地板 · Cork linoleum floor covering",
+      "sourceKind": "open_epd",
+      "brand": "ÖKOBAUDAT 欧洲通用基准",
+      "sku": "OBD-F3A3BF90",
+      "materialType": "亚麻油地板",
+      "materialComposition": "Kunststoffe / Bodenbeläge / Linoleum-Bodenbeläge",
+      "spec": "3.1 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#9FA49E",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "亚麻油地板基准面",
+          "code": "F3A3BF",
+          "color": "#9FA49E",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 3.1 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Cork linoleum floor covering",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=f3a3bf90-a295-4aab-9bfc-af3fe20c921b&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=f3a3bf90-a295-4aab-9bfc-af3fe20c921b&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 4.12 kg CO₂e/m² · 面密度 3.1 kg/m² · Kunststoffe / Bodenbeläge / Linoleum-Bodenbeläge",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 4.12 kg CO₂e/m² · 面密度 3.1 kg/m² · Kunststoffe / Bodenbeläge / Linoleum-Bodenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "f3a3bf90-a295-4aab-9bfc-af3fe20c921b",
+      "epdGwpA1A3": 4.12,
+      "epdRawGwpA1A3": 4.123697,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "3.1 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=f3a3bf90-a295-4aab-9bfc-af3fe20c921b&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-3fdc2d10bb73",
+      "material_id": "epd-floor-3fdc2d10bb73",
+      "applyToken": "epd-floor-3fdc2d10bb73",
+      "domain": "floor",
+      "name": "亚麻油地板 · Linoleum",
+      "sourceKind": "open_epd",
+      "brand": "ÖKOBAUDAT 欧洲通用基准",
+      "sku": "OBD-C3D7AEF9",
+      "materialType": "亚麻油地板",
+      "materialComposition": "Kunststoffe / Bodenbeläge / Linoleum-Bodenbeläge",
+      "spec": "3 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#9FA49E",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "亚麻油地板基准面",
+          "code": "C3D7AE",
+          "color": "#9FA49E",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 3 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Linoleum",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=c3d7aef9-38a6-4d2a-a77f-2eee25461482&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=c3d7aef9-38a6-4d2a-a77f-2eee25461482&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 4.08 kg CO₂e/m² · 面密度 3 kg/m² · Kunststoffe / Bodenbeläge / Linoleum-Bodenbeläge",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 4.08 kg CO₂e/m² · 面密度 3 kg/m² · Kunststoffe / Bodenbeläge / Linoleum-Bodenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "c3d7aef9-38a6-4d2a-a77f-2eee25461482",
+      "epdGwpA1A3": 4.08,
+      "epdRawGwpA1A3": 4.078558,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "3 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=c3d7aef9-38a6-4d2a-a77f-2eee25461482&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-0c76cac412b8",
+      "material_id": "epd-floor-0c76cac412b8",
+      "applyToken": "epd-floor-0c76cac412b8",
+      "domain": "floor",
+      "name": "亚麻油地板 · Plain and decorative linoleum according to EN ISO 24011",
+      "sourceKind": "open_epd",
+      "brand": "ERFMI vzw, European Resilient Flooring Manufacturers' Institute",
+      "sku": "OBD-1E35E5F1",
+      "materialType": "亚麻油地板",
+      "materialComposition": "Kunststoffe / Bodenbeläge / Linoleum-Bodenbeläge",
+      "spec": "厚 2.4 mm · 3.1 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "2.4 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#9FA49E",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "亚麻油地板基准面",
+          "code": "1E35E5",
+          "color": "#9FA49E",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 3.1 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Plain and decorative linoleum according to EN ISO 24011",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1e35e5f1-c91c-4708-9a5a-269387e332a7&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1e35e5f1-c91c-4708-9a5a-269387e332a7&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 3.1 kg/m² · Kunststoffe / Bodenbeläge / Linoleum-Bodenbeläge",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 3.1 kg/m² · Kunststoffe / Bodenbeläge / Linoleum-Bodenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "1e35e5f1-c91c-4708-9a5a-269387e332a7",
+      "epdGwpA1A3": null,
+      "epdRawGwpA1A3": null,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "3.1 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1e35e5f1-c91c-4708-9a5a-269387e332a7&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-5758585b3875",
+      "material_id": "epd-floor-5758585b3875",
+      "applyToken": "epd-floor-5758585b3875",
+      "domain": "floor",
+      "name": "商用方块地毯 · COLOR SCALE - GREY MATTERS - tufted carpet tiles/planks",
+      "sourceKind": "open_epd",
+      "brand": "Balsan Moquette",
+      "sku": "OBD-12297E65",
+      "materialType": "商用方块地毯",
+      "materialComposition": "Kunststoffe / Bodenbeläge / Textile Bodenbeläge",
+      "spec": "厚 9.2 mm · 4.1 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "9.2 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#7D838A",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "商用方块地毯基准面",
+          "code": "12297E",
+          "color": "#7D838A",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 4.1 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · COLOR SCALE - GREY MATTERS - tufted carpet tiles/planks",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=12297e65-9f93-4537-a4c1-d4069c8869fa&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=12297e65-9f93-4537-a4c1-d4069c8869fa&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 4.1 kg/m² · Kunststoffe / Bodenbeläge / Textile Bodenbeläge",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 4.1 kg/m² · Kunststoffe / Bodenbeläge / Textile Bodenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "12297e65-9f93-4537-a4c1-d4069c8869fa",
+      "epdGwpA1A3": null,
+      "epdRawGwpA1A3": null,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "4.1 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=12297e65-9f93-4537-a4c1-d4069c8869fa&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-7a5fde8bc43f",
+      "material_id": "epd-floor-7a5fde8bc43f",
+      "applyToken": "epd-floor-7a5fde8bc43f",
+      "domain": "floor",
+      "name": "商用方块地毯 · ComfortWorx® Carpet Tile with EcoSolution Q®, Solution Q®, or Solution Q Extreme® Face Fibre",
+      "sourceKind": "open_epd",
+      "brand": "Shaw Contract (Shaw Europe Ltd.)",
+      "sku": "OBD-B6CD48FB",
+      "materialType": "商用方块地毯",
+      "materialComposition": "Kunststoffe / Bodenbeläge / Mehrschichtig modulare Bodenbeläge",
+      "spec": "厚 12 mm · 4.7 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "12 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#7D838A",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "商用方块地毯基准面",
+          "code": "B6CD48",
+          "color": "#7D838A",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 4.7 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · ComfortWorx® Carpet Tile with EcoSolution Q®, Solution Q®, or Solution Q Extreme® Face Fib",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=b6cd48fb-91b6-4982-8323-da8caca0f7d5&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=b6cd48fb-91b6-4982-8323-da8caca0f7d5&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 9.11 kg CO₂e/m² · 面密度 4.7 kg/m² · Kunststoffe / Bodenbeläge / Mehrschichtig modulare Bodenbeläge",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 9.11 kg CO₂e/m² · 面密度 4.7 kg/m² · Kunststoffe / Bodenbeläge / Mehrschichtig modulare Bodenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "b6cd48fb-91b6-4982-8323-da8caca0f7d5",
+      "epdGwpA1A3": 9.11,
+      "epdRawGwpA1A3": 9.111176,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "4.7 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=b6cd48fb-91b6-4982-8323-da8caca0f7d5&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-c016bcf6a768",
+      "material_id": "epd-floor-c016bcf6a768",
+      "applyToken": "epd-floor-c016bcf6a768",
+      "domain": "floor",
+      "name": "商用方块地毯 · CYP COLORPOINT 850g - tufted carpet tiles",
+      "sourceKind": "open_epd",
+      "brand": "Balsan Moquette",
+      "sku": "OBD-54EDDCB6",
+      "materialType": "商用方块地毯",
+      "materialComposition": "Kunststoffe / Bodenbeläge / Textile Bodenbeläge",
+      "spec": "厚 7.9 mm · 5 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "7.9 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#7D838A",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "商用方块地毯基准面",
+          "code": "54EDDC",
+          "color": "#7D838A",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 5 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · CYP COLORPOINT 850g - tufted carpet tiles",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=54eddcb6-d422-4f59-9438-49ac8220e782&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=54eddcb6-d422-4f59-9438-49ac8220e782&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 5 kg/m² · Kunststoffe / Bodenbeläge / Textile Bodenbeläge",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 5 kg/m² · Kunststoffe / Bodenbeläge / Textile Bodenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "54eddcb6-d422-4f59-9438-49ac8220e782",
+      "epdGwpA1A3": null,
+      "epdRawGwpA1A3": null,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "5 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=54eddcb6-d422-4f59-9438-49ac8220e782&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-4c1ede60cf50",
+      "material_id": "epd-floor-4c1ede60cf50",
+      "applyToken": "epd-floor-4c1ede60cf50",
+      "domain": "floor",
+      "name": "强化木地板 · DPL laminate flooring",
+      "sourceKind": "open_epd",
+      "brand": "European Producers of Laminate Flooring (EPLF®)",
+      "sku": "OBD-7439EE69",
+      "materialType": "强化木地板",
+      "materialComposition": "Holz / Holzböden / Laminat",
+      "spec": "EN 15804 声明单位 1 m²",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C1A480",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "强化木地板基准面",
+          "code": "7439EE",
+          "color": "#C1A480",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · DPL laminate flooring",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=7439ee69-3cf8-49fc-9acf-e4be4e55543c&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=7439ee69-3cf8-49fc-9acf-e4be4e55543c&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: -2.65 kg CO₂e/m² · Holz / Holzböden / Laminat",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: -2.65 kg CO₂e/m² · Holz / Holzböden / Laminat",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "7439ee69-3cf8-49fc-9acf-e4be4e55543c",
+      "epdGwpA1A3": -2.65,
+      "epdRawGwpA1A3": -2.6536,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": null,
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=7439ee69-3cf8-49fc-9acf-e4be4e55543c&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-d1a3cfaa6b3d",
+      "material_id": "epd-floor-d1a3cfaa6b3d",
+      "applyToken": "epd-floor-d1a3cfaa6b3d",
+      "domain": "floor",
+      "name": "强化木地板 · EGGER Laminate Flooring - Laminate flooring",
+      "sourceKind": "open_epd",
+      "brand": "Fritz EGGER GmbH & Co. OG",
+      "sku": "OBD-BBD35DE5",
+      "materialType": "强化木地板",
+      "materialComposition": "Holz / Holzböden / Laminat",
+      "spec": "厚 7.8 mm · 7.2 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "7.8 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C1A480",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "强化木地板基准面",
+          "code": "BBD35D",
+          "color": "#C1A480",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 7.2 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · EGGER Laminate Flooring - Laminate flooring",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=bbd35de5-5e0f-4006-8003-9f73707c66de&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=bbd35de5-5e0f-4006-8003-9f73707c66de&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: -6.25 kg CO₂e/m² · 面密度 7.2 kg/m² · Holz / Holzböden / Laminat",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: -6.25 kg CO₂e/m² · 面密度 7.2 kg/m² · Holz / Holzböden / Laminat",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "bbd35de5-5e0f-4006-8003-9f73707c66de",
+      "epdGwpA1A3": -6.25,
+      "epdRawGwpA1A3": -6.253677,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "7.2 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=bbd35de5-5e0f-4006-8003-9f73707c66de&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-d68885250584",
+      "material_id": "epd-floor-d68885250584",
+      "applyToken": "epd-floor-d68885250584",
+      "domain": "floor",
+      "name": "弹性 PVC 地材 · Cushioned Polyvinyl chloride floor coverings according to EN ISO 26986",
+      "sourceKind": "open_epd",
+      "brand": "ERFMI vzw, European Resilient Flooring Manufacturers' Institute",
+      "sku": "OBD-9B954507",
+      "materialType": "弹性 PVC 地材",
+      "materialComposition": "Kunststoffe / Bodenbeläge / PVC-Bodenbeläge",
+      "spec": "厚 1.6 mm · 1.7 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "1.6 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#AEB2B5",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "弹性 PVC 地材基准面",
+          "code": "9B9545",
+          "color": "#AEB2B5",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 1.7 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Cushioned Polyvinyl chloride floor coverings according to EN ISO 26986",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=9b954507-26e1-4737-9d58-f28813566852&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=9b954507-26e1-4737-9d58-f28813566852&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 1.7 kg/m² · Kunststoffe / Bodenbeläge / PVC-Bodenbeläge",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 1.7 kg/m² · Kunststoffe / Bodenbeläge / PVC-Bodenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "9b954507-26e1-4737-9d58-f28813566852",
+      "epdGwpA1A3": null,
+      "epdRawGwpA1A3": null,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "1.7 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=9b954507-26e1-4737-9d58-f28813566852&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-2c20061a8570",
+      "material_id": "epd-floor-2c20061a8570",
+      "applyToken": "epd-floor-2c20061a8570",
+      "domain": "floor",
+      "name": "弹性 PVC 地材 · Vinyl design flooring with HDF core board",
+      "sourceKind": "open_epd",
+      "brand": "Parador GmbH",
+      "sku": "OBD-6FF74E15",
+      "materialType": "弹性 PVC 地材",
+      "materialComposition": "Kunststoffe / Bodenbeläge / Mehrschichtig modulare Bodenbeläge",
+      "spec": "厚 9.2 mm · 8.7 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "9.2 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#AEB2B5",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "弹性 PVC 地材基准面",
+          "code": "6FF74E",
+          "color": "#AEB2B5",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 8.7 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Vinyl design flooring with HDF core board",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=6ff74e15-81a3-4edd-84ae-2dcc503a8546&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=6ff74e15-81a3-4edd-84ae-2dcc503a8546&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 2.85 kg CO₂e/m² · 面密度 8.7 kg/m² · Kunststoffe / Bodenbeläge / Mehrschichtig modulare Bodenbeläge",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 2.85 kg CO₂e/m² · 面密度 8.7 kg/m² · Kunststoffe / Bodenbeläge / Mehrschichtig modulare Bodenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "6ff74e15-81a3-4edd-84ae-2dcc503a8546",
+      "epdGwpA1A3": 2.85,
+      "epdRawGwpA1A3": 2.846,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "8.7 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=6ff74e15-81a3-4edd-84ae-2dcc503a8546&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-a826393cfeaf",
+      "material_id": "epd-floor-a826393cfeaf",
+      "applyToken": "epd-floor-a826393cfeaf",
+      "domain": "floor",
+      "name": "橡胶地材 · Rubber floor covering with foam coating EN 1816 (4 mm)",
+      "sourceKind": "open_epd",
+      "brand": "ÖKOBAUDAT 欧洲通用基准",
+      "sku": "OBD-3DA2134F",
+      "materialType": "橡胶地材",
+      "materialComposition": "Kunststoffe / Bodenbeläge / Gummi-/Kautschuk-Bodenbeläge",
+      "spec": "3.8 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#5E6268",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "橡胶地材基准面",
+          "code": "3DA213",
+          "color": "#5E6268",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 3.8 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Rubber floor covering with foam coating EN 1816 (4 mm)",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=3da2134f-da14-40fe-9861-84d4ccee9fef&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=3da2134f-da14-40fe-9861-84d4ccee9fef&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 11.53 kg CO₂e/m² · 面密度 3.8 kg/m² · Kunststoffe / Bodenbeläge / Gummi-/Kautschuk-Bodenbeläge",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 11.53 kg CO₂e/m² · 面密度 3.8 kg/m² · Kunststoffe / Bodenbeläge / Gummi-/Kautschuk-Bodenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "3da2134f-da14-40fe-9861-84d4ccee9fef",
+      "epdGwpA1A3": 11.53,
+      "epdRawGwpA1A3": 11.531684,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "3.8 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=3da2134f-da14-40fe-9861-84d4ccee9fef&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-wall-fa3b26f62a09",
+      "material_id": "epd-wall-fa3b26f62a09",
+      "applyToken": "epd-wall-fa3b26f62a09",
+      "domain": "wall",
+      "name": "石膏板隔墙面材 · KNAUF GYPSUM PLASTERBOARDS Type A, Type H, Type DF, Type DFH2 and type DFH2IR",
+      "sourceKind": "open_epd",
+      "brand": "Knauf Bulgaria EOOD",
+      "sku": "OBD-1A24808B",
+      "materialType": "石膏板隔墙面材",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Gipsplatten",
+      "spec": "厚 12 mm · 8.3 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "12 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#E9E7E2",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "石膏板隔墙面材基准面",
+          "code": "1A2480",
+          "color": "#E9E7E2",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 8.3 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · KNAUF GYPSUM PLASTERBOARDS Type A, Type H, Type DF, Type DFH2 and type DFH2IR",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1a24808b-9116-422e-93fb-d435f74a038a&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1a24808b-9116-422e-93fb-d435f74a038a&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 8.3 kg/m² · Mineralische Baustoffe / Steine und Elemente / Gipsplatten",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 面密度 8.3 kg/m² · Mineralische Baustoffe / Steine und Elemente / Gipsplatten",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "1a24808b-9116-422e-93fb-d435f74a038a",
+      "epdGwpA1A3": null,
+      "epdRawGwpA1A3": null,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "8.3 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1a24808b-9116-422e-93fb-d435f74a038a&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-wall-dd1e8f21bd96",
+      "material_id": "epd-wall-dd1e8f21bd96",
+      "applyToken": "epd-wall-dd1e8f21bd96",
+      "domain": "wall",
+      "name": "高压装饰耐火板 HPL · Fundermax MAX Compact Exterior - HPL high-pressure laminate panels",
+      "sourceKind": "open_epd",
+      "brand": "Fundermax GmbH",
+      "sku": "OBD-662DBF1B",
+      "materialType": "高压装饰耐火板 HPL",
+      "materialComposition": "Komposite / Systembauteile / Innenwände",
+      "spec": "厚 6 mm · 8.7 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "6 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B9B3A9",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "高压装饰耐火板 HPL基准面",
+          "code": "662DBF",
+          "color": "#B9B3A9",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 8.7 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Fundermax MAX Compact Exterior - HPL high-pressure laminate panels",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=662dbf1b-8cb3-47de-b440-dd137666c8de&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=662dbf1b-8cb3-47de-b440-dd137666c8de&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 15.17 kg CO₂e/m² · 面密度 8.7 kg/m² · Komposite / Systembauteile / Innenwände",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 15.17 kg CO₂e/m² · 面密度 8.7 kg/m² · Komposite / Systembauteile / Innenwände",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "662dbf1b-8cb3-47de-b440-dd137666c8de",
+      "epdGwpA1A3": 15.17,
+      "epdRawGwpA1A3": 15.170377,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "8.7 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=662dbf1b-8cb3-47de-b440-dd137666c8de&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-wall-d039c8d8bb6b",
+      "material_id": "epd-wall-d039c8d8bb6b",
+      "applyToken": "epd-wall-d039c8d8bb6b",
+      "domain": "wall",
+      "name": "高压装饰耐火板 HPL · Fundermax MAX HPL laminate board - HPL laminate board",
+      "sourceKind": "open_epd",
+      "brand": "Fundermax GmbH",
+      "sku": "OBD-1741D21D",
+      "materialType": "高压装饰耐火板 HPL",
+      "materialComposition": "Komposite / Systembauteile / Innenwände",
+      "spec": "厚 1 mm · 1.5 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "1 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B9B3A9",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "高压装饰耐火板 HPL基准面",
+          "code": "1741D2",
+          "color": "#B9B3A9",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 1.5 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Fundermax MAX HPL laminate board - HPL laminate board",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1741d21d-5f8e-44e8-b28e-175adae8b139&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1741d21d-5f8e-44e8-b28e-175adae8b139&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 1.95 kg CO₂e/m² · 面密度 1.5 kg/m² · Komposite / Systembauteile / Innenwände",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 1.95 kg CO₂e/m² · 面密度 1.5 kg/m² · Komposite / Systembauteile / Innenwände",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "1741d21d-5f8e-44e8-b28e-175adae8b139",
+      "epdGwpA1A3": 1.95,
+      "epdRawGwpA1A3": 1.949563,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "1.5 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1741d21d-5f8e-44e8-b28e-175adae8b139&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-wall-97429fa530e8",
+      "material_id": "epd-wall-97429fa530e8",
+      "applyToken": "epd-wall-97429fa530e8",
+      "domain": "wall",
+      "name": "高压装饰耐火板 HPL · HPL (Decorative High-Pressure Laminates)",
+      "sourceKind": "open_epd",
+      "brand": "ICDLI aisbl Headoffice",
+      "sku": "OBD-457C1F80",
+      "materialType": "高压装饰耐火板 HPL",
+      "materialComposition": "Beschichtungen / Innenbeschichtungen / Wand- und Deckenbeläge",
+      "spec": "厚 0.8 mm · 1.1 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "0.8 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#B9B3A9",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "高压装饰耐火板 HPL基准面",
+          "code": "457C1F",
+          "color": "#B9B3A9",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 1.1 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · HPL (Decorative High-Pressure Laminates)",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=457c1f80-8ca9-451d-a552-36479fc8113c&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=457c1f80-8ca9-451d-a552-36479fc8113c&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 1.26 kg CO₂e/m² · 面密度 1.1 kg/m² · Beschichtungen / Innenbeschichtungen / Wand- und Deckenbeläge",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 1.26 kg CO₂e/m² · 面密度 1.1 kg/m² · Beschichtungen / Innenbeschichtungen / Wand- und Deckenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "457c1f80-8ca9-451d-a552-36479fc8113c",
+      "epdGwpA1A3": 1.26,
+      "epdRawGwpA1A3": 1.2615,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "1.1 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=457c1f80-8ca9-451d-a552-36479fc8113c&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-29b376a604a2",
+      "material_id": "epd-ceiling-29b376a604a2",
+      "applyToken": "epd-ceiling-29b376a604a2",
+      "domain": "ceiling",
+      "name": "矿棉吸声吊顶板 · AMF ECOMIN & ARMSTRONG Basic Range; AMF THERMATEX & ARMSTRONG Standard Range (Pontalier) - Mineral ceiling til",
+      "sourceKind": "open_epd",
+      "brand": "Knauf Ceiling Solutions GmbH & Co. KG",
+      "sku": "OBD-98ABFAFD",
+      "materialType": "矿棉吸声吊顶板",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "spec": "厚 14 mm · 3.2 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "14 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "矿棉吸声吊顶板基准面",
+          "code": "98ABFA",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 3.2 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · AMF ECOMIN & ARMSTRONG Basic Range; AMF THERMATEX & ARMSTRONG Standard Range (Pontalier) -",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=98abfafd-b08c-4eb4-8d02-67d66e0ecc1d&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=98abfafd-b08c-4eb4-8d02-67d66e0ecc1d&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 3.21 kg CO₂e/m² · 面密度 3.2 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 3.21 kg CO₂e/m² · 面密度 3.2 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "98abfafd-b08c-4eb4-8d02-67d66e0ecc1d",
+      "epdGwpA1A3": 3.21,
+      "epdRawGwpA1A3": 3.210433,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "3.2 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=98abfafd-b08c-4eb4-8d02-67d66e0ecc1d&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-10f292f63151",
+      "material_id": "epd-ceiling-10f292f63151",
+      "applyToken": "epd-ceiling-10f292f63151",
+      "domain": "ceiling",
+      "name": "矿棉吸声吊顶板 · Bioguard Plain, ANF - mineral ceiling tiles",
+      "sourceKind": "open_epd",
+      "brand": "Knauf Ceiling Solutions GmbH & Co. KG",
+      "sku": "OBD-1D522341",
+      "materialType": "矿棉吸声吊顶板",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "spec": "厚 16 mm · 3.3 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "16 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "矿棉吸声吊顶板基准面",
+          "code": "1D5223",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 3.3 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Bioguard Plain, ANF - mineral ceiling tiles",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1d522341-f2c3-45af-8900-473447c86e4a&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1d522341-f2c3-45af-8900-473447c86e4a&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 15.84 kg CO₂e/m² · 面密度 3.3 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 15.84 kg CO₂e/m² · 面密度 3.3 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "1d522341-f2c3-45af-8900-473447c86e4a",
+      "epdGwpA1A3": 15.84,
+      "epdRawGwpA1A3": 15.838356,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "3.3 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=1d522341-f2c3-45af-8900-473447c86e4a&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-a6fdf7bda960",
+      "material_id": "epd-ceiling-a6fdf7bda960",
+      "applyToken": "epd-ceiling-a6fdf7bda960",
+      "domain": "ceiling",
+      "name": "矿棉吸声吊顶板 · ECOMIN Alpha 15 (Board) - Soft mineral ceiling tiles",
+      "sourceKind": "open_epd",
+      "brand": "Knauf Ceiling Solutions GmbH & Co. KG",
+      "sku": "OBD-B4891EF7",
+      "materialType": "矿棉吸声吊顶板",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "spec": "厚 15 mm · 1.9 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "15 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#ECECE8",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "矿棉吸声吊顶板基准面",
+          "code": "B4891E",
+          "color": "#ECECE8",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 1.9 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · ECOMIN Alpha 15 (Board) - Soft mineral ceiling tiles",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=b4891ef7-c712-4132-b833-334adfef7524&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=b4891ef7-c712-4132-b833-334adfef7524&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 4.24 kg CO₂e/m² · 面密度 1.9 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 4.24 kg CO₂e/m² · 面密度 1.9 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "b4891ef7-c712-4132-b833-334adfef7524",
+      "epdGwpA1A3": 4.24,
+      "epdRawGwpA1A3": 4.243248,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "1.9 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=b4891ef7-c712-4132-b833-334adfef7524&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-6030dadb9392",
+      "material_id": "epd-ceiling-6030dadb9392",
+      "applyToken": "epd-ceiling-6030dadb9392",
+      "domain": "ceiling",
+      "name": "声学吊顶系统 · AMF THERMATEX & ARMSTRONG Acoustic Range (Pontarlier) - Acoustic ceiling tiles",
+      "sourceKind": "open_epd",
+      "brand": "Knauf Ceiling Solutions GmbH & Co. KG",
+      "sku": "OBD-4C57DDB8",
+      "materialType": "声学吊顶系统",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "spec": "厚 17 mm · 2.8 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "17 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D8D9D5",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "声学吊顶系统基准面",
+          "code": "4C57DD",
+          "color": "#D8D9D5",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 2.8 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · AMF THERMATEX & ARMSTRONG Acoustic Range (Pontarlier) - Acoustic ceiling tiles",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=4c57ddb8-c44f-4865-9cd4-da650e240acd&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=4c57ddb8-c44f-4865-9cd4-da650e240acd&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 3.87 kg CO₂e/m² · 面密度 2.8 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 3.87 kg CO₂e/m² · 面密度 2.8 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "4c57ddb8-c44f-4865-9cd4-da650e240acd",
+      "epdGwpA1A3": 3.87,
+      "epdRawGwpA1A3": 3.8685,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "2.8 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=4c57ddb8-c44f-4865-9cd4-da650e240acd&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-b7ac44cbaade",
+      "material_id": "epd-ceiling-b7ac44cbaade",
+      "applyToken": "epd-ceiling-b7ac44cbaade",
+      "domain": "ceiling",
+      "name": "声学吊顶系统 · Ceiling system - HT Labor + Hospitaltechnik GmbH - Ceiling for wet room steel sheet, galvanized, powder-coated ",
+      "sourceKind": "open_epd",
+      "brand": "HT Labor + Hospitaltechnik GmbH",
+      "sku": "OBD-30327E2F",
+      "materialType": "声学吊顶系统",
+      "materialComposition": "Komposite / Systembauteile / Decken",
+      "spec": "厚 25 mm · 9 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "25 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D8D9D5",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "声学吊顶系统基准面",
+          "code": "30327E",
+          "color": "#D8D9D5",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 9 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Ceiling system - HT Labor + Hospitaltechnik GmbH - Ceiling for wet room steel sheet, galva",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=30327e2f-90d3-4703-bd0f-7d610213d805&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=30327e2f-90d3-4703-bd0f-7d610213d805&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 40.79 kg CO₂e/m² · 面密度 9 kg/m² · Komposite / Systembauteile / Decken",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 40.79 kg CO₂e/m² · 面密度 9 kg/m² · Komposite / Systembauteile / Decken",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "30327e2f-90d3-4703-bd0f-7d610213d805",
+      "epdGwpA1A3": 40.79,
+      "epdRawGwpA1A3": 40.79,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "9 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=30327e2f-90d3-4703-bd0f-7d610213d805&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-ce42a341bcf4",
+      "material_id": "epd-ceiling-ce42a341bcf4",
+      "applyToken": "epd-ceiling-ce42a341bcf4",
+      "domain": "ceiling",
+      "name": "声学吊顶系统 · designed acoustic ceiling 24 mm",
+      "sourceKind": "open_epd",
+      "brand": "Karl Späh GmbH & Co. KG",
+      "sku": "OBD-55B8A86C",
+      "materialType": "声学吊顶系统",
+      "materialComposition": "Kunststoffe / Folien und Vliese / Vliese",
+      "spec": "厚 24 mm · 4.7 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "24 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D8D9D5",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "声学吊顶系统基准面",
+          "code": "55B8A8",
+          "color": "#D8D9D5",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 4.7 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · designed acoustic ceiling 24 mm",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=55b8a86c-fde6-4245-9280-fbbfe19a1586&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=55b8a86c-fde6-4245-9280-fbbfe19a1586&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 28.0 kg CO₂e/m² · 面密度 4.7 kg/m² · Kunststoffe / Folien und Vliese / Vliese",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 28.0 kg CO₂e/m² · 面密度 4.7 kg/m² · Kunststoffe / Folien und Vliese / Vliese",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "55b8a86c-fde6-4245-9280-fbbfe19a1586",
+      "epdGwpA1A3": 28.0,
+      "epdRawGwpA1A3": 28.0,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "4.7 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=55b8a86c-fde6-4245-9280-fbbfe19a1586&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-49c662744bcd",
+      "material_id": "epd-ceiling-49c662744bcd",
+      "applyToken": "epd-ceiling-49c662744bcd",
+      "domain": "ceiling",
+      "name": "木丝吸声吊顶板 · Fibrolith® 2-layer panels made of mineral-bonded wood wool and mineral wool insulation",
+      "sourceKind": "open_epd",
+      "brand": "Fibrolith Dämmstoffe GmbH",
+      "sku": "OBD-136AC6B0",
+      "materialType": "木丝吸声吊顶板",
+      "materialComposition": "Dämmstoffe / Holzwolleplatten / Holzwolleleichtbauplatten",
+      "spec": "厚 84 mm · 14.6 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "84 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8B594",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "木丝吸声吊顶板基准面",
+          "code": "136AC6",
+          "color": "#C8B594",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 14.6 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Fibrolith® 2-layer panels made of mineral-bonded wood wool and mineral wool insulation",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=136ac6b0-6973-472a-9eff-661911eaecd1&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=136ac6b0-6973-472a-9eff-661911eaecd1&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 13.36 kg CO₂e/m² · 面密度 14.6 kg/m² · Dämmstoffe / Holzwolleplatten / Holzwolleleichtbauplatten",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: 13.36 kg CO₂e/m² · 面密度 14.6 kg/m² · Dämmstoffe / Holzwolleplatten / Holzwolleleichtbauplatten",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "136ac6b0-6973-472a-9eff-661911eaecd1",
+      "epdGwpA1A3": 13.36,
+      "epdRawGwpA1A3": 13.356173,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "14.6 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=136ac6b0-6973-472a-9eff-661911eaecd1&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-9cc0ece2e10d",
+      "material_id": "epd-ceiling-9cc0ece2e10d",
+      "applyToken": "epd-ceiling-9cc0ece2e10d",
+      "domain": "ceiling",
+      "name": "木丝吸声吊顶板 · Woodwool Light",
+      "sourceKind": "open_epd",
+      "brand": "Knauf Ceiling Solutions GmbH & Co. KG",
+      "sku": "OBD-93A38113",
+      "materialType": "木丝吸声吊顶板",
+      "materialComposition": "Holz / Holzwerkstoffe / Holzzementplatten",
+      "spec": "厚 25 mm · 13.1 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "25 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8B594",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "木丝吸声吊顶板基准面",
+          "code": "93A381",
+          "color": "#C8B594",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 13.1 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "ÖKOBAUDAT 德国联邦 EPD · Woodwool Light",
+          "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=93a38113-a0bd-4753-9ebc-e60739ebcf09&lang=en",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=93a38113-a0bd-4753-9ebc-e60739ebcf09&lang=en",
+      "wearAndJoint": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: -0.92 kg CO₂e/m² · 面密度 13.1 kg/m² · Holz / Holzwerkstoffe / Holzzementplatten",
+      "notes": "ÖKOBAUDAT 德国联邦 EPD · EN 15804 · 隐含碳 A1-A3: -0.92 kg CO₂e/m² · 面密度 13.1 kg/m² · Holz / Holzwerkstoffe / Holzzementplatten",
+      "recommendedDetailId": "",
+      "epdNode": "oekobaudat",
+      "epdUuid": "93a38113-a0bd-4753-9ebc-e60739ebcf09",
+      "epdGwpA1A3": -0.92,
+      "epdRawGwpA1A3": -0.92,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "13.1 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "ÖKOBAUDAT 德国联邦 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=93a38113-a0bd-4753-9ebc-e60739ebcf09&lang=en"
+        }
+      }
+    },
+    {
+      "id": "epd-floor-8e8dd4a817f0",
+      "material_id": "epd-floor-8e8dd4a817f0",
+      "applyToken": "epd-floor-8e8dd4a817f0",
+      "domain": "floor",
+      "name": "品牌方块地毯 · Tufted modular carpet tiles with CQuest Bio backing and a pile material of PA 6 with 75% recycled content and m",
+      "sourceKind": "open_epd",
+      "brand": "2tec2",
+      "sku": "IBU-04CE9A81",
+      "materialType": "品牌方块地毯",
+      "materialComposition": "Kunststoffe / Bodenbeläge / Textile Bodenbeläge",
+      "spec": "厚 8.1 mm · 4.4 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "8.1 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#6F7680",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "品牌方块地毯基准面",
+          "code": "04CE9A",
+          "color": "#6F7680",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 4.4 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "IBU 德国建材 EPD · Tufted modular carpet tiles with CQuest Bio backing and a pile material of PA 6 with 75% r",
+          "url": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=04ce9a81-4987-4bc5-ac24-4c940f0d3b52",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=04ce9a81-4987-4bc5-ac24-4c940f0d3b52",
+      "wearAndJoint": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: 4.32 kg CO₂e/m² · 面密度 4.4 kg/m² · Kunststoffe / Bodenbeläge / Textile Bodenbeläge",
+      "notes": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: 4.32 kg CO₂e/m² · 面密度 4.4 kg/m² · Kunststoffe / Bodenbeläge / Textile Bodenbeläge",
+      "recommendedDetailId": "",
+      "epdNode": "ibu",
+      "epdUuid": "04ce9a81-4987-4bc5-ac24-4c940f0d3b52",
+      "epdGwpA1A3": 4.32,
+      "epdRawGwpA1A3": 4.32,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "4.4 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=04ce9a81-4987-4bc5-ac24-4c940f0d3b52"
+        }
+      }
+    },
+    {
+      "id": "epd-wall-6b4240a6f3d6",
+      "material_id": "epd-wall-6b4240a6f3d6",
+      "applyToken": "epd-wall-6b4240a6f3d6",
+      "domain": "wall",
+      "name": "石膏饰面系统 · gypsum fibre board",
+      "sourceKind": "open_epd",
+      "brand": "James Hardie Europe GmbH",
+      "sku": "IBU-1D9CA1D8",
+      "materialType": "石膏饰面系统",
+      "materialComposition": "Mineralische Baustoffe / Bindemittel / Gips",
+      "spec": "厚 12.5 mm · 14.8 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "12.5 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#EAE7E0",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "石膏饰面系统基准面",
+          "code": "1D9CA1",
+          "color": "#EAE7E0",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 14.8 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "IBU 德国建材 EPD · gypsum fibre board",
+          "url": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=1d9ca1d8-7ff3-4533-b828-a4c96bf31066",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=1d9ca1d8-7ff3-4533-b828-a4c96bf31066",
+      "wearAndJoint": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: -0.46 kg CO₂e/m² · 面密度 14.8 kg/m² · Mineralische Baustoffe / Bindemittel / Gips",
+      "notes": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: -0.46 kg CO₂e/m² · 面密度 14.8 kg/m² · Mineralische Baustoffe / Bindemittel / Gips",
+      "recommendedDetailId": "",
+      "epdNode": "ibu",
+      "epdUuid": "1d9ca1d8-7ff3-4533-b828-a4c96bf31066",
+      "epdGwpA1A3": -0.46,
+      "epdRawGwpA1A3": -0.457578,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "14.8 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=1d9ca1d8-7ff3-4533-b828-a4c96bf31066"
+        }
+      }
+    },
+    {
+      "id": "epd-wall-4bd5bfdd4f88",
+      "material_id": "epd-wall-4bd5bfdd4f88",
+      "applyToken": "epd-wall-4bd5bfdd4f88",
+      "domain": "wall",
+      "name": "石膏饰面系统 · gypsum fibre board",
+      "sourceKind": "open_epd",
+      "brand": "Bundesverband der Gipsindustrie e.V.",
+      "sku": "IBU-2272105E",
+      "materialType": "石膏饰面系统",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Gipsplatten",
+      "spec": "厚 12.5 mm · 15 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "12.5 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#EAE7E0",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "石膏饰面系统基准面",
+          "code": "227210",
+          "color": "#EAE7E0",
+          "grain": "matte",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 15 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "IBU 德国建材 EPD · gypsum fibre board",
+          "url": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=2272105e-734d-491d-a36c-d4ba2d759900",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=2272105e-734d-491d-a36c-d4ba2d759900",
+      "wearAndJoint": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: 4.03 kg CO₂e/m² · 面密度 15 kg/m² · Mineralische Baustoffe / Steine und Elemente / Gipsplatten",
+      "notes": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: 4.03 kg CO₂e/m² · 面密度 15 kg/m² · Mineralische Baustoffe / Steine und Elemente / Gipsplatten",
+      "recommendedDetailId": "",
+      "epdNode": "ibu",
+      "epdUuid": "2272105e-734d-491d-a36c-d4ba2d759900",
+      "epdGwpA1A3": 4.03,
+      "epdRawGwpA1A3": 4.027307,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "15 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=2272105e-734d-491d-a36c-d4ba2d759900"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-82fd2c0af9ce",
+      "material_id": "epd-ceiling-82fd2c0af9ce",
+      "applyToken": "epd-ceiling-82fd2c0af9ce",
+      "domain": "ceiling",
+      "name": "矿棉声学吊顶 · AMF ECOMIN & ARMSTRONG Basic Range; AMF THERMATEX & ARMSTRONG Standard Range - mineral ceiling panels",
+      "sourceKind": "open_epd",
+      "brand": "Knauf Ceiling Solutions GmbH & Co. KG",
+      "sku": "IBU-0DBE6D26",
+      "materialType": "矿棉声学吊顶",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "spec": "厚 15.5 mm · 3.4 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "15.5 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#E9E9E5",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "矿棉声学吊顶基准面",
+          "code": "0DBE6D",
+          "color": "#E9E9E5",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 3.4 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "IBU 德国建材 EPD · AMF ECOMIN & ARMSTRONG Basic Range; AMF THERMATEX & ARMSTRONG Standard Range - mineral cei",
+          "url": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=0dbe6d26-f0e6-4abf-a7f4-e36198257190",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=0dbe6d26-f0e6-4abf-a7f4-e36198257190",
+      "wearAndJoint": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: 4.49 kg CO₂e/m² · 面密度 3.4 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "notes": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: 4.49 kg CO₂e/m² · 面密度 3.4 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "recommendedDetailId": "",
+      "epdNode": "ibu",
+      "epdUuid": "0dbe6d26-f0e6-4abf-a7f4-e36198257190",
+      "epdGwpA1A3": 4.49,
+      "epdRawGwpA1A3": 4.49,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "3.4 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=0dbe6d26-f0e6-4abf-a7f4-e36198257190"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-d51f474d88db",
+      "material_id": "epd-ceiling-d51f474d88db",
+      "applyToken": "epd-ceiling-d51f474d88db",
+      "domain": "ceiling",
+      "name": "吸声吊顶板 · ADAGIO Acoustic+ (19 mm)",
+      "sourceKind": "open_epd",
+      "brand": "Knauf Ceiling Solutions GmbH & Co. KG",
+      "sku": "IBU-1D3D4E53",
+      "materialType": "吸声吊顶板",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "spec": "厚 19 mm · 5.1 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "19 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D4D6D2",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "吸声吊顶板基准面",
+          "code": "1D3D4E",
+          "color": "#D4D6D2",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 5.1 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "IBU 德国建材 EPD · ADAGIO Acoustic+ (19 mm)",
+          "url": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=1d3d4e53-43c7-45d9-9c97-a02c2785ab1c",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=1d3d4e53-43c7-45d9-9c97-a02c2785ab1c",
+      "wearAndJoint": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: 3.92 kg CO₂e/m² · 面密度 5.1 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "notes": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: 3.92 kg CO₂e/m² · 面密度 5.1 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "recommendedDetailId": "",
+      "epdNode": "ibu",
+      "epdUuid": "1d3d4e53-43c7-45d9-9c97-a02c2785ab1c",
+      "epdGwpA1A3": 3.92,
+      "epdRawGwpA1A3": 3.92024,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "5.1 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=1d3d4e53-43c7-45d9-9c97-a02c2785ab1c"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-fc73212db2ac",
+      "material_id": "epd-ceiling-fc73212db2ac",
+      "applyToken": "epd-ceiling-fc73212db2ac",
+      "domain": "ceiling",
+      "name": "吸声吊顶板 · ADAGIO dB+ and ADAGIO Acoustic+ Vector (24 mm)",
+      "sourceKind": "open_epd",
+      "brand": "Knauf Ceiling Solutions GmbH & Co. KG",
+      "sku": "IBU-9ECED374",
+      "materialType": "吸声吊顶板",
+      "materialComposition": "Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "spec": "厚 24 mm · 8.7 kg/m² · EN 15804 声明单位 1 m²",
+      "thickness": "24 mm",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#D4D6D2",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "吸声吊顶板基准面",
+          "code": "9ECED3",
+          "color": "#D4D6D2",
+          "grain": "ribbed",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · 8.7 kg/m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "IBU 德国建材 EPD · ADAGIO dB+ and ADAGIO Acoustic+ Vector (24 mm)",
+          "url": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=9eced374-9a8d-4ace-a569-56d52a2d1013",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=9eced374-9a8d-4ace-a569-56d52a2d1013",
+      "wearAndJoint": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: 4.93 kg CO₂e/m² · 面密度 8.7 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "notes": "IBU 德国建材 EPD · EN 15804 · 隐含碳 A1-A3: 4.93 kg CO₂e/m² · 面密度 8.7 kg/m² · Mineralische Baustoffe / Steine und Elemente / Deckenplatten",
+      "recommendedDetailId": "",
+      "epdNode": "ibu",
+      "epdUuid": "9eced374-9a8d-4ace-a569-56d52a2d1013",
+      "epdGwpA1A3": 4.93,
+      "epdRawGwpA1A3": 4.926095,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": "8.7 kg/m²",
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "thickness": {
+          "state": "researched",
+          "basis": "IBU 德国建材 EPD 官方库"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=9eced374-9a8d-4ace-a569-56d52a2d1013"
+        }
+      }
+    },
+    {
+      "id": "epd-wall-32aa75b2d018",
+      "material_id": "epd-wall-32aa75b2d018",
+      "applyToken": "epd-wall-32aa75b2d018",
+      "domain": "wall",
+      "name": "装饰护墙板 · AST E LEC, AST F LEC and AST F+ LEC wall panels",
+      "sourceKind": "open_epd",
+      "brand": "Paroc panel systems",
+      "sku": "NOR-BDDF46B3",
+      "materialType": "装饰护墙板",
+      "materialComposition": "Byggevarer / Bygningsplater / Skillevegg",
+      "spec": "EN 15804 声明单位 1 m²",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8B8A2",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "装饰护墙板基准面",
+          "code": "BDDF46",
+          "color": "#C8B8A2",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "EPD Norway 北欧 EPD · AST E LEC, AST F LEC and AST F+ LEC wall panels",
+          "url": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=bddf46b3-86a7-47d0-913f-38437ddda3ff",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=bddf46b3-86a7-47d0-913f-38437ddda3ff",
+      "wearAndJoint": "EPD Norway 北欧 EPD · EN 15804 · 隐含碳 A1-A3: 19.8 kg CO₂e/m² · Byggevarer / Bygningsplater / Skillevegg",
+      "notes": "EPD Norway 北欧 EPD · EN 15804 · 隐含碳 A1-A3: 19.8 kg CO₂e/m² · Byggevarer / Bygningsplater / Skillevegg",
+      "recommendedDetailId": "",
+      "epdNode": "epdnorway",
+      "epdUuid": "bddf46b3-86a7-47d0-913f-38437ddda3ff",
+      "epdGwpA1A3": 19.8,
+      "epdRawGwpA1A3": 19.8,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": null,
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "EPD Norway 北欧 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "EPD Norway 北欧 EPD 官方库"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=bddf46b3-86a7-47d0-913f-38437ddda3ff"
+        }
+      }
+    },
+    {
+      "id": "epd-wall-a6f69aadaa9b",
+      "material_id": "epd-wall-a6f69aadaa9b",
+      "applyToken": "epd-wall-a6f69aadaa9b",
+      "domain": "wall",
+      "name": "装饰护墙板 · AST L LEC Wall Panel",
+      "sourceKind": "open_epd",
+      "brand": "Paroc panel systems",
+      "sku": "NOR-E32FCEC6",
+      "materialType": "装饰护墙板",
+      "materialComposition": "Bygg / Bygningsplater",
+      "spec": "EN 15804 声明单位 1 m²",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8B8A2",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "装饰护墙板基准面",
+          "code": "E32FCE",
+          "color": "#C8B8A2",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "EPD Norway 北欧 EPD · AST L LEC Wall Panel",
+          "url": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=e32fcec6-c870-49ae-8574-aaa27653c9d4",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=e32fcec6-c870-49ae-8574-aaa27653c9d4",
+      "wearAndJoint": "EPD Norway 北欧 EPD · EN 15804 · 隐含碳 A1-A3: 16.8 kg CO₂e/m² · Bygg / Bygningsplater",
+      "notes": "EPD Norway 北欧 EPD · EN 15804 · 隐含碳 A1-A3: 16.8 kg CO₂e/m² · Bygg / Bygningsplater",
+      "recommendedDetailId": "",
+      "epdNode": "epdnorway",
+      "epdUuid": "e32fcec6-c870-49ae-8574-aaa27653c9d4",
+      "epdGwpA1A3": 16.8,
+      "epdRawGwpA1A3": 16.8,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": null,
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "EPD Norway 北欧 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "EPD Norway 北欧 EPD 官方库"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=e32fcec6-c870-49ae-8574-aaa27653c9d4"
+        }
+      }
+    },
+    {
+      "id": "epd-wall-6ef4e98a434f",
+      "material_id": "epd-wall-6ef4e98a434f",
+      "applyToken": "epd-wall-6ef4e98a434f",
+      "domain": "wall",
+      "name": "装饰护墙板 · AST S LEC and AST S+ LEC wall-panel",
+      "sourceKind": "open_epd",
+      "brand": "Paroc panel systems",
+      "sku": "NOR-98BF1F1C",
+      "materialType": "装饰护墙板",
+      "materialComposition": "Byggevarer / Bygningsplater / Skillevegg",
+      "spec": "EN 15804 声明单位 1 m²",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#C8B8A2",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "装饰护墙板基准面",
+          "code": "98BF1F",
+          "color": "#C8B8A2",
+          "grain": "wood",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "EPD Norway 北欧 EPD · AST S LEC and AST S+ LEC wall-panel",
+          "url": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=98bf1f1c-275a-428f-9f27-6e07ec19f810",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=98bf1f1c-275a-428f-9f27-6e07ec19f810",
+      "wearAndJoint": "EPD Norway 北欧 EPD · EN 15804 · 隐含碳 A1-A3: 16.8 kg CO₂e/m² · Byggevarer / Bygningsplater / Skillevegg",
+      "notes": "EPD Norway 北欧 EPD · EN 15804 · 隐含碳 A1-A3: 16.8 kg CO₂e/m² · Byggevarer / Bygningsplater / Skillevegg",
+      "recommendedDetailId": "",
+      "epdNode": "epdnorway",
+      "epdUuid": "98bf1f1c-275a-428f-9f27-6e07ec19f810",
+      "epdGwpA1A3": 16.8,
+      "epdRawGwpA1A3": 16.8,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": null,
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "EPD Norway 北欧 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "EPD Norway 北欧 EPD 官方库"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=98bf1f1c-275a-428f-9f27-6e07ec19f810"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-029e40d4fbd9",
+      "material_id": "epd-ceiling-029e40d4fbd9",
+      "applyToken": "epd-ceiling-029e40d4fbd9",
+      "domain": "ceiling",
+      "name": "北欧声学/建筑吊顶 · Huntonit prepainted ceiling and wall panel",
+      "sourceKind": "open_epd",
+      "brand": "Huntonit AS",
+      "sku": "NOR-4802CCFC",
+      "materialType": "北欧声学/建筑吊顶",
+      "materialComposition": "EN 15804 北欧声学/建筑吊顶",
+      "spec": "EN 15804 声明单位 1 m²",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#E5E6E3",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "北欧声学/建筑吊顶基准面",
+          "code": "4802CC",
+          "color": "#E5E6E3",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "EPD Norway 北欧 EPD · Huntonit prepainted ceiling and wall panel",
+          "url": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=4802ccfc-dd27-438d-b8f6-e3bc632b4fef",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=4802ccfc-dd27-438d-b8f6-e3bc632b4fef",
+      "wearAndJoint": "EPD Norway 北欧 EPD · EN 15804 · 隐含碳 A1-A3: -12.51 kg CO₂e/m²",
+      "notes": "EPD Norway 北欧 EPD · EN 15804 · 隐含碳 A1-A3: -12.51 kg CO₂e/m²",
+      "recommendedDetailId": "",
+      "epdNode": "epdnorway",
+      "epdUuid": "4802ccfc-dd27-438d-b8f6-e3bc632b4fef",
+      "epdGwpA1A3": -12.51,
+      "epdRawGwpA1A3": -12.511118,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": null,
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "EPD Norway 北欧 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "EPD Norway 北欧 EPD 官方库"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=4802ccfc-dd27-438d-b8f6-e3bc632b4fef"
+        }
+      }
+    },
+    {
+      "id": "epd-ceiling-1ed496f8ed7a",
+      "material_id": "epd-ceiling-1ed496f8ed7a",
+      "applyToken": "epd-ceiling-1ed496f8ed7a",
+      "domain": "ceiling",
+      "name": "北欧声学/建筑吊顶 · OWAtecta Metal Ceilings",
+      "sourceKind": "open_epd",
+      "brand": "Odenwald Faserplattenwerk GmbH",
+      "sku": "NOR-F62AB28B",
+      "materialType": "北欧声学/建筑吊顶",
+      "materialComposition": "EN 15804 北欧声学/建筑吊顶",
+      "spec": "EN 15804 声明单位 1 m²",
+      "thickness": "待补充",
+      "packSizeM2": null,
+      "packUnit": "待补充",
+      "unitPrice": null,
+      "priceRangeNote": null,
+      "priceSourceUrl": null,
+      "priceBasis": "待补价",
+      "color": "#E5E6E3",
+      "finishes": [
+        {
+          "id": "fin-1",
+          "label": "北欧声学/建筑吊顶基准面",
+          "code": "F62AB2",
+          "color": "#E5E6E3",
+          "grain": "speckle",
+          "slipGrade": "unknown",
+          "feelNote": "EPD 基准 · m²"
+        }
+      ],
+      "brochureUrl": null,
+      "brochureTitle": null,
+      "sources": [
+        {
+          "title": "EPD Norway 北欧 EPD · OWAtecta Metal Ceilings",
+          "url": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=f62ab28b-041e-4480-b9d4-12dd424b5354",
+          "date": "2026-11-26",
+          "kind": "开放 EPD 库",
+          "verified": true,
+          "isPdf": false
+        }
+      ],
+      "fireClass": "unknown",
+      "slipGrade": "unknown",
+      "fireEvidence": "unknown",
+      "slipEvidence": "unknown",
+      "fireRating": "待补充",
+      "fireStandard": null,
+      "fireCite": null,
+      "fireCiteUrl": null,
+      "slipRating": "待补充",
+      "slipCite": null,
+      "nrc": null,
+      "coverage": null,
+      "sourceUrl": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=f62ab28b-041e-4480-b9d4-12dd424b5354",
+      "wearAndJoint": "EPD Norway 北欧 EPD · EN 15804 · 隐含碳 A1-A3: 8.41 kg CO₂e/m²",
+      "notes": "EPD Norway 北欧 EPD · EN 15804 · 隐含碳 A1-A3: 8.41 kg CO₂e/m²",
+      "recommendedDetailId": "",
+      "epdNode": "epdnorway",
+      "epdUuid": "f62ab28b-041e-4480-b9d4-12dd424b5354",
+      "epdGwpA1A3": 8.41,
+      "epdRawGwpA1A3": 8.406106,
+      "epdDeclaredQty": 1.0,
+      "epdUnit": "m²",
+      "grammage": null,
+      "bsddUris": {
+        "fireRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FireRating",
+        "acousticRating": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AcousticRating"
+      },
+      "provenance": {
+        "color": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "domain": {
+          "state": "researched",
+          "basis": "EPD Norway 北欧 EPD 官方库"
+        },
+        "spec": {
+          "state": "researched",
+          "basis": "EPD Norway 北欧 EPD 官方库"
+        },
+        "thickness": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "packSizeM2": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "coverage": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "fireRating": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "slipGrade": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "nrc": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "unitPrice": {
+          "state": "pending",
+          "basis": "待补充"
+        },
+        "sourceUrl": {
+          "state": "researched",
+          "basis": "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=f62ab28b-041e-4480-b9d4-12dd424b5354"
+        }
+      }
+    }
+  ]
+}

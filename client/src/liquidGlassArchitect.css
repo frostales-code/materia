@@ -1,0 +1,926 @@
+/* ==========================================================================
+ * AURORA · LIQUID GLASS × ARCHITECT'S DETAILING
+ * Activated via .aurora-study[data-ui-skin="liquid-glass"] (loaded after liquidGlass.css)
+ *
+ * The chrome stays true Liquid Glass (Layer 3). The CONTENT in the middle
+ * (spatial twin, material specimens, detail nodes) borrows the architect's
+ * vocabulary:
+ *   · LINE    — 0.5px hairlines, drafting rules instead of boxes, crop/registration ticks
+ *   · SHADING — single raking light source (upper-left), soft AO, mounted specimen bevels
+ *   · TEXTURE — cotton-rag paper grain, vellum dot grids, mm specimen rulers
+ * ========================================================================== */
+
+.aurora-study[data-ui-skin="liquid-glass"] {
+  --la-ink: #1F2328;
+  --la-ink-soft: #3F444B;
+  --la-muted: #737881;
+  --la-hair: rgba(31, 35, 40, 0.12);
+  --la-hair-mid: rgba(31, 35, 40, 0.2);
+  --la-hair-strong: rgba(31, 35, 40, 0.42);
+  --la-accent: #BD6A36;
+  --la-vellum: #FBFAF7;
+  --la-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Cotton-rag paper grain (opacity baked into SVG so it can stack as a background layer) */
+  --la-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.12 0 0 0 0 0.11 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.05'/%3E%3C/svg%3E");
+  /* Laid-paper fibres: ultra-faint horizontal chain lines */
+  --la-laid: repeating-linear-gradient(0deg, rgba(31, 35, 40, 0.012) 0 1px, transparent 1px 5px);
+}
+
+/* --------------------------------------------------------------------------
+ * 0. CANVAS: finer ink grid + hairline crop marks + drafting ruler label
+ * -------------------------------------------------------------------------- */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-canvas-viewport {
+  background-image:
+    linear-gradient(rgba(31, 35, 40, 0.075) 0.5px, transparent 0.5px),
+    linear-gradient(90deg, rgba(31, 35, 40, 0.075) 0.5px, transparent 0.5px),
+    linear-gradient(rgba(31, 35, 40, 0.03) 0.5px, transparent 0.5px),
+    linear-gradient(90deg, rgba(31, 35, 40, 0.03) 0.5px, transparent 0.5px);
+}
+
+/* Hidden by default in other skins; revealed as optical mm scale under Liquid Glass passe-partout mount */
+.mcb-swatch-ruler-meta {
+  display: none;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-ruler-top {
+  font-family: var(--la-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: rgba(24, 28, 34, 0.72);
+  text-transform: uppercase;
+  padding: 10px 18px 0;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-ruler-top > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  border: 0.5px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 8px -2px rgba(20, 30, 50, 0.12);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-corner-mark {
+  width: 16px;
+  height: 16px;
+  opacity: 0.55;
+  border-radius: 0 !important;
+  border-color: var(--la-ink) !important;
+  border-width: 0 !important;
+}
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-corner-mark.is-tl { border-top-width: 0.75px !important; border-left-width: 0.75px !important; }
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-corner-mark.is-tr { border-top-width: 0.75px !important; border-right-width: 0.75px !important; }
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-corner-mark.is-bl { border-bottom-width: 0.75px !important; border-left-width: 0.75px !important; }
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-corner-mark.is-br { border-bottom-width: 0.75px !important; border-right-width: 0.75px !important; }
+
+/* Leader lines: crisp, non-scaling hairlines with square caps */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-tether-layer path,
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-tether-layer polyline {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-tether-layer text {
+  font-family: var(--la-mono);
+  letter-spacing: 0.06em;
+}
+
+/* --------------------------------------------------------------------------
+ * 1. PAPER CONTENT CARDS: cotton-rag texture + inner keyline + hairline edge
+ * -------------------------------------------------------------------------- */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spatial-node,
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spec-col,
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-detail-node {
+  background-color: rgba(253, 252, 249, 0.96);
+  background-image:
+    var(--la-paper-grain),
+    var(--la-laid),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(250, 248, 243, 0.4) 100%);
+  border: 0.5px solid var(--la-hair-mid);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),        /* top lip catching the light */
+    inset 0 0 0 3px rgba(253, 252, 249, 0.96),      /* margin */
+    inset 0 0 0 3.5px rgba(31, 35, 40, 0.06),       /* drafting keyline — double-rule frame */
+    0 1px 1.5px rgba(31, 35, 40, 0.07),             /* contact shadow */
+    6px 14px 30px -14px rgba(31, 35, 40, 0.2);      /* key light from upper-left → cast to lower-right */
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spec-col.tone-recommended {
+  background-color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 3px #FFFFFF,
+    inset 0 0 0 3.5px rgba(189, 106, 54, 0.14),
+    0 2px 5px rgba(31, 35, 40, 0.08),
+    10px 24px 46px -16px rgba(189, 106, 54, 0.26),
+    6px 14px 30px -14px rgba(31, 35, 40, 0.18);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-canvas-node.is-dragging {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(31, 35, 40, 0.1),
+    14px 30px 56px -18px rgba(31, 35, 40, 0.32) !important;
+}
+
+/* Registration ticks inside the hero drawing node (sheet corners) */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spatial-node::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  --t: rgba(31, 35, 40, 0.38);
+  background:
+    linear-gradient(var(--t), var(--t)) left top / 10px 0.75px no-repeat,
+    linear-gradient(var(--t), var(--t)) left top / 0.75px 10px no-repeat,
+    linear-gradient(var(--t), var(--t)) right top / 10px 0.75px no-repeat,
+    linear-gradient(var(--t), var(--t)) right top / 0.75px 10px no-repeat,
+    linear-gradient(var(--t), var(--t)) left bottom / 10px 0.75px no-repeat,
+    linear-gradient(var(--t), var(--t)) left bottom / 0.75px 10px no-repeat,
+    linear-gradient(var(--t), var(--t)) right bottom / 10px 0.75px no-repeat,
+    linear-gradient(var(--t), var(--t)) right bottom / 0.75px 10px no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. SPATIAL TWIN: drawing-title head + vellum drafting panes with dot grid
+ * -------------------------------------------------------------------------- */
+.aurora-study[data-ui-skin="liquid-glass"] .srp-head {
+  border-bottom: 0.5px solid var(--la-hair-mid);
+  position: relative;
+}
+.aurora-study[data-ui-skin="liquid-glass"] .srp-head::after {
+  /* second, heavier rule under the hairline: classic title-block double rule */
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -3px;
+  height: 0.5px;
+  background: var(--la-hair);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .srp-kicker {
+  color: var(--la-ink);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .srp-sub {
+  font-family: var(--la-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--la-muted);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .srp-pane {
+  background-color: var(--la-vellum);
+  background-image:
+    radial-gradient(rgba(31, 35, 40, 0.11) 0.6px, transparent 0.8px),
+    var(--la-paper-grain);
+  background-size: 12px 12px, 180px 180px;
+  background-position: 6px 6px, 0 0;
+  border: 0.5px solid var(--la-hair-mid);
+  box-shadow:
+    inset 0 1px 2px rgba(31, 35, 40, 0.05),
+    inset 0 0 0 3px var(--la-vellum),
+    inset 0 0 0 3.5px rgba(31, 35, 40, 0.05);
+  border-radius: 10px;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .srp-pane-tag {
+  font-family: var(--la-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--la-ink-soft);
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+  border-bottom: 0.5px solid var(--la-hair);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .srp-pane-tag > span:last-child {
+  color: var(--la-muted);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .srp-svg {
+  /* sharpen ink lines inside the drawings */
+  shape-rendering: geometricPrecision;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. MATERIAL SPECIMEN: passe-partout mount + raking light + mm ruler
+ * -------------------------------------------------------------------------- */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-col-top {
+  padding-bottom: 8px;
+  border-bottom: 0.5px solid var(--la-hair);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-col-num {
+  font-family: var(--la-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--la-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-col-num::after {
+  content: '';
+  width: 16px;
+  height: 0.75px;
+  background: var(--la-ink);
+  opacity: 0.55;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--la-ink-soft);
+  border: 0.5px solid var(--la-hair-strong);
+}
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-pill.tone-recommended {
+  background: rgba(189, 106, 54, 0.08);
+  color: var(--la-accent);
+  border-color: rgba(189, 106, 54, 0.55);
+}
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-pill.tone-savings {
+  color: #1E6B45;
+  border-color: rgba(30, 107, 69, 0.45);
+}
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-pill.tone-veto {
+  background: #A33025;
+  color: #FFFFFF;
+  border-color: #A33025;
+}
+
+/* The mount: white passe-partout, hairline bevel, calibrated mm ruler along the bottom margin */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-swatch-stage {
+  position: relative;
+  padding: 7px 7px 26px;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  background-image:
+    /* major ticks every 40px (≈ 100 mm) */
+    repeating-linear-gradient(90deg, rgba(31, 35, 40, 0.48) 0 0.75px, transparent 0.75px 40px),
+    /* minor ticks every 8px (≈ 20 mm) */
+    repeating-linear-gradient(90deg, rgba(31, 35, 40, 0.24) 0 0.5px, transparent 0.5px 8px);
+  background-size: calc(100% - 14px) 6px, calc(100% - 14px) 3.5px;
+  background-position: 7px calc(100% - 14px), 7px calc(100% - 14px);
+  background-repeat: no-repeat;
+  border: 0.5px solid var(--la-hair-mid);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 1px 2px rgba(31, 35, 40, 0.06);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-swatch-ruler-meta {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--la-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(31, 35, 40, 0.46);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-swatch-2d {
+  position: relative;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+  /* specimen sits slightly recessed in the mount */
+  box-shadow:
+    inset 0 0 0 0.5px rgba(31, 35, 40, 0.22),
+    0 0 0 0.5px rgba(255, 255, 255, 0.8);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-swatch-2d > img,
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-swatch-2d > .mcb-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Raking light from upper-left + soft AO toward the lower-right edge */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-swatch-2d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(122deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 30%, transparent 52%, rgba(20, 18, 16, 0.1) 78%, rgba(20, 18, 16, 0.2) 100%),
+    radial-gradient(120% 90% at 18% 12%, transparent 55%, rgba(20, 18, 16, 0.12) 100%);
+  mix-blend-mode: soft-light;
+}
+
+/* Physical chip edge: lit top/left bevel, shaded bottom/right bevel */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-swatch-2d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.42),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.16),
+    inset 0 -10px 18px -12px rgba(0, 0, 0, 0.28);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-swatch-veto-stamp {
+  z-index: 4;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. TYPOGRAPHY & DE-BOXED COST BLOCK (rules, not boxes)
+ * -------------------------------------------------------------------------- */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-card-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--la-ink);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-card-sub {
+  font-size: 11.5px;
+  font-weight: 450;
+  color: var(--la-muted);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-cost-block {
+  padding: 9px 2px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-top: 0.75px solid var(--la-hair-strong);
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-hero-price {
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--la-ink);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spec-col.tone-recommended .mcb-hero-price {
+  color: var(--la-accent);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-currency {
+  font-size: 0.5em;
+  font-weight: 400;
+  color: var(--la-muted);
+  align-self: flex-start;
+  margin-top: 0.32em;
+  margin-right: 2px;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-telemetry-line {
+  margin-top: 4px;
+  font-family: var(--la-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--la-muted);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-delta-chip {
+  font-family: var(--la-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+/* Crisp drafting-rule disclosure trigger (overrides base .aurora-study button box!) */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spec-summary-btn {
+  width: 100%;
+  min-height: 28px;
+  padding: 5px 2px 7px;
+  background: transparent !important;
+  border: 0;
+  border-bottom: 0.5px dashed var(--la-hair-mid);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--la-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  color: var(--la-ink-soft);
+  justify-content: space-between;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spec-summary-btn:hover {
+  color: var(--la-ink);
+  border-bottom-color: var(--la-accent);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spec-summary-btn .mcb-spec-edit-cue {
+  font-family: var(--la-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--la-muted);
+  transition: color 0.16s ease;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spec-summary-btn:hover .mcb-spec-edit-cue,
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spec-summary-btn.is-open .mcb-spec-edit-cue {
+  color: var(--la-accent);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-spec-summary-btn .mcb-spec-edit-cue svg {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sculpted Liquid Glass Adopt CTA Button inside Paper Cards */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-adopt-btn {
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(244, 246, 249, 0.95), rgba(232, 238, 244, 0.92));
+  border: 0.5px solid rgba(70, 99, 127, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(20, 30, 50, 0.06);
+  color: #243C54;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-adopt-btn.is-warm {
+  background: linear-gradient(180deg, #E28F58, #C9723C);
+  border: 0.5px solid rgba(168, 86, 36, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(120, 50, 12, 0.24),
+    0 8px 20px -6px rgba(189, 106, 54, 0.52);
+  color: #FFFFFF;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-adopt-btn.is-warm:hover:not(:disabled) {
+  background: linear-gradient(180deg, #EA9862, #D07840);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+ * 5. DETAIL NODES: drawing-title head + vellum section box
+ * -------------------------------------------------------------------------- */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-detail-node {
+  overflow: hidden;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-detail-head {
+  font-family: var(--la-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--la-ink-soft);
+  border-bottom: 0.5px solid var(--la-hair-mid);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-detail-svg-box {
+  background-color: var(--la-vellum);
+  background-image: radial-gradient(rgba(31, 35, 40, 0.1) 0.6px, transparent 0.8px);
+  background-size: 8px 8px;
+  border: 0.5px solid var(--la-hair-mid);
+  box-shadow: inset 0 1px 2px rgba(31, 35, 40, 0.04);
+  border-radius: 8px;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-detail-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--la-ink);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-detail-meta {
+  font-family: var(--la-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--la-accent);
+  padding-bottom: 6px;
+  border-bottom: 0.5px solid var(--la-hair);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-detail-note {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--la-ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+ * 6. RIGHT RAIL (SCHEDULE // 规范与做法表): Liquid Glass × Architectural Matrix
+ * -------------------------------------------------------------------------- */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-compliance-artifact {
+  padding: 18px 20px;
+  gap: 13px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(248, 246, 242, 0.48));
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-kicker {
+  font-family: var(--la-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--la-muted);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-head h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--la-ink);
+}
+
+/* Sculpted glass status badge (待核 / 拦截 / 通过) */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-ring {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--la-mono);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 8px -2px rgba(20, 30, 50, 0.12);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-ring.status-caution {
+  background: rgba(254, 246, 228, 0.88);
+  border: 0.5px solid rgba(186, 126, 24, 0.42);
+  color: #9A5F0A;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-ring.status-alert {
+  background: rgba(253, 236, 235, 0.94);
+  border: 0.5px solid rgba(163, 48, 37, 0.52);
+  color: #A33025;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-ring.status-clear {
+  background: rgba(230, 245, 238, 0.9);
+  border: 0.5px solid rgba(30, 107, 69, 0.42);
+  color: #1E6B45;
+}
+
+/* Even 2-column Swiss scenario grid (5th item spans cleanly across 2 columns — zero awkward wrap!) */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-scenarios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sc-btn {
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(255, 255, 255, 0.64);
+  border: 0.5px solid rgba(31, 35, 40, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: var(--la-ink-soft);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sc-btn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sc-btn:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--la-ink);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sc-btn.is-active {
+  background: linear-gradient(180deg, #4E6D8B, #3C5873);
+  border-color: rgba(36, 56, 76, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 12px -4px rgba(46, 75, 102, 0.45);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sc-btn.is-strict.is-active {
+  background: linear-gradient(180deg, #C43B2E, #A33025);
+  border-color: rgba(140, 32, 22, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px -4px rgba(163, 48, 37, 0.45);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-rulebar {
+  background: rgba(255, 255, 255, 0.72);
+  border: 0.5px solid var(--la-hair-mid);
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-family: var(--la-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--la-ink-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-coderef {
+  font-family: var(--la-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--la-muted);
+  margin-top: -5px;
+}
+
+/* Crisp Architectural Schedule Matrix inside Frosted Glass Rail */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-schedule-table {
+  border-top: 0.75px solid var(--la-hair-strong);
+  border-bottom: 0.75px solid var(--la-hair-strong);
+  background: rgba(253, 252, 249, 0.58);
+  border-radius: 8px;
+  padding: 0 6px;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sch-row {
+  padding: 8px 6px;
+  border-top: 0.5px solid var(--la-hair);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sch-row.is-head {
+  font-family: var(--la-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--la-muted);
+  border-bottom: 0.5px solid var(--la-hair-mid);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sch-row.is-focused {
+  background: rgba(189, 106, 54, 0.1);
+  box-shadow: inset 2.5px 0 0 var(--la-accent);
+  border-radius: 4px;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sch-sym {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sch-sym.level-caution {
+  background: rgba(254, 246, 228, 0.9);
+  border: 1px solid rgba(186, 126, 24, 0.55);
+  color: #9A5F0A;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sch-sym.level-verified {
+  background: rgba(230, 245, 238, 0.9);
+  border: 1px solid rgba(30, 107, 69, 0.5);
+  color: #1E6B45;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sch-sym.level-blocked {
+  background: #A33025;
+  border: 1px solid #A33025;
+  color: #FFFFFF;
+}
+
+/* Inline ⊖ Detail Index + Vellum Dot-Grid Cross-Section in Right Rail */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sch-detail {
+  padding-top: 12px;
+  border-top: 0.5px solid var(--la-hair-mid);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-idx-circle {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(180deg, #FFFFFF, #F5F3EE);
+  border: 1px solid var(--la-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(31, 35, 40, 0.1);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sch-detail-svg {
+  background-color: var(--la-vellum);
+  background-image:
+    radial-gradient(rgba(31, 35, 40, 0.1) 0.6px, transparent 0.8px),
+    var(--la-paper-grain);
+  background-size: 8px 8px, 180px 180px;
+  border: 0.5px solid var(--la-hair-mid);
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow:
+    inset 0 1px 2px rgba(31, 35, 40, 0.05),
+    inset 0 0 0 3px var(--la-vellum),
+    inset 0 0 0 3.5px rgba(31, 35, 40, 0.055);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-sch-detail-svg .au-detail-svg,
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-detail-svg-box .au-detail-svg {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-verdict {
+  background-color: rgba(253, 252, 249, 0.92);
+  background-image: var(--la-paper-grain);
+  border: 0.5px solid rgba(189, 106, 54, 0.3);
+  border-left: 3px solid var(--la-accent);
+  border-radius: 10px;
+  padding: 11px 13px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 14px -8px rgba(31, 35, 40, 0.14);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-verdict-k {
+  font-family: var(--la-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--la-accent);
+  margin-bottom: 4px;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-art-verdict p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--la-ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+ * 7. BOTTOM SMOKED-GLASS CAPSULE HUD: Etched Crystal Architectural Title Block
+ * -------------------------------------------------------------------------- */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 1.65fr 1.1fr 1.25fr;
+  align-items: stretch;
+  padding: 10px 10px;
+  gap: 0;
+  background: linear-gradient(180deg, rgba(24, 30, 38, 0.82), rgba(14, 18, 24, 0.76));
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud .mcb-hud-group {
+  padding: 4px 18px;
+  border-right: 0.5px solid rgba(255, 255, 255, 0.13);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud .mcb-hud-group:last-child {
+  border-right: 0;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud .mcb-hud-k {
+  font-family: var(--la-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  color: rgba(255, 255, 255, 0.56);
+  text-transform: uppercase;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud .mcb-hud-v {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: -0.01em;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud .mcb-hud-v.is-warm {
+  font-size: 20px;
+  font-weight: 400;
+  color: #F4A26E;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud .mcb-hud-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* FIX: Luminous high-contrast budget surplus / over-budget pill on dark smoked glass */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud .mcb-hud-gap {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--la-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.18);
+  border: 0.5px solid rgba(122, 232, 184, 0.38);
+  color: #86F0C2;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud .mcb-hud-gap.is-over {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(252, 165, 165, 0.45);
+  color: #FCA5A5;
+}
+
+/* FIX: Crisp etched crystal sheet code badge (A-MAT-01 · v4) on dark smoked glass */
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud .mcb-hud-actions {
+  flex-wrap: nowrap;
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .mcb-budget-hud .mcb-sheet-code {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--la-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-right: 4px;
+}
+
+/* --------------------------------------------------------------------------
+ * 8. HOME WORKSPACE (#poc): Matching Cotton-Rag Paper & Architect Detailing
+ * -------------------------------------------------------------------------- */
+.aurora-study[data-ui-skin="liquid-glass"] .au-header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(250, 248, 244, 0.46));
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .au-local-label {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 0.5px solid rgba(255, 255, 255, 0.85);
+  color: var(--la-ink-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .au-viewport,
+.aurora-study[data-ui-skin="liquid-glass"] .au-inspector {
+  background-color: rgba(253, 252, 249, 0.96);
+  background-image:
+    var(--la-paper-grain),
+    var(--la-laid);
+  border: 0.5px solid var(--la-hair-mid);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 3px rgba(253, 252, 249, 0.94),
+    inset 0 0 0 3.5px rgba(31, 35, 40, 0.055),
+    0 1px 2px rgba(31, 35, 40, 0.07),
+    6px 14px 30px -14px rgba(31, 35, 40, 0.2);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .au-drawing.decision-workbench .ds-canvas {
+  background-color: var(--la-vellum);
+  background-image:
+    radial-gradient(rgba(31, 35, 40, 0.1) 0.6px, transparent 0.8px),
+    var(--la-paper-grain);
+  background-size: 12px 12px, 180px 180px;
+  border: 0.5px solid var(--la-hair-mid);
+}
+
+.aurora-study[data-ui-skin="liquid-glass"] .au-swatch {
+  border-radius: 6px;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.36),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(31, 35, 40, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+ * 9. Reduced motion / print safety
+ * -------------------------------------------------------------------------- */
+@media print {
+  .aurora-study[data-ui-skin="liquid-glass"] .mcb-swatch-2d::after { mix-blend-mode: normal; opacity: 0.6; }
+}

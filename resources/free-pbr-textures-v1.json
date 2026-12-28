@@ -1,0 +1,1015 @@
+{
+  "schemaVersion": "free-pbr-textures-v2",
+  "source": "ambientCG Public CC0 1.0 Material Library",
+  "syncedAt": "2026-11-26",
+  "bySurface": {
+    "floor": 22,
+    "wall": 19,
+    "ceiling": 8
+  },
+  "count": 49,
+  "items": [
+    {
+      "id": "cc0-acg-tiles040",
+      "assetId": "Tiles040",
+      "name": "水磨石质感 · Tiles040",
+      "surface": "floor",
+      "categoryZh": "水磨石质感",
+      "tags": [
+        "40",
+        "clean",
+        "smooth",
+        "terrazzo",
+        "tiles",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Tiles040.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Tiles040",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-terrazzo013",
+      "assetId": "Terrazzo013",
+      "name": "水磨石质感 · Terrazzo013",
+      "surface": "floor",
+      "categoryZh": "水磨石质感",
+      "tags": [
+        "13",
+        "colorful",
+        "terrazzo",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Terrazzo013.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Terrazzo013",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-tiles043",
+      "assetId": "Tiles043",
+      "name": "水磨石质感 · Tiles043",
+      "surface": "floor",
+      "categoryZh": "水磨石质感",
+      "tags": [
+        "43",
+        "clean",
+        "grey",
+        "smooth",
+        "terrazzo",
+        "tiles",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Tiles043.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Tiles043",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-terrazzo018",
+      "assetId": "Terrazzo018",
+      "name": "水磨石质感 · Terrazzo018",
+      "surface": "floor",
+      "categoryZh": "水磨石质感",
+      "tags": [
+        "18",
+        "colorful",
+        "terrazzo",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Terrazzo018.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Terrazzo018",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-tiles110",
+      "assetId": "Tiles110",
+      "name": "水磨石质感 · Tiles110",
+      "surface": "floor",
+      "categoryZh": "水磨石质感",
+      "tags": [
+        "110",
+        "beige",
+        "terrazzo",
+        "tiles"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Tiles110.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Tiles110",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-tiles141",
+      "assetId": "Tiles141",
+      "name": "瓷砖质感 · Tiles141",
+      "surface": "floor",
+      "categoryZh": "瓷砖质感",
+      "tags": [
+        "141",
+        "bathroom",
+        "beige",
+        "dirty",
+        "floor",
+        "grid",
+        "kitchen",
+        "rectangular"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Tiles141.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Tiles141",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-tiles143",
+      "assetId": "Tiles143",
+      "name": "瓷砖质感 · Tiles143",
+      "surface": "floor",
+      "categoryZh": "瓷砖质感",
+      "tags": [
+        "143",
+        "beige",
+        "flooring",
+        "grid",
+        "limestone",
+        "rectangular",
+        "rough",
+        "stained"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Tiles143.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Tiles143",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-tiles139",
+      "assetId": "Tiles139",
+      "name": "瓷砖质感 · Tiles139",
+      "surface": "floor",
+      "categoryZh": "瓷砖质感",
+      "tags": [
+        "139",
+        "bathroom",
+        "beige",
+        "checkered",
+        "classic",
+        "cream",
+        "floor",
+        "grid"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Tiles139.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Tiles139",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-tiles140",
+      "assetId": "Tiles140",
+      "name": "瓷砖质感 · Tiles140",
+      "surface": "floor",
+      "categoryZh": "瓷砖质感",
+      "tags": [
+        "140",
+        "corroded",
+        "dark",
+        "gray",
+        "grid",
+        "industrial",
+        "old",
+        "rectangular"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Tiles140.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Tiles140",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-tiles142",
+      "assetId": "Tiles142",
+      "name": "瓷砖质感 · Tiles142",
+      "surface": "floor",
+      "categoryZh": "瓷砖质感",
+      "tags": [
+        "142",
+        "aged",
+        "bathroom",
+        "beige",
+        "cream",
+        "floor",
+        "grid",
+        "limestone"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Tiles142.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Tiles142",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-tiles144",
+      "assetId": "Tiles144",
+      "name": "瓷砖质感 · Tiles144",
+      "surface": "floor",
+      "categoryZh": "瓷砖质感",
+      "tags": [
+        "144",
+        "aged",
+        "beige",
+        "flooring",
+        "golden",
+        "grid",
+        "rectangular",
+        "rough"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Tiles144.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Tiles144",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-woodfloor051",
+      "assetId": "WoodFloor051",
+      "name": "木地板质感 · WoodFloor051",
+      "surface": "floor",
+      "categoryZh": "木地板质感",
+      "tags": [
+        "051",
+        "51",
+        "brown",
+        "clean",
+        "floor",
+        "indoor",
+        "light",
+        "modern"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/WoodFloor051.jpg",
+      "sourceUrl": "https://ambientcg.com/a/WoodFloor051",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-woodfloor064",
+      "assetId": "WoodFloor064",
+      "name": "木地板质感 · WoodFloor064",
+      "surface": "floor",
+      "categoryZh": "木地板质感",
+      "tags": [
+        "64",
+        "dark",
+        "floor",
+        "parquet",
+        "planks",
+        "wood"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/WoodFloor064.jpg",
+      "sourceUrl": "https://ambientcg.com/a/WoodFloor064",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-woodfloor070",
+      "assetId": "WoodFloor070",
+      "name": "木地板质感 · WoodFloor070",
+      "surface": "floor",
+      "categoryZh": "木地板质感",
+      "tags": [
+        "070",
+        "70",
+        "beige",
+        "brown",
+        "clean",
+        "floor",
+        "hardwood",
+        "modern"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/WoodFloor070.jpg",
+      "sourceUrl": "https://ambientcg.com/a/WoodFloor070",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-woodfloor043",
+      "assetId": "WoodFloor043",
+      "name": "木地板质感 · WoodFloor043",
+      "surface": "floor",
+      "categoryZh": "木地板质感",
+      "tags": [
+        "43",
+        "floor",
+        "parquet",
+        "planks",
+        "wood"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/WoodFloor043.jpg",
+      "sourceUrl": "https://ambientcg.com/a/WoodFloor043",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-planks037a",
+      "assetId": "Planks037A",
+      "name": "木地板质感 · Planks037A",
+      "surface": "floor",
+      "categoryZh": "木地板质感",
+      "tags": [
+        "37",
+        "floor",
+        "planks",
+        "wood"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Planks037A.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Planks037A",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-woodfloor040",
+      "assetId": "WoodFloor040",
+      "name": "木地板质感 · WoodFloor040",
+      "surface": "floor",
+      "categoryZh": "木地板质感",
+      "tags": [
+        "40",
+        "floor",
+        "parquet",
+        "planks",
+        "wood"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/WoodFloor040.jpg",
+      "sourceUrl": "https://ambientcg.com/a/WoodFloor040",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-marble012",
+      "assetId": "Marble012",
+      "name": "石材质感 · Marble012",
+      "surface": "floor",
+      "categoryZh": "石材质感",
+      "tags": [
+        "012",
+        "12",
+        "bathroom",
+        "elegant",
+        "glossy",
+        "gray",
+        "grey",
+        "kitchen"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Marble012.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Marble012",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-onyx015",
+      "assetId": "Onyx015",
+      "name": "石材质感 · Onyx015",
+      "surface": "floor",
+      "categoryZh": "石材质感",
+      "tags": [
+        "15",
+        "marble",
+        "onyx",
+        "polished",
+        "smooth",
+        "stone",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Onyx015.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Onyx015",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-travertine009",
+      "assetId": "Travertine009",
+      "name": "石材质感 · Travertine009",
+      "surface": "floor",
+      "categoryZh": "石材质感",
+      "tags": [
+        "9",
+        "beige",
+        "light",
+        "marble",
+        "stone",
+        "travertine",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Travertine009.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Travertine009",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-marble016",
+      "assetId": "Marble016",
+      "name": "石材质感 · Marble016",
+      "surface": "floor",
+      "categoryZh": "石材质感",
+      "tags": [
+        "16",
+        "black",
+        "marble",
+        "reflective",
+        "shiny"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Marble016.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Marble016",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-marble021",
+      "assetId": "Marble021",
+      "name": "石材质感 · Marble021",
+      "surface": "floor",
+      "categoryZh": "石材质感",
+      "tags": [
+        "21",
+        "bright",
+        "marble",
+        "reflective",
+        "shiny",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Marble021.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Marble021",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-concrete049",
+      "assetId": "Concrete049",
+      "name": "混凝土/微水泥质感 · Concrete049",
+      "surface": "wall",
+      "categoryZh": "混凝土/微水泥质感",
+      "tags": [
+        "049",
+        "49",
+        "asphalt",
+        "concrete",
+        "concrete049",
+        "pebbles",
+        "stones"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Concrete049.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Concrete049",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-concrete048",
+      "assetId": "Concrete048",
+      "name": "混凝土/微水泥质感 · Concrete048",
+      "surface": "wall",
+      "categoryZh": "混凝土/微水泥质感",
+      "tags": [
+        "048",
+        "48",
+        "beige",
+        "clean",
+        "concrete",
+        "floor",
+        "grey",
+        "hard"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Concrete048.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Concrete048",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-concrete034",
+      "assetId": "Concrete034",
+      "name": "混凝土/微水泥质感 · Concrete034",
+      "surface": "wall",
+      "categoryZh": "混凝土/微水泥质感",
+      "tags": [
+        "34",
+        "concrete",
+        "grey",
+        "light",
+        "plaster",
+        "smooth"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Concrete034.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Concrete034",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-concrete047a",
+      "assetId": "Concrete047A",
+      "name": "混凝土/微水泥质感 · Concrete047A",
+      "surface": "wall",
+      "categoryZh": "混凝土/微水泥质感",
+      "tags": [
+        "047",
+        "47",
+        "beige",
+        "clean",
+        "concrete",
+        "construction",
+        "durable",
+        "floor"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Concrete047A.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Concrete047A",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-concrete046",
+      "assetId": "Concrete046",
+      "name": "混凝土/微水泥质感 · Concrete046",
+      "surface": "wall",
+      "categoryZh": "混凝土/微水泥质感",
+      "tags": [
+        "46",
+        "concrete",
+        "gray",
+        "grey",
+        "plain",
+        "smooth",
+        "wall",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Concrete046.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Concrete046",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-plaster001",
+      "assetId": "Plaster001",
+      "name": "涂料/抹灰质感 · Plaster001",
+      "surface": "wall",
+      "categoryZh": "涂料/抹灰质感",
+      "tags": [
+        "001",
+        "1",
+        "clean",
+        "matte",
+        "modern",
+        "outdoor",
+        "plaster",
+        "rough"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Plaster001.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Plaster001",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-paintedplaster017",
+      "assetId": "PaintedPlaster017",
+      "name": "涂料/抹灰质感 · PaintedPlaster017",
+      "surface": "wall",
+      "categoryZh": "涂料/抹灰质感",
+      "tags": [
+        "17",
+        "paint",
+        "painted",
+        "plaster",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/PaintedPlaster017.jpg",
+      "sourceUrl": "https://ambientcg.com/a/PaintedPlaster017",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-plaster007",
+      "assetId": "Plaster007",
+      "name": "涂料/抹灰质感 · Plaster007",
+      "surface": "wall",
+      "categoryZh": "涂料/抹灰质感",
+      "tags": [
+        "7",
+        "broken",
+        "old",
+        "paint",
+        "plaster",
+        "wall",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Plaster007.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Plaster007",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-plaster002",
+      "assetId": "Plaster002",
+      "name": "涂料/抹灰质感 · Plaster002",
+      "surface": "wall",
+      "categoryZh": "涂料/抹灰质感",
+      "tags": [
+        "2",
+        "clean",
+        "plaster",
+        "rough",
+        "wall",
+        "white"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Plaster002.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Plaster002",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-concrete036",
+      "assetId": "Concrete036",
+      "name": "涂料/抹灰质感 · Concrete036",
+      "surface": "wall",
+      "categoryZh": "涂料/抹灰质感",
+      "tags": [
+        "36",
+        "concrete",
+        "dark",
+        "grey",
+        "old",
+        "plaster",
+        "smooth"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Concrete036.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Concrete036",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-wood099",
+      "assetId": "Wood099",
+      "name": "木饰面质感 · Wood099",
+      "surface": "wall",
+      "categoryZh": "木饰面质感",
+      "tags": [
+        "099",
+        "99",
+        "pattern",
+        "wood",
+        "wood099"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Wood099.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Wood099",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-wood097",
+      "assetId": "Wood097",
+      "name": "木饰面质感 · Wood097",
+      "surface": "wall",
+      "categoryZh": "木饰面质感",
+      "tags": [
+        "097",
+        "97",
+        "smooth",
+        "wood",
+        "wood097"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Wood097.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Wood097",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-wood098",
+      "assetId": "Wood098",
+      "name": "木饰面质感 · Wood098",
+      "surface": "wall",
+      "categoryZh": "木饰面质感",
+      "tags": [
+        "098",
+        "98",
+        "knots",
+        "rough",
+        "wood",
+        "wood098"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Wood098.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Wood098",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-wood096",
+      "assetId": "Wood096",
+      "name": "木饰面质感 · Wood096",
+      "surface": "wall",
+      "categoryZh": "木饰面质感",
+      "tags": [
+        "096",
+        "96",
+        "beige",
+        "grain",
+        "knots",
+        "light",
+        "natural",
+        "smooth"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Wood096.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Wood096",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-wood095",
+      "assetId": "Wood095",
+      "name": "木饰面质感 · Wood095",
+      "surface": "wall",
+      "categoryZh": "木饰面质感",
+      "tags": [
+        "095",
+        "95",
+        "beige",
+        "clean",
+        "indoor",
+        "light",
+        "minimalist",
+        "modern"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Wood095.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Wood095",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-fabric087",
+      "assetId": "Fabric087",
+      "name": "织物/墙布质感 · Fabric087",
+      "surface": "wall",
+      "categoryZh": "织物/墙布质感",
+      "tags": [
+        "087",
+        "87",
+        "fabric",
+        "fabric087"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Fabric087.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Fabric087",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-fabric086",
+      "assetId": "Fabric086",
+      "name": "织物/墙布质感 · Fabric086",
+      "surface": "wall",
+      "categoryZh": "织物/墙布质感",
+      "tags": [
+        "086",
+        "86",
+        "fabric",
+        "fabric086"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Fabric086.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Fabric086",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-fabric085",
+      "assetId": "Fabric085",
+      "name": "织物/墙布质感 · Fabric085",
+      "surface": "wall",
+      "categoryZh": "织物/墙布质感",
+      "tags": [
+        "085",
+        "85",
+        "fabric",
+        "fabric085",
+        "orange",
+        "red",
+        "wool"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Fabric085.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Fabric085",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-fabric084",
+      "assetId": "Fabric084",
+      "name": "织物/墙布质感 · Fabric084",
+      "surface": "wall",
+      "categoryZh": "织物/墙布质感",
+      "tags": [
+        "084",
+        "84",
+        "blue",
+        "fabric",
+        "fabric084",
+        "fur",
+        "microfiber",
+        "soft"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Fabric084.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Fabric084",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-metal064",
+      "assetId": "Metal064",
+      "name": "金属质感 · Metal064",
+      "surface": "ceiling",
+      "categoryZh": "金属质感",
+      "tags": [
+        "064",
+        "64",
+        "damaged",
+        "metal",
+        "metal064",
+        "rust",
+        "rusted"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Metal064.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Metal064",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-metal063",
+      "assetId": "Metal063",
+      "name": "金属质感 · Metal063",
+      "surface": "ceiling",
+      "categoryZh": "金属质感",
+      "tags": [
+        "063",
+        "63",
+        "aged",
+        "black",
+        "brown",
+        "dark",
+        "fine",
+        "glossy"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Metal063.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Metal063",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-corrugatedsteel009",
+      "assetId": "CorrugatedSteel009",
+      "name": "金属质感 · CorrugatedSteel009",
+      "surface": "ceiling",
+      "categoryZh": "金属质感",
+      "tags": [
+        "009",
+        "9",
+        "corrugated",
+        "corrugatedsteel009",
+        "dark",
+        "gray",
+        "industrial",
+        "metal"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/CorrugatedSteel009.jpg",
+      "sourceUrl": "https://ambientcg.com/a/CorrugatedSteel009",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-metal049a",
+      "assetId": "Metal049A",
+      "name": "金属质感 · Metal049A",
+      "surface": "ceiling",
+      "categoryZh": "金属质感",
+      "tags": [
+        "49",
+        "clean",
+        "metal",
+        "silver",
+        "smooth"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Metal049A.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Metal049A",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-metal055a",
+      "assetId": "Metal055A",
+      "name": "金属质感 · Metal055A",
+      "surface": "ceiling",
+      "categoryZh": "金属质感",
+      "tags": [
+        "55",
+        "iron",
+        "metal"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Metal055A.jpg",
+      "sourceUrl": "https://ambientcg.com/a/Metal055A",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-acousticfoam003",
+      "assetId": "AcousticFoam003",
+      "name": "吸声面层质感 · AcousticFoam003",
+      "surface": "ceiling",
+      "categoryZh": "吸声面层质感",
+      "tags": [
+        "3",
+        "acoustic",
+        "dampening",
+        "foam",
+        "sound",
+        "sponge"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/AcousticFoam003.jpg",
+      "sourceUrl": "https://ambientcg.com/a/AcousticFoam003",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-acousticfoam001",
+      "assetId": "AcousticFoam001",
+      "name": "吸声面层质感 · AcousticFoam001",
+      "surface": "ceiling",
+      "categoryZh": "吸声面层质感",
+      "tags": [
+        "1",
+        "acoustic",
+        "dampening",
+        "foam",
+        "sound",
+        "sponge"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/AcousticFoam001.jpg",
+      "sourceUrl": "https://ambientcg.com/a/AcousticFoam001",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    },
+    {
+      "id": "cc0-acg-acousticfoam002",
+      "assetId": "AcousticFoam002",
+      "name": "吸声面层质感 · AcousticFoam002",
+      "surface": "ceiling",
+      "categoryZh": "吸声面层质感",
+      "tags": [
+        "2",
+        "acoustic",
+        "dampening",
+        "foam",
+        "sound",
+        "sponge"
+      ],
+      "previewUrl": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/AcousticFoam002.jpg",
+      "sourceUrl": "https://ambientcg.com/a/AcousticFoam002",
+      "license": "CC0 1.0 Public Domain (ambientCG)",
+      "provider": "ambientCG",
+      "note": "通用 CC0 PBR 材质质感参考（非特定品牌实物扫描）"
+    }
+  ]
+}

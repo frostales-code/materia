@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap');
+
+/* ==========================================================================
+ * AURORA · REFINED CYBER LAYER  (loaded AFTER cyberDesktop.css)
+ * "Quiet precision": futurism comes from light, precision and motion — not
+ * ornament. One accent (cyan), one signal (red), neutral graphite/porcelain.
+ * Revert = remove the import in CyberDesktopApp.tsx.
+ * ========================================================================== */
+
+/* ── 1. TOKENS ─────────────────────────────────────────────────────────── */
+.cyber-app,
+.cyber-app[data-cyber-chassis="ceramic-01"] {
+  --cy-font-display: 'Geist', 'NSCAuroraFull', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --cy-font-ui: 'Geist', 'NSCAuroraFull', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, sans-serif;
+  --cy-font-code: 'Geist Mono', 'JBM', 'JetBrains Mono', Consolas, monospace;
+  --font-mono: var(--cy-font-code);
+
+  /* porcelain surfaces, separated by luminance not by borders */
+  --cy-bg: #e9ebee;
+  --cy-shell: #f2f3f5;
+  --cy-panel: #f7f8f9;
+  --cy-panel-alt: #f0f1f3;
+  --cy-elevated: #ffffff;
+  --cy-well: #e6e8eb;
+  /* chrome: one consistent near-black frame */
+  --cy-titlebar: #111316;
+  --cy-titlebar-fg: #eceef1;
+  --cy-titlebar-muted: #868c96;
+  --cy-rail: #111316;
+  --cy-rail-fg: #c9ced6;
+  --cy-console: #15171b;
+  --cy-console-fg: #eceef1;
+  --cy-console-muted: #868c96;
+
+  --cy-fg: #16181c;
+  --cy-fg-soft: #454b55;
+  --cy-muted: #737a85;
+  --cy-border: rgba(17, 19, 22, 0.08);
+  --cy-border-strong: rgba(17, 19, 22, 0.14);
+
+  /* single accent */
+  --cy-accent: #0aa5c2;
+  --cy-accent-glow: rgba(10, 165, 194, 0.28);
+  --cy-cyan: #0aa5c2;
+  --cy-cyan-bright: #22c3df;
+  --cy-cyan-soft: rgba(10, 165, 194, 0.09);
+  --cy-volt: #0aa5c2;          /* volt retired → folds into accent */
+  --cy-volt-ink: #ffffff;
+  /* single signal */
+  --cy-crimson: #e5484d;
+  --cy-crimson-soft: rgba(229, 72, 77, 0.10);
+  --cy-ok: #18a36b;
+  --cy-ok-soft: rgba(24, 163, 107, 0.10);
+
+  --cy-canvas-bg: #eceef0;
+  --cy-canvas-grid: transparent;
+  --cy-canvas-dot: rgba(17, 19, 22, 0.10);
+  --cy-paper-bg: #ffffff;
+  --cy-shadow: 0 1px 2px rgba(17, 19, 22, 0.04), 0 8px 24px -12px rgba(17, 19, 22, 0.14);
+  --cy-radius: 10px;
+  --cy-radius-sm: 6px;
+  --cy-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --la-draw-ink: #1d2128;
+  --la-draw-muted: #6b727d;
+  --la-draw-accent: #0aa5c2;
+  --la-draw-accent-deep: #0b5f70;
+  --la-draw-paper: #ffffff;
+  --la-draw-axis: rgba(10, 165, 194, 0.28);
+  --la-draw-slab: #e3e6ea;
+  --la-draw-mortar: #eef0f2;
+  --la-draw-tile-a: #d6dadf;
+  --la-draw-tile-b: #e4e7ea;
+  --la-draw-hatch: rgba(29, 33, 40, 0.22);
+  --la-draw-hatch-soft: rgba(29, 33, 40, 0.10);
+  --wb-line: rgba(17, 19, 22, 0.08);
+  --wb-blue: #0aa5c2;
+  --wb-muted: #737a85;
+  --wb-ink: #16181c;
+  --wb-pale: rgba(10, 165, 194, 0.09);
+}
+
+/* graphite night — neutral, barely-blue, deep but never pure black */
+.cyber-app[data-cyber-chassis="gunmetal-02"] {
+  --cy-bg: #0d0f12;
+  --cy-shell: #121418;
+  --cy-panel: #15181c;
+  --cy-panel-alt: #121418;
+  --cy-elevated: #1c1f24;
+  --cy-well: #0b0d0f;
+  --cy-titlebar: #0b0c0e;
+  --cy-titlebar-fg: #e8eaed;
+  --cy-titlebar-muted: #7d838c;
+  --cy-rail: #0b0c0e;
+  --cy-rail-fg: #c9ced6;
+  --cy-console: #101215;
+  --cy-console-fg: #e8eaed;
+  --cy-console-muted: #7d838c;
+
+  --cy-fg: #e8eaed;
+  --cy-fg-soft: #b3b8c0;
+  --cy-muted: #7d838c;
+  --cy-border: rgba(255, 255, 255, 0.06);
+  --cy-border-strong: rgba(255, 255, 255, 0.11);
+
+  --cy-accent: #5ee0f0;
+  --cy-accent-glow: rgba(94, 224, 240, 0.30);
+  --cy-cyan: #5ee0f0;
+  --cy-cyan-bright: #8beaf6;
+  --cy-cyan-soft: rgba(94, 224, 240, 0.10);
+  --cy-volt: #5ee0f0;
+  --cy-volt-ink: #061317;
+  --cy-crimson: #ff6369;
+  --cy-crimson-soft: rgba(255, 99, 105, 0.12);
+  --cy-ok: #3dd68c;
+  --cy-ok-soft: rgba(61, 214, 140, 0.12);
+
+  --cy-canvas-bg: #101215;
+  --cy-canvas-grid: transparent;
+  --cy-canvas-dot: rgba(255, 255, 255, 0.06);
+  --cy-paper-bg: #15181c;
+  --cy-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+
+  --la-draw-ink: #c9eef4;
+  --la-draw-muted: #7d838c;
+  --la-draw-accent: #5ee0f0;
+  --la-draw-accent-deep: #1f6b76;
+  --la-draw-paper: #15181c;
+  --la-draw-axis: rgba(94, 224, 240, 0.26);
+  --la-draw-slab: #1f2328;
+  --la-draw-mortar: #1a1d21;
+  --la-draw-tile-a: #262a30;
+  --la-draw-tile-b: #2d3238;
+  --la-draw-hatch: rgba(201, 238, 244, 0.20);
+  --la-draw-hatch-soft: rgba(201, 238, 244, 0.08);
+  --wb-line: rgba(255, 255, 255, 0.07);
+  --wb-blue: #5ee0f0;
+  --wb-muted: #7d838c;
+  --wb-ink: #e8eaed;
+  --wb-pale: rgba(94, 224, 240, 0.10);
+}
+
+/* ── 2. TYPOGRAPHY: calm weights, sane tracking, readable minimum size ── */
+.cyber-app { font-feature-settings: 'ss01', 'cv11'; letter-spacing: -0.003em; }
+.cyber-app .font-display,
+.cyber-app .cy-display { font-family: var(--cy-font-display); letter-spacing: -0.015em; }
+.cyber-app .font-extrabold,
+.cyber-app .font-black { font-weight: 600; }
+.cyber-app .font-bold { font-weight: 600; }
+.cyber-app .font-mono,
+.cyber-app .cy-code { font-family: var(--cy-font-code), var(--cy-font-ui); letter-spacing: 0; }
+.cyber-app .tabular-nums,
+.cyber-app .font-mono,
+.cyber-app .cy-code { font-variant-numeric: tabular-nums; }
+.cyber-app .uppercase { letter-spacing: 0.04em; }
+.cyber-app .tracking-wide,
+.cyber-app .tracking-wider,
+.cyber-app .tracking-widest,
+.cyber-app [class*="tracking-[0."] { letter-spacing: 0.02em; }
+.cyber-app .text-\[8\.5px\],
+.cyber-app .text-\[9px\] { font-size: 10px; }
+.cyber-app .text-\[9\.5px\] { font-size: 10.5px; }
+
+/* ── 3. ORNAMENT REMOVAL ───────────────────────────────────────────────── */
+/* spectrum rail → one hairline of light */
+.cy-spectrum-bar {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--cy-accent) 50%, transparent 100%);
+  background-size: 100% 100%;
+  opacity: 0.55;
+  animation: none;
+}
+.cy-prism { text-shadow: none; }
+.cy-laser-sweep { display: none; }
+.cy-optic-frame::after { display: none; }
+.cy-cartridge-sheen::before { display: none; }
+.cy-caution,
+.cy-caution-volt { background-image: none; }
+
+/* chamfered cartridges → soft precise cards */
+.cy-bevel-shell {
+  padding: 0;
+  clip-path: none;
+  background: transparent;
+  border: 1px solid var(--cy-border-strong);
+  border-radius: var(--cy-radius);
+  overflow: hidden;
+  transition: border-color 180ms var(--cy-ease), box-shadow 180ms var(--cy-ease), transform 180ms var(--cy-ease);
+}
+.cy-bevel-shell:hover { border-color: color-mix(in srgb, var(--cy-accent) 35%, var(--cy-border-strong)); }
+.cy-bevel-shell.is-active {
+  background: transparent;
+  filter: none;
+  border-color: var(--cy-accent);
+  box-shadow: 0 0 0 1px var(--cy-accent), 0 0 28px -8px var(--cy-accent-glow);
+}
+.cy-bevel-shell.is-veto { background: transparent; border-color: var(--cy-crimson); }
+.cy-bevel-inner { clip-path: none; border-radius: calc(var(--cy-radius) - 1px); }
+.cy-cut-btn { clip-path: none; border-radius: var(--cy-radius-sm); }
+.cy-cut-pill { clip-path: none; border-radius: 999px; }
+
+/* quieter rulers + dot-only canvas */
+.cy-ruler-h,
+.cy-ruler-v {
+  background-color: var(--cy-panel);
+  background-image:
+    repeating-linear-gradient(90deg, var(--cy-border-strong) 0 1px, transparent 1px 80px);
+  border-color: var(--cy-border);
+}
+.cy-ruler-v {
+  background-image:
+    repeating-linear-gradient(180deg, var(--cy-border-strong) 0 1px, transparent 1px 80px);
+}
+.cy-viewport-mat {
+  background-image: radial-gradient(circle at 1px 1px, var(--cy-canvas-dot) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* ── 4. CONTROLS: consistent radius + calm motion ─────────────────────── */
+.cyber-app button,
+.cyber-app input,
+.cyber-app select,
+.cyber-app textarea { border-radius: var(--cy-radius-sm); }
+.cyber-app button,
+.cyber-app a { transition: background-color 160ms var(--cy-ease), color 160ms var(--cy-ease), border-color 160ms var(--cy-ease), box-shadow 160ms var(--cy-ease); }
+.cyber-app input:focus-visible,
+.cyber-app select:focus-visible,
+.cyber-app textarea:focus-visible,
+.cyber-app button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--cy-accent), 0 0 0 4px var(--cy-accent-glow);
+}
+.cyber-app [class*="shadow-[0_0_8px"] { box-shadow: none; }
+
+/* ── 5. DRAWING HOST overrides (removes hard-coded lime) ──────────────── */
+.cyber-app .cy-drawing-host .ds-tools {
+  padding-left: 184px;
+  background: var(--cy-titlebar);
+  border-bottom: 1px solid var(--cy-border);
+  font-family: var(--cy-font-ui);
+}
+.cyber-app .cy-drawing-host .ds-tools select {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--cy-font-code);
+}
+.cyber-app .cy-drawing-host .ds-tools button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
+.cyber-app .cy-drawing-host .ds-wall-toggle { color: #dce1e7 !important; }
+.cyber-app .cy-drawing-host .ds-wall-toggle input,
+.cyber-app .cy-drawing-host .ds-live-scale input[type="range"],
+.cyber-app input[type="checkbox"],
+.cyber-app input[type="range"] { accent-color: var(--cy-accent); }
+.cyber-app .cy-drawing-host .ds-grid-snap label { color: #dce1e7; }
+.cyber-app .cy-drawing-host .ds-scale-readout { color: var(--cy-cyan-bright); font-weight: 500; }
+.cyber-app .cy-drawing-host .ds-reset-geo {
+  color: #eceef1 !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  font-weight: 500;
+}
+.cyber-app .cy-drawing-host .ds-canvas > svg {
+  border: 1px solid var(--cy-border);
+  border-radius: var(--cy-radius);
+  box-shadow: var(--cy-shadow);
+}
+.cyber-app[data-cyber-chassis="gunmetal-02"] .cy-drawing-host .ds-canvas > svg {
+  border-color: var(--cy-border-strong);
+  box-shadow: var(--cy-shadow);
+}
+.cyber-app[data-cyber-chassis="gunmetal-02"] .cy-drawing-host .ds-canvas > svg image {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(1.05) saturate(0.6);
+  opacity: 0.7;
+}
+.cyber-app[data-cyber-chassis="ceramic-01"] .cy-drawing-host .ds-dim-pill rect,
+.cyber-app[data-cyber-chassis="gunmetal-02"] .cy-drawing-host .ds-dim-pill rect {
+  fill: rgba(17, 19, 22, 0.88) !important;
+  stroke: rgba(255, 255, 255, 0.10) !important;
+  stroke-width: 1px !important;
+}
+.cyber-app .cy-drawing-host .ds-dim-pill text { fill: #eceef1 !important; }
+.cyber-app .cy-drawing-host .ds-dim-pill:hover rect,
+.cyber-app .cy-drawing-host .ds-dim-pill.is-active rect {
+  fill: var(--cy-accent) !important;
+  stroke: var(--cy-accent) !important;
+}
+.cyber-app .cy-drawing-host .ds-dim-pill:hover text,
+.cyber-app .cy-drawing-host .ds-dim-pill.is-active text { fill: var(--cy-volt-ink) !important; }
+.cyber-app .cy-drawing-host .ds-live-hud {
+  background: rgba(17, 19, 22, 0.86);
+  backdrop-filter: blur(12px);
+  border-left: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--cy-radius);
+  font-family: var(--cy-font-code);
+}
+
+/* over budget: a calm signal, not an alarm */
+.cyber-app .au-overbudget {
+  color: var(--cy-crimson) !important;
+  background-color: var(--cy-crimson-soft) !important;
+  border-color: color-mix(in srgb, var(--cy-crimson) 45%, transparent) !important;
+  background-image: none !important;
+}
+
+/* ── 6. SIGNATURE: live numbers glow briefly while recalculating ─────── */
+.cyber-app .cy-live-figure { transition: color 240ms var(--cy-ease), text-shadow 600ms var(--cy-ease); }
+.cyber-app .cy-live-figure:hover { text-shadow: 0 0 24px var(--cy-accent-glow); }

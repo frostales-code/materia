@@ -1,0 +1,846 @@
+{
+  "board": {
+    "name": "Autodesk 建筑 DWG · 真实图纸流程测试（示例价格） · 选材与预算",
+    "synthetic": true,
+    "project_id": "8489a1f8f2f84c00906c8bb5a363af4e",
+    "project_revision": 1,
+    "as_of": "2026-10-08",
+    "region": "示例地区",
+    "budget": "12000",
+    "estimate_mode": "reference",
+    "cost_boundary": "material",
+    "materials": [
+      {
+        "name": "合成样本 · 浅灰哑光地砖",
+        "category": "tile",
+        "sku": "SYN-T600",
+        "manufacturer_id": null,
+        "spec": "600×600 mm",
+        "unit": "m2",
+        "pack_size": "1.44",
+        "pack_unit": "箱",
+        "coverage_rate": null,
+        "coverage_basis": null,
+        "coat_count": null,
+        "color": "暖灰",
+        "notes": "synthetic",
+        "evidence": [
+          "合成样本，无真实厂商证据"
+        ],
+        "synthetic": true,
+        "id": "55787683c6c3444a9c46b44917f98e67",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853310+00:00",
+        "updated_at": "2026-10-03T08:31:24.853310+00:00",
+        "image_url": "",
+        "image_source": "",
+        "image_kind": "none",
+        "tags": []
+      },
+      {
+        "name": "合成样本 · 暖白内墙面漆",
+        "category": "paint",
+        "sku": "SYN-7c0a43",
+        "manufacturer_id": null,
+        "spec": "20 L 桶装（合成规格变更测试）",
+        "unit": "L",
+        "pack_size": "20",
+        "pack_unit": "桶",
+        "coverage_rate": "8",
+        "coverage_basis": "per_coat",
+        "coat_count": 2,
+        "color": "",
+        "notes": "synthetic：需按真实资料替换",
+        "evidence": [
+          "合成样本，无真实厂商证据"
+        ],
+        "synthetic": true,
+        "id": "f4bbc04cb48941dfa77ad90b5d39b5b8",
+        "revision": 2,
+        "created_at": "2026-10-03T08:31:24.853519+00:00",
+        "updated_at": "2026-10-03T08:56:12.689289+00:00",
+        "image_url": "",
+        "image_source": "",
+        "image_kind": "none",
+        "tags": []
+      },
+      {
+        "name": "合成样本 · 通用底漆",
+        "category": "paint",
+        "sku": "SYN-4b28f2",
+        "manufacturer_id": null,
+        "spec": "18 L 桶装，需专业确认底面体系",
+        "unit": "L",
+        "pack_size": "18",
+        "pack_unit": "桶",
+        "coverage_rate": "10",
+        "coverage_basis": "per_coat",
+        "coat_count": 1,
+        "color": "",
+        "notes": "synthetic：需按真实资料替换",
+        "evidence": [
+          "合成样本，无真实厂商证据"
+        ],
+        "synthetic": true,
+        "id": "9464dd44accd47f2b5a9b5d5d2782724",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853558+00:00",
+        "updated_at": "2026-10-03T08:31:24.853558+00:00",
+        "image_url": "",
+        "image_source": "",
+        "image_kind": "none",
+        "tags": []
+      },
+      {
+        "name": "合成样本 · 普通石膏板",
+        "category": "board",
+        "sku": "SYN-813bf1",
+        "manufacturer_id": null,
+        "spec": "1200×2400 mm；没有排版数据",
+        "unit": "piece",
+        "pack_size": null,
+        "pack_unit": "张",
+        "coverage_rate": null,
+        "coverage_basis": null,
+        "coat_count": null,
+        "color": "",
+        "notes": "synthetic：需按真实资料替换",
+        "evidence": [
+          "合成样本，无真实厂商证据"
+        ],
+        "synthetic": true,
+        "id": "114890f56c7b494ba6a7a82ff17c2b6a",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853593+00:00",
+        "updated_at": "2026-10-03T08:31:24.853593+00:00",
+        "image_url": "",
+        "image_source": "",
+        "image_kind": "none",
+        "tags": []
+      },
+      {
+        "name": "合成样本 · 深灰防滑地砖",
+        "category": "tile",
+        "sku": "SYN-fa8c76",
+        "manufacturer_id": null,
+        "spec": "600×600 mm；防滑性能未核验",
+        "unit": "m2",
+        "pack_size": "1.44",
+        "pack_unit": "箱",
+        "coverage_rate": null,
+        "coverage_basis": null,
+        "coat_count": null,
+        "color": "",
+        "notes": "synthetic：需按真实资料替换",
+        "evidence": [
+          "合成样本，无真实厂商证据"
+        ],
+        "synthetic": true,
+        "id": "f410804aaa5d4debb7949896d0da4613",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853627+00:00",
+        "updated_at": "2026-10-03T08:31:24.853627+00:00",
+        "image_url": "",
+        "image_source": "",
+        "image_kind": "none",
+        "tags": []
+      }
+    ],
+    "quotes": [
+      {
+        "material_id": "55787683c6c3444a9c46b44917f98e67",
+        "material_revision": 1,
+        "supplier_id": "20a653ee36444fdb8aedbc5a73377df4",
+        "source_id": "c7a96c1f1bd647129cb35a5c1528b8d7",
+        "document_id": null,
+        "locator": "合成数据，非真实报价",
+        "unit_price": "80.00",
+        "price_unit": "m2",
+        "price_kind": "reference",
+        "quoted_on": "2026-10-01",
+        "valid_until": "2026-12-31",
+        "currency": "CNY",
+        "region": "示例地区",
+        "moq": "0",
+        "tiers": [],
+        "tax_mode": "included",
+        "tax_rate": null,
+        "freight": "0",
+        "scope": "material",
+        "status": "approved",
+        "review_note": "合成样本已标记",
+        "synthetic": true,
+        "id": "f7beef18234a4f3a962d553cbdfaf7d5",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853332+00:00",
+        "updated_at": "2026-10-03T08:31:24.853332+00:00"
+      },
+      {
+        "material_id": "55787683c6c3444a9c46b44917f98e67",
+        "material_revision": 1,
+        "supplier_id": "470bf63e2b5d4702852d66bd49f0c6dc",
+        "source_id": "c7a96c1f1bd647129cb35a5c1528b8d7",
+        "document_id": null,
+        "locator": "合成可比报价 B",
+        "unit_price": "76.00",
+        "price_unit": "m2",
+        "price_kind": "reference",
+        "quoted_on": "2026-10-01",
+        "valid_until": "2026-12-31",
+        "currency": "CNY",
+        "region": "示例地区",
+        "moq": "10",
+        "tiers": [],
+        "tax_mode": "included",
+        "tax_rate": null,
+        "freight": "100",
+        "scope": "material",
+        "status": "approved",
+        "review_note": "合成样本已标记",
+        "synthetic": true,
+        "id": "db71db65558d4c06be392cc307772782",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853372+00:00",
+        "updated_at": "2026-10-03T08:31:24.853372+00:00"
+      },
+      {
+        "material_id": "55787683c6c3444a9c46b44917f98e67",
+        "material_revision": 1,
+        "supplier_id": "20a653ee36444fdb8aedbc5a73377df4",
+        "source_id": "c7a96c1f1bd647129cb35a5c1528b8d7",
+        "document_id": null,
+        "locator": "合成待审报价",
+        "unit_price": "70.00",
+        "price_unit": "m2",
+        "price_kind": "reference",
+        "quoted_on": "2026-10-01",
+        "valid_until": "2026-12-31",
+        "currency": "CNY",
+        "region": "示例地区",
+        "moq": "0",
+        "tiers": [],
+        "tax_mode": "included",
+        "tax_rate": null,
+        "freight": "0",
+        "scope": "material",
+        "status": "pending",
+        "review_note": "合成样本已标记",
+        "synthetic": true,
+        "id": "61b2438271f3488c8007ed08a9b786a0",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853391+00:00",
+        "updated_at": "2026-10-03T08:31:24.853391+00:00"
+      },
+      {
+        "material_id": "55787683c6c3444a9c46b44917f98e67",
+        "material_revision": 1,
+        "supplier_id": "20a653ee36444fdb8aedbc5a73377df4",
+        "source_id": "c7a96c1f1bd647129cb35a5c1528b8d7",
+        "document_id": null,
+        "locator": "合成过期报价",
+        "unit_price": "65.00",
+        "price_unit": "m2",
+        "price_kind": "reference",
+        "quoted_on": "2026-10-01",
+        "valid_until": "2026-10-02",
+        "currency": "CNY",
+        "region": "示例地区",
+        "moq": "0",
+        "tiers": [],
+        "tax_mode": "included",
+        "tax_rate": null,
+        "freight": "0",
+        "scope": "material",
+        "status": "approved",
+        "review_note": "合成样本已标记",
+        "synthetic": true,
+        "id": "62ce6d90df364bab891c1443ca6c7785",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853497+00:00",
+        "updated_at": "2026-10-03T08:31:24.853497+00:00"
+      },
+      {
+        "material_id": "f4bbc04cb48941dfa77ad90b5d39b5b8",
+        "material_revision": 1,
+        "supplier_id": "20a653ee36444fdb8aedbc5a73377df4",
+        "source_id": "c7a96c1f1bd647129cb35a5c1528b8d7",
+        "document_id": null,
+        "locator": "合成示例单价；不是实际市场价",
+        "unit_price": "25.00",
+        "price_unit": "L",
+        "price_kind": "reference",
+        "quoted_on": "2026-10-01",
+        "valid_until": "2026-12-31",
+        "currency": "CNY",
+        "region": "示例地区",
+        "moq": "0",
+        "tiers": [],
+        "tax_mode": "included",
+        "tax_rate": null,
+        "freight": "0",
+        "scope": "material",
+        "status": "approved",
+        "review_note": "合成样本已标记",
+        "synthetic": true,
+        "id": "d7b842d48529421d8ca6b20d0b5387f6",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853535+00:00",
+        "updated_at": "2026-10-03T08:31:24.853535+00:00"
+      },
+      {
+        "material_id": "9464dd44accd47f2b5a9b5d5d2782724",
+        "material_revision": 1,
+        "supplier_id": "20a653ee36444fdb8aedbc5a73377df4",
+        "source_id": "c7a96c1f1bd647129cb35a5c1528b8d7",
+        "document_id": null,
+        "locator": "合成示例单价；不是实际市场价",
+        "unit_price": "25.00",
+        "price_unit": "L",
+        "price_kind": "reference",
+        "quoted_on": "2026-10-01",
+        "valid_until": "2026-12-31",
+        "currency": "CNY",
+        "region": "示例地区",
+        "moq": "0",
+        "tiers": [],
+        "tax_mode": "included",
+        "tax_rate": null,
+        "freight": "0",
+        "scope": "material",
+        "status": "approved",
+        "review_note": "合成样本已标记",
+        "synthetic": true,
+        "id": "3a1be1b709e1432f98c31d6e0c376fab",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853573+00:00",
+        "updated_at": "2026-10-03T08:31:24.853573+00:00"
+      },
+      {
+        "material_id": "114890f56c7b494ba6a7a82ff17c2b6a",
+        "material_revision": 1,
+        "supplier_id": "20a653ee36444fdb8aedbc5a73377df4",
+        "source_id": "c7a96c1f1bd647129cb35a5c1528b8d7",
+        "document_id": null,
+        "locator": "合成示例单价；不是实际市场价",
+        "unit_price": "25.00",
+        "price_unit": "piece",
+        "price_kind": "reference",
+        "quoted_on": "2026-10-01",
+        "valid_until": "2026-12-31",
+        "currency": "CNY",
+        "region": "示例地区",
+        "moq": "0",
+        "tiers": [],
+        "tax_mode": "included",
+        "tax_rate": null,
+        "freight": "0",
+        "scope": "material",
+        "status": "approved",
+        "review_note": "合成样本已标记",
+        "synthetic": true,
+        "id": "8b31076186d140d781fe9ebe271d0fa4",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853608+00:00",
+        "updated_at": "2026-10-03T08:31:24.853608+00:00"
+      },
+      {
+        "material_id": "f410804aaa5d4debb7949896d0da4613",
+        "material_revision": 1,
+        "supplier_id": "20a653ee36444fdb8aedbc5a73377df4",
+        "source_id": "c7a96c1f1bd647129cb35a5c1528b8d7",
+        "document_id": null,
+        "locator": "合成示例单价；不是实际市场价",
+        "unit_price": "25.00",
+        "price_unit": "m2",
+        "price_kind": "reference",
+        "quoted_on": "2026-10-01",
+        "valid_until": "2026-12-31",
+        "currency": "CNY",
+        "region": "示例地区",
+        "moq": "0",
+        "tiers": [],
+        "tax_mode": "included",
+        "tax_rate": null,
+        "freight": "0",
+        "scope": "material",
+        "status": "approved",
+        "review_note": "合成样本已标记",
+        "synthetic": true,
+        "id": "583c0c4e4d3c4fc1aebca596a1406ca9",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853641+00:00",
+        "updated_at": "2026-10-03T08:31:24.853641+00:00"
+      },
+      {
+        "material_id": "55787683c6c3444a9c46b44917f98e67",
+        "material_revision": 1,
+        "supplier_id": "470bf63e2b5d4702852d66bd49f0c6dc",
+        "source_id": "c7a96c1f1bd647129cb35a5c1528b8d7",
+        "document_id": "86dca89a2eae4fe2ba6d517687bb3b2d",
+        "locator": "synthetic-quote.csv 第 2 行 · 合成浏览器验收报价（非市场价）",
+        "unit_price": "79.50",
+        "price_unit": "m2",
+        "price_kind": "reference",
+        "quoted_on": "2026-10-03",
+        "valid_until": "2026-12-31",
+        "currency": "CNY",
+        "region": "示例地区",
+        "moq": "0",
+        "tiers": [],
+        "tax_mode": "included",
+        "tax_rate": null,
+        "freight": "0",
+        "scope": "material",
+        "status": "pending",
+        "review_note": "",
+        "reviewed_at": null,
+        "id": "020d102a30f44cbfbd032e9de5f6b4e5",
+        "revision": 1,
+        "created_at": "2026-10-03T08:54:02.291438+00:00",
+        "updated_at": "2026-10-03T08:54:02.291438+00:00"
+      },
+      {
+        "material_id": "55787683c6c3444a9c46b44917f98e67",
+        "material_revision": 1,
+        "supplier_id": "470bf63e2b5d4702852d66bd49f0c6dc",
+        "source_id": null,
+        "document_id": "fe2abe0ce52646b1a9deeff55716768b",
+        "locator": "本地模型候选；逐字证据：“材料：浅灰地砖。规格：600×600 mm。参考价：80元/平方米，含税。运费未说明。\n报价日期：2026-10-03；有效截止：2026-12-31。\n”",
+        "unit_price": "80",
+        "price_unit": "m2",
+        "price_kind": "reference",
+        "quoted_on": "2026-10-03",
+        "valid_until": "2026-12-31",
+        "currency": "CNY",
+        "region": "示例地区",
+        "moq": "0",
+        "tiers": [],
+        "tax_mode": "included",
+        "tax_rate": null,
+        "freight": null,
+        "scope": "material",
+        "status": "pending",
+        "review_note": "",
+        "reviewed_at": null,
+        "id": "069f5ed88cde43adac5423e81c09ad2f",
+        "revision": 1,
+        "created_at": "2026-10-03T08:59:59.318633+00:00",
+        "updated_at": "2026-10-03T08:59:59.318633+00:00"
+      }
+    ],
+    "suppliers": [
+      {
+        "name": "合成样本供应商（非真实厂商）",
+        "roles": [
+          "supplier"
+        ],
+        "region": "示例地区",
+        "contact": "",
+        "notes": "synthetic：只用于验证流程，不构成采购依据。",
+        "synthetic": true,
+        "id": "20a653ee36444fdb8aedbc5a73377df4",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853110+00:00",
+        "updated_at": "2026-10-03T08:31:24.853110+00:00"
+      },
+      {
+        "name": "合成样本供应商 B（非真实厂商）",
+        "roles": [
+          "supplier"
+        ],
+        "region": "示例地区",
+        "contact": "",
+        "notes": "synthetic，不构成采购依据。",
+        "synthetic": true,
+        "id": "470bf63e2b5d4702852d66bd49f0c6dc",
+        "revision": 1,
+        "created_at": "2026-10-03T08:31:24.853351+00:00",
+        "updated_at": "2026-10-03T08:31:24.853351+00:00"
+      }
+    ],
+    "finishes": [
+      {
+        "id": "a4455b84924c49919f3a1db37d383b7b",
+        "code": "FL-001",
+        "name": "Room 1 · 下部房间 · 地面",
+        "material_id": "55787683c6c3444a9c46b44917f98e67",
+        "material_revision": 1,
+        "quote_id": "f7beef18234a4f3a962d553cbdfaf7d5",
+        "quote_revision": 1
+      },
+      {
+        "id": "12f9a51c8d494b69a1d11e54af1ed6f2",
+        "code": "FL-002",
+        "name": "Room 2 · 中部房间 · 地面",
+        "material_id": "55787683c6c3444a9c46b44917f98e67",
+        "material_revision": 1,
+        "quote_id": "f7beef18234a4f3a962d553cbdfaf7d5",
+        "quote_revision": 1
+      },
+      {
+        "id": "3a7e32254ebf4414a233565b7915c077",
+        "code": "FL-003",
+        "name": "Room 3 · 上部房间 · 地面",
+        "material_id": "55787683c6c3444a9c46b44917f98e67",
+        "material_revision": 1,
+        "quote_id": "f7beef18234a4f3a962d553cbdfaf7d5",
+        "quote_revision": 1
+      },
+      {
+        "id": "25ddcafd5ccf41dbaf589cbee4ed8947",
+        "code": "FL-004",
+        "name": "Hall · L形公共区 · 地面",
+        "material_id": "f410804aaa5d4debb7949896d0da4613",
+        "material_revision": 1,
+        "quote_id": "583c0c4e4d3c4fc1aebca596a1406ca9",
+        "quote_revision": 1
+      }
+    ],
+    "zones": [
+      {
+        "id": "fe390aa2894049f7bd96355647cb9d3b",
+        "name": "Room 1 · 下部房间",
+        "surface_type": "floor",
+        "quantity": "29.5431667200000000000",
+        "unit": "m2",
+        "waste_rate": "0",
+        "finish_id": "a4455b84924c49919f3a1db37d383b7b",
+        "locked": false,
+        "points": [
+          [
+            451.143798,
+            362.51238
+          ],
+          [
+            769.143798,
+            362.51238
+          ],
+          [
+            769.143798,
+            506.51238
+          ],
+          [
+            451.143798,
+            506.51238
+          ],
+          [
+            451.143798,
+            362.51238
+          ]
+        ],
+        "drawing_id": "e6d86f4e007c434b8362265300480ccd",
+        "drawing_revision": 3,
+        "page": 1,
+        "region_id": "autodesk-room-1",
+        "batch": "",
+        "delivery_batch": "",
+        "purchase_override": null,
+        "hatch_color": "#5678ff",
+        "hatch_pattern": "diagonal"
+      },
+      {
+        "id": "d349ee002e124795ad3e4de1d0f691c8",
+        "name": "Room 2 · 中部房间",
+        "surface_type": "floor",
+        "quantity": "29.5431667200000000000",
+        "unit": "m2",
+        "waste_rate": "0",
+        "finish_id": "12f9a51c8d494b69a1d11e54af1ed6f2",
+        "locked": false,
+        "points": [
+          [
+            451.143798,
+            512.51238
+          ],
+          [
+            769.143798,
+            512.51238
+          ],
+          [
+            769.143798,
+            656.51238
+          ],
+          [
+            451.143798,
+            656.51238
+          ],
+          [
+            451.143798,
+            512.51238
+          ]
+        ],
+        "drawing_id": "e6d86f4e007c434b8362265300480ccd",
+        "drawing_revision": 3,
+        "page": 1,
+        "region_id": "autodesk-room-2",
+        "batch": "",
+        "delivery_batch": "",
+        "purchase_override": null,
+        "hatch_color": "#5678ff",
+        "hatch_pattern": "diagonal"
+      },
+      {
+        "id": "0ce26d192e274a56840cfef032cf3456",
+        "name": "Room 3 · 上部房间",
+        "surface_type": "floor",
+        "quantity": "29.5431667200000000000",
+        "unit": "m2",
+        "waste_rate": "0",
+        "finish_id": "3a7e32254ebf4414a233565b7915c077",
+        "locked": false,
+        "points": [
+          [
+            451.143798,
+            662.51238
+          ],
+          [
+            769.143798,
+            662.51238
+          ],
+          [
+            769.143798,
+            806.51238
+          ],
+          [
+            451.143798,
+            806.51238
+          ],
+          [
+            451.143798,
+            662.51238
+          ]
+        ],
+        "drawing_id": "e6d86f4e007c434b8362265300480ccd",
+        "drawing_revision": 3,
+        "page": 1,
+        "region_id": "autodesk-room-3",
+        "batch": "",
+        "delivery_batch": "",
+        "purchase_override": null,
+        "hatch_color": "#5678ff",
+        "hatch_pattern": "diagonal"
+      },
+      {
+        "id": "cbcfc031a29d427aa2e87308e87ba789",
+        "name": "Hall · L形公共区",
+        "surface_type": "floor",
+        "quantity": "83.4733814400000000000",
+        "unit": "m2",
+        "waste_rate": "0",
+        "finish_id": "25ddcafd5ccf41dbaf589cbee4ed8947",
+        "locked": false,
+        "points": [
+          [
+            301.143798,
+            218.51238
+          ],
+          [
+            769.143798,
+            218.51238
+          ],
+          [
+            769.143798,
+            356.51238
+          ],
+          [
+            445.143798,
+            356.51238
+          ],
+          [
+            445.143798,
+            806.51238
+          ],
+          [
+            301.143798,
+            806.51238
+          ],
+          [
+            301.143798,
+            218.51238
+          ]
+        ],
+        "drawing_id": "e6d86f4e007c434b8362265300480ccd",
+        "drawing_revision": 3,
+        "page": 1,
+        "region_id": "autodesk-hall",
+        "batch": "",
+        "delivery_batch": "",
+        "purchase_override": null,
+        "hatch_color": "#c08b33",
+        "hatch_pattern": "cross"
+      }
+    ],
+    "attributes": [],
+    "requirements": [],
+    "id": "708ab73763504981a3c3e1b88e4bcb0c",
+    "revision": 8,
+    "created_at": "2026-10-08T12:58:04.828398+00:00",
+    "updated_at": "2026-10-08T13:10:30.310565+00:00"
+  },
+  "drawing": {
+    "format": "dxf",
+    "pages": [
+      {
+        "page": 1,
+        "width": 0.0,
+        "height": 0.0
+      }
+    ],
+    "unit": "inch",
+    "scale_factor": "0.0254",
+    "scale_confirmed": true,
+    "regions": [
+      {
+        "id": "autodesk-room-1",
+        "name": "Room 1 · 下部房间",
+        "points": [
+          [
+            451.143798,
+            362.51238
+          ],
+          [
+            769.143798,
+            362.51238
+          ],
+          [
+            769.143798,
+            506.51238
+          ],
+          [
+            451.143798,
+            506.51238
+          ],
+          [
+            451.143798,
+            362.51238
+          ]
+        ],
+        "area": "29.5431667200000000000",
+        "confirmed": true,
+        "page": 1
+      },
+      {
+        "id": "autodesk-room-2",
+        "name": "Room 2 · 中部房间",
+        "points": [
+          [
+            451.143798,
+            512.51238
+          ],
+          [
+            769.143798,
+            512.51238
+          ],
+          [
+            769.143798,
+            656.51238
+          ],
+          [
+            451.143798,
+            656.51238
+          ],
+          [
+            451.143798,
+            512.51238
+          ]
+        ],
+        "area": "29.5431667200000000000",
+        "confirmed": true,
+        "page": 1
+      },
+      {
+        "id": "autodesk-room-3",
+        "name": "Room 3 · 上部房间",
+        "points": [
+          [
+            451.143798,
+            662.51238
+          ],
+          [
+            769.143798,
+            662.51238
+          ],
+          [
+            769.143798,
+            806.51238
+          ],
+          [
+            451.143798,
+            806.51238
+          ],
+          [
+            451.143798,
+            662.51238
+          ]
+        ],
+        "area": "29.5431667200000000000",
+        "confirmed": true,
+        "page": 1
+      },
+      {
+        "id": "autodesk-hall",
+        "name": "Hall · L形公共区",
+        "points": [
+          [
+            301.143798,
+            218.51238
+          ],
+          [
+            769.143798,
+            218.51238
+          ],
+          [
+            769.143798,
+            356.51238
+          ],
+          [
+            445.143798,
+            356.51238
+          ],
+          [
+            445.143798,
+            806.51238
+          ],
+          [
+            301.143798,
+            806.51238
+          ],
+          [
+            301.143798,
+            218.51238
+          ]
+        ],
+        "area": "83.4733814400000000000",
+        "confirmed": true,
+        "page": 1
+      }
+    ],
+    "warnings": [
+      "DXF 声明单位仅供建议，须人工核对并确认比例。",
+      "未计量对象：INSERT；不能据此认定图纸完整。",
+      "未提取到闭合二维直线多段线；可人工补绘区域。",
+      "闭合线仅为候选；未辨认房间、材料或墙高，所有区域需人工确认。"
+    ],
+    "suggested_scale_factor": "0.0254",
+    "project_id": "8489a1f8f2f84c00906c8bb5a363af4e",
+    "document_id": "28b213d67c3748ef88c875587de7d74d",
+    "filename": "architectural_example-imperial.dxf",
+    "id": "e6d86f4e007c434b8362265300480ccd",
+    "revision": 3,
+    "created_at": "2026-10-08T13:02:26.338329+00:00",
+    "updated_at": "2026-10-08T13:04:54.956068+00:00"
+  },
+  "project": {
+    "name": "Autodesk 建筑 DWG · 真实图纸流程测试（示例价格）",
+    "region": "示例地区",
+    "budget": "12000",
+    "as_of": "2026-10-08",
+    "estimate_mode": "reference",
+    "cost_boundary": "material",
+    "lines": [],
+    "id": "8489a1f8f2f84c00906c8bb5a363af4e",
+    "revision": 1,
+    "created_at": "2026-10-08T12:49:57.718399+00:00",
+    "updated_at": "2026-10-08T12:49:57.718399+00:00"
+  }
+}

@@ -1,0 +1,2240 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "OFFICIAL-20261011-v1",
+  "checkedAt": "2026-10-11",
+  "families": [
+    {
+      "id": "marco-rebirth",
+      "manufacturer": "马可波罗 1295",
+      "name": "Rebirth 木纹陶瓷",
+      "category": "tile",
+      "sourceIds": [
+        "src-marco-rebirth"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "marco-portland",
+      "manufacturer": "马可波罗 1295",
+      "name": "Portland 水泥视觉陶瓷",
+      "category": "tile",
+      "sourceIds": [
+        "src-marco-portland"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "dongpeng-zunshi",
+      "manufacturer": "东鹏",
+      "name": "尊石岩板系列",
+      "category": "tile",
+      "sourceIds": [
+        "src-dongpeng-zunshi"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "wayon-marble",
+      "manufacturer": "威洋石材",
+      "name": "天然大理石",
+      "category": "stone",
+      "sourceIds": [
+        "src-wayon-marble"
+      ],
+      "recordKind": "material_series"
+    },
+    {
+      "id": "wayon-terrazzo",
+      "manufacturer": "威洋石材",
+      "name": "无机预制水磨石",
+      "category": "stone",
+      "sourceIds": [
+        "src-wayon-terrazzo"
+      ],
+      "recordKind": "material_series"
+    },
+    {
+      "id": "wayon-quartz",
+      "manufacturer": "威洋石材",
+      "name": "树脂型人造石英石",
+      "category": "stone",
+      "sourceIds": [
+        "src-wayon-quartz"
+      ],
+      "recordKind": "material_series"
+    },
+    {
+      "id": "power-kg6189f",
+      "manufacturer": "圣象",
+      "name": "KG6189F 三层实木复合",
+      "category": "wood_floor",
+      "sourceIds": [
+        "src-power-kg6189f"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "power-pb1512e",
+      "manufacturer": "圣象",
+      "name": "PB1512E 强化地板",
+      "category": "wood_floor",
+      "sourceIds": [
+        "src-power-pb1512e"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "tarkett-optima",
+      "manufacturer": "得嘉 Tarkett",
+      "name": "iQ Optima",
+      "category": "resilient",
+      "sourceIds": [
+        "src-tarkett-optima"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "forbo-walton",
+      "manufacturer": "Forbo",
+      "name": "Marmoleum Walton",
+      "category": "resilient",
+      "sourceIds": [
+        "src-forbo-walton"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "interface-etched",
+      "manufacturer": "Interface",
+      "name": "Etched & Threaded",
+      "category": "resilient",
+      "sourceIds": [
+        "src-interface-etched"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "egger-eurodekor",
+      "manufacturer": "EGGER",
+      "name": "Eurodekor 双饰面板",
+      "category": "wood_panel",
+      "sourceIds": [
+        "src-egger-eurodekor"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "egger-worktop",
+      "manufacturer": "EGGER",
+      "name": "后成型台面板",
+      "category": "wood_panel",
+      "sourceIds": [
+        "src-egger-worktop"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "nippon-1277",
+      "manufacturer": "立邦",
+      "name": "极致零境界竹炭无添加五合一内墙乳胶漆",
+      "category": "coating",
+      "sourceIds": [
+        "src-nippon-1277"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "nippon-1161",
+      "manufacturer": "立邦",
+      "name": "墙面卫士净味全能无添加底漆",
+      "category": "coating",
+      "sourceIds": [
+        "src-nippon-1161"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "knauf-standard",
+      "manufacturer": "可耐福",
+      "name": "标准纸面石膏板",
+      "category": "board",
+      "sourceIds": [
+        "src-knauf-standard"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "knauf-moisture",
+      "manufacturer": "可耐福",
+      "name": "耐水纸面石膏板",
+      "category": "board",
+      "sourceIds": [
+        "src-knauf-moisture"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "hd-xlnt",
+      "manufacturer": "Hunter Douglas",
+      "name": "XLnt 蜂窝复合吊顶",
+      "category": "metal",
+      "sourceIds": [
+        "src-hd-xlnt"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "alucobond-plus",
+      "manufacturer": "ALUCOBOND",
+      "name": "PLUS 铝复合板",
+      "category": "metal",
+      "sourceIds": [
+        "src-alucobond-plus"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "csg-ultraclear",
+      "manufacturer": "南玻",
+      "name": "超白浮法玻璃",
+      "category": "glass",
+      "sourceIds": [
+        "src-csg-ultraclear"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "rockwool-curtainrock",
+      "manufacturer": "ROCKWOOL",
+      "name": "Curtainrock",
+      "category": "insulation",
+      "sourceIds": [
+        "src-rockwool-curtainrock"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "knauf-heradesign",
+      "manufacturer": "可耐福",
+      "name": "Heradesign 木丝吸声板",
+      "category": "insulation",
+      "sourceIds": [
+        "src-knauf-heradesign"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "yuhong-pmb741",
+      "manufacturer": "东方雨虹",
+      "name": "PMB741 SBS 改性沥青卷材",
+      "category": "waterproof",
+      "sourceIds": [
+        "src-yuhong-pmb741"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "yuhong-sam980",
+      "manufacturer": "东方雨虹",
+      "name": "SAM980 自粘聚合物改性沥青卷材",
+      "category": "waterproof",
+      "sourceIds": [
+        "src-yuhong-sam980"
+      ],
+      "recordKind": "product_family"
+    },
+    {
+      "id": "3m-dinoc",
+      "manufacturer": "3M",
+      "name": "DI-NOC 室内装饰膜",
+      "category": "covering",
+      "sourceIds": [
+        "src-3m-dinoc"
+      ],
+      "recordKind": "product_family"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "rebirth-600-600",
+      "familyId": "marco-rebirth",
+      "revision": 1,
+      "name": "Rebirth 600×600",
+      "material": "陶瓷",
+      "spec": "600×600 mm",
+      "uses": [
+        "floor",
+        "wall"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-marco-rebirth"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "木纹为外观；不是实木。包装量待核对。",
+      "sourcePrice": null
+    },
+    {
+      "id": "rebirth-150-900",
+      "familyId": "marco-rebirth",
+      "revision": 1,
+      "name": "Rebirth 150×900",
+      "material": "陶瓷",
+      "spec": "150×900 mm",
+      "uses": [
+        "floor",
+        "wall"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-marco-rebirth"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "木纹为外观；不是实木。包装量待核对。",
+      "sourcePrice": null
+    },
+    {
+      "id": "portland-600",
+      "familyId": "marco-portland",
+      "revision": 1,
+      "name": "Portland 600×600",
+      "material": "陶瓷",
+      "spec": "600×600 mm",
+      "uses": [
+        "floor",
+        "wall"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-marco-portland"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "zunshi-unconfirmed",
+      "familyId": "dongpeng-zunshi",
+      "revision": 1,
+      "name": "尊石岩板 · 参数待核",
+      "material": "岩板",
+      "spec": "尺寸 / 厚度 / 安装用途待核对",
+      "uses": [],
+      "unit": "m2",
+      "sourceIds": [
+        "src-dongpeng-zunshi"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "系列来源入口，不冒充已核实具体 SKU；暂不可替换地面。",
+      "sourcePrice": null
+    },
+    {
+      "id": "wayon-marble-series",
+      "familyId": "wayon-marble",
+      "revision": 1,
+      "name": "天然大理石 · 系列资料",
+      "material": "天然大理石",
+      "spec": "规格 / 等级 / 适用部位待核对",
+      "uses": [],
+      "unit": "m2",
+      "sourceIds": [
+        "src-wayon-marble"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "保留系列层级，不以分类入口冒充具体产品。",
+      "sourcePrice": null
+    },
+    {
+      "id": "wayon-terrazzo-series",
+      "familyId": "wayon-terrazzo",
+      "revision": 1,
+      "name": "无机预制水磨石 · 系列资料",
+      "material": "无机水磨石",
+      "spec": "规格 / 等级 / 适用部位待核对",
+      "uses": [],
+      "unit": "m2",
+      "sourceIds": [
+        "src-wayon-terrazzo"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "保留系列层级，不以分类入口冒充具体产品。",
+      "sourcePrice": null
+    },
+    {
+      "id": "wayon-quartz-series",
+      "familyId": "wayon-quartz",
+      "revision": 1,
+      "name": "树脂型人造石英石 · 系列资料",
+      "material": "树脂人造石英石",
+      "spec": "规格 / 等级 / 适用部位待核对",
+      "uses": [],
+      "unit": "m2",
+      "sourceIds": [
+        "src-wayon-quartz"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "保留系列层级，不以分类入口冒充具体产品。",
+      "sourcePrice": null
+    },
+    {
+      "id": "kg6189f-15",
+      "familyId": "power-kg6189f",
+      "revision": 1,
+      "name": "KG6189F 15mm",
+      "material": "实木复合（栎木）",
+      "spec": "1900×190×15 mm；面层 3 mm",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-power-kg6189f"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "甲醛释放声明",
+          "value": "ENF",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "厂商声明，缺报告与版本，不能判定 GB18580 场景符合。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "pb1512e-10",
+      "familyId": "power-pb1512e",
+      "revision": 1,
+      "name": "PB1512E 10mm",
+      "material": "强化木地板",
+      "spec": "1515×240×10 mm",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-power-pb1512e"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "甲醛释放声明",
+          "value": "ENF",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "厂商声明，未核报告。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "iq-optima-2",
+      "familyId": "tarkett-optima",
+      "revision": 1,
+      "name": "iQ Optima 2mm",
+      "material": "同质 PVC",
+      "spec": "旧表：2 mm；2700 g/m²；卷宽 2 m",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-tarkett-optima",
+        "src-optima-old-sheet"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "厚度",
+          "value": "2",
+          "unit": "mm",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "technical_document",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "旧技术表，待更新核对。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "常规配色归于同一构造；acoustic 不在此配置内。花色数量未冻结，色号另核。",
+      "sourcePrice": null
+    },
+    {
+      "id": "walton-25",
+      "familyId": "forbo-walton",
+      "revision": 1,
+      "name": "Walton 2.5mm",
+      "material": "亚麻油地板",
+      "spec": "2.5 mm；卷宽 200 cm；长 ≤33 m",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-forbo-walton"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "walton-decibel-35",
+      "familyId": "forbo-walton",
+      "revision": 1,
+      "name": "Walton Decibel 3.5mm",
+      "material": "亚麻油地板 / 声学衬层",
+      "spec": "3.5 mm；不同构造",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-forbo-walton"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "撞击声改善",
+          "value": "19",
+          "unit": "dB",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "厂商条件值；安装构造与适用检测报告待核。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "interface-e610",
+      "familyId": "interface-etched",
+      "revision": 1,
+      "name": "E610 方块地毯",
+      "material": "模块地毯",
+      "spec": "500×500 mm",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-interface-etched"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "interface-e612",
+      "familyId": "interface-etched",
+      "revision": 1,
+      "name": "E612 条形地毯",
+      "material": "模块地毯",
+      "spec": "250×1000 mm；款号独立，背衬等构造待进一步核对",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-interface-etched"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "不同款号独立配置，未假定同材同价；具体背衬及报告需核对。",
+      "sourcePrice": null
+    },
+    {
+      "id": "interface-e613",
+      "familyId": "interface-etched",
+      "revision": 1,
+      "name": "E613 条形地毯",
+      "material": "模块地毯",
+      "spec": "250×1000 mm；款号独立，背衬等构造待进一步核对",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-interface-etched"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "不同款号独立配置，未假定同材同价；具体背衬及报告需核对。",
+      "sourcePrice": null
+    },
+    {
+      "id": "interface-e614",
+      "familyId": "interface-etched",
+      "revision": 1,
+      "name": "E614 条形地毯",
+      "material": "模块地毯",
+      "spec": "250×1000 mm；款号独立，背衬等构造待进一步核对",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-interface-etched"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "不同款号独立配置，未假定同材同价；具体背衬及报告需核对。",
+      "sourcePrice": null
+    },
+    {
+      "id": "interface-e615",
+      "familyId": "interface-etched",
+      "revision": 1,
+      "name": "E615 条形地毯",
+      "material": "模块地毯",
+      "spec": "250×1000 mm；款号独立，背衬等构造待进一步核对",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-interface-etched"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "不同款号独立配置，未假定同材同价；具体背衬及报告需核对。",
+      "sourcePrice": null
+    },
+    {
+      "id": "interface-e616",
+      "familyId": "interface-etched",
+      "revision": 1,
+      "name": "E616 条形地毯",
+      "material": "模块地毯",
+      "spec": "250×1000 mm；款号独立，背衬等构造待进一步核对",
+      "uses": [
+        "floor"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-interface-etched"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "不同款号独立配置，未假定同材同价；具体背衬及报告需核对。",
+      "sourcePrice": null
+    },
+    {
+      "id": "eurodekor-particle",
+      "familyId": "egger-eurodekor",
+      "revision": 1,
+      "name": "Eurodekor 刨花板",
+      "material": "刨花板 / 双面饰面",
+      "spec": "厚度与饰面编码待选",
+      "uses": [
+        "wall",
+        "furniture"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-egger-eurodekor"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "产品标准声明",
+          "value": "EN14322",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "technical_document",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "未核版次，不映射 GB。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "eurodekor-mdf",
+      "familyId": "egger-eurodekor",
+      "revision": 1,
+      "name": "Eurodekor MDF",
+      "material": "MDF / 双面饰面",
+      "spec": "厚度与饰面编码待选",
+      "uses": [
+        "wall",
+        "furniture"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-egger-eurodekor"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "产品标准声明",
+          "value": "EN14322",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "technical_document",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "未核版次，不映射 GB。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "egger-worktop-38",
+      "familyId": "egger-worktop",
+      "revision": 1,
+      "name": "后成型台面板 38mm",
+      "material": "防潮刨花板 / 饰面",
+      "spec": "38 mm",
+      "uses": [
+        "furniture"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-egger-worktop"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "甲醛释放声明",
+          "value": "F4星 / ENF",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "仅厂商声明，缺配置匹配报告。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "nippon-1277-base",
+      "familyId": "nippon-1277",
+      "revision": 1,
+      "name": "极致零境界竹炭无添加五合一内墙乳胶漆",
+      "material": "水性涂料",
+      "spec": "5L / 18L",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "L",
+      "sourceIds": [
+        "src-nippon-1277"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "理论涂布率",
+          "value": "12–13",
+          "unit": "m²/L",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "单遍干膜 30μm；受基层、稀释等条件影响，非自动换算依据。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "官方建议零售范围；价格端点与包装未对应，不能折算元/L 或元/m²。",
+      "sourcePrice": {
+        "kind": "unmapped_range",
+        "min": "888",
+        "max": "2268",
+        "currency": "CNY",
+        "listedPackSizes": [
+          "5L",
+          "18L"
+        ],
+        "normalizedPrice": null,
+        "sourceId": "src-nippon-1277"
+      }
+    },
+    {
+      "id": "nippon-1161-base",
+      "familyId": "nippon-1161",
+      "revision": 1,
+      "name": "墙面卫士净味全能无添加底漆",
+      "material": "水性涂料",
+      "spec": "5L / 15L",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "L",
+      "sourceIds": [
+        "src-nippon-1161"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "理论涂布率",
+          "value": "11–12",
+          "unit": "m²/L",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "单遍干膜 30μm；受基层、稀释等条件影响，非自动换算依据。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "官方建议零售范围；价格端点与包装未对应，不能折算元/L 或元/m²。",
+      "sourcePrice": {
+        "kind": "unmapped_range",
+        "min": "495",
+        "max": "1095",
+        "currency": "CNY",
+        "listedPackSizes": [
+          "5L",
+          "15L"
+        ],
+        "normalizedPrice": null,
+        "sourceId": "src-nippon-1161"
+      }
+    },
+    {
+      "id": "knauf-standard-9_5",
+      "familyId": "knauf-standard",
+      "revision": 1,
+      "name": "标准纸面石膏板 9.5mm",
+      "material": "纸面石膏板（标准型）",
+      "spec": "9.5 mm；宽 1200 / 1220；长 2440 / 3000 mm（组合待询）",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-knauf-standard"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "象牙色护面纸；室内吊顶 / 隔墙 / 贴面墙。",
+      "sourcePrice": null
+    },
+    {
+      "id": "knauf-standard-12",
+      "familyId": "knauf-standard",
+      "revision": 1,
+      "name": "标准纸面石膏板 12mm",
+      "material": "纸面石膏板（标准型）",
+      "spec": "12 mm；宽 1200 / 1220；长 2440 / 3000 mm（组合待询）",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-knauf-standard"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "象牙色护面纸；室内吊顶 / 隔墙 / 贴面墙。",
+      "sourcePrice": null
+    },
+    {
+      "id": "knauf-standard-12_5",
+      "familyId": "knauf-standard",
+      "revision": 1,
+      "name": "标准纸面石膏板 12.5mm",
+      "material": "纸面石膏板（标准型）",
+      "spec": "12.5 mm；宽 1200 / 1220；长 2440 / 3000 mm（组合待询）",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-knauf-standard"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "象牙色护面纸；室内吊顶 / 隔墙 / 贴面墙。",
+      "sourcePrice": null
+    },
+    {
+      "id": "knauf-standard-15",
+      "familyId": "knauf-standard",
+      "revision": 1,
+      "name": "标准纸面石膏板 15mm",
+      "material": "纸面石膏板（标准型）",
+      "spec": "15 mm；宽 1200 / 1220；长 2440 / 3000 mm（组合待询）",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-knauf-standard"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "象牙色护面纸；室内吊顶 / 隔墙 / 贴面墙。",
+      "sourcePrice": null
+    },
+    {
+      "id": "knauf-moisture-9_5",
+      "familyId": "knauf-moisture",
+      "revision": 1,
+      "name": "耐水纸面石膏板 9.5mm",
+      "material": "纸面石膏板（耐水型）",
+      "spec": "9.5 mm；宽 1200 / 1220；长 2440 / 3000 mm（组合待询）",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-knauf-moisture"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "绿色纸面纸背经过防潮防霉处理；不是普通板的绿色花色，也不代表防水系统已合格。",
+      "sourcePrice": null
+    },
+    {
+      "id": "knauf-moisture-12",
+      "familyId": "knauf-moisture",
+      "revision": 1,
+      "name": "耐水纸面石膏板 12mm",
+      "material": "纸面石膏板（耐水型）",
+      "spec": "12 mm；宽 1200 / 1220；长 2440 / 3000 mm（组合待询）",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-knauf-moisture"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "绿色纸面纸背经过防潮防霉处理；不是普通板的绿色花色，也不代表防水系统已合格。",
+      "sourcePrice": null
+    },
+    {
+      "id": "knauf-moisture-15",
+      "familyId": "knauf-moisture",
+      "revision": 1,
+      "name": "耐水纸面石膏板 15mm",
+      "material": "纸面石膏板（耐水型）",
+      "spec": "15 mm；宽 1200 / 1220；长 2440 / 3000 mm（组合待询）",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-knauf-moisture"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "绿色纸面纸背经过防潮防霉处理；不是普通板的绿色花色，也不代表防水系统已合格。",
+      "sourcePrice": null
+    },
+    {
+      "id": "xlnt-honeycomb",
+      "familyId": "hd-xlnt",
+      "revision": 1,
+      "name": "XLnt 蜂窝复合吊顶",
+      "material": "金属蜂窝复合板",
+      "spec": "宽 600–1250；长 1000–2500 mm",
+      "uses": [
+        "ceiling"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-hd-xlnt"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "吸声系数 αw",
+          "value": "0.75",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "安装条件依赖；缺配置报告。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "alucobond-plus-3",
+      "familyId": "alucobond-plus",
+      "revision": 1,
+      "name": "PLUS 3mm",
+      "material": "铝 / 矿物填充复合芯",
+      "spec": "3 mm；面铝 0.5 mm",
+      "uses": [
+        "wall",
+        "facade"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-alucobond-plus"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "单位面积质量",
+          "value": "5.9",
+          "unit": "kg/m²",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "technical_document",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": ""
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "alucobond-plus-4",
+      "familyId": "alucobond-plus",
+      "revision": 1,
+      "name": "PLUS 4mm",
+      "material": "铝 / 矿物填充复合芯",
+      "spec": "4 mm；面铝 0.5 mm",
+      "uses": [
+        "wall",
+        "facade"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-alucobond-plus"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "单位面积质量",
+          "value": "7.6",
+          "unit": "kg/m²",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "technical_document",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": ""
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "csg-ultraclear-series",
+      "familyId": "csg-ultraclear",
+      "revision": 1,
+      "name": "超白浮法玻璃 · 原片系列",
+      "material": "浮法玻璃",
+      "spec": "厚度 / 后加工待核",
+      "uses": [
+        "glazing"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-csg-ultraclear"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "可见光透射比",
+          "value": ">91",
+          "unit": "%",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "厂商典型值；测试厚度未知。"
+        },
+        {
+          "metric": "含铁量",
+          "value": "<150",
+          "unit": "ppm",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "厂商典型值。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "原片透光指标不能推定钢化、夹层或安全玻璃适用。",
+      "sourcePrice": null
+    },
+    {
+      "id": "curtainrock",
+      "familyId": "rockwool-curtainrock",
+      "revision": 1,
+      "name": "Curtainrock 岩棉",
+      "material": "岩棉",
+      "spec": "密度 / 厚度 / 系统构造待核",
+      "uses": [
+        "facade"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-rockwool-curtainrock"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "导热系数",
+          "value": "0.037",
+          "unit": "W/(m·K)",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "密度、温度、方法待核。"
+        },
+        {
+          "metric": "燃烧性能",
+          "value": "Euroclass A1",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "不是 GB A 级；标准版次 / 报告待核。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "最高 2h 为幕墙周边防火封堵系统语境，不作为单板耐火极限。",
+      "sourcePrice": null
+    },
+    {
+      "id": "heradesign-fine",
+      "familyId": "knauf-heradesign",
+      "revision": 1,
+      "name": "Heradesign 细纹",
+      "material": "木丝声学板（细纹）",
+      "spec": "25 mm；600×600 / 1200×600 mm；纤维 2 mm",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-knauf-heradesign"
+      ],
+      "appearances": [
+        {
+          "id": "white",
+          "name": "白色",
+          "status": "manufacturer_listed"
+        },
+        {
+          "id": "natural",
+          "name": "自然色",
+          "status": "manufacturer_listed"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "单位面积质量",
+          "value": "12",
+          "unit": "kg/m²",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": ""
+        },
+        {
+          "metric": "吸声系数 αw",
+          "value": "0.8",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "空腔 / 背衬 / 棉层与检测报告待核。"
+        },
+        {
+          "metric": "燃烧性能",
+          "value": "B-s1,d0",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "未核标准版次；不直接映射 GB。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "heradesign-fine-a2",
+      "familyId": "knauf-heradesign",
+      "revision": 1,
+      "name": "Heradesign 细纹 A2",
+      "material": "木丝声学板（细纹 A2）",
+      "spec": "25 mm；600×600 / 1200×600 mm；纤维 2 mm",
+      "uses": [
+        "wall",
+        "ceiling"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-knauf-heradesign"
+      ],
+      "appearances": [
+        {
+          "id": "white",
+          "name": "白色",
+          "status": "manufacturer_listed"
+        },
+        {
+          "id": "natural",
+          "name": "自然色",
+          "status": "manufacturer_listed"
+        }
+      ],
+      "facts": [
+        {
+          "metric": "单位面积质量",
+          "value": "17.5",
+          "unit": "kg/m²",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": ""
+        },
+        {
+          "metric": "吸声系数 αw",
+          "value": "0.7",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "空腔 / 背衬 / 棉层与检测报告待核。"
+        },
+        {
+          "metric": "燃烧性能",
+          "value": "A2-s1,d0",
+          "unit": "",
+          "method": null,
+          "standardEdition": null,
+          "evidenceType": "manufacturer_claim",
+          "reviewState": "unverified",
+          "conditions": {},
+          "note": "未核标准版次；不直接映射 GB。"
+        }
+      ],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "pmb741-3",
+      "familyId": "yuhong-pmb741",
+      "revision": 1,
+      "name": "PMB741 3mm",
+      "material": "SBS 改性沥青卷材",
+      "spec": "3 mm；宽 1 m；10 / 7.5 m² 卷（组合待核）",
+      "uses": [
+        "roof",
+        "waterproofing"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-yuhong-pmb741"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "性能表冲突未采用，卷面积对应关系待询。",
+      "sourcePrice": null
+    },
+    {
+      "id": "pmb741-4",
+      "familyId": "yuhong-pmb741",
+      "revision": 1,
+      "name": "PMB741 4mm",
+      "material": "SBS 改性沥青卷材",
+      "spec": "4 mm；宽 1 m；10 / 7.5 m² 卷（组合待核）",
+      "uses": [
+        "roof",
+        "waterproofing"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-yuhong-pmb741"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "性能表冲突未采用，卷面积对应关系待询。",
+      "sourcePrice": null
+    },
+    {
+      "id": "pmb741-5",
+      "familyId": "yuhong-pmb741",
+      "revision": 1,
+      "name": "PMB741 5mm",
+      "material": "SBS 改性沥青卷材",
+      "spec": "5 mm；宽 1 m；10 / 7.5 m² 卷（组合待核）",
+      "uses": [
+        "roof",
+        "waterproofing"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-yuhong-pmb741"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "性能表冲突未采用，卷面积对应关系待询。",
+      "sourcePrice": null
+    },
+    {
+      "id": "sam980-single",
+      "familyId": "yuhong-sam980",
+      "revision": 1,
+      "name": "SAM980 单面粘",
+      "material": "自粘改性沥青卷材",
+      "spec": "3 mm；1×10 m",
+      "uses": [
+        "roof",
+        "waterproofing"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-yuhong-sam980"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "sam980-double",
+      "familyId": "yuhong-sam980",
+      "revision": 1,
+      "name": "SAM980 双面粘",
+      "material": "自粘改性沥青卷材",
+      "spec": "3 mm；1×10 m",
+      "uses": [
+        "roof",
+        "waterproofing"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-yuhong-sam980"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "",
+      "sourcePrice": null
+    },
+    {
+      "id": "dinoc-interior",
+      "familyId": "3m-dinoc",
+      "revision": 1,
+      "name": "DI-NOC 室内系列",
+      "material": "装饰膜",
+      "spec": "具体纹样 / 型号 / 基层系统待核",
+      "uses": [
+        "wall",
+        "furniture"
+      ],
+      "unit": "m2",
+      "sourceIds": [
+        "src-3m-dinoc"
+      ],
+      "appearances": [
+        {
+          "id": "unspecified",
+          "name": "色号待核对",
+          "status": "unspecified"
+        }
+      ],
+      "facts": [],
+      "missing": [
+        "有效地区单位报价",
+        "配置匹配检测报告",
+        "项目安装与适用条件"
+      ],
+      "notes": "系列记录；木石纹不等于木石材。户外系列构造独立，不纳入本配置。",
+      "sourcePrice": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-marco-rebirth",
+      "url": "https://1295.marcopolo.com.cn/catalogue/rui-bo-si_197/",
+      "title": "马可波罗 1295 Rebirth 木纹陶瓷",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-marco-portland",
+      "url": "https://1295.marcopolo.com.cn/catalogue/bo-te-lan_21/",
+      "title": "马可波罗 1295 Portland 水泥视觉陶瓷",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-dongpeng-zunshi",
+      "url": "https://www.dongpeng.net/NewProducts/index_77_lcid_105.html",
+      "title": "东鹏 尊石岩板系列",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-wayon-marble",
+      "url": "https://www.wayonstone.com/",
+      "title": "威洋石材 天然大理石",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官网系列与组成；非具体 SKU，厚度与应用系统待核。"
+    },
+    {
+      "id": "src-wayon-terrazzo",
+      "url": "https://www.wayonstone.com/",
+      "title": "威洋石材 无机预制水磨石",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官网系列与组成；非具体 SKU，厚度与应用系统待核。"
+    },
+    {
+      "id": "src-wayon-quartz",
+      "url": "https://www.wayonstone.com/",
+      "title": "威洋石材 树脂型人造石英石",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官网系列与组成；非具体 SKU，厚度与应用系统待核。"
+    },
+    {
+      "id": "src-power-kg6189f",
+      "url": "https://www.powerdekor.com.cn/44/320",
+      "title": "圣象 KG6189F 三层实木复合",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "父任务官方研究已核；本轮直接读取超时，未追加参数。"
+    },
+    {
+      "id": "src-power-pb1512e",
+      "url": "https://www.powerdekor.com.cn/44/282",
+      "title": "圣象 PB1512E 强化地板",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-tarkett-optima",
+      "url": "https://www.tarkett.cn/zh_CN/collection-C000125-iq-optima",
+      "title": "得嘉 Tarkett iQ Optima",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-optima-old-sheet",
+      "url": "https://media.tarkett.com/docs/DS_INT_iQ_Optima.pdf",
+      "title": "iQ Optima 旧技术表",
+      "kind": "technical_document",
+      "market": "国际",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "旧版本；发布日期未知，不以本次核查日代替更新时间。"
+    },
+    {
+      "id": "src-forbo-walton",
+      "url": "https://www.forbo.com/flooring/en-uk/commercial-products/marmoleum/marmoleum-solid/marmoleum-walton/bjk3t7",
+      "title": "Forbo Marmoleum Walton",
+      "kind": "manufacturer_page",
+      "market": "英国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-interface-etched",
+      "url": "https://www.interface.com/CN/zh-CN/collections/etched-and-threaded.html",
+      "title": "Interface Etched & Threaded",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-egger-eurodekor",
+      "url": "https://www.egger.com/get_download/15da1b29-4b99-4ea9-969d-147349f98dc7/PI_EGGER_Eurodekor_cn_en.pdf",
+      "title": "EGGER Eurodekor 双饰面板",
+      "kind": "technical_document",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "父任务官方技术表研究；本轮解析器未能读取二进制附件。EN14322 不转换为 GB 合规。"
+    },
+    {
+      "id": "src-egger-worktop",
+      "url": "https://www.egger.com/zh/furniture-and-interior-design/range/products/worktops?country=CN",
+      "title": "EGGER 后成型台面板",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-nippon-1277",
+      "url": "https://www.nipponpaint.com.cn/product/1277",
+      "title": "立邦 极致零境界竹炭无添加五合一内墙乳胶漆",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-nippon-1161",
+      "url": "https://www.nipponpaint.com.cn/product/1161",
+      "title": "立邦 墙面卫士净味全能无添加底漆",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-knauf-standard",
+      "url": "https://www.knauf.com.cn/product/show.aspx?cid=72339069014638592&cid2=72340168526266368&id=26",
+      "title": "可耐福 标准纸面石膏板",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-knauf-moisture",
+      "url": "https://www.knauf.com.cn/product/show.aspx?cid=72339069014638592&cid2=72340168526266368&id=27",
+      "title": "可耐福 耐水纸面石膏板",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-hd-xlnt",
+      "url": "https://hunterdouglas.cn/product/interior-metal/xlnt",
+      "title": "Hunter Douglas XLnt 蜂窝复合吊顶",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-alucobond-plus",
+      "url": "https://alucobond.com.sg/products/alucobond-plus-composite-panels/technical-data-plus/",
+      "title": "ALUCOBOND PLUS 铝复合板",
+      "kind": "manufacturer_page",
+      "market": "新加坡",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-csg-ultraclear",
+      "url": "https://www.csgholding.com/products.aspx?id=1205&t=1168&type=14",
+      "title": "南玻 超白浮法玻璃",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-rockwool-curtainrock",
+      "url": "https://www.rockwool.com/en-cn/products/curtainrock/",
+      "title": "ROCKWOOL Curtainrock",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-knauf-heradesign",
+      "url": "https://www.knauf.com.cn/product/show.aspx?cid=72339069014638592&cid2=72341268037894144&id=42",
+      "title": "可耐福 Heradesign 木丝吸声板",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-yuhong-pmb741",
+      "url": "https://www.yuhong.com.cn/Business/building/Polymer/2019/0611/66.html",
+      "title": "东方雨虹 PMB741 SBS 改性沥青卷材",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官网上下性能表存在冲突；首批只收尺寸，性能保持未知。"
+    },
+    {
+      "id": "src-yuhong-sam980",
+      "url": "https://www.yuhong.com.cn/Business/building/Pressure/2019/0624/561.html",
+      "title": "东方雨虹 SAM980 自粘聚合物改性沥青卷材",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    },
+    {
+      "id": "src-3m-dinoc",
+      "url": "https://www.3m.com.cn/3M/zh_CN/p/c/films-sheeting/architectural-finishes/surface/i/design-construction/architectural-design/",
+      "title": "3M DI-NOC 室内装饰膜",
+      "kind": "manufacturer_page",
+      "market": "中国",
+      "publishedOn": null,
+      "updatedOn": null,
+      "checkedAt": "2026-10-11",
+      "verification": "official_source_research",
+      "note": "官方产品资料；未取得项目适用检测报告。"
+    }
+  ],
+  "quotes": [],
+  "standards": [
+    {
+      "id": "GB8624-2012",
+      "standardId": "GB8624",
+      "edition": "2012",
+      "effectiveFrom": "2013-10-01",
+      "effectiveTo": "2027-01-01",
+      "effectiveToBasis": "由新版替代日期派生，区间右端不包含",
+      "replaces": [],
+      "officialUrl": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7E840D3A7E05397BE0A0AB82A",
+      "verifiedOn": "2026-10-11",
+      "clauseReview": "未逐条核验；不生成场景合规结论"
+    },
+    {
+      "id": "GB8624-2025",
+      "standardId": "GB8624",
+      "edition": "2025",
+      "effectiveFrom": "2027-01-01",
+      "effectiveTo": null,
+      "effectiveToBasis": null,
+      "replaces": [
+        "GB8624-2012"
+      ],
+      "officialUrl": "https://std.samr.gov.cn/gb/search/gbDetailed?id=473DC30DBF46C20FE06397BE0A0AD08C",
+      "verifiedOn": "2026-10-11",
+      "clauseReview": "未逐条核验；不生成场景合规结论"
+    },
+    {
+      "id": "GB18580-2025",
+      "standardId": "GB18580",
+      "edition": "2025",
+      "effectiveFrom": "2026-06-01",
+      "effectiveTo": null,
+      "effectiveToBasis": null,
+      "replaces": [
+        "GB18580-2017"
+      ],
+      "officialUrl": "https://std.samr.gov.cn/gb/search/gbDetailed?id=36A29D07E2ACD444E06397BE0A0ACC4C&review=true",
+      "verifiedOn": "2026-10-11",
+      "clauseReview": "未逐条核验；不生成场景合规结论"
+    },
+    {
+      "id": "GB30981.1-2025",
+      "standardId": "GB30981.1",
+      "edition": "2025",
+      "effectiveFrom": "2026-06-01",
+      "effectiveTo": null,
+      "effectiveToBasis": null,
+      "replaces": [
+        "GB18582-2020",
+        "GB38468-2019"
+      ],
+      "officialUrl": "https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=36A29D07E29BD444E06397BE0A0ACC4C",
+      "verifiedOn": "2026-10-11",
+      "clauseReview": "未逐条核验；不生成场景合规结论"
+    },
+    {
+      "id": "GB55037-2022",
+      "standardId": "GB55037",
+      "edition": "2022",
+      "effectiveFrom": "2023-06-01",
+      "effectiveTo": null,
+      "effectiveToBasis": null,
+      "replaces": [],
+      "officialUrl": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2023/art_17339_770016.html",
+      "verifiedOn": "2026-10-11",
+      "clauseReview": "未逐条核验；不生成场景合规结论"
+    }
+  ]
+}
