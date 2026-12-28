@@ -77,3 +77,36 @@
 .decision-workbench .ds-inline-dim-box input{width:58px;padding:2px 4px;border:0;border-bottom:1px solid #46637F;text-align:right;font-size:12px;font-weight:600;color:#171C22;background:transparent;outline:none}
 .decision-workbench .ds-inline-dim-box span{font-size:10px;color:#6A727B}
 .decision-workbench .ds-inline-dim-ok{display:inline-grid;place-items:center;width:20px;height:20px;min-height:0;padding:0;border:1px solid #D9844E;background:#FCF1E8;color:#BD6A36;cursor:pointer}
+
+.decision-workbench .ds-tools:has(.ds-drafting) { flex-wrap: wrap }
+.dt-sheet[data-cad-tools="open"] .drawing-surface .ds-tools {
+  margin-top: var(--ds-tools-inset, 0);
+  max-height: min(200px, 26dvh);
+  overflow-y: auto;
+}
+@media (max-width: 720px) {
+  .dt-sheet[data-cad-tools="open"] .drawing-surface .ds-tools { max-height: 110px }
+}
+.decision-workbench .ds-tools .ds-drafting {
+  display: flex; flex-wrap: wrap; align-items: center; min-width: 0; max-width: 100%;
+  gap: 5px 9px; margin: 0; padding: 0; border: none; flex-shrink: 1;
+}
+.decision-workbench .ds-drafting label { color: inherit; font-size: inherit }
+.decision-workbench .ds-drafting select, .decision-workbench .ds-inline-dim-box select {
+  padding: 2px 4px; height: auto; min-height: 24px; width: auto; font-size: 11px;
+  background: var(--paper, white); color: var(--ink, inherit); border: 1px solid var(--line, #8596A8);
+}
+.decision-workbench .ds-inline-dim-box input { width: 82px }
+.decision-workbench .ds-live-hud.ds-direct { top: 12px; bottom: auto; max-width: calc(100% - 28px); overflow-wrap: anywhere }
+.ds-snap-overlay { stroke: var(--hud-signal, #46637F); fill: none; stroke-width: 1.4px }
+.ds-snap-overlay path:last-child { stroke: var(--orange, #D9844E); stroke-width: 2px }
+.decision-workbench .ds-edge { stroke: transparent; stroke-width: 12; pointer-events: stroke; cursor: move }
+.decision-workbench .ds-edge-ink { stroke: none; stroke-width: 3; pointer-events: none }
+.decision-workbench .ds-edge:is(:hover,.is-selected) + .ds-edge-ink { stroke: var(--orange, #D9844E) }
+.ds-push-grip { cursor: move }
+.ds-push-grip rect, .decision-workbench .ds-vertex-dot.is-selected { fill: var(--orange, #D9844E); stroke: var(--paper, white); stroke-width: 1.5 }
+.decision-workbench .ds-dim-pill.is-listening rect { stroke: var(--orange, #D9844E); stroke-width: 1.5 }
+.ds-dim-pill .ds-lock { color: var(--ink, #171C22); cursor: pointer; visibility: hidden }
+.ds-dim-pill:is(:hover,:focus-within,.is-locked,.is-listening) .ds-lock { visibility: visible }
+.decision-workbench .ds-dim-pill .ds-lock:focus rect { stroke: currentColor }
+.decision-workbench .ds-canvas svg :is(.ds-conflict,.ds-conflict rect) { stroke: #b43f40 !important; stroke-width: 3px !important }

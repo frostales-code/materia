@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Activity, ExternalLink, Search, ShieldAlert, ShieldCheck, X } from 'lucide-react';
 import { PRICE_TIER_LABEL } from '@/detailLibrary';
 import { SPATIAL_STATUS, SURFACE_NAMES, type SpatialRow } from '@/spatialCost';
@@ -61,6 +61,7 @@ export function InspectabilityDrawer({
   const [tab, setTab] = useState<TabId>('gates');
   const [probeQuery, setProbeQuery] = useState('');
   const [probing, setProbing] = useState(false);
+  const probeInFlight = useRef(false);
   const [probeError, setProbeError] = useState('');
 
   useEffect(() => {
@@ -82,7 +83,9 @@ export function InspectabilityDrawer({
 
   async function runProbe(q: string) {
     const clean = q.trim();
-    if (!clean || probing) return;
+    if (!clean || probeInFlight.current) return;
+    probeInFlight.current = true;
+    setProbeQuery(clean);
     setProbing(true);
     setProbeError('');
     try {
@@ -98,6 +101,7 @@ export function InspectabilityDrawer({
     } catch (err) {
       setProbeError(err instanceof Error ? err.message : '证据检索失败');
     } finally {
+      probeInFlight.current = false;
       setProbing(false);
     }
   }
@@ -277,6 +281,7 @@ export function InspectabilityDrawer({
                     aria-label="输入材料规格或报价探针问题"
                     placeholder="试问：Marazzi R284 正式报价 / 东鹏 R10 防滑…"
                     value={probeQuery}
+                    readOnly={probing}
                     onChange={e => setProbeQuery(e.target.value)}
                   />
                   <button type="submit" disabled={probing || !probeQuery.trim()}>
@@ -289,10 +294,8 @@ export function InspectabilityDrawer({
                     <button
                       key={q}
                       type="button"
-                      onClick={() => {
-                        setProbeQuery(q);
-                        void runProbe(q);
-                      }}
+                      disabled={probing}
+                      onClick={() => void runProbe(q)}
                     >
                       {q}
                     </button>

@@ -168,3 +168,33 @@ def test_reject_incompatible_module_and_unselected_splice_material(tmp_path):
 ])
 def test_price_provenance_tiers(quote, tier):
     assert price_tier(quote) == tier
+
+
+@pytest.mark.parametrize("axis,ratio,primary,secondary", [
+    ("y", .5, "7", "5"), ("y", .2, "4", "8"), ("x", .5, "6", "6"),
+])
+def test_concave_splice_intervals_and_quantities(tmp_path, axis, ratio, primary, secondary):
+    app = create_app(tmp_path)
+    seed(app.state.store)
+    with TestClient(app) as client:
+        opened = client.post("/api/poc").json()
+        payload = draft(opened, "canvas")
+        changes = payload["changes"]
+        zid = changes["selected_zone"]
+        zone = next(z for z in changes["canvas"]["zones"] if z["id"] == zid)
+        # Two 1 m arms separated by a 2 m void. At y=1 the sill is exterior.
+        zone["points"] = [[0, 0], [4, 0], [4, 5], [3, 5], [3, 1], [1, 1], [1, 5], [0, 5], [0, 0]]
+        changes["canvas"]["calibration"] = {
+            "drawing_id": zone["drawing_id"], "page": zone["page"],
+            "points": [[0, 0], [1, 0]], "length_m": "1",
+        }
+        changes["spatial_config"]["splices"][zid].update(axis=axis, ratio=ratio)
+        response = client.patch("/api/poc", json=payload)
+        assert response.status_code == 200, response.text
+        result = response.json()
+        room = result["spatial"]["rooms"][zid]
+        assert room["seam"] == ("2" if axis == "y" else "1")
+        assert room["floor"] == "12"
+        assert abs(Decimal(room["floorPrimary"]) - Decimal(primary)) < Decimal("0.000001")
+        assert abs(Decimal(room["floorSecondary"]) - Decimal(secondary)) < Decimal("0.000001")
+        check_js(result)

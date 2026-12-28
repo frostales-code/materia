@@ -291,3 +291,18 @@ def test_api_rejects_revision_changed_during_render(tmp_path, monkeypatch, suffi
         response = client.get(f"/api/drawings/{drawing['id']}/{suffix}", params={"expected_revision": 1})
         assert response.status_code == 409
         assert "渲染期间" in response.json()["detail"]
+
+
+def test_mirrored_block_source_and_preview_use_same_bounds(tmp_path):
+    from server.cad_pipeline import extract_and_clean_contours
+
+    doc = ezdxf.new(units=6)
+    doc.blocks.new("UNIT").add_lwpolyline([(0, 0), (4, 0), (4, 3), (0, 3)], close=True)
+    doc.modelspace().add_blockref("UNIT", (5, 1), dxfattribs={"xscale": -1})
+    path = tmp_path / "mirror.dxf"
+    doc.saveas(path)
+    _, bounds, _ = render_dxf_page(path)
+    room, = extract_and_clean_contours(path, "dxf", bounds)["contours"]
+    assert room["centroid"] == (3, 2.5)
+    assert bounds["x_min"] + bounds["width"]/2 == pytest.approx(3, abs=.001)
+    assert bounds["y_min"] + bounds["height"]/2 == pytest.approx(2.5, abs=.001)

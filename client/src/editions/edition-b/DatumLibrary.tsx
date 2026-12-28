@@ -85,12 +85,14 @@ function cleanFireLabel(raw?: string | null): string | null {
 function Wall({
   items,
   actions,
+  appliedId,
   size,
   pool,
   onCompareCard,
 }: {
   items: NovaCard[];
   actions: LibraryViewActions;
+  appliedId?: string;
   size: Size;
   pool: NovaCard[];
   onCompareCard: (card: NovaCard) => void;
@@ -358,7 +360,7 @@ function Wall({
               disabled={actions.disabled || !actions.canApplyZone}
               onClick={() => actions.onApply(card)}
             >
-              应用至 {actions.zoneName}
+              {appliedId === card.id ? '已应用至' : '应用至'} {actions.zoneName}
             </button>
             <button
               className="dt-secondary"
@@ -460,7 +462,8 @@ export function DatumLibrary({ engine }: { engine: AuroraEngine }) {
       renderWall={(items, actions) => (
         <Wall
           items={items}
-          actions={actions}
+          appliedId={!engine.hasDraft && engine.scheme === 'replacement' ? engine.compareCurrent?.id : undefined}
+          actions={engine.capabilities.serverMaterialIntake ? actions : { ...actions, onDeleteTeam: undefined }}
           size={size}
           pool={engine.pool}
           onCompareCard={(picked) => {

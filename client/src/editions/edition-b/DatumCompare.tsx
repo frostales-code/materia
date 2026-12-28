@@ -266,20 +266,23 @@ function Matrix({ engine, edit }: { engine: AuroraEngine; edit: (card: NovaCard)
                   </button>
                 )}
                 {!current && (
-                  <>
-                    <button
-                      disabled={!engine.canApply(card)}
-                      onClick={() => transitionDatumView(() => engine.applyCard(card, true), card.id)}
-                    >
-                      采用至 {zone}
-                    </button>
-                    <button
-                      aria-pressed={engine.pinned.includes(card.id)}
-                      onClick={() => engine.togglePin(card.id)}
-                    >
-                      {engine.pinned.includes(card.id) ? '取消固定' : '固定候选'}
-                    </button>
-                  </>
+                  <button
+                    disabled={!engine.canApply(card)}
+                    onClick={async () => {
+                      if (await engine.applyCard(card, true)) engine.setNotice(`已应用至 ${zone}`);
+                    }}
+                  >
+                    采用至 {zone}
+                  </button>
+                )}
+                {(!current || engine.pinned.includes(card.id)) && (
+                  <button
+                    aria-pressed={engine.pinned.includes(card.id)}
+                    title="本次试算保留最近固定的 3 款材料，切换部位仅显示同部位候选"
+                    onClick={() => engine.togglePin(card.id)}
+                  >
+                    {engine.pinned.includes(card.id) ? '取消固定' : '固定候选'}
+                  </button>
                 )}
               </div>
             ))}
@@ -295,7 +298,8 @@ export function DatumCompare(props: {
   edit: (card: NovaCard) => void;
 }) {
   return (
-    <FrozenReportPanel key={props.engine.targetValue + '/' + props.engine.saved?.study.id} engine={props.engine}>
+    <FrozenReportPanel key={props.engine.targetValue + '/' + props.engine.saved?.study.id}
+      engine={{ ...props.engine, canExport: props.engine.canFreezeReport }}>
       <LiveCompareView
         engine={props.engine}
         variant="b"

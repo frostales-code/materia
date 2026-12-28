@@ -6,7 +6,9 @@
  * 4-tier price isolation, client-side hybrid RAG with strict abstention, and immutable frozen
  * reports with live `STALE_FROZEN` freshness evaluation.
  */
-import { calculateSpatial, DecimalValue, type SpatialChanges, type SpatialInputs, type SpatialZone } from '../spatialCost';
+import { allocateSpatialRow, calculateSpatial, DecimalValue, spatialPolygonArea, validRoomRing, type SpatialChanges, type SpatialInputs, type SpatialZone } from '../spatialCost';
+import type { StudyCanvas, CanvasZone } from './studyCanvas';
+import { guestUnavailable, providerCapabilities, requiredCapability } from './providerCapabilities';
 import type { PriceTier } from '../detailLibrary';
 import type { FrozenReport, ReportSummary } from './frozenReports';
 import type { RagResult } from './ragClient';
@@ -175,8 +177,31 @@ function materialFingerprint(rule: AnyRecord | undefined, card: AnyRecord | unde
   });
 }
 
-function summarizeSpatial(spatial: ReturnType<typeof calculateSpatial>) {
+type ProjectedZone = SpatialZone & { name: string };
+
+function summarizeSpatial(spatial: ReturnType<typeof calculateSpatial>, zones: ProjectedZone[], labor: boolean) {
+  const rows = spatial.rows.map(row => ({ row, shares: allocateSpatialRow(row) }));
   return {
+    grand_total: spatial.total,
+    known_subtotal: spatial.knownSubtotal,
+    unpriced_count: spatial.unpricedCount,
+    incomplete_count: spatial.incompleteCount,
+    labor_enabled: labor,
+    layers: spatial.layers,
+    surfaces: Object.fromEntries(Object.entries(spatial.surfaces).map(([id, value]) => [id, value.knownSubtotal])),
+    surface_breakdown: spatial.surfaces,
+    zone_count: zones.length,
+    zones: zones.map(({ id, name }) => {
+      const items = rows.filter(({ row }) => row.zoneIds.includes(id));
+      const materials = (surface: string) => items.filter(({ row }) => row.layer === 'material' && row.surface === surface);
+      const names = (surface: string) => [...new Set(materials(surface).map(({ row }) => row.name))].join(' / ') || null;
+      const sum = (parts: typeof items) => parts.reduce((acc, part) => acc.add(DecimalValue.from(part.shares[id] ?? 0)),
+        DecimalValue.from('0.00')).text(true);
+      const total = (parts: typeof items) => parts.some(({ row }) => row.amount == null) ? null : sum(parts);
+      return { id, name, area_m2: spatial.rooms[id].floor, known_subtotal: sum(items), total: total(items),
+        floor_material: names('floor'), wall_material: names('wall'), ceiling_material: names('ceiling'),
+        floor_amount: names('floor') ? total(materials('floor')) : null };
+    }),
     knownSubtotal: spatial.knownSubtotal,
     total: spatial.total,
     formalTotal: spatial.formalTotal,
@@ -216,7 +241,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   后厨: ['r11', 'r12', '防滑', 'a1'],
 };
 
-export function createGuestRuntime(initialBundle: GuestDemoBundle) {
+export function createGuestRuntime(initialBundle: GuestDemoBundle, storage?: Pick<Storage, 'getItem' | 'setItem'>) {
   let studyResult: AnyRecord = clone(initialBundle.studyResult);
   const stateData: AnyRecord = clone(initialBundle.state);
   const priceCalibration: AnyRecord = clone(initialBundle.priceCalibration);
@@ -288,27 +313,149 @@ export function createGuestRuntime(initialBundle: GuestDemoBundle) {
     };
   }
 
-  function recompute(changes: AnyRecord, bumpRevision: boolean): AnyRecord {
-    const next = clone(studyResult);
+  const seed = initialBundle.studyResult;
+  const sessionKey = 'aurora.guest.canvas.v1.' + seed.study.id + '.' + seed.study.revision;
+  let manual = clone(seed.study.changes.measurements);
+
+  // Keep the static catalogue usable without loading the drafting engine.
+  // Resolve the optional validator before the revision check, never between
+  // that check and the synchronous session write.
+  let validate: typeof import('./studyCanvas').validateCanvasConstraints | undefined;
+  async function prepareConstraints(canvas?: StudyCanvas) {
+    if (canvas?.constraints !== undefined && !validate) {
+      validate = (await import('./studyCanvas')).validateCanvasConstraints;
+    }
+  }
+
+  function projectCanvas(next: AnyRecord, canvas: StudyCanvas) {
+    const { study, spatial_inputs: inputs } = next;
+    const changes = study.changes;
+    const original = new Map<string, AnyRecord>(study.source.zones.map((z: AnyRecord) => [z.id, z]));
+    const key = (z: AnyRecord) => JSON.stringify([z.drawing_id, z.drawing_revision, z.page ?? 1]);
+    const plans = new Set([...original.values()].map(key));
+    const ids = new Set(canvas.zones.map(z => z.id));
+    if (ids.size > 100 || ids.size !== canvas.zones.length || Object.keys(changes.assignments).length !== ids.size ||
+        (ids.size ? !ids.has(changes.selected_zone) : changes.selected_zone !== '')) {
+      throw new Error('分区编号或所选分区无效。');
+    }
+    const calibration = canvas.calibration ?? null;
+    canvas.calibration = calibration;
+    study.scale_factor = null;
+    if (calibration) {
+      const [a, b] = calibration.points;
+      const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const scale = Number(calibration.length_m) / distance;
+      if (!Number.isFinite(scale) || scale <= 0 || scale > 1e12 || Number(calibration.length_m) > 1e6 ||
+          ![...original.values()].some(z => z.drawing_id === calibration.drawing_id && (z.page ?? 1) === calibration.page)) {
+        throw new Error('校准点或比例尺无效。');
+      }
+      study.scale_factor = DecimalValue.from(scale).text();
+    }
+    changes.measurements = {};
+    inputs.scales = {};
+    for (const z of canvas.zones) {
+      const old = original.get(z.id);
+      z.name = z.name.trim();
+      if (!z.id || !z.name || z.id.length > 200 || z.name.length > 200 || !plans.has(key(z)) || (old && key(old) !== key(z)) ||
+          !Object.hasOwn(changes.assignments, z.id) || !inputs.floorRules[changes.assignments[z.id]]) {
+        throw new Error('分区必须有名称、有效材料并绑定原始图纸版本。');
+      }
+      const drawing = stateData.drawings.find((d: AnyRecord) => d.id === z.drawing_id && d.revision === z.drawing_revision);
+      const calibrated = calibration && z.drawing_id === calibration.drawing_id && z.page === calibration.page;
+      const sourceScale = drawing ? (drawing.scale_confirmed ? drawing.scale_factor : null)
+        : seed.spatial_inputs.scales[old?.id ?? [...original.values()].find(room => key(room) === key(z))?.id] ?? null;
+      const scale = calibrated ? study.scale_factor : sourceScale;
+      inputs.scales[z.id] = scale;
+      if (!calibrated && old && JSON.stringify(z.points) === JSON.stringify(old.points ?? null)) {
+        changes.measurements[z.id] = clone(manual[z.id]);
+        continue;
+      }
+      if ((!z.points && !old) || (z.points && !validRoomRing(z.points, Number(scale)))) {
+        throw new Error('分区边界无效，请检查面积、闭合和交叉。');
+      }
+      const quantity = z.points && scale ? spatialPolygonArea(z.points, scale) : null;
+      changes.measurements[z.id] = { quantity, confirmed: quantity !== null,
+        note: quantity === null ? '待校准或确认边界' : '按底图比例与分区边界计算' };
+    }
+    if (canvas.constraints !== undefined) {
+      if (!validate) throw new Error('约束校验尚未就绪。');
+      validate(canvas, Object.fromEntries(Object.entries(inputs.scales).map(([id, s]) => [id, Number(s)])));
+    }
+    for (const side of ['baseline', 'replacement']) {
+      const { board, computed } = next[side];
+      const finishes: AnyRecord[] = [];
+      let area = DecimalValue.from(0);
+      board.revision = study.revision;
+      board.budget = changes.budget;
+      board.zones = canvas.zones.map((z: CanvasZone, index) => {
+        const old = original.get(z.id);
+        const assignment = side === 'replacement' ? changes.assignments[z.id] : study.baseline_assignments?.[z.id] ?? 'poc-tile-01';
+        const material = study.pool_floor_selections?.[assignment]?.material ?? board.materials.find((m: AnyRecord) => m.id === assignment);
+        const quote = study.pool_floor_selections?.[assignment]?.quote ?? board.quotes.find((q: AnyRecord) => q.material_id === assignment);
+        const finish_id = 'canvas-finish-' + z.id;
+        finishes.push({ id: finish_id, code: 'FL-' + String(index + 1).padStart(3, '0'), name: z.name,
+          material_id: material?.id ?? assignment, material_revision: material?.revision ?? 1,
+          quote_id: quote?.id ?? null, quote_revision: quote?.revision ?? null });
+        const m = changes.measurements[z.id];
+        const quantity = m.confirmed ? m.quantity : null;
+        if (quantity != null) area = area.add(DecimalValue.from(quantity));
+        return { surface_type: 'floor', unit: 'm2', waste_rate: '0', locked: false, ...old, ...z,
+          hatch_color: study.pool_materials?.[assignment]?.color ?? cardIndex.get(assignment)?.color ?? old?.hatch_color, finish_id, region_id: old?.region_id ?? z.id, quantity };
+      });
+      board.finishes = finishes;
+      computed.area = area.text();
+    }
+  }
+
+  function recompute(changes: AnyRecord, bumpRevision: boolean, base = studyResult): AnyRecord {
+    const next = clone(base);
     next.study.changes = clone(changes);
     if (bumpRevision) {
       next.study.revision = Number(next.study.revision || 1) + 1;
       next.study.updated_at = nowIso();
     }
-    const zones: SpatialZone[] = next.study.source.zones;
-    const inputs: SpatialInputs = next.spatial_inputs;
-    const spatial = calculateSpatial(next.study.changes as SpatialChanges, zones, inputs);
-    next.spatial = spatial;
-    next.spatial_summary = summarizeSpatial(spatial);
-
-    // Sync replacement board zone finish/quantities & totals for Edition A/B compatibility
-    const floorSub = spatial.surfaces.floor;
-    if (next.replacement?.computed) {
-      next.replacement.computed.total = floorSub.total;
-      next.replacement.computed.known_subtotal = floorSub.knownSubtotal;
-      next.replacement.computed.status = floorSub.total != null ? 'complete' : 'partial';
+    if (changes.canvas) projectCanvas(next, next.study.changes.canvas);
+    else {
+      const board = next.replacement.board;
+      board.budget = changes.budget;
+      board.revision = next.study.revision;
+      for (const zone of board.zones) {
+        const id = changes.assignments[zone.id];
+        const finish = board.finishes.find((f: AnyRecord) => f.id === zone.finish_id);
+        if (!finish || finish.material_id === id) continue;
+        const quote = board.quotes.find((q: AnyRecord) => q.material_id === id);
+        Object.assign(finish, { material_id: id, material_revision: 1,
+          quote_id: quote?.id ?? null, quote_revision: quote?.revision ?? null });
+        zone.hatch_color = next.study.pool_materials?.[id]?.color ?? cardIndex.get(id)?.color ?? zone.hatch_color;
+      }
     }
-    const baseTotal = next.baseline?.computed?.total;
+    const zones: ProjectedZone[] = next.replacement.board.zones;
+    const inputs: SpatialInputs = next.spatial_inputs;
+    const normalized = next.study.changes as SpatialChanges;
+    const spatial = calculateSpatial(normalized, zones, inputs);
+    const baseline = calculateSpatial({ ...normalized,
+      assignments: Object.fromEntries(zones.map(z => [z.id, next.study.baseline_assignments?.[z.id] ?? 'poc-tile-01'])),
+      spatial_config: { ...normalized.spatial_config, splices: {} },
+    }, next.baseline.board.zones, inputs);
+    next.spatial = spatial;
+    const labor = normalized.spatial_config.labor.enabled;
+    next.spatial_summary = summarizeSpatial(spatial, zones, labor);
+    next.baseline_spatial_summary = summarizeSpatial(baseline, next.baseline.board.zones, labor);
+
+    const floorSub = spatial.surfaces.floor;
+    const baseTotal = baseline.surfaces.floor.total;
+    for (const [side, result] of [['replacement', spatial], ['baseline', baseline]] as const) {
+      const { computed } = next[side];
+      const floor = result.surfaces.floor;
+      computed.total = floor.total;
+      computed.known_subtotal = floor.knownSubtotal;
+      computed.status = floor.total != null ? 'complete' : 'partial';
+      if (computed.estimate) {
+        computed.estimate.total = floor.total;
+        computed.estimate.known_subtotal = floor.knownSubtotal;
+        computed.estimate.status = computed.status;
+      }
+    }
     if (baseTotal != null && floorSub.total != null) {
       next.difference = DecimalValue.from(floorSub.total).subtract(DecimalValue.from(baseTotal)).divide(DecimalValue.from(1), 2, 'half').text(true);
     } else {
@@ -316,58 +463,64 @@ export function createGuestRuntime(initialBundle: GuestDemoBundle) {
     }
 
     if (bumpRevision) {
+      if (!changes.canvas) manual = clone(next.study.changes.measurements);
+      if (storage && changes.canvas) {
+        const { revision, changes: saved, pool_materials, pool_floor_selections } = next.study;
+        storage.setItem(sessionKey, JSON.stringify({ revision, saved, manual, pool_materials, pool_floor_selections,
+          floorRules: inputs.floorRules, catalog: inputs.catalog }));
+      }
       studyResult = next;
     }
     return next;
   }
 
-  function ensureCardRegistered(targetSr: AnyRecord, card: AnyRecord) {
+  // Only the browser runtime opts into per-tab persistence. Always reconstruct
+  // the projection against the immutable demo bundle on reload.
+  async function restore() {
+    if (!storage) return;
+    try {
+      const stored = JSON.parse(storage.getItem(sessionKey) || 'null');
+      if (stored?.saved?.canvas && stored.revision > seed.study.revision) {
+        await prepareConstraints(stored.saved.canvas);
+        const { revision, pool_materials, pool_floor_selections, floorRules, catalog } = stored;
+        const base = clone(studyResult);
+        Object.assign(base.study, { revision, pool_materials, pool_floor_selections });
+        Object.assign(base.spatial_inputs, { floorRules, catalog });
+        manual = stored.manual;
+        studyResult = recompute(stored.saved, false, base);
+      }
+    } catch {
+      manual = clone(seed.study.changes.measurements);
+    }
+  }
+  const restored = restore();
+
+  function ensureCardRegistered(targetSr: AnyRecord, card: AnyRecord, editing = false) {
     const pool = (targetSr.study.pool_materials = targetSr.study.pool_materials || {});
     pool[card.id] = clone(card);
     if (card.domain === 'floor') {
       targetSr.spatial_inputs.floorRules[card.id] = cardToFloorRule(card);
-    } else if (card.domain === 'wall') {
-      const walls = targetSr.spatial_inputs.catalog.walls as AnyRecord[];
-      if (!walls.some(w => w.id === card.id)) {
-        walls.push({
-          id: card.id,
-          code: card.sku || card.id,
-          name: card.name,
-          category: 'other',
-          spec: card.spec || '待核',
-          unit: 'm2',
-          packSizeM2: card.packSizeM2 ?? null,
-          packUnit: card.packUnit || '箱',
-          unitPrice: card.unitPrice ?? null,
-          priceTier: card.priceTier ?? (card.unitPrice != null ? 'trial' : null),
-          priceBasis: card.priceBasis || '待询价',
-          rangeLow: card.priceRangeLow ?? null,
-          rangeHigh: card.priceRangeHigh ?? null,
-          moq: parseMoqNumber(card.moq),
-          tiers: extractTiers(card),
+    } else if (card.domain === 'wall' || card.domain === 'ceiling') {
+      const specs: AnyRecord[] = targetSr.spatial_inputs.catalog[card.domain];
+      const existing = specs.find(spec => spec.id === card.id);
+      const rule = cardToFloorRule(card);
+      const fields = {
+        spec: card.spec, packSizeM2: card.packSizeM2 ?? null, packUnit: card.packUnit || '箱',
+        unitPrice: rule.unitPrice, priceTier: rule.priceTier, priceBasis: card.priceBasis,
+        rangeLow: rule.rangeLow, rangeHigh: rule.rangeHigh, moq: rule.moq, tiers: rule.tiers,
+      };
+      if (!existing) {
+        specs.push({
+          id: card.id, name: card.name, code: card.sku || card.id, unit: 'm2', category: 'other',
+          sourceUrl: card.sourceUrl, color: card.color, bandAccent: card.color, note: card.notes,
+          thickness: card.thickness, fireRating: card.fireRating, wasteRate: '0', ...fields,
+          ...(card.domain === 'ceiling'
+            ? { nrc: card.nrc ?? null, panelsPerPack: null, moduleSizes: ['按覆盖面积'] }
+            : { coverage: card.coverage }),
         });
-      }
-    } else if (card.domain === 'ceiling') {
-      const ceilings = targetSr.spatial_inputs.catalog.ceilings as AnyRecord[];
-      if (!ceilings.some(c => c.id === card.id)) {
-        ceilings.push({
-          id: card.id,
-          code: card.sku || card.id,
-          name: card.name,
-          category: 'other',
-          spec: card.spec || '待核',
-          unit: 'm2',
-          packSizeM2: card.packSizeM2 ?? null,
-          packUnit: card.packUnit || '箱',
-          unitPrice: card.unitPrice ?? null,
-          priceTier: card.priceTier ?? (card.unitPrice != null ? 'trial' : null),
-          priceBasis: card.priceBasis || '待询价',
-          rangeLow: card.priceRangeLow ?? null,
-          rangeHigh: card.priceRangeHigh ?? null,
-          moq: parseMoqNumber(card.moq),
-          tiers: extractTiers(card),
-        });
-      }
+      } else if (editing) Object.assign(existing, fields);
+    } else {
+      throw new Error('材料部位无效。');
     }
     // Keep replacement board materials aware of the new card for name/swatch lookup
     const boardMats = targetSr.replacement?.board?.materials as AnyRecord[] | undefined;
@@ -386,7 +539,32 @@ export function createGuestRuntime(initialBundle: GuestDemoBundle) {
         color: card.color || '#C8C3B8',
       });
     }
-    cardIndex.set(String(card.id), clone(card));
+  }
+
+  function bindMaterial(next: AnyRecord, zoneId: string, card: AnyRecord) {
+    const { changes, source, floorplan } = next.study;
+    const zones: AnyRecord[] = changes.canvas?.zones ?? source.zones;
+    if (!Object.hasOwn(changes.assignments, zoneId) || !zones.some(z => z.id === zoneId)) {
+      throw new Error('分区不存在。');
+    }
+    if (!floorplan && source.zones.some((z: AnyRecord) => z.id === zoneId && z.locked)) {
+      throw new Error('锁定分区不能替换材料。');
+    }
+    changes.selected_zone = zoneId;
+    if (card.domain === 'floor') {
+      changes.assignments[zoneId] = card.id;
+      return;
+    }
+    const catalog = next.spatial_inputs.catalog;
+    const key = card.domain === 'wall' ? 'walls' : 'ceilings';
+    const selections = changes.spatial_config[key];
+    const selected = selections[zoneId] ??= clone(catalog.defaults[card.domain]);
+    Object.assign(selected, { enabled: true, materialId: card.id });
+    if (card.domain === 'ceiling') {
+      const spec = catalog.ceiling.find((c: AnyRecord) => c.id === card.id);
+      if (!spec.moduleSizes.includes(selected.moduleSize)) selected.moduleSize = spec.moduleSizes[0];
+      selected.nrc = spec.nrc;
+    }
   }
 
   function normalizeFireSys(raw: unknown): string | null {
@@ -1044,8 +1222,10 @@ export function createGuestRuntime(initialBundle: GuestDemoBundle) {
   async function buildFrozenReport(payload: AnyRecord): Promise<FrozenReport> {
     const zoneId = String(payload.zone_id || studyResult.study.changes.selected_zone);
     const surface = (payload.surface || 'floor') as 'floor' | 'wall' | 'ceiling';
-    const zone = studyResult.study.source.zones.find((z: AnyRecord) => z.id === zoneId) ?? studyResult.study.source.zones[0];
-    const currentId = studyResult.study.changes.assignments?.[zone.id];
+    const zone = studyResult.replacement.board.zones.find((z: AnyRecord) => z.id === zoneId) ?? studyResult.replacement.board.zones[0];
+    const changes = studyResult.study.changes;
+    const selected = changes.spatial_config[surface === 'wall' ? 'walls' : 'ceilings'][zone.id];
+    const currentId = surface === 'floor' ? changes.assignments[zone.id] : selected?.enabled ? selected.materialId : null;
     const extraIds: string[] = Array.isArray(payload.candidate_ids) ? payload.candidate_ids : [];
     const candidateIds = [currentId, ...extraIds.filter(id => id && id !== currentId)].filter(Boolean).slice(0, 4);
     const regionOpt = (priceCalibration.regions || []).find((r: AnyRecord) => r.id === payload.region_key) ?? { label: '全国基准', factor: 1 };
@@ -1054,12 +1234,14 @@ export function createGuestRuntime(initialBundle: GuestDemoBundle) {
     const baseZoneRow = baseSpatial.rows.find((r: AnyRecord) => r.surface === surface && r.zoneIds.includes(zone.id));
     const baseZoneAmt = baseZoneRow?.amount ?? null;
 
-    const candidates = candidateIds.map((cid, idx) => {
+    const candidates = candidateIds.map(cid => {
       const card = studyResult.study.pool_materials?.[cid] ?? cardIndex.get(cid) ?? { id: cid, name: cid };
       const simSr = clone(studyResult);
-      ensureCardRegistered(simSr, card);
-      simSr.study.changes.assignments[zone.id] = cid;
-      const simSpatial = calculateSpatial(simSr.study.changes as SpatialChanges, simSr.study.source.zones as SpatialZone[], simSr.spatial_inputs as SpatialInputs);
+      if (card.domain) {
+        ensureCardRegistered(simSr, card);
+        bindMaterial(simSr, zone.id, card);
+      }
+      const simSpatial = calculateSpatial(simSr.study.changes as SpatialChanges, simSr.replacement.board.zones as SpatialZone[], simSr.spatial_inputs as SpatialInputs);
       const zRow = simSpatial.rows.find(r => r.surface === surface && r.zoneIds.includes(zone.id));
       const amt = zRow?.amount ?? null;
       const deltaZone = amt != null && baseZoneAmt != null
@@ -1087,7 +1269,7 @@ export function createGuestRuntime(initialBundle: GuestDemoBundle) {
       }
       return {
         id: cid,
-        isCurrent: idx === 0,
+        isCurrent: cid === currentId,
         card: {
           name: card.name,
           sku: card.sku,
@@ -1175,6 +1357,16 @@ export function createGuestRuntime(initialBundle: GuestDemoBundle) {
       return result;
     };
 
+    const capability = requiredCapability(cleanPath, m);
+    if (capability && !providerCapabilities.guest[capability]) throw new Error(guestUnavailable[capability]);
+
+    await restored;
+    await prepareConstraints((body as AnyRecord | undefined)?.changes?.canvas);
+    const expected = (body as AnyRecord | undefined)?.expected_revision;
+    if (m !== 'GET' && expected !== undefined && expected !== studyResult.study.revision) {
+      throw Object.assign(new Error('试算版本冲突，请重新载入。'), { status: 409, name: 'HttpError' });
+    }
+
     // 1. State & Study list
     if (cleanPath === 'state' && m === 'GET') {
       return finish('GET /state', clone(stateData), '静态访客工作区状态');
@@ -1258,9 +1450,6 @@ export function createGuestRuntime(initialBundle: GuestDemoBundle) {
     }
 
     // 2. Study load / create / preview / save / snapshots
-    if ((cleanPath === 'poc/studies' || cleanPath === 'poc/studies/quick') && m === 'POST') {
-      throw new Error('当前处于零后端静态访客模式，新建持久化本地项目需连接本地 FastAPI 服务。');
-    }
     const isStudyBase = cleanPath === 'poc' || /^poc\/studies\/(?!quick$)[^/]+$/.test(cleanPath);
     if (isStudyBase && (m === 'GET' || m === 'POST')) {
       return finish(`${m} /${cleanPath}`, clone(studyResult), `v${studyResult.study.revision} · 4-tier active`);
@@ -1359,33 +1548,30 @@ export function createGuestRuntime(initialBundle: GuestDemoBundle) {
     }
     if (/^(?:poc|poc\/studies\/[^/]+)\/materials$/.test(cleanPath) && m === 'POST') {
       const payload = (body || {}) as AnyRecord;
+      const legacyApply = payload.apply && payload.bind_zone_id == null;
+      if (expected === undefined && !legacyApply) {
+        throw Object.assign(new Error('请提供试算版本。'), { status: 422 });
+      }
       const mats: AnyRecord[] = Array.isArray(payload.materials) ? payload.materials : [];
+      if (!mats.length || mats.length > 3) throw new Error('请选择 1–3 款材料。');
       const next = clone(studyResult);
-      const addedIds: string[] = [];
-      for (const item of mats) {
-        const cid = String(item?.material_id ?? item?.id ?? '');
-        const full = cardIndex.get(cid) ?? (item?.name ? item : null);
-        if (!full) continue;
-        ensureCardRegistered(next, full);
-        addedIds.push(full.id);
-      }
-      if (payload.compare) {
-        const curCompare: string[] = Array.isArray(next.study.compare_ids) ? [...next.study.compare_ids] : [];
-        for (const id of addedIds) {
-          if (!curCompare.includes(id)) curCompare.push(id);
-        }
-        next.study.compare_ids = curCompare.slice(-4);
-      }
-      if (payload.apply && addedIds.length > 0) {
-        const targetZone = payload.zone_id || next.study.changes.selected_zone;
-        const firstCard = cardIndex.get(addedIds[0]);
-        if (firstCard?.domain === 'floor' && targetZone) {
-          next.study.changes.assignments[targetZone] = addedIds[0];
-        }
-      }
-      studyResult = next;
-      const updated = recompute(next.study.changes, true);
-      return finish('POST /materials', clone(updated), `committed ${addedIds.length} card(s) -> v${updated.study.revision}`);
+      if (payload.changes != null) next.study.changes = clone(payload.changes);
+      next.study.changes.spatial_config ??= clone(studyResult.study.changes.spatial_config);
+      const cards = mats.map(item => {
+        const id = String(item?.material_id ?? item?.id ?? '');
+        const pool = next.study.pool_materials;
+        const existing = pool && Object.hasOwn(pool, id) ? pool[id] : undefined;
+        const card = existing ?? cardIndex.get(id);
+        if (!card) throw new Error('此材料不在本试算中。');
+        if (!existing) ensureCardRegistered(next, card);
+        if (item.match_gaps != null) next.study.pool_materials[id].matchGaps = clone(item.match_gaps);
+        return card;
+      });
+      if (payload.compare) next.study.compare_ids = [...new Set(cards.map(card => card.id))];
+      const zoneId = payload.bind_zone_id ?? (payload.apply ? payload.zone_id ?? next.study.changes.selected_zone : null);
+      if (zoneId != null) bindMaterial(next, zoneId, cards[0]);
+      const updated = recompute(next.study.changes, true, next);
+      return finish('POST /materials', clone(updated), `committed ${cards.length} card(s) -> v${updated.study.revision}`);
     }
     const patchMatMatch = cleanPath.match(/^(?:poc|poc\/studies\/[^/]+)\/materials\/([^/]+)$/);
     if (patchMatMatch && m === 'PATCH') {
@@ -1418,9 +1604,9 @@ export function createGuestRuntime(initialBundle: GuestDemoBundle) {
       if ('spec' in patch && typeof patch.spec === 'string') {
         card.spec = patch.spec;
       }
-      ensureCardRegistered(next, card);
-      studyResult = next;
-      const updated = recompute(next.study.changes, true);
+      ensureCardRegistered(next, card, true);
+      const updated = recompute(next.study.changes, true, next);
+      cardIndex.set(mid, clone(card));
       return finish('PATCH /materials', { ...clone(updated), material: clone(card) }, `edited ${mid} -> v${updated.study.revision}`);
     }
 
@@ -1576,7 +1762,9 @@ async function getBrowserGuestRuntime() {
       const res = await fetch(bundleUrl);
       if (!res.ok) throw new Error(`静态演示包加载失败 (HTTP ${res.status})`);
       const bundle = (await res.json()) as GuestDemoBundle;
-      const runtime = createGuestRuntime(bundle);
+      let storage: Storage | undefined;
+      try { storage = window.sessionStorage; } catch { /* Storage disabled: keep the in-memory session. */ }
+      const runtime = createGuestRuntime(bundle, storage);
       const meta = runtime.getBundleMeta();
       setInspectabilityRuntime('guest', {
         guestReason: guestReason || '未检测到本地 FastAPI，已自动切换零后端 Static Guest Demo',

@@ -225,12 +225,13 @@ export default function TectonicWorkspace({
               <div className="flex items-center gap-2.5">
                 <button
                   type="button"
-                  disabled={engine.busy}
-                  onClick={engine.revert}
+                  disabled={engine.busy || engine.loading || !!engine.uncertain}
+                  title="恢复上次保存的试算，放弃所有未保存的分区、材料与预算修改"
+                  onClick={engine.discardDraft}
                   className="inline-flex h-9 items-center gap-2 border border-border bg-card px-3.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Undo2 className="w-4 h-4" />
-                  <span>撤销回写</span>
+                  <span>撤销全部未保存修改</span>
                 </button>
                 <button
                   type="button"
@@ -354,8 +355,9 @@ export default function TectonicWorkspace({
                       </button>
                     ) : (
                       <div className="text-sm text-muted-foreground lg:text-right">
-                        <div className="font-semibold text-foreground">常规节点已合规</div>
-                        <div className="text-sm mt-0.5">可在下方处理预算或单价</div>
+                        <div className="font-semibold text-foreground">
+                          {report.alerts.length ? '请逐项核对下方风险' : '常规节点已合规'}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -407,7 +409,15 @@ export default function TectonicWorkspace({
                     </div>
                   </div>
 
-                  {filteredAlerts.length === 0 ? (
+                  {filteredAlerts.length === 0 && report.alerts.length > 0 ? (
+                    <div className="dt-hud-panel p-8 space-y-4" role="status">
+                      <p>当前筛选条件下无匹配项（{focusedZoneId ? '全项目' : '其余级别'}仍有 {report.alerts.length} 项风险）</p>
+                      <button type="button" className="dt-hud-action-plate"
+                        onClick={() => { setSeverityFilter('ALL'); setFocusedZoneId(null); }}>
+                        查看全部风险
+                      </button>
+                    </div>
+                  ) : filteredAlerts.length === 0 ? (
                     <div className="dt-hud-panel border-emerald-500/40 p-8 space-y-4">
                       <div className="flex items-center gap-2.5 text-emerald-700 dark:text-emerald-300">
                         <ShieldCheck className="w-5 h-5" />

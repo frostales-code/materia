@@ -80,6 +80,28 @@ export async function withRequestDeadline<T>(operation: (signal?: AbortSignal) =
  catch (error) {if (controller.signal.aborted) throw new RequestInterruptedError(timedOut ? 'timeout' : 'cancelled'); throw error;}
  finally {clearTimeout(timer); options.signal?.removeEventListener('abort', cancel);}
 }
+// File responses must never enter JSON auto-fallback or trigger a download
+// from the static site's HTML catch-all route.
+export async function requestServerExport(
+ workspace: Workspace, path: string, format: 'csv' | 'dxf', options?: RequestOptions,
+): Promise<Blob> {
+ if (guestFallback?.isActive()) throw new Error('离线演示模式 · 导出 DXF/CSV 需连接本地 FastAPI 服务');
+ const expected = format === 'csv' ? 'text/csv' : 'application/dxf';
+ return withRequestDeadline(async signal => {
+  const response = await fetch(url(path, workspace), { signal, headers: { Accept: expected } });
+  const type = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  const label = format.toUpperCase();
+  if (!response.ok) {
+   const data = type === 'application/json' ? await response.json().catch(() => null) : null;
+   throw new HttpError(typeof data?.detail === 'string' ? data.detail : `${label} 导出失败 (HTTP ${response.status})`, response.status);
+  }
+  if (type !== expected) throw new Error(`${label} 导出响应格式异常，请检查本地 FastAPI 服务。`);
+  const blob = await response.blob();
+  if (!blob.size) throw new Error(`${label} 导出内容为空。`);
+  return blob;
+ }, options);
+}
+
 export async function request<T>(workspace:Workspace,path:string,method='GET',body?:unknown,options?:RequestOptions):Promise<T>{
  if (guestFallback?.isActive()) {
   return guestFallback.handle<T>(workspace, path, method, body);

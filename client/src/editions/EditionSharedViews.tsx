@@ -1,4 +1,5 @@
 import { useDiscoveryJob, DiscoveryJobBar } from './useDiscoveryJob';
+import { guestUnavailable } from './providerCapabilities';
 import type { DiscoveryJob } from './discoveryJobs';
 import { PdfCatalogReview, PdfCropDialog } from './PdfCatalogReview';
 import type { PdfLlmTelemetry } from './pdfCatalog';
@@ -45,12 +46,13 @@ import {
   formatPriceBadge,
   type LibraryViewMode,
 } from './MaterialLibraryViews';
-import DrawingSurface from '@/DrawingSurface';
+import { polygonAreaM2 } from '@/fastCalc';
+import DrawingSurface, { type LiveGeometryFrame } from '@/DrawingSurface';
 import { request, url as apiUrl } from '@/api';
 
 const ArchitecturalAxon3D = lazy(() => import('@/ArchitecturalAxon3D'));
 const MaterialSwatch3D = lazy(() => import('@/MaterialSwatch3D'));
-import { normalizePoly } from '@/lib/axonGeometry';
+import { normalizePoly, axonSplice, type AxonSplice } from '@/lib/axonGeometry';
 import { PRICE_TIER_LABEL, getWallMaterial } from '@/detailLibrary';
 import { allocateSpatialRow, procurementStats, LAYER_NAMES, SPATIAL_STATUS, SURFACE_NAMES } from '@/spatialCost';
 import {
@@ -82,11 +84,6 @@ function cardDelay(index: number): CSSProperties {
   return { '--ed-card-delay': `${Math.min(index, 6) * 24}ms` } as CSSProperties;
 }
 
-const AXON_FALLBACK = {
-  pts: [{ x: -0.4, y: -0.4 }, { x: 0.4, y: -0.4 }, { x: 0.4, y: 0.4 }, { x: -0.4, y: 0.4 }],
-  signedArea: 0.8 ** 2,
-};
-
 function grainOf(card: NovaCard | null): 'matte' | 'speckle' | 'ribbed' | 'gloss' | 'wood' {
   const hay = `${card?.name ?? ''} ${card?.materialType ?? ''}`;
   if (/木|oak|wood/i.test(hay)) return 'wood';
@@ -96,6 +93,8 @@ function grainOf(card: NovaCard | null): 'matte' | 'speckle' | 'ribbed' | 'gloss
 }
 
 function AxonVectorFallback({
+  room,
+  splice,
   zoneName,
   areaLabel,
   floorColor,
@@ -104,6 +103,8 @@ function AxonVectorFallback({
   variant,
   dark,
 }: {
+  room: ReturnType<typeof normalizePoly>;
+  splice: AxonSplice | null;
   zoneName: string;
   areaLabel: string;
   floorColor: string;
@@ -114,14 +115,23 @@ function AxonVectorFallback({
 }) {
   const stroke = variant === 'c' ? '#00DDA8' : 'var(--ed-accent)';
   const edge = dark ? '#8994AF' : '#16171B';
+  type Pt = { x: number; y: number };
+  const iso = ({ x, y }: Pt, height = 0) => [(x - y) * 118, (x + y) * 60 - height].join(',');
+  const project = (points: Pt[]) => points.map(p => iso(p)).join(' ');
+  const height = Math.min(74, wallHeightM * 24);
   return (
     <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', padding: 16 }}>
       <svg viewBox="0 0 360 250" style={{ width: '100%', maxWidth: 380, height: 'auto' }} aria-label={`${zoneName} 2.5D 轴测示意`}>
         <g transform="translate(180, 146)">
-          <polygon points="-118,0 0,-60 118,0 0,60" fill={floorColor} fillOpacity="0.88" stroke={edge} strokeWidth="1.4" />
-          <polygon points="-118,0 -118,-68 0,-128 0,-60" fill={wallColor} fillOpacity="0.85" stroke={edge} strokeWidth="1.3" />
-          <polygon points="0,-60 0,-128 118,-68 118,0" fill={dark ? '#242B37' : '#F2F4F8'} stroke={edge} strokeWidth="1.3" />
-          <polyline points="-118,-68 0,-128 118,-68" fill="none" stroke={stroke} strokeWidth="2" />
+          {room.pts.map((a, index) => {
+            const b = room.pts[(index + 1) % room.pts.length];
+            if ((b.y - a.y - (b.x - a.x)) * room.signedArea >= 0) return null;
+            return <polygon key={index} points={[iso(a), iso(a, height), iso(b, height), iso(b)].join(' ')}
+              fill={wallColor} fillOpacity=".85" stroke={edge} strokeWidth="1.3" />;
+          })}
+          <polygon points={project(room.pts)} fill={floorColor} fillOpacity=".88" stroke={edge} strokeWidth="1.4" />
+          {splice && <polygon points={project(splice.secondary)} fill={splice.color} />}
+          {splice?.seams.map((pair, i) => <polyline key={i} points={project(pair)} stroke={edge} />)}
           <text className="ed-axon-room-label" x="0" y="6" textAnchor="middle" fontSize="11" fontFamily="JBM, monospace" fontWeight="600">
             {zoneName} · {areaLabel} m²
           </text>
@@ -158,12 +168,11 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
 }) {
   const dark = (variant === 'a' || variant === 'b') && theme === 'dark';
   const uiPalette = variant === 'c' ? 'nordic-fjord' : dark ? 'obsidian-noir' : 'studio-horizon';
-  const [webglUnsupported, setWebglUnsupported] = useState(() => !detectWebGLSupport());
-
-  const polygon = engine.pointsByZone[engine.selectedId] ?? engine.zone?.points;
-  const axonPts = useMemo(() => polygon && polygon.length >= 3 ? normalizePoly(polygon) : AXON_FALLBACK, [polygon]);
-
-  const wallSpec = engine.spatialCatalog.wall.find(w => w.id === engine.selectedWall.materialId) ?? getWallMaterial(engine.selectedWall.materialId);
+  const previewRef = useRef<((frame: LiveGeometryFrame | null) => void) | null>(null);
+  const settle = useCallback(() => {
+    previewRef.current?.(null);
+    engine.settleDatumGeometry();
+  }, [engine.settleDatumGeometry]);
   const show2D = force2D || engine.canvasView === '2d' || engine.canvasView === 'split';
   const show3D = !force2D && (engine.canvasView === '3d' || engine.canvasView === 'split');
 
@@ -180,7 +189,8 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
                 preview: engine.drawingPreview,
                 defaultDrawingId: engine.defaultPlanZone?.drawing_id,
                 disabled: engine.canvasLocked,
-                editableGeometry: !!engine.draft?.canvas,
+                editableGeometry: engine.editableGeometry,
+                constraints: engine.draft?.canvas?.constraints,
                 addRoom: engine.addRoom,
                 calibrate: engine.calibrate,
                 onImportFloorplan,
@@ -194,7 +204,7 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
               adoptionDisabled
               fixedStudy
               fixedScreenType={variant === 'b'}
-              liveEditEnabled={!engine.busy && !engine.loading && !engine.uncertain && !engine.areaDirty}
+              liveEditEnabled={!engine.canvasLocked}
               baseScaleFactor={engine.baseScaleFactor}
               scaleMultiplier={engine.scaleMultiplier}
               pointsByZone={engine.pointsByZone}
@@ -202,9 +212,12 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
               roomSplices={engine.roomSplices}
               floorCandidates={engine.floorCandidates}
               hasGeometryEdits={engine.hasGeometryEdits}
-              onLiveGeometryFrame={variant === 'b' ? frame => engine.onFrame(frame, true) : engine.onFrame}
+              onLiveGeometryFrame={frame => {
+                engine.onFrame(frame, true);
+                previewRef.current?.(frame);
+              }}
               onLiveGeometryCommit={engine.onCommit}
-              onLiveGeometryEnd={variant === 'b' ? engine.settleDatumGeometry : undefined}
+              onLiveGeometryEnd={settle}
               onResetGeometry={engine.onResetGeometry}
               onGeometryNotice={engine.setNotice}
             />
@@ -213,50 +226,85 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
       )}
 
       {show3D && (
-        <div className="ed-axon-wrap">
-          {engine.draft?.canvas && (!engine.zone || !engine.baseScaleFactor) ? (
-            <div className="ed-axon-badge mono">{engine.zone ? '校准比例后查看轴测' : '新增分区后查看轴测'}</div>
-          ) : <>
-          <div className="ed-axon-badge mono">
-            2.5D AXON // {engine.zone?.name.split(' · ')[0] ?? 'ZONE'} · H {engine.selectedWall.heightM}m · YAW {engine.axonYawDeg}°
-          </div>
-          {!webglUnsupported ? (
-            <div className="ed-axon-host">
-              <Suspense fallback={<div className="code-mono rn-muted-tag" style={{ padding: 16 }}>加载 2.5D 轴测引擎…</div>}>
-                <ArchitecturalAxon3D
-                  fitRoom
-                  pts={axonPts.pts}
-                  signedArea={axonPts.signedArea}
-                  yawDeg={engine.axonYawDeg}
-                  onChangeYawDeg={engine.setAxonYawDeg}
-                  wallHeightM={engine.selectedWall.enabled ? engine.selectedWall.heightM : 2.8}
-                  floorColor={engine.currentCard?.color ?? '#C6C5C0'}
-                  floorGrain={grainOf(engine.currentCard)}
-                  floorFormatLabel={engine.currentCard?.spec ?? '600×600'}
-                  floorImageUrl={engine.currentCard?.imageUrl}
-                  wallColor={engine.selectedWall.enabled ? wallSpec.color : '#EAECEF'}
-                  wallCategory={wallSpec.category}
-                  activeDomain={engine.rightTab === 'wall' ? 'wall' : 'floor'}
-                  fireVeto={false}
-                  uiPalette={uiPalette}
-                  onWebGLUnsupported={() => setWebglUnsupported(true)}
-                />
-              </Suspense>
-            </div>
-          ) : (
-            <AxonVectorFallback
-              zoneName={engine.zone?.name.split(' · ')[0] ?? '房间'}
-              areaLabel={qtyFmt(engine.measurement?.quantity)}
-              floorColor={engine.currentCard?.color ?? '#C6C5C0'}
-              wallColor={engine.selectedWall.enabled ? wallSpec.color : '#EAECEF'}
-              wallHeightM={engine.selectedWall.heightM}
-              variant={variant}
-              dark={dark}
-            />
-          )}
-          </>}
-        </div>
+        <SelectedRoomAxon {...{ engine, variant, dark, uiPalette, previewRef }} />
       )}
+    </div>
+  );
+}
+
+// Keep pointer frames local to the axon. Re-rendering the drawing stage
+// here would compete with its direct SVG writes and reset pointer capture.
+function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef }: {
+  engine: AuroraEngine; variant: Variant; dark: boolean;
+  uiPalette: 'nordic-fjord' | 'obsidian-noir' | 'studio-horizon';
+  previewRef: { current: ((frame: LiveGeometryFrame | null) => void) | null };
+}) {
+  const [webglUnsupported, setWebglUnsupported] = useState(() => !detectWebGLSupport());
+  const [frame, setFrame] = useState<LiveGeometryFrame | null>(null);
+  useEffect(() => {
+    previewRef.current = frame => setFrame(frame?.kind === 'vertex' ? { ...frame, points: frame.points.slice() } : frame);
+    return () => { previewRef.current = null; };
+  }, [previewRef]);
+  const affected = frame?.kind === 'vertex' && frame.multiZones?.[engine.selectedId];
+  const live = frame?.kind === 'vertex' && affected
+    ? { ...frame, points: affected, areaM2: polygonAreaM2(affected, frame.scaleFactor) }
+    : frame && frame.kind !== 'scale' && frame.zoneId === engine.selectedId ? frame : null;
+  const polygon = live?.kind === 'vertex' ? live.points : engine.pointsByZone[engine.selectedId] ?? engine.zone?.points;
+  const yUp = engine.floorplan ? engine.floorplan.bounds.coordinate_system === 'source_xy_y_up'
+    : engine.ctx.state.drawings.find(d => d.id === engine.zone?.drawing_id)?.format?.toLowerCase() === 'dxf';
+  const axonPts = useMemo(() => polygon && polygon.length >= 4 ? normalizePoly(polygon, yUp) : null, [polygon, yUp]);
+  const config = engine.roomSplices[engine.selectedId];
+  const ratio = live?.kind === 'splice' ? live.ratio : config?.ratio;
+  const color = engine.floorCandidates.find(c => c.id === config?.secondaryMaterialId)?.color ?? '#6B859E';
+  const splice = useMemo(() => axonPts && polygon && config?.enabled
+    ? axonSplice(polygon, axonPts, config.axis, ratio, color) : null, [axonPts, polygon, config, ratio, color]);
+  const wallSpec = engine.spatialCatalog.wall.find(w => w.id === engine.selectedWall.materialId) ?? getWallMaterial(engine.selectedWall.materialId);
+  return (
+    <div className="ed-axon-wrap">
+      {!axonPts || (engine.draft?.canvas && !engine.baseScaleFactor) ? (
+        <div className="ed-axon-badge mono">{engine.zone ? '校准比例后查看轴测' : '新增分区后查看轴测'}</div>
+      ) : <>
+      <div className="ed-axon-badge mono">
+        2.5D AXON // {engine.zone?.name.split(' · ')[0] ?? 'ZONE'} · H {engine.selectedWall.heightM}m · YAW {engine.axonYawDeg}°
+      </div>
+      {!webglUnsupported ? (
+        <div className="ed-axon-host">
+          <Suspense fallback={<div className="code-mono rn-muted-tag" style={{ padding: 16 }}>加载 2.5D 轴测引擎…</div>}>
+            <ArchitecturalAxon3D
+              fitRoom
+              pts={axonPts.pts}
+              splice={splice}
+              signedArea={axonPts.signedArea}
+              yawDeg={engine.axonYawDeg}
+              onChangeYawDeg={engine.setAxonYawDeg}
+              wallHeightM={engine.selectedWall.enabled ? engine.selectedWall.heightM : 2.8}
+              floorColor={engine.currentCard?.color ?? '#C6C5C0'}
+              floorGrain={grainOf(engine.currentCard)}
+              floorFormatLabel={engine.currentCard?.spec ?? '600×600'}
+              floorImageUrl={engine.currentCard?.imageUrl}
+              wallColor={engine.selectedWall.enabled ? wallSpec.color : '#EAECEF'}
+              wallCategory={wallSpec.category}
+              activeDomain={engine.rightTab === 'wall' ? 'wall' : 'floor'}
+              fireVeto={false}
+              uiPalette={uiPalette}
+              onWebGLUnsupported={() => setWebglUnsupported(true)}
+            />
+          </Suspense>
+        </div>
+      ) : (
+        <AxonVectorFallback
+          zoneName={engine.zone?.name.split(' · ')[0] ?? '房间'}
+          room={axonPts}
+          splice={splice}
+          areaLabel={live?.kind === 'vertex' ? live.areaM2.toFixed(2) : qtyFmt(engine.measurement?.quantity)}
+          floorColor={engine.currentCard?.color ?? '#C6C5C0'}
+          wallColor={engine.selectedWall.enabled ? wallSpec.color : '#EAECEF'}
+          wallHeightM={engine.selectedWall.heightM}
+          variant={variant}
+          dark={dark}
+        />
+      )}
+      </>}
     </div>
   );
 }
@@ -1027,7 +1075,9 @@ export function LiveCompareView({ engine, variant, matrix, resolvePrice }: { eng
                                   type="button"
                                   className={`ed-loc-btn ${isProvenSaving ? 'is-accent' : ''}`}
                                   disabled={!engine.canApply(card) || isCurrent}
-                                  onClick={() => engine.applyCard(card, true)}
+                                  onClick={async () => {
+                                    if (await engine.applyCard(card, true)) engine.setNotice(`已应用至 ${zoneName}`);
+                                  }}
                                 >
                                   {isCurrent ? '已采用' : card.applyToken ? `采用至 ${zoneName}` : '仅参考'}
                                 </button>
@@ -1519,6 +1569,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
   evidencePanel?: React.ReactNode;
   renderWall?: (items: NovaCard[], actions: import('./MaterialLibraryViews').LibraryViewActions) => React.ReactNode;
 }) {
+  const canIntake = engine.capabilities.serverMaterialIntake;
   const [brief, setBrief] = useState('');
   const [results, setResults] = useState<NovaCard[]>([]);
   const [origin, setOrigin] = useState('公开参考');
@@ -1615,7 +1666,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
     setSearchNote('');
     setSearching(false);
   }
-  const jobs = useDiscoveryJob(variant === 'b', workspace, materialPath, (job, initial) => {
+  const jobs = useDiscoveryJob(canIntake && variant === 'b', workspace, materialPath, (job, initial) => {
     if (initial && !queryEdited.current) loadJob(job);
     else if (attachedJob.current?.job_id === job.job_id && !queryEdited.current) {
       attachedJob.current = job;
@@ -1756,6 +1807,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
     setSearchError('');
     setSearchNote('');
     if (/^https?:\/\//i.test(brief.trim())) {
+      if (!canIntake) setSearchError(guestUnavailable.serverMaterialIntake);
       setSearching(false);
       setDetectedBrand(null);
       setCrossHits([]);
@@ -1802,7 +1854,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
       }
     }, brief.trim() && !presets.includes(brief) ? 200 : 0);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [brief, surface, workspace, materialPath, presets, reloadTick]);
+  }, [brief, surface, workspace, materialPath, presets, reloadTick, canIntake]);
 
   // L2b: Live zero-auth ÖKOBAUDAT EN 15804 EPD search
   const runOpenEpdSearch = useCallback(async () => {
@@ -1845,6 +1897,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
   }, [brief, isUrlBrief, workspace, materialPath, surface, engine]);
 
   const handleBatchFiles = useCallback(async (files: FileList | File[], dryRun = true, forcedSurface?: MaterialSurface) => {
+    if (!engine.capabilities.serverMaterialIntake) return setSearchError(guestUnavailable.serverMaterialIntake);
     const list = Array.from(files);
     if (!list.length) return;
     const reqId = ++batchSeqRef.current;
@@ -1925,6 +1978,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
 
   // L2: Explicit official-site manufacturer search OR direct URL / PDF brochure ingestion
   const runLiveSearch = useCallback(async (refresh = false) => {
+    if (!engine.capabilities.serverMaterialIntake) return setSearchError(guestUnavailable.serverMaterialIntake);
     const q = brief.trim();
     if (!q) return;
     liveCtrlRef.current?.abort();
@@ -2110,6 +2164,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
   }, [workspace, materialPath]);
 
   const handleFile = useCallback(async (file: File) => {
+    if (!canIntake) return setSearchError(guestUnavailable.serverMaterialIntake);
     uploadRef.current?.abort();
     const controller = new AbortController();
     uploadRef.current = controller;
@@ -2132,7 +2187,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
     } finally {
       if (!controller.signal.aborted) setIntakeLoading(false);
     }
-  }, [workspace, materialPath, surface]);
+  }, [workspace, materialPath, surface, canIntake]);
 
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
@@ -2179,7 +2234,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
 
   const poolIds = useMemo(() => new Set(engine.pool.map((p) => p.id)), [engine.pool]);
   const zoneName = engine.zone?.name.split(' · ')[0] ?? '当前区域';
-  const liveEnrichReady = kbStats?.providers?.freeZeroKeyMode === false;
+  const liveEnrichReady = canIntake && kbStats?.providers?.freeZeroKeyMode === false;
 
   useEffect(() => {
     if (!importMenuOpen) return;
@@ -2270,7 +2325,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
       onEnrich: liveEnrichReady ? (card: NovaCard) => void enrichCard(card) : undefined,
       onHuntPrices: liveEnrichReady ? (card: NovaCard) => void huntCardPrices(card) : undefined,
       onFindSubstitutes: (card: NovaCard) => void findCardSubstitutes(card),
-      onDeleteTeam: (card: NovaCard) => void deleteTeamCard(card),
+      onDeleteTeam: canIntake ? (card: NovaCard) => void deleteTeamCard(card) : undefined,
       onEdit: (card: NovaCard) => setEditing(card),
       onAdd: async (card: NovaCard) => {
         setSearchError('');
@@ -2278,11 +2333,16 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
         if (!added) setSearchError('入池失败，请检查研究版本或保存当前修改后重试。');
         return added;
       },
-      onApply: (card: NovaCard) => void engine.commitMaterials([card], { apply: true, compare: true }),
+      onApply: async (card: NovaCard) => {
+        setSearchError('');
+        const applied = await engine.commitMaterials([card], { apply: true, compare: true });
+        if (!applied) setSearchError('未确认材料应用，请核对分区和试算版本。');
+        return applied;
+      },
       categoryOf: normalizeMaterialCategory,
       provOf: provBadge,
     }),
-    [engine, variant, poolIds, teamIdSet, zoneName, enrichingId, huntingPriceId, enrichCard, huntCardPrices, findCardSubstitutes, deleteTeamCard, liveEnrichReady],
+    [engine, variant, canIntake, poolIds, teamIdSet, zoneName, enrichingId, huntingPriceId, enrichCard, huntCardPrices, findCardSubstitutes, deleteTeamCard, liveEnrichReady],
   );
 
   return (
@@ -2291,7 +2351,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
       onDragOver={(e) => {
         if (e.dataTransfer.types.includes('Files')) {
           e.preventDefault();
-          setDragOver(true);
+          if (canIntake) setDragOver(true);
         }
       }}
       onDragLeave={(e) => {
@@ -2302,6 +2362,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
         if (!dropped.length) return;
         e.preventDefault();
         setDragOver(false);
+        if (!canIntake) return setSearchError(guestUnavailable.serverMaterialIntake);
         const batchable = dropped.filter((f) => /\.(?:xlsx|csv|tsv|pdf)$/i.test(f.name));
         if (batchable.length > 0) {
           void handleBatchFiles(batchable, true);
@@ -2340,26 +2401,26 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
                 value={brief}
                 onChange={(e) => editBrief(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' && brief.trim() && !liveSearching) {
+                  if (canIntake && e.key === 'Enter' && brief.trim() && !liveSearching) {
                     e.preventDefault();
                     void runLiveSearch(false);
                   }
                 }}
                 placeholder={
-                  variant === 'b'
+                  !canIntake ? '搜索离线材料、场景、品牌…' : variant === 'b'
                     ? '搜索材质、场景、品牌，或粘贴官网 / PDF 链接…'
                     : '输入设计场景（如：餐饮后厨防滑 / 展厅微水泥）、品牌或粘贴官网/PDF链接…'
                 }
                 id="rn-lib-brief-input"
                 name="library_brief"
-                aria-label="检索材料、空间场景、厂家或粘贴官网链接"
+                aria-label={canIntake ? '检索材料、空间场景、厂家或粘贴官网链接' : '检索离线材料、空间场景、厂家'}
               />
               {brief && (
                 <button type="button" className="rn-lib-clear" aria-label="清空搜索" onClick={() => editBrief('')}>
                   <X size={11} />
                 </button>
               )}
-              {brief.trim() ? (
+              {canIntake && brief.trim() ? (
                 <>
                   <button
                     type="button"
@@ -2398,7 +2459,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
                 </span>
               )}
             </div>
-            {variant === 'b' && brief.trim() && !isUrlBrief && (
+            {canIntake && variant === 'b' && brief.trim() && !isUrlBrief && (
               <label
                 className="code-mono"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, color: 'var(--ed-muted)', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
@@ -2453,16 +2514,17 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
               <button
                 type="button"
                 className={`ed-act-btn ${batchOpen || intakeOpen || importMenuOpen ? 'is-on' : ''}`}
-                aria-expanded={importMenuOpen}
-                aria-haspopup="menu"
-                title="批量导入报价表/PDF 或上传样板识图入库"
-                onClick={() => setImportMenuOpen((v) => !v)}
+                aria-disabled={!canIntake}
+                aria-expanded={canIntake && importMenuOpen}
+                aria-haspopup={canIntake ? 'menu' : undefined}
+                title={canIntake ? '批量导入报价表/PDF 或上传样板识图入库' : guestUnavailable.serverMaterialIntake}
+                onClick={() => canIntake ? setImportMenuOpen(v => !v) : setSearchError(guestUnavailable.serverMaterialIntake)}
               >
                 <Upload size={12} />
                 <span>导入</span>
                 <ChevronDown size={11} className={importMenuOpen ? 'is-rot' : ''} aria-hidden="true" />
               </button>
-              {importMenuOpen && (
+              {canIntake && importMenuOpen && (
                 <div className="rn-lib-import-pop" role="menu" aria-label="材料导入方式">
                   <button
                     type="button"
@@ -2562,6 +2624,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
             <button
               type="button"
               className={`rn-kb-ref-btn code-mono ${refDrawer === 'gov' ? 'is-on' : ''}`}
+              disabled={!canIntake}
               aria-expanded={refDrawer === 'gov'}
               title="查看广州市建设工程造价管理站公开税前综合信息价（免付费官方 PDF 解析）"
               onClick={() => setRefDrawer((v) => (v === 'gov' ? 'none' : 'gov'))}
@@ -2573,6 +2636,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
             <button
               type="button"
               className={`rn-kb-ref-btn code-mono ${refDrawer === 'cc0' ? 'is-on' : ''}`}
+              disabled={!canIntake}
               aria-expanded={refDrawer === 'cc0'}
               title="浏览 ambientCG CC0 1.0 免费可商用通用建筑 PBR 纹理参考"
               onClick={() => setRefDrawer((v) => (v === 'cc0' ? 'none' : 'cc0'))}
@@ -2710,7 +2774,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
                           type="button"
                           className="ed-act-btn is-primary"
                           disabled={!engine.selectedId || engine.editLocked || engine.budgetDirty}
-                          onClick={() => void engine.commitMaterials([cand], { apply: true, compare: true })}
+                          onClick={() => void libActions.onApply(cand)}
                         >
                           应用至当前区
                         </button>
@@ -2824,7 +2888,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
         )}
 
         {/* Batch Team Private Library Drawer (Excel / CSV / Local Supplier PDFs) */}
-        {batchOpen && (
+        {canIntake && batchOpen && (
           <section className="rn-lib-batch-drawer" aria-label="团队私有材料库批量导入">
             <div className="rn-section-head">
               <div>
@@ -3086,7 +3150,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
         )}
 
         {/* On-Demand Multimodal Swatch Intake Drawer (Renders directly inside rn-lib-main below top bar!) */}
-        {intakeOpen && (
+        {canIntake && intakeOpen && (
           <section className="rn-lib-intake-drawer" aria-label="多模态小样识图与补全">
             <div className="rn-intake-left">
               <div className="rn-section-head">
@@ -3244,7 +3308,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
             </div>
 
             <div className="rn-lib-context-right">
-              {!liveSearching && (liveMeta?.triggered || results.some((r) => r.sourceKind === 'web_manufacturer')) && (
+              {canIntake && !liveSearching && (liveMeta?.triggered || results.some((r) => r.sourceKind === 'web_manufacturer')) && (
                 <button
                   type="button"
                   className="rn-ctx-refresh code-mono"
@@ -3319,7 +3383,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
                       <ArrowRight size={12} />
                     </button>
                   )}
-                {brief.trim() && (
+                {canIntake && brief.trim() && (
                   <>
                     <button
                       type="button"
@@ -3443,7 +3507,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
       {editing && (
         <MaterialEditModal
           card={editing}
-          onCrop={editing.pdfEvidence ? () => { setCropCard(editing); setEditing(null); } : undefined}
+          onCrop={canIntake && editing.pdfEvidence ? () => { setCropCard(editing); setEditing(null); } : undefined}
           busy={engine.busy}
           datumFocus={variant === 'b' ? 'name' : undefined}
           saveError={variant === 'b' ? engine.error : undefined}
@@ -3561,7 +3625,7 @@ export function LiveScheduleView({ engine, variant, resolvePrice }: { engine: Au
             type="button"
             className="ed-act-btn"
             disabled={!engine.canExport}
-            title="导出分图层 AutoCAD R2010 DXF（含房间填充、标注与材料图例）"
+            title={engine.capabilities.serverFileExports ? '导出分图层 AutoCAD R2010 DXF（含房间填充、标注与材料图例）' : guestUnavailable.serverFileExports}
             onClick={() => void engine.exportCadDxf(engine.floorplan?.format === 'dxf' ? 'source_copy' : 'overlay')}
           >
             <Download size={12} /> 导出 CAD DXF
@@ -3571,6 +3635,7 @@ export function LiveScheduleView({ engine, variant, resolvePrice }: { engine: Au
             className="ed-act-btn is-primary is-on"
             disabled={!engine.canExport}
             title={
+              !engine.capabilities.serverFileExports ? guestUnavailable.serverFileExports :
               engine.anchorFillEnabled && engine.anchorFilledCount > 0
                 ? '正式采购 CSV 仅导出已保存的权威实价（前端锚点预估不写入招标采购表）'
                 : '导出正式工程采购清单 CSV'

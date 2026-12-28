@@ -97,3 +97,9 @@ def test_page_errors_and_corrupt_pdf(tmp_path):
     path.write_bytes(b"synthetic invalid PDF")
     with pytest.raises(ValueError):
         parse_drawing(path)
+
+
+def test_survey_decimal_area_after_translation():
+    x, y = Decimal("1000000000.000001"), Decimal("-999999999.999999")
+    points = [[x, y], [x+4, y], [x+4, y+3], [x, y+3], [x, y]]
+    assert Decimal(geometry_area(points, "1")) == 12

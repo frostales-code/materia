@@ -131,9 +131,10 @@
   --ed-font-display: 'OutfitVar', 'InterTightVar', var(--ed-cjk-display, var(--ed-cjk-body, 'LXGW Neo XiHei')), 'NSCAuroraVar', 'PingFang SC', sans-serif;
   --mono: 'InterTightVar', var(--ed-cjk-body, 'LXGW Neo XiHei'), 'NSCAuroraVar', -apple-system, sans-serif;
 
-  /* ── Strict 0px Architectural Geometry ── */
-  --dt-control-radius: 0px;
-  --dt-panel-radius: 0px;
+  /* ── Corner Geometry Tokens (Default: Machined Micro-Fillet; Overrideable via data-corner) ── */
+  --dt-control-radius: 4px;
+  --dt-panel-radius: 7px;
+  --dt-chip-radius: 2.5px;
 
   /* ── Unified Neutral Light Surface × Highlight Tokens ── */
   --hud-backdrop: var(--plaster, #F4F5F6);
@@ -282,16 +283,17 @@
   }
 
   /* Mode-calibrated translucency (still single-layer, zero extra borders) */
-  &[data-hud-mode='grid'] {
-    --hud-sheet-bg: color-mix(in oklab, var(--hud-sheet-base) 74%, transparent);
-    --hud-glass-float: color-mix(in oklab, var(--hud-sheet-base) 68%, transparent);
-    --hud-bar-bg: color-mix(in oklab, var(--hud-sheet-base) 62%, transparent);
+  &[data-hud-mode='grid'],
+  &[data-hud-mode='dots'] {
+    --hud-sheet-bg: color-mix(in oklab, var(--hud-sheet-base) 76%, transparent);
+    --hud-glass-float: color-mix(in oklab, var(--hud-sheet-base) 72%, transparent);
+    --hud-bar-bg: color-mix(in oklab, var(--hud-sheet-base) 68%, transparent);
   }
 
-  &[data-hud-mode='fluted'] {
-    --hud-sheet-bg: color-mix(in oklab, var(--hud-sheet-base) 64%, transparent);
-    --hud-glass-float: color-mix(in oklab, var(--hud-sheet-base) 58%, transparent);
-    --hud-bar-bg: color-mix(in oklab, var(--hud-sheet-base) 52%, transparent);
+  &[data-hud-mode='solid'] {
+    --hud-sheet-bg: color-mix(in oklab, var(--hud-sheet-base) 90%, transparent);
+    --hud-glass-float: color-mix(in oklab, var(--hud-sheet-base) 88%, transparent);
+    --hud-bar-bg: color-mix(in oklab, var(--hud-sheet-base) 86%, transparent);
   }
 
   &[data-resizing-sheet='true'] {
@@ -299,45 +301,389 @@
     cursor: ew-resize;
   }
 
-  /* ── Global 0px Razor-Edge Enforcement ── */
+  /* ── Frameless Optical Baselines Always Stay Razor 0px ── */
   & :is(
-    button,
-    select,
-    input,
-    textarea,
     .dt-hud-mode-switch,
     .dt-optical-tabs,
     .dt-optical-tab,
     .dt-seg,
     .dt-channels,
-    .dt-ch-dot,
     .dt-paper,
-    .dt-plan-inspector,
     .dt-channel-head,
-    .dt-card,
-    .dt-specimen,
     .dt-inspect,
     .dt-matrix-scroll,
     .dt-matrix,
     .ed-sub-toggle,
     .rn-lib-seg,
     .rn-kb-strip,
-    .rn-gov-scope-bar,
-    .rn-intent-badge,
-    .rn-boq-mix-bar,
-    .rn-pool-dock,
-    .rn-pool-chip,
-    .dt-appearance-pop,
-    .dt-pricing-pop,
-    .dt-telemetry,
-    .dt-tele-chip,
-    .dt-datum-bar,
-    .dt-datum-bar i,
-    .dt-hud-panel,
-    .dt-tectonic-glass,
-    .dt-hud-action-plate
+    .rn-gov-scope-bar
   ) {
     border-radius: 0 !important;
+  }
+
+  /* ==========================================================================
+   * 3 CURATED ARCHITECTURAL CORNER & HARDWARE CRAFT MODES
+   * 1. scoop   — Ultra-subtle two-layer concave arc with contrast-tinted rear plate
+   * 2. dog-ear — Folded tracing-paper corner paired with crisp 0px sharp corners
+   * 3. pins    — Smooth concentric radius + machined radially-slotted corner fasteners
+   * ========================================================================== */
+
+  /* ── 1. TWO-LAYER CONCAVE SCOOP (Uniform 4-Side Colored Backing Plane + Elevated Front Sheet) ── */
+  &[data-corner='scoop'] {
+    --dt-panel-radius: 13px;
+    --dt-control-radius: 6px;
+    --dt-chip-radius: 4px;
+    --studio-radius-card: 8px;
+    --studio-radius-ctrl: 6px;
+    /* Pure contrasting architectural plane color (zero muddy grey, zero outer border frame) */
+    --scoop-back-plane: color-mix(in oklab, var(--hud-signal) 38%, #ffffff);
+    --scoop-front-cast: color-mix(in oklab, var(--obs) 24%, transparent);
+
+    & :is(
+      .dt-plan-inspector,
+      .dt-telemetry,
+      .dt-appearance-pop,
+      .dt-pricing-pop,
+      .dt-cad-drawer,
+      .dt-drawing-key,
+      .dt-hud-panel,
+      .dt-tectonic-glass,
+      .dt-hud-action-plate
+    ) {
+      border-radius: var(--dt-panel-radius) !important;
+      corner-shape: scoop;
+      border: 1px solid color-mix(in oklab, var(--paper) 84%, var(--ink) 16%) !important;
+      box-shadow:
+        inset 0 1px 0 var(--hud-cut-specular),
+        0 2px 5px -1px var(--scoop-front-cast),
+        0 0 0 4px var(--scoop-back-plane),
+        0 18px 38px -14px color-mix(in oklab, var(--obs) 24%, transparent) !important;
+    }
+
+    & .dt-right-expand-tab {
+      border-radius: 10px 0 0 10px !important;
+      corner-shape: scoop square square scoop;
+    }
+
+    & :is(.dt-card, .dt-specimen) {
+      border-radius: var(--studio-radius-card) !important;
+      corner-shape: scoop;
+    }
+
+    & :is(
+      .dt-study select,
+      .dt-ghost-trigger,
+      .dt-posture-toggle,
+      .dt-appearance-btn,
+      .dt-icon-action,
+      .dt-save-trigger,
+      .dt-plan .dt-tools button:not(.dt-seg button),
+      .dt-plan-inspector button:not(.dt-channels button):not(.dt-optical-tabs button),
+      .dt-plan-inspector select,
+      .dt-plan-inspector input:not([type='checkbox']),
+      .dt-tele-action .dt-alert-btn,
+      .dt-tele-action .dt-export-cta,
+      .dt-tele-chip,
+      .dt-pricing-trigger,
+      .dt-pricing-pop select,
+      .dt-pricing-pop input:not([type='checkbox']),
+      .dt-pricing-pop button,
+      .dt-hero-cta,
+      .dt-work button:not(.dt-optical-tabs button):not(.dt-seg button):not(.ed-sub-toggle button):not(.rn-lib-seg button):not(.rn-kb-chips button):not(.rn-gov-scope-bar button):not(.dt-hud-mode-switch button),
+      .dt-work select,
+      .dt-work input:not([type='checkbox']),
+      .dt-work textarea
+    ) {
+      border-radius: var(--dt-control-radius) !important;
+      corner-shape: scoop;
+    }
+
+    & :is(.dt-study select, .dt-appearance-btn.is-swatch-only) {
+      border-color: color-mix(in oklab, var(--paper) 84%, var(--ink) 16%) !important;
+      box-shadow:
+        0 1px 3px -0.5px var(--scoop-front-cast),
+        0 0 0 2.5px var(--scoop-back-plane);
+    }
+
+    & :is(.dt-skin-chip, .dt-mode-swatch, .dt-swatch-sq, .dt-guest-rail-tag, .rn-intent-badge, .rn-pool-chip, .dt-specimen-label, .dt-loupe-ring-tag) {
+      border-radius: var(--dt-chip-radius) !important;
+      corner-shape: scoop;
+    }
+
+    & .dt-plan-inspector .dt-channel-head { padding: 18px 22px 14px; }
+    & .dt-plan-inspector .dt-flat-sec { padding: 14px 22px; }
+    & .dt-plan-inspector .dt-room-foot { padding: 14px 22px 18px; }
+    & .dt-appearance-pop { padding: 15px; }
+    & .dt-telemetry { height: 48px !important; min-height: 48px !important; padding: 0 22px !important; }
+    & .dt-tele-action :is(.dt-alert-btn, .dt-export-cta) { padding: 0 16px !important; }
+    & .dt-study select { padding: 0 26px 0 13px; }
+    & .dt-specimen .dt-specimen-label { bottom: 9px; left: 11px; }
+    & .dt-specimen .dt-specimen-tools { top: 9px; right: 11px; }
+  }
+
+  &[data-theme='dark'][data-corner='scoop'] {
+    --scoop-back-plane: color-mix(in oklab, var(--hud-signal) 50%, #1a2328);
+    --scoop-front-cast: rgba(0, 0, 0, 0.72);
+  }
+
+  /* ── 2. SHARP-CORNER FOLDED DOG-EAR (0px Crisp Corners + Top-Left Vellum Fold) ── */
+  &[data-corner='dog-ear'] {
+    --dt-panel-radius: 0px;
+    --dt-control-radius: 0px;
+    --dt-chip-radius: 0px;
+    --studio-radius-card: 0px;
+    --studio-radius-ctrl: 0px;
+
+    & :is(
+      button,
+      select,
+      input,
+      textarea,
+      .dt-skin-chip,
+      .dt-mode-swatch,
+      .dt-swatch-sq,
+      .dt-tele-chip,
+      .dt-pricing-trigger,
+      .dt-guest-rail-tag,
+      .rn-intent-badge,
+      .rn-pool-chip,
+      .dt-specimen-label,
+      .dt-loupe-ring-tag,
+      .dt-hero-cta,
+      .dt-appearance-btn
+    ) {
+      border-radius: 0 !important;
+      corner-shape: square;
+    }
+
+    & :is(
+      .dt-plan-inspector,
+      .dt-appearance-pop,
+      .dt-pricing-pop,
+      .dt-cad-drawer,
+      .dt-drawing-key,
+      .dt-hud-panel,
+      .dt-tectonic-glass,
+      .dt-hud-action-plate
+    ) {
+      border-radius: 17px 0 0 0 !important;
+      corner-shape: bevel square square square;
+      box-shadow:
+        inset 0 1px 0 var(--hud-cut-specular),
+        0 16px 36px -18px color-mix(in oklab, var(--obs) 20%, transparent) !important;
+    }
+
+    & .dt-right-expand-tab {
+      border-radius: 10px 0 0 0 !important;
+      corner-shape: bevel square square square;
+    }
+
+    & :is(.dt-plan-inspector, .dt-appearance-pop, .dt-pricing-pop, .dt-telemetry)::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+      z-index: 32;
+      background: linear-gradient(
+        315deg,
+        color-mix(in oklab, var(--ink) 11%, var(--paper)) 0%,
+        color-mix(in oklab, var(--ink) 4%, var(--paper)) 46%,
+        color-mix(in oklab, var(--ink) 24%, transparent) 48.5%,
+        transparent 51%
+      );
+      border-right: 1px solid var(--hud-cut-edge);
+      border-bottom: 1px solid var(--hud-cut-edge);
+      filter: drop-shadow(2px 2px 3px color-mix(in oklab, var(--obs) 12%, transparent));
+    }
+
+    & .dt-telemetry {
+      border-radius: 12px 0 0 0 !important;
+      corner-shape: bevel square square square;
+      height: 48px !important;
+      min-height: 48px !important;
+      padding: 0 18px 0 22px !important;
+      box-shadow:
+        inset 0 1px 0 var(--hud-cut-specular),
+        0 16px 36px -18px color-mix(in oklab, var(--obs) 20%, transparent) !important;
+    }
+
+    & .dt-telemetry::before {
+      width: 11px;
+      height: 11px;
+    }
+
+    & :is(.dt-card, .dt-specimen) {
+      border-radius: 10px 0 0 0 !important;
+      corner-shape: bevel square square square;
+    }
+
+    & .dt-plan-inspector .dt-channel-head { padding: 18px 20px 14px 24px; }
+    & .dt-plan-inspector .dt-flat-sec { padding: 14px 20px; }
+    & .dt-plan-inspector .dt-room-foot { padding: 14px 20px 18px; }
+    & .dt-appearance-pop { padding: 18px 14px 14px; }
+    & .dt-specimen .dt-specimen-label { bottom: 8px; left: 8px; }
+    & .dt-specimen .dt-specimen-tools { top: 8px; right: 8px; }
+  }
+
+  /* ── 3. CYBER-INDUSTRIAL MICRO-PINS (Highlighted Dual-Layer CNC Chassis + Quiet 7px Recessed Torx Bolts) ── */
+  &[data-corner='pins'] {
+    --dt-panel-radius: 14px;
+    --dt-control-radius: 8px;
+    --dt-chip-radius: 5px;
+    --studio-radius-card: 10px;
+    --studio-radius-ctrl: 8px;
+
+    /* Highlighted two-layer CNC sub-chassis tokens */
+    --pins-gasket: color-mix(in oklab, var(--obs) 16%, transparent);
+    --pins-chassis-slab: color-mix(in oklab, #ffffff 80%, var(--hud-signal) 12%);
+    --pins-chassis-rim: color-mix(in oklab, var(--hud-signal) 52%, color-mix(in oklab, var(--ink) 16%, transparent));
+    --pins-chassis-glow: color-mix(in oklab, var(--hud-signal) 22%, transparent);
+
+    /* Understated monochrome CNC micro-fastener tokens (low visual distraction) */
+    --pin-bore: color-mix(in oklab, var(--ink) 20%, transparent);
+    --pin-body: color-mix(in oklab, var(--ink) 5%, var(--paper));
+    --pin-recess: color-mix(in oklab, var(--ink) 32%, transparent);
+    --pin-cross: color-mix(in oklab, var(--ink) 40%, transparent);
+
+    & :is(
+      .dt-plan-inspector,
+      .dt-telemetry,
+      .dt-appearance-pop,
+      .dt-pricing-pop,
+      .dt-cad-drawer,
+      .dt-drawing-key,
+      .dt-hud-panel,
+      .dt-tectonic-glass,
+      .dt-hud-action-plate
+    ) {
+      border-radius: var(--dt-panel-radius) !important;
+      border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent) !important;
+      box-shadow:
+        inset 0 1px 0 var(--hud-cut-specular),
+        0 1px 3px 0 var(--pins-gasket),
+        0 0 0 3.5px var(--pins-chassis-slab),
+        0 0 0 4.5px var(--pins-chassis-rim),
+        0 0 16px -4px var(--pins-chassis-glow),
+        0 18px 40px -16px color-mix(in oklab, var(--obs) 22%, transparent) !important;
+    }
+
+    & .dt-right-expand-tab {
+      border-radius: 12px 0 0 12px !important;
+    }
+
+    /* Layer 1: Quiet tone-on-tone 7px recessed CNC countersunk titanium socket (center 12.5px) */
+    & :is(.dt-plan-inspector, .dt-telemetry, .dt-appearance-pop, .dt-pricing-pop)::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 32;
+      background-repeat: no-repeat;
+      background-size: 7px 7px;
+      background-image:
+        radial-gradient(circle at center, var(--pin-body) 0 2.4px, var(--pin-bore) 2.5px 3.2px, transparent 3.5px),
+        radial-gradient(circle at center, var(--pin-body) 0 2.4px, var(--pin-bore) 2.5px 3.2px, transparent 3.5px),
+        radial-gradient(circle at center, var(--pin-body) 0 2.4px, var(--pin-bore) 2.5px 3.2px, transparent 3.5px),
+        radial-gradient(circle at center, var(--pin-body) 0 2.4px, var(--pin-bore) 2.5px 3.2px, transparent 3.5px);
+      background-position:
+        9px 9px,
+        calc(100% - 9px) 9px,
+        9px calc(100% - 9px),
+        calc(100% - 9px) calc(100% - 9px);
+    }
+
+    /* Layer 2: Precision CNC micro-cross Torx detent (5px × 5px centered at 12.5px, quiet monochrome) */
+    & :is(.dt-plan-inspector, .dt-telemetry, .dt-appearance-pop, .dt-pricing-pop)::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 33;
+      background-repeat: no-repeat;
+      background-size: 5px 5px;
+      background-image:
+        linear-gradient(0deg, transparent 42%, var(--pin-cross) 43% 57%, transparent 58%),
+        linear-gradient(90deg, transparent 42%, var(--pin-cross) 43% 57%, transparent 58%),
+        linear-gradient(0deg, transparent 42%, var(--pin-cross) 43% 57%, transparent 58%),
+        linear-gradient(90deg, transparent 42%, var(--pin-cross) 43% 57%, transparent 58%),
+        linear-gradient(0deg, transparent 42%, var(--pin-cross) 43% 57%, transparent 58%),
+        linear-gradient(90deg, transparent 42%, var(--pin-cross) 43% 57%, transparent 58%),
+        linear-gradient(0deg, transparent 42%, var(--pin-cross) 43% 57%, transparent 58%),
+        linear-gradient(90deg, transparent 42%, var(--pin-cross) 43% 57%, transparent 58%);
+      background-position:
+        10px 10px,
+        10px 10px,
+        calc(100% - 10px) 10px,
+        calc(100% - 10px) 10px,
+        10px calc(100% - 10px),
+        10px calc(100% - 10px),
+        calc(100% - 10px) calc(100% - 10px),
+        calc(100% - 10px) calc(100% - 10px);
+    }
+
+    & :is(.dt-card, .dt-specimen) {
+      border-radius: var(--studio-radius-card) !important;
+    }
+
+    & :is(
+      .dt-study select,
+      .dt-ghost-trigger,
+      .dt-posture-toggle,
+      .dt-appearance-btn,
+      .dt-icon-action,
+      .dt-save-trigger,
+      .dt-plan .dt-tools button:not(.dt-seg button),
+      .dt-plan-inspector button:not(.dt-channels button):not(.dt-optical-tabs button),
+      .dt-plan-inspector select,
+      .dt-plan-inspector input:not([type='checkbox']),
+      .dt-tele-action .dt-alert-btn,
+      .dt-tele-action .dt-export-cta,
+      .dt-tele-chip,
+      .dt-pricing-trigger,
+      .dt-pricing-pop select,
+      .dt-pricing-pop input:not([type='checkbox']),
+      .dt-pricing-pop button,
+      .dt-hero-cta,
+      .dt-work button:not(.dt-optical-tabs button):not(.dt-seg button):not(.ed-sub-toggle button):not(.rn-lib-seg button):not(.rn-kb-chips button):not(.rn-gov-scope-bar button):not(.dt-hud-mode-switch button),
+      .dt-work select,
+      .dt-work input:not([type='checkbox']),
+      .dt-work textarea
+    ) {
+      border-radius: var(--dt-control-radius) !important;
+    }
+
+    & :is(.dt-study select, .dt-appearance-btn.is-swatch-only) {
+      box-shadow:
+        0 1px 2px 0 var(--pins-gasket),
+        0 0 0 2px var(--pins-chassis-slab),
+        0 0 0 3px var(--pins-chassis-rim);
+    }
+
+    & :is(.dt-skin-chip, .dt-mode-swatch, .dt-swatch-sq, .dt-guest-rail-tag, .rn-intent-badge, .rn-pool-chip, .dt-specimen-label, .dt-loupe-ring-tag) {
+      border-radius: var(--dt-chip-radius) !important;
+    }
+
+    & .dt-plan-inspector .dt-channel-head { padding: 20px 24px 14px; }
+    & .dt-plan-inspector .dt-flat-sec { padding: 14px 24px; }
+    & .dt-plan-inspector .dt-room-foot { padding: 14px 24px 20px; }
+    & .dt-appearance-pop { padding: 19px 17px 21px; }
+    & .dt-telemetry { height: 50px !important; min-height: 50px !important; padding: 0 26px !important; }
+    & .dt-specimen .dt-specimen-label { bottom: 9px; left: 10px; }
+    & .dt-specimen .dt-specimen-tools { top: 9px; right: 10px; }
+  }
+
+  &[data-theme='dark'][data-corner='pins'] {
+    --pins-gasket: rgba(0, 0, 0, 0.78);
+    --pins-chassis-slab: color-mix(in oklab, #252930 86%, var(--hud-signal) 14%);
+    --pins-chassis-rim: color-mix(in oklab, var(--hud-signal) 70%, rgba(255, 255, 255, 0.24));
+    --pins-chassis-glow: color-mix(in oklab, var(--hud-signal) 42%, transparent);
+    --pin-bore: rgba(255, 255, 255, 0.14);
+    --pin-body: #23262c;
+    --pin-recess: rgba(0, 0, 0, 0.65);
+    --pin-cross: rgba(235, 240, 246, 0.34);
   }
 
   /* ── Typography Scale Discipline (Max 2 Fonts, Zero 3rd Monospace) ── */
@@ -1096,7 +1442,7 @@
   & .dt-appearance-btn.is-swatch-only .dt-skin-chip {
     width: 16px;
     height: 16px;
-    border-radius: 0;
+    border-radius: var(--dt-chip-radius, 2px);
     border: 1px solid var(--hud-hairline-strong);
   }
 
@@ -1130,15 +1476,15 @@
     top: calc(100% + 8px);
     right: 0;
     z-index: 60;
-    width: 184px;
-    padding: 12px;
+    width: 204px;
+    padding: 13px;
     display: grid;
     gap: 10px;
     background: var(--hud-pop-bg);
     backdrop-filter: blur(20px);
     border: 1px solid var(--hud-cut-edge);
     box-shadow: var(--hud-float-shadow);
-    border-radius: 0;
+    border-radius: var(--dt-panel-radius, 6px);
   }
 
   & .dt-mode-switch {
@@ -1153,7 +1499,7 @@
     width: 100%;
     padding: 0;
     border: 1px solid var(--hud-hairline-strong);
-    border-radius: 0;
+    border-radius: var(--dt-chip-radius, 2px);
     cursor: pointer;
     transition: border-color 140ms ease, outline-color 140ms ease, transform 120ms ease;
   }
@@ -1180,7 +1526,7 @@
     width: 100%;
     padding: 0;
     border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
-    border-radius: 0;
+    border-radius: var(--dt-chip-radius, 2px);
     cursor: pointer;
     transition: transform 120ms ease, outline-color 120ms ease;
   }
@@ -1206,6 +1552,11 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
     border-bottom: 0 !important;
+  }
+
+  & .dt-pop-backdrop-row .dt-hud-mode-switch.dt-corner-switch {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 4px !important;
   }
 
   & .dt-pop-backdrop-row .dt-hud-mode-switch > button {
@@ -3663,6 +4014,8 @@
       z-index: 36 !important;
       border-inline: 0 !important;
       border-bottom: 0 !important;
+      border-radius: 0 !important;
+      corner-shape: square !important;
       background: var(--paper) !important;
       backdrop-filter: none !important;
       filter: none !important;

@@ -1,11 +1,12 @@
 """Editable study geometry and immutable, study-scoped floorplan assets."""
 from collections import OrderedDict
 from copy import deepcopy
+import math
 import re
 from decimal import Decimal, localcontext
 from pathlib import Path
 from threading import Lock
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import uuid4
 
 from fastapi import Form, HTTPException, UploadFile
@@ -39,6 +40,8 @@ def _cached_extract_contours(
     bridge_openings: bool = True,
     include_blocks: bool = True,
     include_layers: list[str] | None = None,
+    page_index: int = 0,
+    calibrated_scale: str | None = None,
 ) -> dict:
     st = src_path.stat()
     key = (
@@ -46,7 +49,7 @@ def _cached_extract_contours(
         st.st_mtime_ns,
         st.st_size,
         format_name,
-        round(min_area_ratio, 6),
+        min_area_ratio, page_index, calibrated_scale,
         include_lines,
         bridge_openings,
         include_blocks,
@@ -57,16 +60,17 @@ def _cached_extract_contours(
         if hit is not None:
             _CAD_EXTRACT_CACHE.move_to_end(key)
             return deepcopy(hit)
-    res = cad_pipeline.extract_and_clean_contours(
-        src_path,
-        format_name,
-        bounds,
-        min_area_ratio=min_area_ratio,
-        include_lines=include_lines,
-        bridge_openings=bridge_openings,
-        include_blocks=include_blocks,
-        include_layers=include_layers,
-    )
+    try:
+        res = cad_pipeline.extract_and_clean_contours(
+            src_path, format_name, bounds, min_area_ratio=min_area_ratio,
+            include_lines=include_lines, bridge_openings=bridge_openings,
+            include_blocks=include_blocks, include_layers=include_layers,
+            page_index=page_index, calibrated_scale=calibrated_scale,
+        )
+    except ValueError:
+        raise
+    except Exception:
+        raise ValueError("轮廓识别失败，底图仍可手动描区。请检查图元或重新导出。") from None
     with _CAD_CACHE_LOCK:
         _CAD_EXTRACT_CACHE[key] = deepcopy(res)
         if len(_CAD_EXTRACT_CACHE) > 24:
@@ -90,14 +94,120 @@ class Calibration(Input):
     page: StrictInt = Field(ge=1)
 
 
+class Constraint(Input):
+    id: Identity
+    active: StrictBool
+
+
+class EdgeRef(Input):
+    zoneId: Identity
+    edgeIndex: StrictInt = Field(ge=0, lt=500)
+
+
+class LengthLock(Constraint, EdgeRef):
+    kind: Literal["edge_length"]
+    lengthM: StrictFloat = Field(gt=0, allow_inf_nan=False)
+
+
+class Orthogonal(Constraint):
+    kind: Literal["orthogonal"]
+    zoneId: Identity
+    vertexIndex: StrictInt | None = Field(default=None, ge=0, lt=500)
+
+
+class LinkedEdges(Constraint):
+    kind: Literal["collinear", "equal_length", "parallel"]
+    a: EdgeRef
+    b: EdgeRef
+
+
+class SharedEdge(Constraint):
+    kind: Literal["shared_edge"]
+    a: EdgeRef
+    b: EdgeRef
+    mode: Literal["coincident", "offset"]
+    offsetM: StrictFloat | None = Field(default=None, allow_inf_nan=False)
+
+
+CanvasConstraint = Annotated[LengthLock | Orthogonal | LinkedEdges | SharedEdge, Field(discriminator="kind")]
+
+
 class Canvas(Input):
     zones: list[CanvasZone] = Field(max_length=100)
     calibration: Calibration | None = None
+    constraints: list[CanvasConstraint] = Field(default_factory=list, max_length=2000)
+
+
+def _check_constraints(constraints, zones, scales):
+    """Verify submitted references and residuals without re-solving client geometry."""
+    seen = set()
+    eps = 1e-7
+
+    def edge(ref):
+        zone = zones.get(ref["zoneId"])
+        ring = zone and zone["points"]
+        index = ref.get("edgeIndex", ref.get("vertexIndex")) or 0
+        if not ring or index >= len(ring) - 1:
+            raise ValueError("约束引用了不存在的分区、边或顶点。")
+        a, b = ring[index:index + 2]
+        size = math.dist(a, b)
+        if not size:
+            raise ValueError("约束边长不能为零。")
+        return ring, index, a, ((b[0] - a[0]) / size, (b[1] - a[1]) / size), size
+
+    def page(ref):
+        z = zones[ref["zoneId"]]
+        return z["drawing_id"], z["drawing_revision"], z["page"]
+
+    for c in constraints:
+        if c["id"] in seen:
+            raise ValueError("约束编号重复。")
+        seen.add(c["id"])
+        kind = c["kind"]
+        ref = c.get("a", c)
+        ring, index, a, (ux, uy), size = edge(ref)
+        scale = scales[ref["zoneId"]]
+        if "b" in c:
+            other, j, b, (vx, vy), span = edge(c["b"])
+            if ref == c["b"] or page(ref) != page(c["b"]):
+                raise ValueError("联动约束必须引用同一底图上的不同边。")
+        if not c["active"]:
+            continue
+        if kind == "edge_length":
+            ok = scale and abs(size * scale - c["lengthM"]) <= eps
+        elif kind == "orthogonal":
+            ok = True
+            for i in range(len(ring) - 1) if c.get("vertexIndex") is None else [index]:
+                p, q, r = ring[i - 1 if i else -2], ring[i], ring[i + 1]
+                product = (p[0] - q[0]) * (r[0] - q[0]) + (p[1] - q[1]) * (r[1] - q[1])
+                if abs(product) > eps * math.dist(p, q) * math.dist(q, r):
+                    ok = False
+                    break
+        elif kind == "equal_length":
+            ok = abs(size - span) * (scale or 1) <= eps
+        else:
+            ok = abs(ux * vy - uy * vx) <= eps
+            if kind != "parallel":
+                x, y = ring[0]
+                area = sum((p[0] - x) * (q[1] - y) - (q[0] - x) * (p[1] - y)
+                           for p, q in zip(ring, ring[1:]))
+                gap = ((b[0] - a[0]) * uy - (b[1] - a[1]) * ux) * (1 if area > 0 else -1)
+                target = (c.get("offsetM") or 0) if c.get("mode") == "offset" else 0
+                ok = ok and (not target or scale) and abs(gap - target / (scale or 1)) <= eps
+                if kind == "shared_edge":
+                    lo, hi = sorted((p[0] - a[0]) * ux + (p[1] - a[1]) * uy for p in other[j:j + 2])
+                    ok = ok and min(hi, size) - max(lo, 0) > eps
+        if not ok:
+            raise ValueError("图形不满足已启用的约束，请检查锁定尺寸和关联边。")
 
 
 class ExtractContours(Input):
     expected_revision: StrictInt = Field(ge=1)
     adopt: StrictBool = True
+    page_index: StrictInt | None = Field(default=None, ge=0, lt=100)
+    page_only: StrictBool = False
+    confirm_replace: StrictBool = False
+    confirmed_scale: StrictStr | None = Field(default=None, max_length=32)
     apply_unit_scale: StrictBool = True
     include_lines: StrictBool = True
     bridge_openings: StrictBool = True
@@ -151,6 +261,7 @@ def normalized_changes(store, workspace, study, changes):
         decimal(scale, "比例尺", maximum=Decimal("1e12"))
     scales = {}
     measurements = {}
+    zone_scales = {}
     for zid, zone in zones.items():
         zone["name"] = zone["name"].strip()
         key = zone["drawing_id"], zone["drawing_revision"], zone["page"]
@@ -165,6 +276,7 @@ def normalized_changes(store, workspace, study, changes):
             scales[key] = (drawing or {}).get("scale_factor") if (drawing or {}).get("scale_confirmed") else None
         calibrated_zone = calibration and (key[0], key[2]) == (calibration["drawing_id"], calibration["page"])
         zone_scale = scale if calibrated_zone else scales[key]
+        zone_scales[zid] = float(zone_scale or 0)
         if not plan and not calibrated_zone and zid in frozen and zone["points"] == frozen[zid].get("points"):
             measurements[zid] = study["changes"]["measurements"][zid]
             continue
@@ -172,6 +284,8 @@ def normalized_changes(store, workspace, study, changes):
         if zone["points"] is not None:
             area = Decimal(geometry_area(zone["points"], zone_scale or "1"))
             if zone_scale:
+                if area < Decimal("0.01"):
+                    raise ValueError("分区面积不能小于 0.01 m²。")
                 if area > Decimal("1000000"):
                     raise ValueError("分区面积超过 1000000 m²。")
                 quantity = format(area, "f")
@@ -181,6 +295,7 @@ def normalized_changes(store, workspace, study, changes):
             raise ValueError("新分区必须有闭合边界。")
         measurements[zid] = {"quantity": quantity, "confirmed": quantity is not None,
                              "note": "按底图比例与分区边界计算" if quantity is not None else "待校准或确认边界"}
+    _check_constraints(canvas.get("constraints", []), zones, zone_scales)
     # JSON form also keeps preview, save and read structurally identical.
     return {**changes, "measurements": measurements}, scale
 
@@ -214,7 +329,20 @@ def confirmed_baseline(study):
 
 def edit_canvas(store, workspace, study, changes):
     changes, scale = normalized_changes(store, workspace, study, changes)
-    return {**study, "canvas_changes": changes, "scale_factor": scale}
+    updated = {**study, "canvas_changes": changes, "scale_factor": scale}
+    plan = study.get("floorplan")
+    if plan and plan.get("cleanup_report"):
+        report = dict(plan["cleanup_report"])
+        cal = changes["canvas"].get("calibration")
+        if cal and cal == plan.get("confirmed_inference"):
+            report.update(scaleProvenance="inferred", scaleConfirmed=True, suggestedScaleFactor=scale)
+        elif cal and cal != plan.get("declared_calibration"):
+            report.update(scaleProvenance="calibrated", scaleConfirmed=True, suggestedScaleFactor=scale)
+        else:
+            report.update(scaleProvenance=plan.get("source_provenance", "inferred"), scaleConfirmed=bool(cal),
+                          suggestedScaleFactor=plan.get("source_scale"))
+        updated["floorplan"] = {**plan, "cleanup_report": report}
+    return updated
 
 
 def asset_dir(store, workspace, study, asset_id):
@@ -227,18 +355,25 @@ def remove_asset(folder, suffix):
     folder.rmdir()
 
 
-def prepare_upload(store, workspace, study, file_name, raw):
+def prepare_upload(store, workspace, study, file_name, raw, page_index=0):
     filename = file_name.replace("\\", "/").rsplit("/", 1)[-1]
     suffix = Path(filename).suffix.lower()
     format_name = suffix.lstrip(".")
+    if format_name == "dwg":
+        raise ValueError("不支持直接读取 DWG。请在 AutoCAD 中绑定外部参照，另存为 DXF（建议 2010 或更新），核对单位后上传。")
+    if not raw or len(raw) > MAX_FILE:
+        raise ValueError("底图不能为空或超过 20 MB。")
+    if page_index and format_name != "pdf":
+        raise ValueError("仅 PDF 支持选择页面。")
     if len(filename) > 200 or not filename.isprintable() or format_name not in PREVIEW_TYPES:
         raise ValueError("请选择 DXF、PDF、PNG 或 JPG 底图。")
     # Text DXF starts with a group code followed by SECTION or a comment group.
     if format_name == "dxf":
-        valid = raw.startswith(b"AutoCAD Binary DXF\r\n\x1a\x00") or bool(
-            re.match(rb"\s*(?:0\s*\r?\n\s*SECTION|999\s*\r?\n)", raw[:256]))
+        valid = raw.startswith(b"AutoCAD Binary DXF\r\n\x1a\x00") or (
+            re.match(rb"\s*(?:0\s*\r?\n\s*SECTION|999\s*\r?\n)", raw[:256]) and
+            re.search(rb"\n\s*0\s*\r?\n\s*EOF\s*$", raw[-2048:]))
     elif format_name == "pdf":
-        valid = raw.startswith(b"%PDF-")
+        valid = raw.startswith(b"%PDF-") and b"%%EOF" in raw[-2048:]
     else:
         valid = raster_type(raw) == PREVIEW_TYPES[format_name]
     if not valid:
@@ -250,16 +385,20 @@ def prepare_upload(store, workspace, study, file_name, raw):
     try:
         path = folder / ("source" + suffix)
         path.write_bytes(raw)
+        pages = []
         if format_name == "dxf":
             preview, bounds, warnings = render_dxf_page(path)
         elif format_name == "pdf":
             metadata = drawing_view(path)
-            bounds = next(iter(metadata["pages"]), None)
+            pages = metadata["pages"]
+            if not 0 <= page_index < len(pages):
+                raise ValueError("PDF 页码超出范围。")
+            bounds = pages[page_index]
             warnings = metadata["warnings"]
-            preview = render_pdf_page(path) if bounds else None
+            preview = render_pdf_page(path, page_index+1)
         else:
             bounds, normalized = read_raster(path)
-            warnings = []
+            warnings = ["图片底图无法自动识别房间，请两点校准后手动描区。"]
             preview = normalized or raw
         if not bounds or not preview:
             raise ValueError("底图没有可预览内容。")
@@ -267,23 +406,35 @@ def prepare_upload(store, workspace, study, file_name, raw):
         cleanup_report = None
         if format_name in ("dxf", "pdf"):
             try:
-                extracted = _cached_extract_contours(path, format_name, bounds)
+                extracted = _cached_extract_contours(path, format_name, bounds, page_index=page_index)
                 cleanup_report = extracted["report"]
             except Exception:
-                cleanup_report = None
+                warnings = [*warnings, "轮廓识别失败，底图已保留。请手动描区或在原软件中简化图元后重新导出。"]
+                cleanup_report = {"cleanedCount": 0, "warnings": [{"code": "recognition_failed", "message": warnings[-1]}],
+                                  "scaleProvenance": "inferred", "scaleConfirmed": False}
         plan = {"id": asset_id, "filename": filename, "format": format_name, "bounds": bounds, "warnings": warnings}
+        if pages:
+            # DrawingSurface binds one imported sheet as local page 1. Retain
+            # original, 0-based page identity separately for extraction/render.
+            plan.update(page_index=page_index, page_count=len(pages), preview_page=page_index,
+                        asset_id=asset_id, bounds={**bounds, "page": 1})
         if cleanup_report is not None:
+            plan["source_provenance"] = cleanup_report.get("scaleProvenance")
+            plan["source_scale"] = cleanup_report.get("suggestedScaleFactor")
             plan["cleanup_report"] = cleanup_report
             plan["extracted_contour_count"] = cleanup_report["cleanedCount"]
         return plan
-    except Exception:
+    except Exception as exc:
         remove_asset(folder, suffix)
-        raise
+        if isinstance(exc, ValueError):
+            raise
+        raise ValueError("无法安全解析底图，请检查文件是否完整。") from None
 
 
 def add_drawing_routes(router, prefix, get, result, workspace_type, default_workspace):
     @router.post(prefix + "/drawing")
     async def upload_drawing(file: UploadFile, expected_revision: Annotated[int, Form(ge=1)],
+                             page_index: Annotated[int, Form(ge=0, lt=100)] = 0,
                              workspace: workspace_type = default_workspace, study_id: str = "legacy"):
         store, study = get(workspace, study_id)
         if expected_revision != study["revision"]:
@@ -291,10 +442,12 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
         raw = await file.read(MAX_FILE + 1)
         if not raw or len(raw) > MAX_FILE:
             raise ValueError("底图不能为空或超过 20 MB。")
-        return await run_in_threadpool(save_upload, store, workspace, study, file.filename or "", raw)
+        return await run_in_threadpool(save_upload, store, workspace, study, file.filename or "", raw, page_index)
 
-    def save_upload(store, workspace, study, filename, raw):
-        plan = prepare_upload(store, workspace, study, filename, raw)
+    def save_upload(store, workspace, study, filename, raw, page_index):
+        plan = prepare_upload(store, workspace, study, filename, raw, page_index)
+        if study.get("floorplan") or study.get("canvas_changes"):
+            plan["rollback_revision"] = study["revision"]
         default_canvas = study.get("default_canvas_changes") if study.get("floorplan") else study.get("canvas_changes")
         active_study = active(study)
         spatial_config = {**config_for(active_study), "walls": {}, "splices": {}, "ceilings": {}}
@@ -324,13 +477,35 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
             study = store.write(workspace, COLLECTION, updates, study["id"], expected_revision, "poc_floorplan_restore")
         return result(store, active(study))
 
+    @router.post(prefix + "/drawing/undo-replacement")
+    def undo_replacement(expected_revision: Annotated[int, Field(ge=1)], workspace: workspace_type = default_workspace,
+                         study_id: str = "legacy"):
+        store, study = get(workspace, study_id)
+        if study["revision"] != expected_revision:
+            raise Conflict("试算版本已变化，请重开最新版本。")
+        revision = (study.get("floorplan") or {}).get("rollback_revision")
+        previous = revision and store.get(workspace, COLLECTION, study["id"], revision)
+        if not previous:
+            raise ValueError("没有可恢复的底图版本。")
+        updates = {k: previous.get(k) for k in ("floorplan", "canvas_changes", "default_canvas_changes", "scale_factor")}
+        result(store, active({**study, **updates}))
+        saved = store.write(workspace, COLLECTION, updates, study["id"], expected_revision, "cad_restore")
+        return result(store, active(saved))
+
     @router.get(prefix + "/drawing/{drawing_id}/preview")
-    def preview_drawing(drawing_id: str, workspace: workspace_type = default_workspace, study_id: str = "legacy"):
+    def preview_drawing(drawing_id: str, page_index: int | None = None, workspace: workspace_type = default_workspace, study_id: str = "legacy"):
         store, study = get(workspace, study_id)
         plan = study.get("floorplan")
         if not plan or plan["id"] != drawing_id:
             raise HTTPException(404, "当前研究中没有该底图。")
-        path = asset_dir(store, workspace, study, drawing_id) / "preview"
+        folder = asset_dir(store, workspace, study, plan.get("asset_id", drawing_id))
+        page = plan.get("page_index", 0) if page_index is None else page_index
+        if plan["format"] == "pdf" and page != plan.get("preview_page", 0):
+            return Response(render_pdf_page(folder / "source.pdf", page+1), media_type="image/png",
+                            headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "no-store"})
+        if plan["format"] != "pdf" and page:
+            raise ValueError("仅 PDF 支持选择页面。")
+        path = folder / "preview"
         if not path.is_file():
             raise HTTPException(404, "底图预览文件不存在。")
         return FileResponse(path, media_type=PREVIEW_TYPES[plan["format"]], headers={
@@ -346,10 +521,18 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
         plan = study.get("floorplan")
         if not plan or plan["format"] not in ("dxf", "pdf"):
             raise ValueError("请先导入 DXF 或 PDF 矢量底图后再执行自动提取轮廓。")
-        src_path = asset_dir(store, workspace, study, plan["id"]) / ("source." + plan["format"])
+        asset_id = plan.get("asset_id", plan["id"])
+        src_path = asset_dir(store, workspace, study, asset_id) / ("source." + plan["format"])
         if not src_path.is_file():
             raise HTTPException(404, "底图原件不存在。")
 
+        page = plan.get("page_index", 0) if payload.page_index is None else payload.page_index
+        same_page = page == plan.get("page_index", 0)
+        active_study = active(study)
+        old_canvas = active_study["changes"].get("canvas") or {}
+        calibration = old_canvas.get("calibration") if same_page else None
+        inferred = calibration and calibration == plan.get("confirmed_inference")
+        manual = calibration and calibration != plan.get("declared_calibration")
         extracted = _cached_extract_contours(
             src_path,
             plan["format"],
@@ -358,13 +541,24 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
             include_lines=payload.include_lines,
             bridge_openings=payload.bridge_openings,
             include_blocks=payload.include_blocks,
-            include_layers=payload.include_layers,
+            include_layers=payload.include_layers, page_index=page,
+            calibrated_scale=calibration_scale(calibration) if manual else None,
         )
         contours = extracted["contours"]
-        layers = extracted.get("layers", [])
         report = extracted["report"]
+        report["scaleConfirmed"] = bool(calibration)
+        if inferred:
+            report["scaleProvenance"] = "inferred"
+        old_zones = old_canvas.get("zones", [])
+        previous = {cad_pipeline.ring_key(z["points"]): z for z in old_zones if z["points"]} if same_page else {}
+        for c in contours:
+            old = previous.get(cad_pipeline.ring_key(c["points"]))
+            if old:
+                c.update(name=old["name"], existingZoneId=old["id"])
         if not payload.adopt:
-            return {"contours": contours, "layers": layers, "report": report}
+            return extracted
+        if payload.page_only and (plan["format"] != "pdf" or same_page):
+            raise ValueError("请选择不同的 PDF 页面。")
         if payload.selected_ids is not None:
             available_ids = {c["id"] for c in contours}
             stale_ids = [sid for sid in payload.selected_ids if sid not in available_ids]
@@ -372,11 +566,20 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
                 raise ValueError("所选轮廓与当前预览不一致或已过期，请重新预览后再采纳。")
             wanted = set(payload.selected_ids)
             contours = [c for c in contours if c["id"] in wanted]
-        if not contours:
+        if payload.page_only:
+            contours = []
+        if not contours and not payload.page_only:
             raise ValueError("未能从该图纸提取出有效闭合房间轮廓，可手动描区、勾选图层或调低最小面积过滤比例。")
 
         overrides = payload.name_overrides or {}
-        active_study = active(study)
+        retained = {c["existingZoneId"] for c in contours if c.get("existingZoneId")}
+        destructive = len(retained) < len(old_zones) or (not same_page and old_canvas.get("calibration"))
+        if destructive and not payload.confirm_replace:
+            raise ValueError("这会替换已编辑的房间或校准，请确认后再采纳。")
+        if not same_page:
+            render_pdf_page(src_path, page+1)  # validate before publishing the new projection
+            plan = {**plan, "asset_id": asset_id, "id": f"{asset_id}-p{page+1}", "page_index": page,
+                    "bounds": {**extracted["bounds"], "page": 1}}
         prev_assignments = active_study["changes"].get("assignments", {})
         prev_spatial = config_for(active_study)
         default_mat = (
@@ -387,7 +590,7 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
         )
         zones = [
             {
-                "id": c["id"],
+                "id": c.get("existingZoneId", c["id"]),
                 "name": (overrides.get(c["id"]) or c["name"]).strip()[:120] or c["name"],
                 "points": c["points"],
                 "drawing_id": plan["id"],
@@ -396,38 +599,44 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
             }
             for c in contours
         ]
-        retained_ids = {z["id"] for z in zones}
-        assignments = {z["id"]: prev_assignments.get(z["id"], default_mat) for z in zones}
+        # Replacing edited geometry must not accidentally inherit an old
+        # binding solely because the original CAD id still matches.
+        assignments = {z["id"]: prev_assignments[z["id"]] if z["id"] in retained else default_mat for z in zones}
         retained_spatial = {
             **prev_spatial,
-            "walls": {k: v for k, v in prev_spatial.get("walls", {}).items() if k in retained_ids},
-            "splices": {k: v for k, v in prev_spatial.get("splices", {}).items() if k in retained_ids},
-            "ceilings": {k: v for k, v in prev_spatial.get("ceilings", {}).items() if k in retained_ids},
+            "walls": {k: v for k, v in prev_spatial.get("walls", {}).items() if k in retained},
+            "splices": {k: v for k, v in prev_spatial.get("splices", {}).items() if k in retained},
+            "ceilings": {k: v for k, v in prev_spatial.get("ceilings", {}).items() if k in retained},
         }
-        calibration = (active_study["changes"].get("canvas") or {}).get("calibration")
+        if destructive:
+            plan = {**plan, "rollback_revision": study["revision"]}
         suggested = report.get("suggestedScaleFactor")
-        if not calibration and payload.apply_unit_scale and suggested:
-            # Synthesize exact unit calibration from DXF $INSUNITS (e.g. mm -> 1000 units = 1 m)
-            unit_m = Decimal(suggested)
-            if unit_m > 0:
-                ref_units = float(Decimal("1") / unit_m)
-                calibration = {
-                    "drawing_id": plan["id"],
-                    "page": 1,
-                    "points": [[0.0, 0.0], [ref_units, 0.0]],
-                    "length_m": "1",
-                }
+        explicit = payload.confirmed_scale is not None
+        if explicit and (calibration or report["scaleProvenance"] != "inferred"
+                         or plan["format"] != "dxf" or payload.confirmed_scale != suggested):
+            raise ValueError("推测比例与预览不一致，请重新核对或手动校准。")
+        if not calibration and suggested and (explicit or
+                (payload.apply_unit_scale and report["scaleProvenance"] == "declared")):
+            calibration = {"drawing_id": plan["id"], "page": 1,
+                           "points": [[0.0, 0.0], [1.0, 0.0]], "length_m": suggested}
+            if explicit:
+                plan = {**plan, "confirmed_inference": calibration}
         new_changes = {
             "budget": active_study["changes"].get("budget"),
             "assignments": assignments,
             "measurements": {},
             "spatial_config": retained_spatial,
-            "selected_zone": zones[0]["id"],
+            "selected_zone": (active_study["changes"]["selected_zone"]
+                              if active_study["changes"]["selected_zone"] in retained else zones[0]["id"] if zones else ""),
             "canvas": {"zones": zones, "calibration": calibration},
         }
+        report["scaleConfirmed"] = bool(calibration)
         updated_plan = {**plan, "cleanup_report": report, "extracted_contour_count": len(zones)}
+        if report["scaleProvenance"] == "declared":
+            updated_plan["declared_calibration"] = calibration
         normalized, scale = normalized_changes(store, workspace, {**study, "floorplan": updated_plan}, new_changes)
         updates = {"floorplan": updated_plan, "canvas_changes": normalized, "scale_factor": scale}
+        result(store, active({**study, **updates}))
         saved = store.write(workspace, COLLECTION, updates, study["id"], study["revision"], "cad_extract_contours")
         out = result(store, active(saved))
         out["cleanup_report"] = report

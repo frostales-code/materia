@@ -56,7 +56,7 @@ def export_hatch_dxf(path, zones, *, mode, source_format, page_bounds, metadata)
     if mode == "source_copy":
         if source_format != "dxf":
             raise ValueError("PDF 只能导出独立 DXF 区域叠加，不能复制为原 CAD 图")
-        document = ezdxf.readfile(path)
+        document = read_dxf(path)
         if len(document.entitydb) > MAX_RENDER_ENTITIES:
             raise ValueError("原 DXF 实体超过安全导出限制")
         if document.dxfversion < "AC1018":
@@ -64,7 +64,7 @@ def export_hatch_dxf(path, zones, *, mode, source_format, page_bounds, metadata)
     else:
         document = ezdxf.new("R2010")
         if source_format == "dxf":
-            source = ezdxf.readfile(path)
+            source = read_dxf(path)
             document.header["$INSUNITS"] = int(source.header.get("$INSUNITS", 0))
         else:
             # PDF source points remain page units, not a fabricated CAD scale.
@@ -195,7 +195,7 @@ def geometry_area(points, scale_factor):
                     continue
                 if _intersects(a, b, c, d):
                     raise ValueError("区域边界自交或相互接触")
-        double = sum((a[0] * b[1] - b[0] * a[1] for a, b in edges), Decimal(0))
+        double = sum((_cross(coords[0], a, b) for a, b in edges), Decimal(0))
         if double == 0:
             raise ValueError("区域面积为零")
         result = abs(double) / 2 * scale * scale
@@ -214,6 +214,8 @@ def _check_path(path):
     path = Path(path)
     if not path.is_file():
         raise ValueError("图纸文件不存在")
+    if not path.stat().st_size:
+        raise ValueError("底图文件为空")
     if path.stat().st_size > MAX_FILE:
         raise ValueError("图纸超过 20 MB 本地解析限制")
     return path
@@ -287,10 +289,20 @@ def _parse_pdf(path, result):
     return result
 
 
-def _parse_dxf(path, result):
+def read_dxf(path):
+    """Legacy exporters sometimes use the GBK alias instead of ANSI_936."""
     import ezdxf
+    with Path(path).open("rb") as stream:
+        header = stream.read(65536)
+    version = re.search(rb"\$ACADVER\s+1\s+AC(\d{4})", header)
+    legacy = version and int(version[1]) < 1021
+    gbk = re.search(rb"\$DWGCODEPAGE\s+3\s+(?:GBK|CP936|ANSI_936)\s", header, re.I)
+    return ezdxf.readfile(path, encoding="gbk" if legacy and gbk else None)
+
+
+def _parse_dxf(path, result):
     try:
-        document = ezdxf.readfile(path)
+        document = read_dxf(path)
         unit_code = int(document.header.get("$INSUNITS", 0))
         declared = UNIT_CODES.get(unit_code)
         if declared:
@@ -380,6 +392,7 @@ def raster_type(raw):
 
 
 def read_raster(path):
+    path = _check_path(path)
     from PIL import Image, ImageOps
     media_type = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
     try:
@@ -445,7 +458,6 @@ def render_dxf_page(path, page=1):
     path = _check_path(path)
     if path.suffix.lower() != ".dxf" or isinstance(page, bool) or page != 1:
         raise ValueError("DXF 仅支持模型空间第 1 页预览")
-    import ezdxf
     from ezdxf.addons.drawing import Frontend, RenderContext, config, layout, svg
     from ezdxf.math import BoundingBox2d
 
@@ -454,7 +466,7 @@ def render_dxf_page(path, page=1):
     allowed = {"LINE", "LWPOLYLINE", "POLYLINE", "ARC", "CIRCLE", "ELLIPSE", "SPLINE", "TEXT", "MTEXT",
                "INSERT", "ATTRIB", "ATTDEF", "SOLID", "TRACE", "3DFACE", "DIMENSION", "HATCH", "POINT"}
     try:
-        document = ezdxf.readfile(path)
+        document = read_dxf(path)
         if len(document.entitydb) > MAX_RENDER_ENTITIES:
             raise ValueError("DXF 实体及块定义超过 50000 个安全预览限制")
         xrefs = {block.name.casefold() for block in document.blocks if block.block.is_xref or block.block.is_xref_overlay}
@@ -477,6 +489,7 @@ def render_dxf_page(path, page=1):
         class SafeFrontend(Frontend):
             depth = 0
             count = 0
+            instances = 0
 
             def draw_entities(self, entities, *, filter_func=None):
                 # Composite blocks call draw_entities again. Filter before the
@@ -496,7 +509,9 @@ def render_dxf_page(path, page=1):
                 if kind == "INSERT" and entity.dxf.name.casefold() in xrefs:
                     skipped.add("XREF")
                     return
-                if kind == "INSERT" and entity.mcount > MAX_RENDER_ENTITIES:
+                if kind == "INSERT":
+                    self.instances += entity.dxf.row_count * entity.dxf.column_count
+                if self.instances > MAX_RENDER_ENTITIES:
                     # Empty MINSERT blocks otherwise expand an unbounded array
                     # without ever reaching the child-entity drawing budget.
                     raise ValueError("DXF 阵列块展开数量超过本地安全预览限制")

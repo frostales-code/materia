@@ -75,6 +75,31 @@ const archive = { id: 'archive', label: '方案库', short: '方案' };
 
 type StagePosture = 'tracing-sheet' | 'infinite-horizon';
 type SheetWidthPreset = 'peek' | 'work' | 'expand';
+type CornerCraftMode = 'scoop' | 'dog-ear' | 'pins';
+
+const CORNER_MODES: readonly { id: CornerCraftMode; label: string }[] = [
+  { id: 'scoop', label: '内凹弧' },
+  { id: 'dog-ear', label: '折页角' },
+  { id: 'pins', label: '微销钉' },
+];
+
+const CORNER_MODE_SET = new Set<string>(CORNER_MODES.map((m) => m.id));
+
+function isCornerMode(v: string | null): v is CornerCraftMode {
+  return Boolean(v && CORNER_MODE_SET.has(v));
+}
+
+function readCornerMode(): CornerCraftMode {
+  try {
+    const q = new URLSearchParams(window.location.search).get('corner');
+    if (isCornerMode(q)) return q;
+    const saved = window.localStorage.getItem('aurora_corner_mode');
+    if (isCornerMode(saved)) return saved;
+    return 'scoop';
+  } catch {
+    return 'scoop';
+  }
+}
 
 const SHEET_PRESET_VW: Record<SheetWidthPreset, number> = {
   peek: 30,
@@ -100,13 +125,16 @@ export default function AuroraEditionB({
   const [accentId, setAccentId] = useState<EditionBAccentId>(readEditionBAccent);
   const [hudMode, setHudMode] = useState<HudVisualMode>(() => {
     try {
+      const q = new URLSearchParams(window.location.search).get('hud');
+      if (q === 'grid' || q === 'dots' || q === 'solid') return q;
       const saved = window.localStorage.getItem('aurora_hud_mode');
-      if (saved === 'grid' || saved === 'wireframe' || saved === 'fluted') return saved;
+      if (saved === 'grid' || saved === 'dots' || saved === 'solid') return saved;
       return 'grid';
     } catch {
       return 'grid';
     }
   });
+  const [cornerMode, setCornerMode] = useState<CornerCraftMode>(readCornerMode);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const [editing, setEditing] = useState<NovaCard | null>(null);
   const [inspectOpen, setInspectOpen] = useState(false);
@@ -363,6 +391,15 @@ export default function AuroraEditionB({
     }
   };
 
+  const selectCornerMode = (next: CornerCraftMode) => {
+    setCornerMode(next);
+    try {
+      window.localStorage.setItem('aurora_corner_mode', next);
+    } catch {
+      // ignore storage failure
+    }
+  };
+
   const navigateChannel = (nextTab: (typeof views)[number]['id']) => {
     if (view.id === nextTab && e.realm === 'studio') {
       if (nextTab !== 'plan' && sheetCollapsed) setSheetCollapsed(false);
@@ -534,7 +571,7 @@ export default function AuroraEditionB({
             </div>
 
             <div className="dt-pop-backdrop-row">
-              <div className="dt-hud-mode-switch" role="tablist" aria-label="空间视觉模式">
+              <div className="dt-hud-mode-switch" role="tablist" aria-label="画布底纹">
                 <button
                   type="button"
                   role="tab"
@@ -547,21 +584,38 @@ export default function AuroraEditionB({
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={hudMode === 'wireframe'}
-                  className={hudMode === 'wireframe' ? 'is-on' : ''}
-                  onClick={() => selectHudMode('wireframe')}
+                  aria-selected={hudMode === 'dots'}
+                  className={hudMode === 'dots' ? 'is-on' : ''}
+                  onClick={() => selectHudMode('dots')}
                 >
-                  线框
+                  点阵
                 </button>
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={hudMode === 'fluted'}
-                  className={hudMode === 'fluted' ? 'is-on' : ''}
-                  onClick={() => selectHudMode('fluted')}
+                  aria-selected={hudMode === 'solid'}
+                  className={hudMode === 'solid' ? 'is-on' : ''}
+                  onClick={() => selectHudMode('solid')}
                 >
-                  长虹
+                  纯色
                 </button>
+              </div>
+            </div>
+
+            <div className="dt-pop-backdrop-row">
+              <div className="dt-hud-mode-switch dt-corner-switch" role="tablist" aria-label="角部工艺对比">
+                {CORNER_MODES.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={cornerMode === m.id}
+                    className={cornerMode === m.id ? 'is-on' : ''}
+                    onClick={() => selectCornerMode(m.id)}
+                  >
+                    {m.label}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -684,6 +738,7 @@ export default function AuroraEditionB({
       data-accent={accentId}
       data-skin-mode={themeMode}
       data-hud-mode={hudMode}
+      data-corner={cornerMode}
       data-stage-posture={stagePosture}
       data-sheet-open={sheetVisible ? 'true' : 'false'}
       data-sheet-collapsed={sheetOpen && sheetCollapsed ? 'true' : 'false'}

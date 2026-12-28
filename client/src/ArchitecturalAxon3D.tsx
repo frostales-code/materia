@@ -5,6 +5,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import type { AxonSplice } from './lib/axonGeometry';
 import type { UiPaletteId } from './uiPalettes';
 
 export interface AxonPt2 {
@@ -18,6 +19,7 @@ export interface ArchitecturalAxon3DProps {
   yawDeg: number;
   onChangeYawDeg?: (nextDeg: number) => void;
   wallHeightM: number;
+  splice?: AxonSplice | null;
   floorColor: string;
   floorGrain: 'matte' | 'speckle' | 'ribbed' | 'gloss' | 'wood';
   floorFormatLabel: string;
@@ -367,6 +369,7 @@ interface WallEntry {
 
 export default function ArchitecturalAxon3D({
   pts,
+  splice,
   yawDeg,
   onChangeYawDeg,
   wallHeightM,
@@ -445,6 +448,7 @@ export default function ArchitecturalAxon3D({
     const initH = Math.max(200, container.clientHeight || 242);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    renderer.localClippingEnabled = true;
     renderer.setPixelRatio(dpr);
     renderer.setSize(initW, initH, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -756,6 +760,7 @@ export default function ArchitecturalAxon3D({
     const floorMesh = new THREE.Mesh(floorGeo, eng.floorMat);
     floorMesh.position.y = 0.018;
     floorMesh.receiveShadow = true;
+    floorMesh.name = 'room-floor';
     eng.roomRoot.add(floorMesh);
 
     // 2C. Thick Extruded Architectural Walls (Guaranteed-Outward Normals + Camera-Aware Cutaway!)
@@ -932,6 +937,35 @@ export default function ArchitecturalAxon3D({
     eng.gtaoPass.setSceneClipBox(new THREE.Box3(new THREE.Vector3(-4.2, -0.5, -4.2), new THREE.Vector3(4.2, wallH + 0.5, 4.2)));
     eng.renderNow();
   }, [pts, wallH]);
+
+  // Clip a second copy of the *triangulated* floor. A single concave
+  // half-plane can contain disconnected islands, so never triangulate the
+  // bridged outline returned for SVG fills. Ratio drags reuse the room mesh.
+  useEffect(() => {
+    const eng = engineRef.current;
+    const floor = eng?.roomRoot.getObjectByName('room-floor');
+    if (!eng || !splice || !(floor instanceof THREE.Mesh)) return;
+    const { axis, direction, cut, color } = splice;
+    const normal = new THREE.Vector3(axis === 'x' ? direction : 0, 0, axis === 'y' ? direction : 0);
+    const finish = new THREE.MeshStandardMaterial({ color, roughness: .78,
+      clippingPlanes: [new THREE.Plane(normal, -cut * SCALE * direction)] });
+    const patch = new THREE.Mesh(floor.geometry, finish);
+    patch.position.y = floor.position.y + .002;
+    patch.receiveShadow = true;
+    const seamGeometry = new THREE.BufferGeometry().setFromPoints(splice.seams.flat().map(p =>
+      new THREE.Vector3(p.x * SCALE, patch.position.y + .003, p.y * SCALE)));
+    const seamMaterial = new THREE.LineBasicMaterial({ color: eng.skirtingMat.color });
+    const seam = new THREE.LineSegments(seamGeometry, seamMaterial);
+    eng.roomRoot.add(patch, seam);
+    eng.renderNow();
+    return () => {
+      eng.roomRoot.remove(patch, seam);
+      finish.dispose();
+      seamGeometry.dispose();
+      seamMaterial.dispose();
+      if (engineRef.current === eng) eng.renderNow();
+    };
+  }, [pts, wallH, splice]);
 
   // 3. Update Camera Orbit + Camera-Aware Wall Cutaway (60fps zero-rebuild!)
   useEffect(() => {

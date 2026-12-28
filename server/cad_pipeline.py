@@ -1,785 +1,483 @@
-"""End-to-end CAD contour extraction, geometric cleanup, room-text labeling, and R2010 DXF export."""
+"""Study CAD recognition, geometric cleanup and R2010 DXF export."""
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 import hashlib
 import io
+from itertools import islice
 import math
 from pathlib import Path
 import re
+from statistics import median
 from typing import Any
 
 from . import drawings
+from .cad_geometry import (_dist, _signed_area, _split_planar_segments, bounds_of, classify_rings,
+                           clean_polygon, extract_line_cycles, overlapping_rooms, point_in_polygon, polygon_centroid, ring_key)
+from .cad_text import clean_text as _clean_cad_text, label_point, label_rank
 
-PREFERRED_ROOM_LAYERS = ("room", "area", "floor", "zone", "space", "finish", "wall", "房间", "区域", "地面", "功能", "墙")
 NOISE_LAYER_PATTERNS = re.compile(
-    r"dim|标注|axis|轴|text|文字|furn|家具|door|门|window|窗|title|图框|border|frame|grid|网格|note|说明|sanit|洁具|卫浴|plant|绿植|equip|设备",
-    re.I,
-)
+    r"defpoints|dim|标注|axis|轴|text|文字|furn|家具|door|门|window|窗|title|图框|图签|border|frame|grid|"
+    r"网格|note|说明|sanit|洁具|卫浴|plant|绿植|equip|设备|column|(?:^|[-_])col(?:$|[-_\d])|柱|schedule_legend", re.I)
 NOISE_BLOCK_PATTERNS = re.compile(
-    r"(?:^|[\s_\-])(?:door|window|furn|bed|sofa|chair|table|desk|wc|toilet|sink|basin|bath|tree|plant|car|north|arrow|title|stamp|sym|axis|dim)(?:$|[\s_\-\d])|门|窗|家具|床|沙发|桌|椅|洁具|卫浴|树|车|指北|图框|图签|轴号|标高",
-    re.I,
-)
-DIMENSION_TEXT_RE = re.compile(r"^[+\-±]?\d+(?:\.\d+)?(?:\s*(?:mm|cm|m|m²|㎡|%))?$", re.I)
+    r"(?:^|[\s_\-])(?:door|window|furn\w*|bed|sofa|chair|table|desk|wc|toilet|sink|basin|bath|tree|plant|car|"
+    r"north|arrow|title\w*|stamp|sym|axis|dim)(?:$|[\s_\-\d])|门|窗|家具|床|沙发|桌|椅|洁具|卫浴|树|车|指北|图框|图签|轴号|标高", re.I)
+FRAME = re.compile("title|frame|border|图框|图签", re.I)
+MAX_SEGMENTS = 6000
+MAX_VERTICES = 500
+MAX_RINGS = 1400
+MAX_EXPANSION = 3000
+MAX_PATH = 8192
 
 
-def _dist(a: tuple[float, float], b: tuple[float, float]) -> float:
-    return math.hypot(b[0] - a[0], b[1] - a[1])
+class Recognition:
+    def __init__(self, layers, lines, blocks, bridge, page_index, calibration):
+        self.allowed = None if layers is None else {s.strip().casefold() for s in layers}
+        self.lines, self.blocks, self.bridge = lines, blocks, bridge
+        self.page_index = page_index
+        self.scale = float(calibration) if calibration else None
+        self.labels = []
+        self.raw = []
+        self.segments = []
+        self.origins = defaultdict(set)
+        self.layers = Counter()
+        self.recommended = {}
+        self.expansion = 0
+        self.point_budget = 200000
+        self.warning_codes = set()
+        self.report = {
+            "unit": "unknown", "suggestedScaleFactor": None, "scaleProvenance": "inferred",
+            "scaleConfirmed": bool(calibration), "pageIndex": page_index,
+            "warnings": [], "truncation": {}, "rings": [], "excludedVoids": 0, "excludedReview": 0,
+            "excludedNoise": 0, "removedInvalid": 0, "removedDuplicates": 0, "removedFrames": 0,
+            "removedNoise": 0, "namedFromText": 0, "bridgedOpenings": 0, "skippedNoiseBlocks": 0,
+        }
 
+    def warn(self, code, message):
+        if code not in self.warning_codes:
+            self.warning_codes.add(code)
+            self.report["warnings"].append({"code": code, "message": message})
 
-def _signed_area(pts: list[tuple[float, float]]) -> float:
-    if len(pts) < 3:
-        return 0.0
-    # Shift to local origin so survey-coordinate drawings at (1e9, 1e9) keep full float64 precision
-    ox, oy = pts[0]
-    area2 = 0.0
-    n = len(pts)
-    for i in range(n):
-        x1, y1 = pts[i][0] - ox, pts[i][1] - oy
-        x2, y2 = pts[(i + 1) % n][0] - ox, pts[(i + 1) % n][1] - oy
-        area2 += x1 * y2 - x2 * y1
-    return 0.5 * area2
+    def truncate(self, kind, count=1):
+        counts = self.report["truncation"]
+        counts[kind] = counts.get(kind, 0) + count
+        self.warn("limit_" + kind, "达到识别上限，部分对象已排除。请拆分图纸或减少所选图层。")
 
+    def eligible(self, layer, visible=True):
+        self.layers[layer] += 1
+        default = visible and not NOISE_LAYER_PATTERNS.search(layer)
+        self.recommended[layer] = default or self.recommended.get(layer, False)
+        if self.allowed is not None:
+            return layer.casefold() in self.allowed
+        if not default:
+            self.report["excludedNoise"] += 1
+            if FRAME.search(layer):
+                self.report["removedFrames"] += 1
+        return default
 
-def polygon_centroid(pts: list[list[float]] | list[tuple[float, float]]) -> tuple[float, float]:
-    """Compute interior centroid (falls back to interior midpoint for concave L-shapes)."""
-    ring = [(float(p[0]), float(p[1])) for p in pts[:-1]] if len(pts) >= 4 and pts[0] == pts[-1] else [(float(p[0]), float(p[1])) for p in pts]
-    if not ring:
-        return (0.0, 0.0)
-    ox, oy = ring[0]
-    a2 = 0.0
-    cx = 0.0
-    cy = 0.0
-    n = len(ring)
-    for i in range(n):
-        x0, y0 = ring[i][0] - ox, ring[i][1] - oy
-        x1, y1 = ring[(i + 1) % n][0] - ox, ring[(i + 1) % n][1] - oy
-        cross = x0 * y1 - x1 * y0
-        a2 += cross
-        cx += (x0 + x1) * cross
-        cy += (y0 + y1) * cross
-    if abs(a2) > 1e-12:
-        cand = (ox + cx / (3.0 * a2), oy + cy / (3.0 * a2))
-        if point_in_polygon(cand[0], cand[1], ring):
-            return cand
-    # Concave polygon fallback: scan horizontal centerline for longest interior chord
-    xs = [p[0] for p in ring]
-    ys = [p[1] for p in ring]
-    mid_y = 0.5 * (min(ys) + max(ys))
-    intersections: list[float] = []
-    for i in range(n):
-        x0, y0 = ring[i]
-        x1, y1 = ring[(i + 1) % n]
-        if (y0 <= mid_y < y1) or (y1 <= mid_y < y0):
-            t = (mid_y - y0) / (y1 - y0)
-            intersections.append(x0 + t * (x1 - x0))
-    intersections.sort()
-    best_x = 0.5 * (min(xs) + max(xs))
-    best_span = -1.0
-    for i in range(0, len(intersections) - 1, 2):
-        span = intersections[i + 1] - intersections[i]
-        if span > best_span:
-            best_span = span
-            best_x = 0.5 * (intersections[i] + intersections[i + 1])
-    return (best_x, mid_y)
+    def tolerances(self, pdf=False):
+        # Physical distances in metres. Without a scale use small, fixed
+        # source-unit thresholds and disable inferred doorway closures.
+        self.snap = .005 / self.scale if self.scale else (.1 if pdf else .001)
+        self.merge = self.snap / 10
+        self.error = .001 / self.scale if self.scale else (.05 if pdf else .001)
+        self.door = 1.2 / self.scale if self.scale and self.bridge and not pdf else 0
+        if self.report["scaleConfirmed"]:
+            self.report.update(scaleProvenance="calibrated", suggestedScaleFactor=str(self.scale))
 
-
-def point_in_polygon(px: float, py: float, poly: list[tuple[float, float]] | list[list[float]]) -> bool:
-    ring = poly[:-1] if len(poly) >= 4 and poly[0] == poly[-1] else poly
-    inside = False
-    n = len(ring)
-    if n < 3:
-        return False
-    j = n - 1
-    for i in range(n):
-        xi, yi = float(ring[i][0]), float(ring[i][1])
-        xj, yj = float(ring[j][0]), float(ring[j][1])
-        if ((yi > py) != (yj > py)) and (px < (xj - xi) * (py - yi) / ((yj - yi) or 1e-18) + xi):
-            inside = not inside
-        j = i
-    return inside
-
-
-def clean_polygon(
-    raw_pts: list[tuple[float, float]] | list[list[float]],
-    *,
-    merge_tol: float = 1e-3,
-    close_tol: float | None = None,
-    simplify_sin: float = 2e-3,
-) -> list[list[float]] | None:
-    """Clean a raw CAD/PDF polyline: deduplicate, snap-close, remove collinear vertices, validate simple polygon."""
-    pts = [(float(p[0]), float(p[1])) for p in raw_pts if len(p) >= 2 and math.isfinite(float(p[0])) and math.isfinite(float(p[1]))]
-    if len(pts) < 3:
-        return None
-    # Remove consecutive near-duplicate points
-    dedup: list[tuple[float, float]] = [pts[0]]
-    for pt in pts[1:]:
-        if _dist(pt, dedup[-1]) > merge_tol:
-            dedup.append(pt)
-    if len(dedup) < 3:
-        return None
-    # Snap closure if near-closed
-    snap = close_tol if close_tol is not None else merge_tol * 5.0
-    if _dist(dedup[0], dedup[-1]) <= snap:
-        dedup.pop()
-    if len(dedup) < 3:
-        return None
-
-    # Remove collinear redundant vertices iteratively
-    changed = True
-    while changed and len(dedup) >= 4:
-        changed = False
-        next_ring: list[tuple[float, float]] = []
-        n = len(dedup)
-        for i in range(n):
-            prev_pt = dedup[(i - 1) % n]
-            cur_pt = dedup[i]
-            next_pt = dedup[(i + 1) % n]
-            v1x, v1y = cur_pt[0] - prev_pt[0], cur_pt[1] - prev_pt[1]
-            v2x, v2y = next_pt[0] - cur_pt[0], next_pt[1] - cur_pt[1]
-            l1 = math.hypot(v1x, v1y)
-            l2 = math.hypot(v2x, v2y)
-            if l1 <= merge_tol or l2 <= merge_tol:
-                changed = True
-                continue
-            cross = abs(v1x * v2y - v1y * v2x)
-            dot = v1x * v2x + v1y * v2y
-            # Drop collinear straight-through vertex (keep 180-deg spike to be rejected if self-overlapping)
-            if dot > 0 and (cross / (l1 * l2)) < simplify_sin:
-                changed = True
-                continue
-            next_ring.append(cur_pt)
-        if len(next_ring) < 3:
-            return None
-        dedup = next_ring
-
-    if len(dedup) < 3 or len(dedup) > 500:
-        return None
-
-    # Normalize CCW winding
-    if _signed_area(dedup) < 0:
-        dedup.reverse()
-
-    # Round cleanly to avoid floating-point dust
-    closed = [[round(x, 4), round(y, 4)] for x, y in dedup]
-    closed.append(closed[0][:])
-    try:
-        drawings.geometry_area(closed, "1")
-    except ValueError:
-        return None
-    return closed
-
-
-def _bridge_wall_openings(
-    adj: dict[tuple[int, int], set[tuple[int, int]]],
-    node_coords: dict[tuple[int, int], tuple[float, float]],
-    *,
-    snap_tol: float,
-    door_gap_tol: float,
-) -> int:
-    """Bridge doorway / wall-opening gaps between dangling wall endpoints so open-door rooms close cleanly."""
-    if door_gap_tol <= snap_tol:
-        return 0
-
-    def outward_dir(u: tuple[int, int]) -> tuple[float, float] | None:
-        nbrs = adj.get(u)
-        if not nbrs or len(nbrs) != 1:
-            return None
-        nb = next(iter(nbrs))
-        ux, uy = node_coords[u]
-        nx, ny = node_coords[nb]
-        dx, dy = ux - nx, uy - ny
-        length = math.hypot(dx, dy)
-        if length <= 1e-9:
-            return None
-        return (dx / length, dy / length)
-
-    dangling = [k for k, nbrs in adj.items() if len(nbrs) == 1]
-    if not dangling:
-        return 0
-
-    # Pass 1: match collinear opposing jambs (classic doorway opening) and perpendicular corner openings
-    pair_candidates: list[tuple[int, float, tuple[int, int], tuple[int, int]]] = []
-    dirs = {u: outward_dir(u) for u in dangling}
-    for i, u in enumerate(dangling):
-        du = dirs[u]
-        if du is None:
-            continue
-        ux, uy = node_coords[u]
-        for v in dangling[i + 1:]:
-            if v in adj[u]:
-                continue
-            dv = dirs[v]
-            if dv is None:
-                continue
-            vx, vy = node_coords[v]
-            dist = math.hypot(vx - ux, vy - uy)
-            if dist <= snap_tol or dist > door_gap_tol:
-                continue
-            gx, gy = (vx - ux) / dist, (vy - uy) / dist
-            dot_u = du[0] * gx + du[1] * gy
-            dot_v = dv[0] * (-gx) + dv[1] * (-gy)
-            if dot_u >= 0.92 and dot_v >= 0.92:
-                # Priority 0: straight collinear doorway jambs
-                pair_candidates.append((0, dist, u, v))
-            elif (dot_u >= 0.94 and abs(dot_v) <= 0.25) or (dot_v >= 0.94 and abs(dot_u) <= 0.25):
-                # Priority 1: doorway flush against a perpendicular corner wall
-                pair_candidates.append((1, dist, u, v))
-
-    pair_candidates.sort(key=lambda item: (item[0], item[1]))
-    used: set[tuple[int, int]] = set()
-    bridged = 0
-    for _, _, u, v in pair_candidates:
-        if u in used or v in used:
-            continue
-        adj[u].add(v)
-        adj[v].add(u)
-        used.add(u)
-        used.add(v)
-        bridged += 1
-
-    # Pass 2: remaining dangling jambs that point straight into an existing corridor T-junction vertex
-    remaining = [u for u in dangling if u not in used and len(adj.get(u, ())) == 1]
-    all_nodes = list(adj.keys())
-    for u in remaining:
-        du = outward_dir(u)
-        if du is None:
-            continue
-        ux, uy = node_coords[u]
-        best_target: tuple[float, tuple[int, int]] | None = None
-        for w in all_nodes:
-            if w == u or w in adj[u] or len(adj.get(w, ())) < 2:
-                continue
-            wx, wy = node_coords[w]
-            dist = math.hypot(wx - ux, wy - uy)
-            if dist <= snap_tol or dist > door_gap_tol:
-                continue
-            gx, gy = (wx - ux) / dist, (wy - uy) / dist
-            if du[0] * gx + du[1] * gy >= 0.96:
-                if best_target is None or dist < best_target[0]:
-                    best_target = (dist, w)
-        if best_target is not None:
-            w = best_target[1]
-            adj[u].add(w)
-            adj[w].add(u)
-            bridged += 1
-
-    return bridged
-
-
-Point = tuple[float, float]
-Segment = tuple[Point, Point]
-
-
-def _split_planar_segments(segments: list[Segment], snap_tol: float) -> list[Segment]:
-    """Node wall crossings and T-junctions before the face walk."""
-    walls = list(dict.fromkeys((min(a, b), max(a, b)) for a, b in segments if a != b))
-    if not walls:
-        return []
-    vectors = [(b[0] - a[0], b[1] - a[1]) for a, b in walls]
-    lengths2 = [dx * dx + dy * dy for dx, dy in vectors]
-    cuts = [[(0.0, a), (1.0, b)] for a, b in walls]
-    snapped: dict[Point, tuple[float, Point]] = {}
-    tol2 = snap_tol * snap_tol
-
-    def split_at_endpoint(i: int, pt: Point) -> None:
-        a, b = walls[i]
-        if pt == a or pt == b:
+    def path(self, pts, closed, layer, kind, group=None, loop=None):
+        self.point_budget -= len(pts)
+        if self.point_budget < 0:
+            raise ValueError("识别顶点超过安全限制，请分图层处理。")
+        if len(pts) > MAX_PATH:
+            self.truncate("vertices", len(pts)-MAX_PATH)
             return
-        dx, dy = vectors[i]
-        t = ((pt[0] - a[0]) * dx + (pt[1] - a[1]) * dy) / lengths2[i]
-        if 0 < t < 1:
-            projected = (a[0] + t * dx, a[1] + t * dy)
-            dist2 = (pt[0] - projected[0]) ** 2 + (pt[1] - projected[1]) ** 2
-            if dist2 <= tol2:
-                if pt not in snapped or dist2 < snapped[pt][0]:
-                    snapped[pt] = (dist2, projected)
-                cuts[i].append((t, pt))
-
-    # Sweep along the axis on which the average box covers the least of the plan.
-    def coverage(axis: int) -> float:
-        span = max(max(a[axis], b[axis]) for a, b in walls) - min(min(a[axis], b[axis]) for a, b in walls)
-        return sum(abs(v[axis]) + snap_tol for v in vectors) / max(span, snap_tol)
-
-    axis = min((0, 1), key=coverage)
-    other = 1 - axis
-    boxes = sorted((min(a[axis], b[axis]), max(a[axis], b[axis]),
-                    min(a[other], b[other]), max(a[other], b[other]), i)
-                   for i, (a, b) in enumerate(walls))
-    for pos, (_, right, low, high, i) in enumerate(boxes):
-        a, b = walls[i]
-        dx, dy = vectors[i]
-        for jpos in range(pos + 1, len(boxes)):
-            left, _, bottom, top, j = boxes[jpos]
-            if left > right + snap_tol:
-                break
-            if bottom > high + snap_tol or top < low - snap_tol:
-                continue
-            c, d = walls[j]
-            ex, ey = vectors[j]
-            det = dx * ey - dy * ex
-            if det:
-                cx, cy = c[0] - a[0], c[1] - a[1]
-                t = (cx * ey - cy * ex) / det
-                u = (cx * dy - cy * dx) / det
-                if 0 < t < 1 and 0 < u < 1:
-                    cross = (a[0] + t * dx, a[1] + t * dy)
-                    cuts[i].append((t, cross))
-                    cuts[j].append((u, cross))
+        if len(pts) < 2:
+            return
+        if not all(math.isfinite(v) and abs(v) <= 1e12 for p in pts for v in p):
+            raise ValueError("坐标超出安全范围。")
+        if closed or len(pts) >= 3 and _dist(pts[0], pts[-1]) <= self.snap:
+            self.ring(pts, [layer], kind, group, loop)
+        elif self.lines and kind != "hatch":
+            for a, b in zip(pts, pts[1:]):
+                if len(self.segments) >= MAX_SEGMENTS:
+                    self.truncate("segments")
                     continue
-            # Also splits partial and nested collinear overlaps at both ends.
-            split_at_endpoint(i, c)
-            split_at_endpoint(i, d)
-            split_at_endpoint(j, a)
-            split_at_endpoint(j, b)
+                self.segments.append((a, b))
+                self.origins[min(a, b), max(a, b)].add(layer)
+        elif kind == "hatch":
+            raise ValueError("填充边界未闭合。")
 
-    fragments: dict[Segment, None] = {}
-    for wall_cuts in cuts:
-        points = [snapped[p][1] if p in snapped else p for _, p in sorted(wall_cuts)]
-        for a, b in zip(points, points[1:]):
-            if a != b:
-                fragments[(min(a, b), max(a, b))] = None
-    return list(fragments)
+    def ring(self, pts, layers, kind, group=None, loop=None):
+        if len(self.raw) >= MAX_RINGS:
+            raise ValueError("轮廓数量超过安全限制，请拆分图层。")
+        self.raw.append((pts, layers, kind, group, loop))
 
+    def dxf(self, path):
+        from ezdxf.math import Matrix44
 
-def extract_line_cycles(
-    segments: list[tuple[tuple[float, float], tuple[float, float]]],
-    *,
-    snap_tol: float,
-    door_gap_tol: float = 0.0,
-    max_cycles: int = 40,
-    stats_out: dict[str, int] | None = None,
-) -> list[list[tuple[float, float]]]:
-    """Recover minimal closed room faces from disconnected CAD LINE segments via planar left-turn walk."""
-    if len(segments) < 3 or len(segments) > 6000 or snap_tol <= 0:
-        return []
-
-    def qkey(pt: tuple[float, float]) -> tuple[int, int]:
-        return (round(pt[0] / snap_tol), round(pt[1] / snap_tol))
-
-    segments = _split_planar_segments(segments, snap_tol)
-    node_coords: dict[tuple[int, int], tuple[float, float]] = {}
-    adj: dict[tuple[int, int], set[tuple[int, int]]] = defaultdict(set)
-    for a, b in segments:
-        ka, kb = qkey(a), qkey(b)
-        if ka == kb:
-            continue
-        node_coords.setdefault(ka, a)
-        node_coords.setdefault(kb, b)
-        adj[ka].add(kb)
-        adj[kb].add(ka)
-
-    bridged = _bridge_wall_openings(adj, node_coords, snap_tol=snap_tol, door_gap_tol=door_gap_tol)
-    if stats_out is not None:
-        stats_out["bridgedOpenings"] = bridged
-
-    # Iteratively prune degree-1 dangling walls/stubs
-    pruned = True
-    while pruned:
-        pruned = False
-        dead = [k for k, nbrs in adj.items() if len(nbrs) < 2]
-        for k in dead:
-            for nb in list(adj[k]):
-                adj[nb].discard(k)
-            del adj[k]
-            pruned = True
-
-    if len(adj) < 3:
-        return []
-
-    # Sort outgoing edges around each node by polar angle
-    sorted_nbrs: dict[tuple[int, int], list[tuple[int, int]]] = {}
-    for u, nbrs in adj.items():
-        ux, uy = node_coords[u]
-        sorted_nbrs[u] = sorted(
-            nbrs,
-            key=lambda v: math.atan2(node_coords[v][1] - uy, node_coords[v][0] - ux),
-        )
-
-    visited_half_edges: set[tuple[tuple[int, int], tuple[int, int]]] = set()
-    cycles: list[list[tuple[float, float]]] = []
-
-    for u, nbrs in sorted_nbrs.items():
-        for v in nbrs:
-            if (u, v) in visited_half_edges:
-                continue
-            face_nodes = []
-            cur_u, cur_v = u, v
-            while (cur_u, cur_v) not in visited_half_edges:
-                visited_half_edges.add((cur_u, cur_v))
-                face_nodes.append(cur_u)
-                ring = sorted_nbrs.get(cur_v)
-                if not ring or len(ring) < 2:
-                    break
-                try:
-                    back_idx = ring.index(cur_u)
-                except ValueError:
-                    break
-                # Next clockwise edge after incoming gives minimal CCW interior face
-                next_v = ring[(back_idx - 1) % len(ring)]
-                cur_u, cur_v = cur_v, next_v
-            if (cur_u, cur_v) == (u, v) and len(face_nodes) >= 3:
-                poly = [node_coords[k] for k in face_nodes]
-                # Positive signed area = interior face (negative = outer boundary face)
-                if _signed_area(poly) > 0:
-                    cycles.append(poly)
-                    if len(cycles) >= max_cycles:
-                        return cycles
-    return cycles
-
-
-def _clean_cad_text(raw: str) -> str:
-    # Strip AutoCAD MTEXT formatting codes like \P, \fArial;, {\C1;...}
-    txt = re.sub(r"\\[A-Za-z][^;]*;", " ", raw or "")
-    txt = txt.replace("\\P", " ").replace("{", "").replace("}", "")
-    txt = re.sub(r"\s+", " ", txt).strip()
-    if not txt or len(txt) > 36 or DIMENSION_TEXT_RE.match(txt):
-        return ""
-    return txt
-
-
-def _filter_and_name_contours(
-    raw_candidates: list[dict[str, Any]],
-    text_labels: list[tuple[float, float, str]],
-    bbox_area: float,
-    span: float,
-    *,
-    min_area_ratio: float,
-    max_frame_ratio: float,
-    max_contours: int,
-) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    merge_tol = max(span * 1e-4, 1e-4)
-    close_tol = max(span * 5e-3, 1e-3)
-
-    stats = {
-        "rawCount": len(raw_candidates),
-        "cleanedCount": 0,
-        "removedInvalid": 0,
-        "removedNoise": 0,
-        "removedFrames": 0,
-        "removedDuplicates": 0,
-        "namedFromText": 0,
-    }
-
-    cleaned: list[dict[str, Any]] = []
-    for item in raw_candidates:
-        poly = clean_polygon(item["points"], merge_tol=merge_tol, close_tol=close_tol)
-        if not poly:
-            stats["removedInvalid"] += 1
-            continue
-        area = abs(_signed_area([(p[0], p[1]) for p in poly[:-1]]))
-        if bbox_area > 0 and area < bbox_area * min_area_ratio:
-            stats["removedNoise"] += 1
-            continue
-        cx, cy = polygon_centroid(poly)
-        layer = str(item.get("layer") or "")
-        layer_cf = layer.casefold()
-        layer_score = 2 if any(k in layer_cf for k in PREFERRED_ROOM_LAYERS) else (0 if NOISE_LAYER_PATTERNS.search(layer) else 1)
-        xs_p = [p[0] for p in poly[:-1]]
-        ys_p = [p[1] for p in poly[:-1]]
-        cleaned.append({
-            "points": poly,
-            "area_raw": area,
-            "bbox_wh": (max(xs_p) - min(xs_p), max(ys_p) - min(ys_p)),
-            "centroid": (cx, cy),
-            "layer": layer,
-            "source_kind": item.get("source_kind", "polyline"),
-            "layer_score": layer_score,
-        })
-
-    # Drop outer border/titleblock frames if smaller interior rooms exist, or if explicitly on a frame/noise layer
-    if bbox_area > 0 and cleaned:
-        explicit_frames = [c for c in cleaned if c["layer_score"] == 0 and c["area_raw"] > bbox_area * max_frame_ratio]
-        if explicit_frames:
-            stats["removedFrames"] += len(explicit_frames)
-            cleaned = [c for c in cleaned if not (c["layer_score"] == 0 and c["area_raw"] > bbox_area * max_frame_ratio)]
-    if len(cleaned) > 1 and bbox_area > 0:
-        non_frame = [c for c in cleaned if c["area_raw"] <= bbox_area * max_frame_ratio]
-        if non_frame:
-            stats["removedFrames"] += len(cleaned) - len(non_frame)
-            cleaned = non_frame
-
-    # Deduplicate overlapping polygons (same centroid & area within 5%)
-    cleaned.sort(key=lambda c: (-c["layer_score"], -c["area_raw"], len(c["points"])))
-    deduped: list[dict[str, Any]] = []
-    cent_tol = max(span * 0.02, 1e-2)
-    for cand in cleaned:
-        cx, cy = cand["centroid"]
-        is_dup = False
-        for kept in deduped:
-            kx, ky = kept["centroid"]
-            if _dist((cx, cy), (kx, ky)) <= cent_tol:
-                ratio = abs(cand["area_raw"] - kept["area_raw"]) / max(kept["area_raw"], 1e-9)
-                cw, ch = cand["bbox_wh"]
-                kw, kh = kept["bbox_wh"]
-                w_ratio = abs(cw - kw) / max(kw, 1e-9)
-                h_ratio = abs(ch - kh) / max(kh, 1e-9)
-                if ratio <= 0.06 and w_ratio <= 0.08 and h_ratio <= 0.08:
-                    is_dup = True
-                    break
-        if is_dup:
-            stats["removedDuplicates"] += 1
-        else:
-            deduped.append(cand)
-
-    # Sort spatially (top-to-bottom, left-to-right) and auto-name from interior text labels
-    deduped.sort(key=lambda c: (-round(c["centroid"][1], 1), round(c["centroid"][0], 1)))
-    deduped = deduped[:max_contours]
-
-    used_names: dict[str, int] = defaultdict(int)
-    used_ids: dict[str, int] = defaultdict(int)
-    contours: list[dict[str, Any]] = []
-    for idx, cand in enumerate(deduped, 1):
-        poly = cand["points"]
-        matched_texts = [txt for tx, ty, txt in text_labels if point_in_polygon(tx, ty, poly)]
-        if matched_texts:
-            # Prefer shortest meaningful room label (e.g. "客厅" over long construction notes)
-            base_name = min(matched_texts, key=len)
-            stats["namedFromText"] += 1
-        else:
-            base_name = f"房间 {idx:02d}"
-        used_names[base_name] += 1
-        final_name = base_name if used_names[base_name] == 1 else f"{base_name} #{used_names[base_name]}"
-        ring_sig = sorted((round(p[0], 2), round(p[1], 2)) for p in poly[:-1])
-        geom_sig = f"{ring_sig}|{round(cand['area_raw'], 2)}"
-        base_id = "cad-" + hashlib.sha1(geom_sig.encode("utf-8")).hexdigest()[:8]
-        used_ids[base_id] += 1
-        stable_id = base_id if used_ids[base_id] == 1 else f"{base_id}-{used_ids[base_id]}"
-        contours.append({
-            "id": stable_id,
-            "name": final_name,
-            "layer": cand["layer"],
-            "sourceKind": cand["source_kind"],
-            "vertexCount": len(poly) - 1,
-            "areaRaw": round(cand["area_raw"], 4),
-            "centroid": cand["centroid"],
-            "points": poly,
-        })
-
-    stats["cleanedCount"] = len(contours)
-    return contours, stats
-
-
-def extract_and_clean_contours(
-    path: Path,
-    format_name: str,
-    bounds: dict[str, Any],
-    *,
-    min_area_ratio: float = 0.005,
-    max_frame_ratio: float = 0.92,
-    include_lines: bool = True,
-    bridge_openings: bool = True,
-    include_blocks: bool = True,
-    include_layers: list[str] | None = None,
-    max_contours: int = 36,
-) -> dict[str, Any]:
-    """Extract, geometrically clean, deduplicate, and text-name room contours from DXF or PDF."""
-    width = float(bounds.get("width") or 0)
-    height = float(bounds.get("height") or 0)
-    bbox_area = max(width * height, 1e-6)
-    span = max(width, height, 1.0)
-    raw_candidates: list[dict[str, Any]] = []
-    text_labels: list[tuple[float, float, str]] = []
-    sources_used: set[str] = set()
-    layer_counts: dict[str, int] = defaultdict(int)
-    allowed_layers = {s.strip() for s in include_layers if s and s.strip()} if include_layers is not None else None
-    unit = "unknown"
-    suggested_scale: str | None = None
-    skipped_noise_blocks = 0
-    line_stats: dict[str, int] = {"bridgedOpenings": 0}
-
-    if format_name == "dxf":
-        import ezdxf
-        from ezdxf import path as ezpath
-
-        doc = ezdxf.readfile(path)
+        doc = drawings.read_dxf(path)
+        if len(doc.entitydb) > drawings.MAX_RENDER_ENTITIES:
+            raise ValueError("DXF 实体过多，请拆分底图。")
         unit_code = int(doc.header.get("$INSUNITS", 0))
         declared = drawings.UNIT_CODES.get(unit_code)
         if declared:
-            unit, suggested_scale = declared
+            unit, factor = declared
+            self.report.update(unit=unit, suggestedScaleFactor=factor, scaleProvenance="declared")
+            self.scale = self.scale or float(factor)
+        elif not self.scale:
+            self.warn("unknown_units", f"DXF 单位未声明或不支持（INSUNITS={unit_code}）。推测比例仅供参考，请两点校准。")
+        self.tolerances()
+        hidden = {l.dxf.name.casefold() for l in doc.layers if l.is_off() or l.is_frozen()}
+        xrefs = {b.name.casefold() for b in doc.blocks if b.block.is_xref or b.block.is_xref_overlay}
+        if xrefs:
+            self.warn("xref", "未读取外部参照 XREF，请先在原软件中绑定。")
+        for entity in doc.modelspace():
+            self.entity(entity, Matrix44(), hidden, xrefs)
 
-        msp = doc.modelspace()
-        line_segments: list[tuple[tuple[float, float], tuple[float, float]]] = []
-        flatten_dist = max(span * 0.004, 1e-3)
-
-        virtual_budget = 3000
-
-        def collect_entity(entity: Any, inherited_layer: str | None = None, depth: int = 0) -> None:
-            nonlocal skipped_noise_blocks, virtual_budget
-            kind = entity.dxftype()
-            raw_layer = str(getattr(entity.dxf, "layer", "") or "")
-            layer = inherited_layer if (inherited_layer and raw_layer in ("", "0")) else raw_layer
-            if kind == "INSERT":
-                if NOISE_BLOCK_PATTERNS.search(entity.dxf.name) or NOISE_LAYER_PATTERNS.search(layer):
-                    skipped_noise_blocks += 1
-                    return
-                if include_blocks and virtual_budget > 0 and depth < 16:
-                    try:
-                        for index, child in enumerate(entity.virtual_entities()):
-                            if index >= 400 or virtual_budget <= 0:
-                                break
-                            virtual_budget -= 1
-                            collect_entity(child, layer, depth + 1)
-                    except ezdxf.DXFError:
-                        pass
+    def entity(self, e, matrix, hidden, xrefs, parent="0", depth=0, visible=True, labels_only=False):
+        kind = e.dxftype()
+        layer = e.dxf.get("layer", "0") or "0"
+        if layer == "0":
+            layer = parent
+        visible = visible and layer.casefold() not in hidden and not e.dxf.get("invisible", 0)
+        if kind == "INSERT":
+            name = e.dxf.name
+            if name.casefold() in xrefs or not self.blocks:
                 return
-            if kind in ("TEXT", "MTEXT"):
-                try:
-                    raw_str = entity.plain_text() if kind == "MTEXT" else str(entity.dxf.get("text", ""))
-                    cleaned_str = _clean_cad_text(raw_str)
-                    if cleaned_str:
-                        ins = entity.dxf.insert
-                        text_labels.append((float(ins.x), float(ins.y), cleaned_str))
-                except Exception:
+            if (NOISE_BLOCK_PATTERNS.search(name) or NOISE_LAYER_PATTERNS.search(layer)) and (
+                    self.allowed is None or layer.casefold() not in self.allowed):
+                self.report["skippedNoiseBlocks"] += 1
+                self.eligible(layer, False)
+                if not re.search("text|文字|房名", layer, re.I):
                     return
+                # Labels can be nested on a dedicated annotation layer.
+                # Do not re-enable geometry by descending into that block.
+                labels_only = True
+            if depth >= 16:
+                raise ValueError("DXF 块递归超过 16 层。")
+            if e.dxf.row_count * e.dxf.column_count > MAX_EXPANSION:
+                raise ValueError("DXF 阵列块超过安全识别限制。")
+            block = e.block()
+            if block is None:
+                self.warn("missing_block", "未找到部分图块定义。")
                 return
+            for ref in e.multi_insert() if e.mcount > 1 else (e,):
+                # Compose in local-to-world order. Virtual entities cannot
+                # express every reflected / sheared nested INSERT as an INSERT.
+                transform = ref.matrix44() @ matrix
+                self.expansion += 1 + len(block) + len(ref.attribs)
+                if self.expansion > MAX_EXPANSION:
+                    raise ValueError("DXF 图块展开超过安全识别限制。")
+                for child in block:
+                    if child.dxftype() != "ATTDEF" or child.is_const:
+                        self.entity(child, transform, hidden, xrefs, layer, depth+1, visible, labels_only)
+                for attribute in ref.attribs:
+                    self.entity(attribute, matrix, hidden, xrefs, layer, depth+1, visible, labels_only)
+            return
+        if kind in ("TEXT", "MTEXT", "ATTRIB", "ATTDEF"):
+            if visible:
+                text = _clean_cad_text(e.text if kind == "MTEXT" else e.dxf.text)
+                if text:
+                    point = matrix.transform(label_point(e))
+                    self.labels.append((point.x, point.y, text))
+            return
+        if labels_only:
+            return
+        if kind in ("IMAGE", "PDFUNDERLAY", "DWFUNDERLAY", "DGNUNDERLAY"):
+            self.warn("external_image", "外部图片与参照底图不参与识别。")
+        if kind not in {"LWPOLYLINE", "POLYLINE", "HATCH", "LINE", "ARC", "CIRCLE", "ELLIPSE", "SPLINE"}:
+            return
+        if not self.eligible(layer, visible):
+            return
+        self.geometry(e, matrix, kind, layer)
 
-            if kind in ("LWPOLYLINE", "POLYLINE", "HATCH", "LINE"):
-                layer_counts[layer or "0"] += 1
-                if allowed_layers is not None and (layer or "0") not in allowed_layers:
+    def geometry(self, e, matrix, kind, layer):
+        from ezdxf import path as ezpath
+        from ezdxf.math import arc_segment_count
+
+        def world(vertices):
+            points = list(islice(matrix.transform_vertices(vertices), MAX_PATH+1))
+            if points and any(abs(v.z-points[0].z) > self.merge for v in points):
+                self.warn("non_planar", "非水平几何已跳过，请确认绘图平面。")
+                return []
+            return [(v.x, v.y) for v in points]
+
+        if kind == "LINE":
+            if self.lines:
+                self.path(world([e.dxf.start, e.dxf.end]), False, layer, "line")
+            return
+        # Flatten curves after the full path transform, or conservatively
+        # divide the source error by an upper bound on the linear stretch.
+        if kind == "HATCH":
+            group = f"{e.dxf.handle}:{self.expansion}"
+            for index, boundary in enumerate(e.paths):
+                path = ezpath.from_hatch_boundary_path(boundary, e.ocs(), e.dxf.elevation.z)
+                if not len(path):
+                    raise ValueError("填充边界为空，请检查图纸。")
+                for loop in path.sub_paths():
+                    pts = world_local(loop.transform(matrix), self.error, self.merge)
+                    if len(pts) < 3 or len(pts) > MAX_PATH:
+                        raise ValueError("填充边界无法完整转换，请拆分图层。")
+                    self.path(pts, loop.is_closed, layer, "hatch", group, index)
+            return
+        if kind in ("POLYLINE", "LWPOLYLINE"):
+            if kind == "POLYLINE" and not (e.is_2d_polyline or e.is_3d_polyline):
+                self.warn("mesh", "网格多段线不参与面积识别。")
+                return
+            closed = e.closed if kind == "LWPOLYLINE" else e.is_closed
+            if kind == "POLYLINE" and e.is_3d_polyline and any(v.dxf.bulge for v in e.vertices):
+                # Some exporters attach planar bulges to WCS vertices with
+                # the 3D flag. Never interpret a non-planar arc as a floor.
+                from ezdxf.math import OCS
+                vertices = e.vertices
+                z = vertices[0].dxf.location.z
+                if any(abs(v.dxf.location.z-z) > 1e-9 for v in vertices):
+                    self.warn("non_planar", "非水平几何已跳过，请确认绘图平面。")
                     return
-
-            if kind in ("LWPOLYLINE", "POLYLINE"):
-                pts: list[tuple[float, float]] | None = None
-                try:
-                    if kind == "LWPOLYLINE":
-                        has_bulge = any(p[4] != 0 for p in entity.get_points("xyseb"))
-                        if has_bulge:
-                            p = ezpath.make_path(entity)
-                            pts = [(v.x, v.y) for v in p.flattening(flatten_dist)]
-                        else:
-                            pts = [(p[0], p[1]) for p in entity.get_points("xy")]
-                    else:
-                        if entity.is_2d_polyline:
-                            pts = [(v.dxf.location.x, v.dxf.location.y) for v in entity.vertices]
-                except Exception:
+                path = ezpath.Path()
+                ezpath.add_2d_polyline(path, [(v.dxf.location.x, v.dxf.location.y, v.dxf.bulge) for v in vertices],
+                                       close=closed, ocs=OCS(), elevation=z)
+                pts = world_local(path.transform(matrix), self.error, self.merge)
+            elif e.has_arc:
+                pts = world_local(ezpath.make_path(e).transform(matrix), self.error, self.merge)
+            else:
+                # ezdxf maps planar vertices via ocs().to_wcs including
+                # elevation. 3D POLYLINE points are already in WCS.
+                pts = world(e.vertices_in_wcs() if kind == "LWPOLYLINE" else e.points_in_wcs())
+            self.path(pts, closed, layer, "polyline")
+            return
+        stretch = math.sqrt(sum(matrix.transform_direction(v).magnitude_square
+                                for v in ((1, 0, 0), (0, 1, 0), (0, 0, 1))))
+        if kind == "SPLINE" and (e.dxf.degree > 32 or len(e.control_points) + len(e.fit_points) > MAX_PATH):
+            raise ValueError("样条曲线复杂度超过安全限制。")
+        tolerance = self.error / max(stretch, 1e-12)
+        if not self.scale and kind in ("CIRCLE", "ARC", "ELLIPSE"):
+            radius = e.dxf.major_axis.magnitude if kind == "ELLIPSE" else abs(e.dxf.radius)
+            tolerance = max(tolerance, min(1.0, radius * .0003))
+        if kind in ("CIRCLE", "ARC"):
+            # ezdxf allocates a complete linspace before yielding the first
+            # point. Limit the count before entering its generator.
+            radius = abs(e.dxf.radius)
+            sweep = math.tau if kind == "CIRCLE" else math.radians(
+                (e.dxf.end_angle - e.dxf.start_angle) % 360 or 360)
+            if radius > tolerance:
+                if tolerance / radius < 1e-15:
+                    raise ValueError("弧线半径超过安全精度限制。")
+                count = arc_segment_count(radius, sweep, tolerance)
+                if count >= MAX_PATH:
+                    self.truncate("vertices", count+1-MAX_PATH)
                     return
-                if pts and len(pts) == 2 and include_lines and (allowed_layers is not None or not NOISE_LAYER_PATTERNS.search(layer)):
-                    line_segments.append((pts[0], pts[1]))
-                elif pts and len(pts) >= 3:
-                    is_closed = bool(entity.closed if kind == "LWPOLYLINE" else entity.is_closed)
-                    near_closed = _dist(pts[0], pts[-1]) <= max(span * 0.008, 1e-3)
-                    if is_closed or near_closed:
-                        raw_candidates.append({"points": pts, "layer": layer, "source_kind": "polyline"})
-                        sources_used.add("polyline")
-                    elif include_lines and (allowed_layers is not None or not NOISE_LAYER_PATTERNS.search(layer)):
-                        # Open wall polylines also contribute segments to room-cycle reconstruction
-                        for i in range(len(pts) - 1):
-                            line_segments.append((pts[i], pts[i + 1]))
-            elif kind == "HATCH":
-                for bpath in entity.paths:
-                    try:
-                        boundary = ezpath.from_hatch_boundary_path(bpath, entity.ocs(), entity.dxf.elevation.z)
-                        for loop in boundary.sub_paths():
-                            pts = [(v.x, v.y) for v in loop.flattening(flatten_dist)]
-                            if len(pts) >= 3 and (loop.is_closed or _dist(pts[0], pts[-1]) <= max(span * 0.008, 1e-3)):
-                                raw_candidates.append({"points": pts, "layer": layer, "source_kind": "hatch"})
-                                sources_used.add("hatch")
-                    except (ValueError, TypeError, ArithmeticError):
-                        continue
-            elif kind == "LINE" and include_lines and (allowed_layers is not None or not NOISE_LAYER_PATTERNS.search(layer)):
-                try:
-                    s = entity.dxf.start
-                    e = entity.dxf.end
-                    line_segments.append(((float(s.x), float(s.y)), (float(e.x), float(e.y))))
-                except Exception:
-                    return
+        pts = world(e.flattening(tolerance))
+        self.path(pts, kind == "CIRCLE", layer, kind.lower())
 
-        for entity in msp:
-            collect_entity(entity)
-
-        if include_lines and line_segments:
-            door_gap_tol = 0.0
-            if bridge_openings:
-                if suggested_scale:
-                    try:
-                        # 1.5 m doorway opening tolerance converted to drawing units
-                        door_gap_tol = 1.5 / float(suggested_scale)
-                    except (ValueError, ZeroDivisionError):
-                        door_gap_tol = span * 0.08
-                else:
-                    door_gap_tol = span * 0.08
-            line_cycles = extract_line_cycles(
-                line_segments,
-                snap_tol=max(span * 0.004, 1e-3),
-                door_gap_tol=door_gap_tol,
-                stats_out=line_stats,
-            )
-            for cyc in line_cycles:
-                raw_candidates.append({"points": cyc, "layer": "LINE_LOOP", "source_kind": "line_cycle"})
-                sources_used.add("line_cycle")
-
-    elif format_name == "pdf":
+    def pdf(self, path):
         import pdfplumber
+        from ezdxf.math import Bezier4P
 
-        unit = "pt"
+        self.report.update(unit="pt")
+        self.tolerances(pdf=True)
+        if not self.scale:
+            self.warn("pdf_scale", "PDF 页面尺寸不代表实际长度，请两点校准。")
         with pdfplumber.open(path) as pdf:
-            if pdf.pages:
-                page = pdf.pages[0]
-                for rect in page.rects:
-                    x0, x1, top, bottom = rect["x0"], rect["x1"], rect["top"], rect["bottom"]
-                    raw_candidates.append({
-                        "points": [(x0, top), (x1, top), (x1, bottom), (x0, bottom)],
-                        "layer": "PDF_RECT",
-                        "source_kind": "pdf_rect",
-                    })
-                    sources_used.add("pdf_rect")
-                pdf_close_tol = 1.0
-                for curve in page.curves:
-                    pts = curve.get("pts") or []
-                    if len(pts) >= 4:
-                        xy = [(float(p[0]), float(p[1])) for p in pts]
-                        if _dist(xy[0], xy[-1]) <= pdf_close_tol:
-                            raw_candidates.append({
-                                "points": xy,
-                                "layer": "PDF_CURVE",
-                                "source_kind": "pdf_curve",
-                            })
-                            sources_used.add("pdf_curve")
-                for word in page.extract_words() or []:
-                    txt = _clean_cad_text(word.get("text", ""))
-                    if txt:
-                        wx = 0.5 * (float(word["x0"]) + float(word["x1"]))
-                        wy = 0.5 * (float(word["top"]) + float(word["bottom"]))
-                        text_labels.append((wx, wy, txt))
+            if len(pdf.pages) > 100 or not 0 <= self.page_index < len(pdf.pages):
+                raise ValueError("PDF 页码超出范围。")
+            page = pdf.pages[self.page_index]
+            bounds = drawings._pdf_bounds(page, self.page_index+1)
+            if len(page.rects)+len(page.lines)+len(page.curves)+len(page.chars) > drawings.MAX_RENDER_ENTITIES:
+                raise ValueError("PDF 图元过多，请拆分页面。")
+            if page.images:
+                if page.rects or page.lines or page.curves:
+                    self.warn("mixed_pdf", "此页包含图片，仅识别矢量线条，请核对并手动补描。")
+                else:
+                    self.warn("image_only", "此页为扫描件或纯图片，请两点校准后手动描区。")
+            for r in page.rects:
+                if self.eligible("PDF_RECT"):
+                    x, y, a, b = r["x0"], r["top"], r["x1"], r["bottom"]
+                    self.path([(x, y), (a, y), (a, b), (x, b)], True, "PDF_RECT", "pdf_rect")
+            for line in page.lines:
+                if self.eligible("PDF_LINE") and self.lines:
+                    self.path(line["pts"], False, "PDF_LINE", "pdf_line")
+            for curve in page.curves:
+                if not self.eligible("PDF_CURVE"):
+                    continue
+                pts = []
+                for op, *args in curve.get("path", []):
+                    if op == "m":
+                        if pts:
+                            self.path(pts, False, "PDF_CURVE", "pdf_curve")
+                        pts = [args[0]]
+                    elif op == "l":
+                        pts.append(args[0])
+                    elif op == "h" and pts:
+                        self.path(pts, True, "PDF_CURVE", "pdf_curve")
+                        pts = []
+                    elif op in ("c", "v", "y") and pts:
+                        if op == "v":
+                            args.insert(0, pts[-1])
+                        if op == "y":
+                            args.append(args[-1])
+                        from ezdxf.math import Vec2
+                        cubic = Bezier4P([Vec2(p) for p in [pts[-1], *args]])
+                        pts.extend((p.x, p.y) for p in islice(cubic.flattening(self.error), 1, MAX_PATH+2))
+                        self.warn("bezier", "贝塞尔曲线已按容差分段近似，请复核。")
+                    else:
+                        self.warn("pdf_path", "部分路径无法安全转换，已跳过。")
+                        pts = []
+                        break
+                    if len(pts) > MAX_PATH:
+                        self.truncate("vertices", len(pts)-MAX_PATH)
+                        pts = []
+                        break
+                if pts:
+                    self.path(pts, False, "PDF_CURVE", "pdf_curve")
+            for word in page.extract_words():
+                text = _clean_cad_text(word["text"])
+                if text:
+                    self.labels.append(((word["x0"]+word["x1"])/2, (word["top"]+word["bottom"])/2, text))
+        return bounds
 
-    if format_name == "pdf" and allowed_layers is not None:
-        raw_candidates = [c for c in raw_candidates if c["layer"] in allowed_layers]
-    contours, stats = _filter_and_name_contours(
-        raw_candidates,
-        text_labels,
-        bbox_area,
-        span,
-        min_area_ratio=min_area_ratio,
-        max_frame_ratio=max_frame_ratio,
-        max_contours=max_contours,
-    )
-    scale_num = float(suggested_scale) if suggested_scale else None
-    for c in contours:
-        if scale_num and scale_num > 0:
-            c["areaM2"] = round(c["areaRaw"] * (scale_num ** 2), 2)
-        else:
-            c["areaM2"] = None
-    layers_summary = [
-        {
-            "name": lname,
-            "entityCount": cnt,
-            "recommended": not bool(NOISE_LAYER_PATTERNS.search(lname)),
-        }
-        for lname, cnt in sorted(layer_counts.items(), key=lambda kv: (-kv[1], kv[0]))
-    ]
-    return {
-        "contours": contours,
-        "layers": layers_summary,
-        "report": {
-            **stats,
-            "bridgedOpenings": line_stats.get("bridgedOpenings", 0),
-            "skippedNoiseBlocks": skipped_noise_blocks,
-            "sourcesUsed": sorted(sources_used),
-            "unit": unit,
-            "suggestedScaleFactor": suggested_scale,
-        },
-    }
+    def finish(self, bounds, min_ratio, frame_ratio, limit):
+        report = self.report
+        if self.segments and not report["truncation"].get("segments"):
+            layers = []
+            cycles = extract_line_cycles(self.segments, snap_tol=self.snap, door_gap_tol=self.door,
+                                         max_cycles=MAX_RINGS+1, origins=self.origins,
+                                         cycle_layers=layers, stats_out=report)
+            for points, names in zip(cycles, layers):
+                self.ring(points, names, "line_cycle")
+        report["rawCount"] = len(self.raw)
+        report["limits"] = {"segments": MAX_SEGMENTS, "rooms": limit, "vertices": MAX_VERTICES}
+        report["segmentCount"] = len(self.segments) + report["truncation"].get("segments", 0)
+        report["tolerances"] = {"snap": self.snap, "flatten": self.error, "doorGap": self.door}
+        rings = {}
+        damaged = set()
+        for pts, layers, kind, group, index in self.raw:
+            n = len(pts) - int(pts[0] == pts[-1])
+            if n > MAX_VERTICES:
+                self.truncate("vertices", n-MAX_VERTICES)
+                if group:
+                    damaged.add(group)
+                continue
+            poly = clean_polygon(pts, merge_tol=self.merge, close_tol=self.snap, simplify_sin=1e-8)
+            if not poly:
+                report["removedInvalid"] += 1
+                if group:
+                    damaged.add(group)
+                continue
+            key = ring_key(poly)
+            if key in rings:
+                report["removedDuplicates"] += 1
+            else:
+                signature = repr((self.page_index, key)).encode()
+                rings[key] = {
+                    "id": "cad-" + hashlib.sha256(signature).hexdigest()[:20], "points": poly,
+                    "centroid": polygon_centroid(poly), "box": bounds_of(poly), "areaRaw": _signed_area(poly[:-1]),
+                    "sourceKind": kind, "sourceKinds": [], "sourceLayers": [], "sources": [], "hatches": set(),
+                }
+            r = rings[key]
+            r["sourceKinds"] = sorted(set(r["sourceKinds"]) | {kind})
+            r["sourceLayers"] = sorted(set(r["sourceLayers"]) | set(layers))
+            if group:
+                r["hatches"].add(group)
+            r["sources"].append({"kind": kind, "layers": layers, "hatch": group, "loop": index})
+        if damaged:
+            # A missing loop may have been a hole. Even a coincident
+            # separately drawn outline is unsafe to bill in this case.
+            self.warn("invalid_hatch", "填充边界不完整，已停止本次自动选区。请拆分或修复图层。")
+            rings.clear()
+        if report["removedInvalid"]:
+            self.warn("invalid", "已排除自交、回折或退化边界。")
+        if self.scale is None and report["unit"] == "unknown" and rings:
+            typical = median(math.sqrt(r["areaRaw"]) for r in rings.values())
+            report["suggestedScaleFactor"] = "0.001" if typical > 500 else "0.01" if typical > 50 else "1"
+        usable = []
+        sheet = bounds.get("width", 0) * bounds.get("height", 0)
+        for r in rings.values():
+            area = r["areaRaw"]
+            x, y, a, b = r["box"]
+            # Only infer a sheet frame for a neutral, enclosing rectangle
+            # with multiple smaller objects. Never drop a HATCH by size.
+            if (r["sourceLayers"] == ["0"] and not r["hatches"] and len(r["points"]) == 5
+                    and sheet and area > sheet*frame_ratio and sum(
+                        x < s["box"][0] and y < s["box"][1] and a > s["box"][2] and b > s["box"][3]
+                        for s in rings.values()) >= 2):
+                report["removedFrames"] += 1
+                continue
+            usable.append(r)
+        accepted = classify_rings(usable, report, self.warn)
+        rooms = []
+        for r in accepted:
+            area = r["areaRaw"]
+            x, y, a, b = r["box"]
+            size = max(a-x, b-y)
+            if (area < min_ratio * size**2 or self.scale and
+                    (area*self.scale**2 < min_ratio*20 or area*self.scale/size < .08)):
+                report["removedNoise"] += 1
+                continue
+            rooms.append(r)
+        report["candidateCount"] = len(rooms)
+        if len(rooms) > limit:
+            self.truncate("rooms", len(rooms)-limit)
+        rooms.sort(key=lambda r: (-r["centroid"][1], r["centroid"][0], r["id"]))
+        rooms = rooms[:limit]
+        overlap = overlapping_rooms(rooms)
+        if overlap is True:
+            self.warn("overlap", "部分轮廓重叠，同时采纳将重复计量，请仅选择需要的分区。")
+        elif overlap is None:
+            self.warn("overlap_review", "边界复杂，无法完整检查重叠区域，请人工核对。")
+        used = set()
+        for i, room in enumerate(rooms, 1):
+            x, y, a, b = room.pop("box")
+            room.pop("hatches")
+            room["layer"] = ", ".join(room["sourceLayers"])
+            room["vertexCount"] = len(room["points"])-1
+            room["areaM2"] = round(room["areaRaw"]*self.scale**2, 2) if self.scale else None
+            matches = [t for t in self.labels if x <= t[0] <= a and y <= t[1] <= b
+                       and point_in_polygon(*t[:2], room["points"])]
+            if matches:
+                report["namedFromText"] += 1
+                name = min(matches, key=lambda t: label_rank(t, room["centroid"]))[2]
+            else:
+                name = f"房间 {i:02d}"
+            display = name
+            suffix = 1
+            while display in used:
+                suffix += 1
+                display = f"{name} #{suffix}"
+            used.add(display)
+            room["name"] = display
+        layers = [{"name": name, "entityCount": count, "recommended": self.recommended[name],
+                   "selected": self.recommended[name] if self.allowed is None else name.casefold() in self.allowed}
+                  for name, count in sorted(self.layers.items())]
+        report.update(cleanedCount=len(rooms), truncated=bool(report["truncation"]),
+                      sourcesUsed=sorted({kind for r in rooms for kind in r["sourceKinds"]}))
+        return {"contours": rooms, "layers": layers, "bounds": bounds, "report": report}
+
+
+def world_local(path, error, tolerance):
+    points = list(islice(path.flattening(error), MAX_PATH+1))
+    if points and any(abs(v.z - points[0].z) > tolerance for v in points):
+        raise ValueError("曲线不在水平面，无法安全识别。")
+    return [(v.x, v.y) for v in points]
+
+
+def extract_and_clean_contours(
+    path: Path, format_name: str, bounds: dict[str, Any], *,
+    min_area_ratio: float = 0.005, max_frame_ratio: float = 0.92,
+    include_lines: bool = True, bridge_openings: bool = True, include_blocks: bool = True,
+    include_layers: list[str] | None = None, max_contours: int = 100,
+    page_index: int = 0, calibrated_scale: str | None = None,
+) -> dict[str, Any]:
+    path = drawings._check_path(path)
+    job = Recognition(include_layers, include_lines, include_blocks, bridge_openings, page_index, calibrated_scale)
+    if format_name == "dxf" and page_index == 0:
+        job.dxf(path)
+    elif format_name == "pdf":
+        bounds = job.pdf(path)
+    else:
+        raise ValueError("仅支持 DXF 模型空间或有效 PDF 页面。")
+    return job.finish(bounds, min_area_ratio, max_frame_ratio, min(100, max_contours))
 
 
 def _hatch_pattern_for_material(name: str, category: str) -> str:
@@ -825,21 +523,27 @@ def export_study_cad_dxf(
     )
     unit_mult = 1.0
     if use_source_copy:
-        doc = ezdxf.readfile(source_dxf_path)
+        doc = drawings.read_dxf(source_dxf_path)
         if doc.dxfversion < "AC1018":
             doc = ezdxf.new("R2010")
             use_source_copy = False
     else:
         doc = ezdxf.new("R2010")
         if source_dxf_path and source_dxf_path.is_file() and source_dxf_path.suffix.lower() == ".dxf":
-            src = ezdxf.readfile(source_dxf_path)
-            doc.header["$INSUNITS"] = int(src.header.get("$INSUNITS", 4))
+            src = drawings.read_dxf(source_dxf_path)
+            doc.header["$INSUNITS"] = int(src.header.get("$INSUNITS", 0))
         elif scale_factor and scale_factor > 0:
             # Convert calibrated units into real-world millimeters (AutoCAD $INSUNITS = 4)
             unit_mult = float(scale_factor) * 1000.0
             doc.header["$INSUNITS"] = 4
         else:
-            doc.header["$INSUNITS"] = 4
+            doc.header["$INSUNITS"] = 0 if plan else 4
+
+    if source_dxf_path and scale_factor and plan and plan.get("cleanup_report", {}).get("scaleProvenance") != "declared":
+        # Keep WCS coordinates intact. Do not export an incorrect physical
+        # declaration when the manual ratio is not a standard drawing unit.
+        doc.header["$INSUNITS"] = next((code for code, (_, ratio) in drawings.UNIT_CODES.items()
+                                        if math.isclose(scale_factor, float(ratio), rel_tol=1e-10)), 0)
 
     layers = {
         "boundary": "AURORA_BOUNDARY",

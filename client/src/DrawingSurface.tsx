@@ -8,13 +8,10 @@ import {
   clampPointToPolygon,
   clipPolygonByAxis,
   insertPolygonVertex,
-  isPolygonSelfIntersecting,
   polygonAreaM2,
   polygonBounds,
   polygonPerimeterM,
   removePolygonVertex,
-  resizePolygonEdge,
-  snapPointToRoomGrid,
   type FloorCandidateRef,
   type Point2D,
   type RoomSpliceConfig,
@@ -25,44 +22,20 @@ import { fmtArea } from './editions/fmt';
 import { buildGuestFloorplanPreviewUrl, isGuestModeActive } from './editions/guestProvider';
 import './drawingSurface.css';
 
-function labelAnchor(pts: number[][]): [number, number] {
-  let a = 0;
-  let cx = 0;
-  let cy = 0;
-  const n = pts.length;
-  if (n === 0) return [0, 0];
-  for (let i = 0; i < n; i++) {
-    const [x0, y0] = pts[i];
-    const [x1, y1] = pts[(i + 1) % n];
-    const f = x0 * y1 - x1 * y0;
-    a += f;
-    cx += (x0 + x1) * f;
-    cy += (y0 + y1) * f;
-  }
-  if (Math.abs(a) < 1e-9) return pts[0] as [number, number];
-  const c: [number, number] = [cx / (3 * a), cy / (3 * a)];
-  const xs: number[] = [];
-  for (let i = 0; i < n; i++) {
-    const [x0, y0] = pts[i];
-    const [x1, y1] = pts[(i + 1) % n];
-    if ((y0 > c[1]) !== (y1 > c[1])) {
-      xs.push(x0 + ((c[1] - y0) * (x1 - x0)) / (y1 - y0));
-    }
-  }
-  xs.sort((p, q) => p - q);
-  let best: [number, number] | null = null;
-  for (let k = 0; k + 1 < xs.length; k += 2) {
-    if (!best || xs[k + 1] - xs[k] > best[1] - best[0]) best = [xs[k], xs[k + 1]];
-  }
-  if (best && (c[0] < best[0] || c[0] > best[1])) return [(best[0] + best[1]) / 2, c[1]];
-  return c;
-}
+import { EDIT_VERTEX_LIMIT, passedDragThreshold, projectRoom, validRoomRing } from './lib/roomGeometry';
+import { DEFAULT_GRID, GRID_STEPS, computeGridOverlayMetrics, resolveGridOrigin, type GridSettings } from './lib/gridEngine';
+import { buildSnapIndex, DEFAULT_SNAP, resolveSnap, type SnapIndex, type SnapResolution, type SnapSettings } from './lib/snapEngine';
+import { along, dot, driveEdgeLength, driveEdgeOffset, edgeFrame, moveVertex, norm, parseDimensionInput, sub,
+  unitVector, type AnchorMode, type EdgeRef } from './lib/edgeDrive';
+import { detectSharedWallDependencies, involves, satisfied, solveGeometryConstraints, type CanvasConstraint,
+  type SolveResult } from './lib/constraintSolver';
 
 export type PageBounds = { page: number; x_min: number; y_min: number; width: number; height: number; coordinate_system: 'source_xy_y_up' | 'page_xy_y_down' };
 export type DrawingView = { drawing_id: string; revision: number; filename: string; format: string; document_id: string; pages: PageBounds[]; warnings: string[]; preview_supported: boolean };
 
 export type LiveGeometryFrame =
-  | { kind: 'vertex'; zoneId: string; points: Point2D[]; areaM2: number; scaleFactor: number; clampedToWall: boolean }
+  | { kind: 'vertex'; zoneId: string; points: Point2D[]; areaM2: number; scaleFactor: number; clampedToWall: boolean;
+      multiZones?: Record<string, Point2D[]>; constraints?: CanvasConstraint[] }
   | { kind: 'splice'; zoneId: string; axis: 'x' | 'y'; ratio: number; primaryAreaM2: number; secondaryAreaM2: number; seamLengthM: number; scaleFactor: number }
   | { kind: 'scale'; scaleMultiplier: number; scaleFactor: number; areasByZone: Record<string, number> };
 
@@ -73,6 +46,7 @@ type Authoring = {
   preview?: string;
   defaultDrawingId?: string | null;
   editableGeometry: boolean;
+  constraints?: CanvasConstraint[];
   disabled: boolean;
   addRoom: (points: Point2D[], plan: PlanPage) => void;
   calibrate: (calibration: Calibration) => void;
@@ -108,12 +82,28 @@ type Props = {
 
 const statusText: Record<string, string> = { meets: '满足要求', fails: '不满足', insufficient: '缺少证据', conflict: '证据冲突', not_configured: '未设要求' };
 
+type DraftTarget = EdgeRef & { vertex?: boolean };
 type VertexDragState = {
+  edge: boolean;
+  anchor: Point2D;
+  direction?: Point2D;
+  delta: Point2D;
+  altKey: boolean;
+  shiftKey: boolean;
+  index: SnapIndex;
+  base: Record<string, Point2D[]>;
+  links: ReturnType<typeof detectSharedWallDependencies>;
+  preview: Record<string, Point2D[]>;
+  conflict?: string;
+  released?: boolean;
   pointerId: number;
   zoneId: string;
   zoneName: string;
   vertexIndex: number;
   points: Point2D[];
+  original: Point2D[];
+  startX: number;
+  startY: number;
   wallPoly: Point2D[];
   wallOrigin: Point2D;
   gridStepUnits: number;
@@ -124,11 +114,10 @@ type VertexDragState = {
   latestClientY: number;
   moved: boolean;
   clampedToWall: boolean;
-  inwardSign: number;
-  dimOffset: number;
 };
 
 type SpliceDragState = {
+  altKey: boolean;
   pointerId: number;
   zoneId: string;
   zoneName: string;
@@ -151,6 +140,7 @@ type InlineDimEdit = {
   value: string;
   x: number;
   y: number;
+  anchor: AnchorMode;
   openedAt: number;
 };
 
@@ -212,11 +202,21 @@ export default function DrawingSurface({
   const [error, setError] = useState('');
   const [loaded, setLoaded] = useState(false);
   const [retry, setRetry] = useState(0);
-  const [geometryRevision, setGeometryRevision] = useState(0);
+  const [showUnderlay, setShowUnderlay] = useState(true);
   const [overlay, setOverlay] = useState(true);
   const [showWalls, setShowWalls] = useState(true);
-  const [snapEnabled, setSnapEnabled] = useState(!authoring?.floorplan);
-  const [gridStepM, setGridStepM] = useState(0.1);
+  const [grid, setGrid] = useState<GridSettings>(DEFAULT_GRID);
+  const [snap, setSnap] = useState<SnapSettings>(DEFAULT_SNAP);
+  const [cascade, setCascade] = useState(true);
+  const [picking, setPicking] = useState(false);
+  const [target, setTarget] = useState<DraftTarget | null>(null);
+  const selectedEdge = target && !target.vertex ? target : null;
+  const constraints = authoring?.constraints ?? [];
+  const snapOverlay = useRef<SVGGElement | null>(null);
+  const directHud = useRef<HTMLDivElement | null>(null);
+  const edgeInk = useRef<Record<string, SVGLineElement | null>>({});
+  const directText = useRef('');
+  const edgeRefs = useRef<Record<string, SVGLineElement | null>>({});
   const [showDims, setShowDims] = useState(true);
   const [inlineDim, setInlineDim] = useState<InlineDimEdit | null>(null);
   const [exportMode, setExportMode] = useState<'overlay' | 'source_copy'>('overlay');
@@ -248,7 +248,12 @@ export default function DrawingSurface({
   const polygonRefs = useRef<Record<string, SVGPolygonElement | null>>({});
   const secondaryPolyRefs = useRef<Record<string, SVGPolygonElement | null>>({});
   const wallBoundaryRefs = useRef<Record<string, SVGPolygonElement | null>>({});
-  const spliceLineRefs = useRef<Record<string, SVGLineElement | null>>({});
+  const wallBandRefs = useRef<Record<string, SVGPolygonElement | null>>({});
+  const clipRefs = useRef<Record<string, SVGPolygonElement | null>>({});
+  const gridRefs = useRef<Record<string, SVGPolygonElement | null>>({});
+  const labelRefs = useRef<Record<string, SVGGElement | null>>({});
+  const areaRefs = useRef<Record<string, SVGTextElement | null>>({});
+  const spliceLineRefs = useRef<Record<string, SVGPathElement | null>>({});
   const spliceHandleRefs = useRef<Record<string, SVGCircleElement | null>>({});
   const spliceHitRefs = useRef<Record<string, SVGCircleElement | null>>({});
   const vertexRefs = useRef<Record<string, SVGCircleElement | null>>({});
@@ -271,7 +276,7 @@ export default function DrawingSurface({
 
   const drawingScaleNum = baseScaleFactor && baseScaleFactor > 0
     ? baseScaleFactor
-    : drawing?.scale_factor && Number(drawing.scale_factor) > 0
+    : drawing?.scale_confirmed && drawing.scale_factor && Number(drawing.scale_factor) > 0
       ? Number(drawing.scale_factor)
       : null;
   const activeScaleFactor = drawingScaleNum ? drawingScaleNum * scaleMultiplier : null;
@@ -284,16 +289,24 @@ export default function DrawingSurface({
     setKnownLength('');
     setToolError('');
     setInlineDim(null);
+    setPicking(false);
+    setTarget(null);
+    showDirect('');
     lastVertexTap.current = null;
   }
 
   useEffect(() => {
+    if (vertexDrag.current) cancelPointerGeometry(vertexDrag.current.pointerId);
     if (selectedZone?.drawing_id && drawings.some(d => d.id === selectedZone.drawing_id)) {
       setDrawingId(selectedZone.drawing_id);
       setPage(selectedZone.page ?? 1);
     }
     setInlineDim(null);
-  }, [selectedZone?.id, selectedZone?.drawing_id]);
+    setTarget(null);
+    showDirect('');
+    setPicking(false);
+    lastVertexTap.current = null;
+  }, [selectedZone?.id, selectedZone?.drawing_id, page]);
 
   useEffect(() => {
     if (!inlineDim) return;
@@ -367,7 +380,7 @@ export default function DrawingSurface({
       if (vertexRaf.current !== null) cancelAnimationFrame(vertexRaf.current);
       if (spliceRaf.current !== null) cancelAnimationFrame(spliceRaf.current);
       if (scaleRaf.current !== null) cancelAnimationFrame(scaleRaf.current);
-      onLiveGeometryEnd?.();
+      if (vertexDrag.current || spliceDrag.current || scaleDragging.current) onLiveGeometryEnd?.();
     };
   }, [onLiveGeometryEnd]);
 
@@ -397,6 +410,8 @@ export default function DrawingSurface({
   const matching = board.zones.filter(
     z => z.drawing_id === drawing?.id && z.drawing_revision === drawing?.revision && (z.page ?? 1) === page && z.points?.length && z.points.every(p => p.every(Number.isFinite)),
   );
+  // A room may expand over another hatch. Keep its hit targets on top.
+  const paintOrder = matching.slice().sort((a, b) => Number(selected.includes(a.id)) - Number(selected.includes(b.id)));
   const candidates = (drawing?.regions ?? []).filter(r => (r.page ?? 1) === page && !board.zones.some(z => z.drawing_id === drawing?.id && z.region_id === r.id));
   const sourceRegion = candidates.find(r => r.id === sourceRegionId);
   const stale = board.zones.filter(z => z.drawing_id === drawing?.id && (z.drawing_revision !== drawing?.revision || !z.points?.length));
@@ -414,17 +429,10 @@ export default function DrawingSurface({
     return raw;
   };
 
+  const getRoomPoints = (z: WorkbenchBoard['zones'][number]): Point2D[] =>
+    pointsByZone?.[z.id] ?? z.points ?? [];
   const getWallPoints = (z: WorkbenchBoard['zones'][number]): Point2D[] =>
-    (z.points ?? []) as Point2D[];
-
-  const getPrimaryFloorPoints = (z: WorkbenchBoard['zones'][number]): Point2D[] => {
-    const wallPts = getWallPoints(z);
-    const splice = roomSplices?.[z.id];
-    if (splice?.enabled && wallPts.length >= 4) {
-      return clipPolygonByAxis(wallPts, splice.axis, splice.ratio).primary;
-    }
-    return (pointsByZone?.[z.id] ?? wallPts) as Point2D[];
-  };
+    authoring?.editableGeometry ? getRoomPoints(z) : z.points ?? [];
 
   const toView = ([x, y]: Point2D): Point2D =>
     bounds ? [x - bounds.x_min, bounds.coordinate_system === 'source_xy_y_up' ? bounds.height - (y - bounds.y_min) : y - bounds.y_min] : [x, y];
@@ -438,107 +446,214 @@ export default function DrawingSurface({
       : [vx, vy];
 
   // Update Revit edge dimension pills & midpoint "+" handles directly in DOM at 60fps
-  const updateEdgeVisualsDom = (zoneId: string, pts: Point2D[], scaleFactor: number, inwardSign: number, dimOffset: number, activeEdges?: Set<number>) => {
+  const dimensionPosition = (a: Point2D, b: Point2D, sign: number, offset: number) => {
+    const point = edgeDimPosition(a, b, sign, offset);
+    if (!compact || !bounds) return point;
+    // Keep the pill within the visible sheet at fit zoom, even for edge rooms.
+    const pad = dimPillW / 2;
+    if (scale === 1 && !pan[0] && !pan[1]) {
+      point[0] = Math.max(pad, Math.min(bounds.width - pad, point[0]));
+      point[1] = Math.max(dimPillH / 2, Math.min(bounds.height - dimPillH / 2, point[1]));
+    }
+    return point;
+  };
+
+  const updateEdgeVisualsDom = (zoneId: string, pts: Point2D[], scaleFactor: number, inwardSign: number, dimOffset: number) => {
     const n = pts.length - 1;
+    // A lock or linked wall can change vertices beyond the incident edges.
     for (let eIdx = 0; eIdx < n; eIdx++) {
       const a = pts[eIdx];
       const b = pts[(eIdx + 1) % n];
       const va = toView(a);
       const vb = toView(b);
       const key = `${zoneId}:${eIdx}`;
-
+      for (const edge of [edgeRefs.current[key], edgeInk.current[key]]) {
+        if (!edge) continue;
+        edge.setAttribute('x1', String(va[0])); edge.setAttribute('y1', String(va[1]));
+        edge.setAttribute('x2', String(vb[0])); edge.setAttribute('y2', String(vb[1]));
+      }
       const midG = addMidGroupRefs.current[key];
       if (midG) {
-        midG.setAttribute('transform', `translate(${(va[0] + vb[0]) * 0.5} ${(va[1] + vb[1]) * 0.5})`);
+        midG.style.display = Math.hypot(vb[0] - va[0], vb[1] - va[1]) > vertexRadius * 4.5 ? '' : 'none';
+        const t = midG.hasAttribute('data-push-edge') ? .5 : .34;
+        midG.setAttribute('transform', 'translate(' + along(va, sub(vb, va), t) + ')');
       }
 
       const dimG = dimGroupRefs.current[key];
       const dimT = dimTextRefs.current[key];
       if (dimG && dimT) {
-        const [dx, dy] = edgeDimPosition(va, vb, inwardSign, dimOffset);
+        const [dx, dy] = dimensionPosition(va, vb, inwardSign, dimOffset);
+        dimG.style.display = Math.hypot(vb[0] - va[0], vb[1] - va[1]) > dimFontSize * 2.2 ? '' : 'none';
         dimG.setAttribute('transform', `translate(${dx} ${dy})`);
         const lenM = Math.hypot(b[0] - a[0], b[1] - a[1]) * scaleFactor;
-        dimT.textContent = `${lenM.toFixed(2)}m`;
-        if (activeEdges) dimG.classList.toggle('is-active', activeEdges.has(eIdx));
+        dimT.textContent = lenM.toFixed(2) + '\u202fm';
+        const title = dimG.querySelector(':scope > title');
+        if (title) title.textContent = 'L' + (eIdx + 1) + ': ' + lenM.toFixed(3) + ' m（点击修改边长）';
+        dimG.classList.remove('is-active');
       }
     }
   };
+
+  const moveCircle = (el: SVGCircleElement | null, [x, y]: Point2D) => {
+    el?.setAttribute('cx', String(x));
+    el?.setAttribute('cy', String(y));
+  };
+
+  const paintFloor = (id: string, room: ReturnType<typeof projectRoom>) => {
+    polygonRefs.current[id]?.setAttribute('points', room.primary);
+    secondaryPolyRefs.current[id]?.setAttribute('points', room.secondary);
+    spliceLineRefs.current[id]?.setAttribute('d', room.seamPath);
+    for (const ref of [spliceHandleRefs, spliceHitRefs]) {
+      const el = ref.current[id];
+      if (el) el.style.display = room.handle ? '' : 'none';
+      if (room.handle) moveCircle(el, room.handle);
+    }
+  };
+
+  const pageRings = (): Record<string, Point2D[]> => Object.fromEntries(matching.map(z => [z.id, getRoomPoints(z)]));
+  const pageConstraints = (base: Record<string, Point2D[]>) =>
+    constraints.filter(c => 'a' in c ? Object.hasOwn(base, c.a.zoneId) && Object.hasOwn(base, c.b.zoneId) : Object.hasOwn(base, c.zoneId));
+  const pageScales = (base: Record<string, Point2D[]>) => Object.fromEntries(Object.keys(base).map(id => [id, geometryScale ?? 0]));
+  const autoLink = !!authoring?.editableGeometry && cascade;
+  const solve = (id: string, points: Point2D[], editKind: 'vertex' | 'edge_length' | 'edge_offset',
+    indices: number[], vd?: VertexDragState) => {
+    const base = vd?.base ?? pageRings();
+    const result = solveGeometryConstraints({
+      baseZonesById: base, editedZoneId: id, editedPoints: points, editKind,
+      editedIndices: indices, constraints: pageConstraints(base), scaleByZone: pageScales(base),
+      autoSharedWallCascade: autoLink, detected: vd?.links,
+    });
+    if (!authoring?.editableGeometry && result.ok) {
+      const wall = getWallPoints(matching.find(z => z.id === id)!);
+      if (points.some(p => norm(sub(p, clampPointToPolygon(p, wall, 0).point)) > 1e-7)) {
+        throw new Error('尺寸超出墙体硬边界。');
+      }
+    }
+    return result;
+  };
+  const changedRings = (result: SolveResult) =>
+    Object.fromEntries(result.movedZoneIds.map(id => [id, result.zonesById[id]]));
+
+  const paintRoom = (id: string, points: Point2D[], factor: number, active: boolean) => {
+    const room = projectRoom(points, toView, roomSplices?.[id]);
+    paintFloor(id, room);
+    if (authoring?.editableGeometry) {
+      for (const ref of [wallBoundaryRefs, wallBandRefs, clipRefs, gridRefs]) {
+        ref.current[id]?.setAttribute('points', room.perimeter);
+      }
+    }
+    const n = points.length - 1;
+    for (let i = 0; i < n; i++) {
+      moveCircle(vertexRefs.current[id + ':' + i], room.view[i]);
+      moveCircle(hitVertexRefs.current[id + ':' + i], room.view[i]);
+    }
+    labelRefs.current[id]?.setAttribute('transform', 'translate(' + room.anchor.join(' ') + ')');
+    const area = areaRefs.current[id];
+    if (area) area.textContent = '图形 ' + fmtArea(polygonAreaM2(points, factor));
+    updateEdgeVisualsDom(id, points, factor, signedViewArea(room.view) >= 0 ? 1 : -1, dimOffset);
+    const vd = vertexDrag.current;
+    if (active && vd?.zoneId === id) {
+      const i = vd.vertexIndex;
+      for (const j of [(i + n - 1) % n, i, ...(vd.edge ? [(i + 1) % n] : [])]) {
+        dimGroupRefs.current[id + ':' + j]?.classList.add('is-active');
+      }
+    }
+  };
+
+  function paintPreview(vd: VertexDragState, next: Record<string, Point2D[]>, active: boolean) {
+    for (const id of new Set([...Object.keys(vd.preview), ...Object.keys(next)])) {
+      paintRoom(id, next[id] ?? vd.base[id], vd.activeScaleFactor, active);
+    }
+    vd.preview = next;
+    wallBoundaryRefs.current[vd.zoneId]?.classList.toggle('ds-wall-boundary-hit', active && vd.clampedToWall);
+  }
+
+  function paintSnap(res?: SnapResolution) {
+    const group = snapOverlay.current;
+    if (!group) return;
+    group.style.display = res && res.kind !== 'none' ? '' : 'none';
+    if (!res || res.kind === 'none') return;
+    group.children[0].setAttribute('d', res.guides.map(g => 'M' + toView(g.from) + 'L' + toView(g.to)).join(' '));
+    const marker = group.children[1];
+    marker.setAttribute('transform', 'translate(' + toView(res.targetPoint ?? res.point) + ') scale(' + (1 / (screenScale || 1)) + ')');
+    marker.setAttribute('d', ({
+      endpoint: 'M-5 -5H5V5H-5Z', midpoint: 'M0 -6L6 5H-6Z', intersection: 'M-5 -5L5 5M-5 5L5 -5',
+      perpendicular: 'M-6 4H6M0 4V-6M0 0H4V4', alignment: 'M-6 0H6M0 -6V6',
+      grid: 'M-5 0H5M0 -5V5', ortho: 'M-5 -5V5H5', polar45: 'M-5 5L5 -5',
+    })[res.kind]);
+  }
+
+  function markConflict(id?: string, edge?: number, constraintId?: string) {
+    canvasRef.current?.querySelectorAll('.ds-conflict').forEach(el => el.classList.remove('ds-conflict'));
+    if (!id) return;
+    const c = constraints.find(item => item.id === constraintId);
+    const refs = c && 'a' in c ? [c.a, c.b] : c?.kind === 'edge_length' ? [c] : [{ zoneId: id, edgeIndex: edge }];
+    for (const ref of refs) {
+      const key = ref.zoneId + ':' + ref.edgeIndex;
+      (edgeInk.current[key] ?? wallBoundaryRefs.current[ref.zoneId])?.classList.add('ds-conflict');
+      dimGroupRefs.current[key]?.classList.add('ds-conflict');
+    }
+  }
 
   const flushVertexFrame = () => {
     vertexRaf.current = null;
     const vd = vertexDrag.current;
     if (!vd || !bounds) return;
-
-    const rawVx = vd.invMatrix.a * vd.latestClientX + vd.invMatrix.c * vd.latestClientY + vd.invMatrix.e;
-    const rawVy = vd.invMatrix.b * vd.latestClientX + vd.invMatrix.d * vd.latestClientY + vd.invMatrix.f;
-    let candidateSource = fromView([rawVx, rawVy]);
-
-    // 1. Snap to room-anchored architectural grid (Revit-style module snap)
-    if (vd.gridStepUnits > 0) {
-      candidateSource = snapPointToRoomGrid(candidateSource, vd.wallOrigin, vd.gridStepUnits);
-    }
-
-    const clamped = authoring?.editableGeometry
-      ? { point: candidateSource, clamped: false }
-      : clampPointToPolygon(candidateSource, vd.wallPoly, vd.snapTol);
-    const [sx, sy] = clamped.point;
-    const [vx, vy] = toView(clamped.point);
+    const { zoneId, original, vertexIndex: i, activeScaleFactor: factor, invMatrix: m, anchor } = vd;
+    const n = original.length - 1;
+    const dx = vd.latestClientX - vd.startX, dy = vd.latestClientY - vd.startY;
+    const delta: Point2D = [m.a * dx + m.c * dy, (bounds.coordinate_system === 'source_xy_y_up' ? -1 : 1) * (m.b * dx + m.d * dy)];
+    const raw = along(anchor, delta, 1);
+    const res = resolveSnap({ point: raw, anchor, index: vd.index, settings: snap,
+      direction: vd.direction, altKey: vd.altKey, shiftKey: vd.shiftKey, viewScale: 1 / Math.hypot(m.a, m.b),
+      grid: { ...grid, origin: vd.wallOrigin, stepUnits: vd.gridStepUnits } });
+    let p = res.point;
+    if (vd.direction) p = along(anchor, vd.direction, dot(sub(p, anchor), vd.direction));
+    const clamped = authoring?.editableGeometry || vd.edge ? { point: p, clamped: false }
+      : clampPointToPolygon(p, vd.wallPoly, vd.altKey ? 0 : vd.snapTol);
     vd.clampedToWall = clamped.clamped;
-
-    vd.points[vd.vertexIndex] = [sx, sy];
-    if (vd.vertexIndex === 0 && vd.points.length > 1) {
-      vd.points[vd.points.length - 1] = [sx, sy];
+    vd.delta = sub(clamped.point, anchor);
+    if (!norm(vd.delta)) vd.delta = vd.direction ? along([0, 0], vd.direction, dot(delta, vd.direction)) : delta;
+    const multi = (multiZones: Record<string, Point2D[]>) => {
+      vd.points = multiZones[zoneId] ?? original;
+      paintPreview(vd, multiZones, true);
+      const areaM2 = polygonAreaM2(vd.points, factor);
+      onLiveGeometryFrame?.({ kind: 'vertex', zoneId, multiZones, points: vd.points, areaM2,
+        scaleFactor: factor, clampedToWall: vd.clampedToWall });
+      return areaM2;
+    };
+    const hud = liveHudRef.current;
+    if (hud) hud.hidden = false;
+    let conflictId: string | undefined;
+    try {
+      const points = vd.direction
+        ? driveEdgeOffset(original, i, dot(sub(clamped.point, anchor), vd.direction))
+        : moveVertex(original, i, clamped.point);
+      const result = solve(zoneId, points, vd.edge ? 'edge_offset' : 'vertex', vd.edge ? [i, (i + 1) % n] : [i], vd);
+      if (!result.ok) {
+        conflictId = result.conflicts[0].constraintId;
+        throw new Error(result.conflicts[0].message);
+      }
+      if (vd.conflict) markConflict();
+      vd.conflict = undefined;
+      const area = multi(changedRings(result));
+      paintSnap(clamped.clamped ? undefined : res);
+      if (hud) {
+        hud.classList.toggle('is-warm', clamped.clamped);
+        const length = (k: number) => (norm(sub(vd.points[k + 1], vd.points[k])) * factor).toFixed(2) + 'm';
+        const label = clamped.clamped ? '已贴合墙体硬边界' : res.label;
+        const sizes = vd.edge ? [length(i), length((i+n-1)%n), length((i+1)%n)] : [length((i+n-1)%n), length(i)];
+        const offset = vd.direction && factor ? '位移 ' + (dot(sub(p, anchor), vd.direction) * factor).toFixed(3) + 'm' : '';
+        hud.textContent = [vd.zoneName.split(' · ')[0], label, offset, factor ? sizes.join(' / ') : '底图待校准',
+          factor ? fmtArea(area) : ''].filter(Boolean).join(' · ');
+      }
+    } catch (err) {
+      vd.conflict = (err as Error).message;
+      multi({});
+      paintSnap();
+      markConflict(zoneId, i, conflictId);
+      if (hud) { hud.classList.add('is-warm'); hud.textContent = vd.conflict; }
     }
-
-    // Direct SVG DOM updates: zero React re-render, zero <image> redraw
-    const polyEl = polygonRefs.current[vd.zoneId];
-    if (polyEl) {
-      polyEl.setAttribute('points', vd.points.map(p => toView(p).join(',')).join(' '));
-      polyEl.classList.toggle('ds-poly-warning', isPolygonSelfIntersecting(vd.points));
-    }
-    const wallEl = wallBoundaryRefs.current[vd.zoneId];
-    if (wallEl) {
-      wallEl.classList.toggle('ds-wall-boundary-hit', clamped.clamped);
-    }
-
-    const vKey = `${vd.zoneId}:${vd.vertexIndex}`;
-    const circleEl = vertexRefs.current[vKey];
-    if (circleEl) {
-      circleEl.setAttribute('cx', String(vx));
-      circleEl.setAttribute('cy', String(vy));
-    }
-    const hitEl = hitVertexRefs.current[vKey];
-    if (hitEl) {
-      hitEl.setAttribute('cx', String(vx));
-      hitEl.setAttribute('cy', String(vy));
-    }
-
-    const n = vd.points.length - 1;
-    const prevEdge = (vd.vertexIndex - 1 + n) % n;
-    const nextEdge = vd.vertexIndex % n;
-    updateEdgeVisualsDom(vd.zoneId, vd.points, vd.activeScaleFactor, vd.inwardSign, vd.dimOffset, new Set([prevEdge, nextEdge]));
-
-    const areaM2 = polygonAreaM2(vd.points, vd.activeScaleFactor);
-    const prevLenM = Math.hypot(vd.points[vd.vertexIndex][0] - vd.points[prevEdge][0], vd.points[vd.vertexIndex][1] - vd.points[prevEdge][1]) * vd.activeScaleFactor;
-    const nextLenM = Math.hypot(vd.points[(nextEdge + 1) % n][0] - vd.points[vd.vertexIndex][0], vd.points[(nextEdge + 1) % n][1] - vd.points[vd.vertexIndex][1]) * vd.activeScaleFactor;
-
-    if (liveHudRef.current) {
-      liveHudRef.current.hidden = false;
-      liveHudRef.current.classList.toggle('is-warm', clamped.clamped);
-      const gridTag = vd.gridStepUnits > 0 ? ` · 捕捉 ${gridStepM}m` : '';
-      liveHudRef.current.textContent = vd.activeScaleFactor === 0 ? `${vd.zoneName} · 底图待校准` : clamped.clamped
-        ? `${vd.zoneName.split(' · ')[0]} · 已贴合墙体硬边界 · 边 ${prevLenM.toFixed(2)}m / ${nextLenM.toFixed(2)}m · ${areaM2.toFixed(2)} m²`
-        : `${vd.zoneName.split(' · ')[0]} · 边 ${prevLenM.toFixed(2)}m / ${nextLenM.toFixed(2)}m · ${areaM2.toFixed(2)} m²${gridTag}`;
-    }
-
-    onLiveGeometryFrame?.({
-      kind: 'vertex',
-      zoneId: vd.zoneId,
-      points: vd.points,
-      areaM2,
-      scaleFactor: vd.activeScaleFactor,
-      clampedToWall: clamped.clamped,
-    });
   };
 
   const flushSpliceFrame = () => {
@@ -552,47 +667,18 @@ export default function DrawingSurface({
     let coord = sd.axis === 'x' ? sx : sy;
 
     // Snap splice cut line to architectural grid too!
-    if (snapEnabled && gridStepM > 0 && sd.activeScaleFactor > 0) {
-      const stepUnits = gridStepM / sd.activeScaleFactor;
-      coord = sd.boundsMin + Math.round((coord - sd.boundsMin) / stepUnits) * stepUnits;
+    if (grid.snapEnabled && !sd.altKey && metrics.stepUnits > 0) {
+      const start = origin[sd.axis === 'x' ? 0 : 1];
+      coord = start + Math.round((coord - start) / metrics.stepUnits) * metrics.stepUnits;
     }
 
     const span = sd.boundsMax - sd.boundsMin;
     const ratio = span > 1e-6 ? Math.max(0.12, Math.min(0.88, (coord - sd.boundsMin) / span)) : 0.5;
     sd.ratio = ratio;
 
-    const split = clipPolygonByAxis(sd.wallPoly, sd.axis, ratio);
-    const primEl = polygonRefs.current[sd.zoneId];
-    if (primEl && split.primary.length >= 4) {
-      primEl.setAttribute('points', split.primary.map(p => toView(p).join(',')).join(' '));
-    }
-    const secEl = secondaryPolyRefs.current[sd.zoneId];
-    if (secEl && split.secondary.length >= 4) {
-      secEl.setAttribute('points', split.secondary.map(p => toView(p).join(',')).join(' '));
-    }
-    if (split.seam) {
-      const p1 = toView(split.seam[0]);
-      const p2 = toView(split.seam[1]);
-      const midX = (p1[0] + p2[0]) * 0.5;
-      const midY = (p1[1] + p2[1]) * 0.5;
-      const lineEl = spliceLineRefs.current[sd.zoneId];
-      if (lineEl) {
-        lineEl.setAttribute('x1', String(p1[0]));
-        lineEl.setAttribute('y1', String(p1[1]));
-        lineEl.setAttribute('x2', String(p2[0]));
-        lineEl.setAttribute('y2', String(p2[1]));
-      }
-      const handleEl = spliceHandleRefs.current[sd.zoneId];
-      if (handleEl) {
-        handleEl.setAttribute('cx', String(midX));
-        handleEl.setAttribute('cy', String(midY));
-      }
-      const hitEl = spliceHitRefs.current[sd.zoneId];
-      if (hitEl) {
-        hitEl.setAttribute('cx', String(midX));
-        hitEl.setAttribute('cy', String(midY));
-      }
-    }
+    const room = projectRoom(sd.wallPoly, toView, { axis: sd.axis, ratio, enabled: true });
+    paintFloor(sd.zoneId, room);
+    const split = room.split!;
 
     const primaryAreaM2 = polygonAreaM2(split.primary, sd.activeScaleFactor);
     const secondaryAreaM2 = polygonAreaM2(split.secondary, sd.activeScaleFactor);
@@ -618,7 +704,7 @@ export default function DrawingSurface({
   const computeScaleAreas = (nextScaleFactor: number): Record<string, number> => {
     const map: Record<string, number> = {};
     for (const z of matching) {
-      map[z.id] = polygonAreaM2(getPrimaryFloorPoints(z), nextScaleFactor);
+      map[z.id] = polygonAreaM2(getRoomPoints(z), nextScaleFactor);
     }
     return map;
   };
@@ -634,7 +720,7 @@ export default function DrawingSurface({
     }
     // Live update Revit edge dimensions on the selected zone during scale drag!
     if (selectedZone && !roomSplices?.[selectedZone.id]?.enabled && bounds) {
-      const pts = getPrimaryFloorPoints(selectedZone);
+      const pts = getRoomPoints(selectedZone);
       const viewPts = pts.map(p => toView(p));
       const inwardSign = signedViewArea(viewPts) >= 0 ? 1 : -1;
       const dimOffset = Math.max(bounds.width, bounds.height) / 34 / scale;
@@ -660,15 +746,38 @@ export default function DrawingSurface({
     onLiveGeometryCommit?.(commit);
   };
 
-  const cancelPointerGeometry = () => {
+  const cancelPointerGeometry = (pointerId: number) => {
+    if (drag.current?.id === pointerId) drag.current = null;
+    const vd = vertexDrag.current, sd = spliceDrag.current;
+    if (vd?.pointerId !== pointerId && sd?.pointerId !== pointerId) return;
+    vertexDrag.current = spliceDrag.current = null;
+    lastVertexTap.current = null;
     if (vertexRaf.current !== null) { cancelAnimationFrame(vertexRaf.current); vertexRaf.current = null; }
     if (spliceRaf.current !== null) { cancelAnimationFrame(spliceRaf.current); spliceRaf.current = null; }
-    if (vertexDrag.current || (onLiveGeometryEnd && spliceDrag.current)) setGeometryRevision((n) => n + 1);
-    vertexDrag.current = null;
-    spliceDrag.current = null;
+    if (vd) {
+      paintPreview(vd, {}, false);
+      paintSnap();
+      markConflict();
+      showDirect('');
+      if (textViewport?.hasPointerCapture(pointerId)) textViewport.releasePointerCapture(pointerId);
+    }
+    if (sd) paintFloor(sd.zoneId, projectRoom(sd.wallPoly, toView, roomSplices?.[sd.zoneId]));
     if (liveHudRef.current) { liveHudRef.current.hidden = true; liveHudRef.current.classList.remove('is-warm'); }
-    drag.current = null;
     onLiveGeometryEnd?.();
+  };
+
+  const deleteVertex = (zoneId: string, index: number) => {
+    const zone = matching.find(z => z.id === zoneId);
+    if (!zone || !liveEditEnabled || geometryScale === null || vertexDrag.current || spliceDrag.current) return;
+    const ring = getRoomPoints(zone);
+    lastVertexTap.current = null;
+    if (constraints.some(c => involves(c, zoneId))) { onGeometryNotice?.('请先解除该分区的约束，再删除顶点。'); return; }
+    setTarget(null);
+    if (ring.length <= 4) { onGeometryNotice?.('分区至少需要 3 个顶点。'); return; }
+    const points = removePolygonVertex(ring, index);
+    if (!validRoomRing(points, geometryScale)) { onGeometryNotice?.('删除此点会形成无效分区。'); return; }
+    commitLiveGeometry({ kind: 'vertex', zoneId, points, scaleFactor: geometryScale,
+      areaM2: polygonAreaM2(points, geometryScale), clampedToWall: false, noteOverride: '删除控制点 V' + (index + 1) });
   };
 
   const commitScaleSlider = () => {
@@ -691,33 +800,167 @@ export default function DrawingSurface({
     });
   };
 
-  // Revit-style inline dimension typing commit
-  const commitInlineDim = () => {
-    if (!inlineDim || !activeScaleFactor) { setInlineDim(null); return; }
-    const targetZone = matching.find(z => z.id === inlineDim.zoneId);
-    const val = Number(inlineDim.value.trim());
-    setInlineDim(null);
-    if (!targetZone || !Number.isFinite(val) || val <= 0.05) return;
-
-    const currentPts = getPrimaryFloorPoints(targetZone);
-    const wallPoly = getWallPoints(targetZone);
-    const res = resizePolygonEdge(currentPts, wallPoly, inlineDim.edgeIndex, val, activeScaleFactor);
-    const nextArea = polygonAreaM2(res.points, activeScaleFactor);
-    commitLiveGeometry({
-      kind: 'vertex',
-      zoneId: targetZone.id,
-      points: res.points,
-      areaM2: nextArea,
-      scaleFactor: activeScaleFactor,
-      clampedToWall: res.clampedToWall,
-      noteOverride: `精准输入边长 L${inlineDim.edgeIndex + 1} = ${res.actualLengthM.toFixed(2)}m（墙界锁定）`,
-    });
-    if (res.clampedToWall) {
-      onGeometryNotice?.(`L${inlineDim.edgeIndex + 1} 已达房间墙体硬边界，最大可设为 ${res.actualLengthM.toFixed(2)} m。`);
-    } else {
-      onGeometryNotice?.(`已将 L${inlineDim.edgeIndex + 1} 精确调整为 ${res.actualLengthM.toFixed(2)} m（面积 ${nextArea.toFixed(2)} m²）。`);
+  function showDirect(value: string) {
+    directText.current = value;
+    if (directHud.current) {
+      directHud.current.hidden = !value;
+      directHud.current.textContent = '输入尺寸/位移  ' + value + '　 Enter 应用 · Esc 取消';
     }
+  }
+
+  function smartAnchor(id: string, i: number, n: number): AnchorMode {
+    const locked = (k: number) => constraints.some(c => c.active && (c.kind === 'edge_length'
+      ? c.zoneId === id && c.edgeIndex === k
+      : 'a' in c && [c.a, c.b].some(ref => ref.zoneId === id && ref.edgeIndex === k)));
+    return locked((i + 1) % n) && !locked((i + n - 1) % n) ? 'end' : 'start';
+  }
+
+  function toggleLock(zoneId: string, edgeIndex?: number) {
+    const zone = matching.find(z => z.id === zoneId);
+    if (!zone || !authoring?.editableGeometry || !liveEditEnabled || geometryScale === null) return;
+    const points = getRoomPoints(zone);
+    const matches = (c: CanvasConstraint) => edgeIndex === undefined
+      ? c.kind === 'orthogonal' && c.zoneId === zoneId && c.vertexIndex === undefined
+      : c.kind === 'edge_length' && c.zoneId === zoneId && c.edgeIndex === edgeIndex;
+    const next = constraints.filter(c => !matches(c));
+    if (!constraints.some(c => c.active && matches(c))) {
+      const id = crypto.randomUUID();
+      const constraint: CanvasConstraint = edgeIndex === undefined
+        ? { id, active: true, kind: 'orthogonal', zoneId }
+        : { id, active: true, kind: 'edge_length', zoneId, edgeIndex,
+            lengthM: edgeFrame(points, edgeIndex).length * geometryScale };
+      if (!satisfied(constraint, { [zoneId]: points }, { [zoneId]: geometryScale })) {
+        onGeometryNotice?.('请先将各墙角调整为直角，再锁定正交。');
+        return;
+      }
+      next.push(constraint);
+    }
+    markConflict();
+    setInlineDim(null);
+    commitLiveGeometry({ kind: 'vertex', zoneId, points, constraints: next,
+      areaM2: polygonAreaM2(points, geometryScale), scaleFactor: geometryScale, clampedToWall: false });
+  }
+
+  function applyNumber(selection: DraftTarget, value: string, anchor?: AnchorMode) {
+    const { zoneId, edgeIndex: i } = selection;
+    const zone = matching.find(z => z.id === zoneId);
+    if (!liveEditEnabled || !zone || !activeScaleFactor) {
+      onGeometryNotice?.('请先校准图纸比例。');
+      return;
+    }
+    const vd = vertexDrag.current;
+    const points = vd?.original ?? getRoomPoints(zone);
+    const n = points.length - 1;
+    if (i < 0 || i >= n) return;
+    if (vd && vertexRaf.current !== null) {
+      cancelAnimationFrame(vertexRaf.current);
+      flushVertexFrame();
+    }
+    const factor = activeScaleFactor;
+    let conflictId: string | undefined;
+    try {
+      const edge = edgeFrame(points, i);
+      let candidate: Point2D[];
+      let kind: 'vertex' | 'edge_offset' | 'edge_length';
+      if (vd && (vd.moved || vd.edge)) {
+        const { valueM, relative } = parseDimensionInput(value);
+        kind = vd.edge ? 'edge_offset' : 'vertex';
+        if (vd.edge) {
+          const sign = !relative && dot(vd.delta, edge.normal) < 0 ? -1 : 1;
+          candidate = driveEdgeOffset(points, i, sign * valueM, factor);
+        } else {
+          candidate = moveVertex(points, i, along(points[i], unitVector(vd.delta), valueM / factor));
+        }
+      } else {
+        kind = 'edge_length';
+        const { lengthM } = parseDimensionInput(value, edge.length * factor);
+        candidate = driveEdgeLength(points, i, lengthM, factor,
+          anchor ?? (selection.vertex ? 'end' : smartAnchor(zoneId, i, n)));
+      }
+      const result = solve(zoneId, candidate, kind, kind === 'vertex' ? [i] : [i, (i + 1) % n], vd ?? undefined);
+      if (!result.ok) {
+        conflictId = result.conflicts[0].constraintId;
+        throw new Error(result.conflicts[0].message);
+      }
+      if (vd) cancelPointerGeometry(vd.pointerId);
+      showDirect('');
+      setInlineDim(null);
+      markConflict();
+      const next = result.zonesById[zoneId];
+      if (result.movedZoneIds.length) commitLiveGeometry({ kind: 'vertex', zoneId, points: next,
+        multiZones: changedRings(result), scaleFactor: factor, areaM2: polygonAreaM2(next, factor), clampedToWall: false });
+    } catch (err) {
+      if (conflictId) markConflict(zoneId, i, conflictId);
+      onGeometryNotice?.((err as Error).message);
+    }
+  }
+
+  const commitInlineDim = () => {
+    if (inlineDim) applyNumber(inlineDim, inlineDim.value, inlineDim.anchor);
   };
+
+  useEffect(() => {
+    const vd = vertexDrag.current;
+    if (!vd?.moved || vd.released) return;
+    if (vertexRaf.current !== null) cancelAnimationFrame(vertexRaf.current);
+    vertexRaf.current = requestAnimationFrame(flushVertexFrame);
+  }, [snap]);
+
+  useEffect(() => {
+    function keys(e: KeyboardEvent) {
+      if (!liveEditEnabled || e.ctrlKey || e.metaKey || e.isComposing ||
+          (e.target instanceof Element && e.target.closest('input,select,textarea,[contenteditable=true]')) ||
+          document.querySelector('[role="dialog"]')) return;
+      const vd = vertexDrag.current;
+      if (e.key === 'Shift' || e.key === 'Alt') {
+        const sd = spliceDrag.current;
+        if (sd && e.key === 'Alt') {
+          sd.altKey = e.altKey;
+          if (sd.moved && spliceRaf.current === null) spliceRaf.current = requestAnimationFrame(flushSpliceFrame);
+        }
+        if (vd) {
+          vd.altKey = e.altKey;
+          vd.shiftKey = e.shiftKey;
+          if (vd.moved && !vd.released && vertexRaf.current === null) vertexRaf.current = requestAnimationFrame(flushVertexFrame);
+        }
+        return;
+      }
+      if (e.type === 'keyup') return;
+      if (e.key === 'F3') {
+        e.preventDefault();
+        if (!e.repeat) setSnap(s => ({ ...s, enabled: !s.enabled }));
+        return;
+      }
+      if (tool) return;
+      if (e.key === 'Escape') {
+        if (vd) cancelPointerGeometry(vd.pointerId);
+        setTarget(null);
+        setInlineDim(null);
+        setPicking(false);
+        showDirect('');
+        markConflict();
+        return;
+      }
+      const selection = vd ? { zoneId: vd.zoneId, edgeIndex: vd.vertexIndex, vertex: !vd.edge } : target;
+      if (!selection || inlineDim || picking || !overlay || selection.zoneId !== selectedZone?.id) return;
+      const text = directText.current;
+      if (/^[0-9.+-]$/.test(e.key) || (text && /^[mc]$/i.test(e.key))) showDirect((text + e.key).slice(0, 32));
+      else if (text && e.key === 'Backspace') {
+        showDirect(text.slice(0, -1));
+        if (vd?.released && text.length === 1) cancelPointerGeometry(vd.pointerId);
+      }
+      else if (text && e.key === 'Enter') applyNumber(selection, text);
+      else return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+    window.addEventListener('keydown', keys, true);
+    window.addEventListener('keyup', keys, true);
+    return () => {
+      window.removeEventListener('keydown', keys, true);
+      window.removeEventListener('keyup', keys, true);
+    };
+  });
 
   const regionList = (
     <div className="ds-region-list">
@@ -757,13 +1000,15 @@ export default function DrawingSurface({
       : url(`drawings/${drawing.id}/preview?page=${page}&expected_revision=${drawing.revision}`, ctx.workspace));
   const available = !!bounds && bounds.width > 0 && bounds.height > 0 && view?.preview_supported;
   const maxSpan = bounds ? Math.max(bounds.width, bounds.height) : 1000;
-  const vertexRadius = maxSpan / 260 / scale;
+  const vertexRadius = Math.max(maxSpan / 260 / scale, screenScale ? 2.8 / screenScale : 0);
   const wallSnapTol = maxSpan / 150 / scale;
-  const dimOffset = maxSpan / 32 / scale;
+  const selectedBounds = selectedZone?.points?.length ? polygonBounds(getRoomPoints(selectedZone)) : null;
+  const compact = liveEditEnabled && showDims && !!selectedBounds && screenScale > 0 &&
+    Math.min(selectedBounds.maxX - selectedBounds.minX, selectedBounds.maxY - selectedBounds.minY) * screenScale < 90;
+  const dimOffset = compact ? -25 / screenScale : Math.max(maxSpan / 32 / scale, screenScale ? 23 / screenScale : 0);
   const dimFontSize = screenScale ? 11 / screenScale : maxSpan / 52 / scale;
-  const dimPillW = dimFontSize * 5.0;
+  const dimPillW = dimFontSize * (compact ? 4.4 : 5);
   const dimPillH = dimFontSize * 1.7;
-  const gridStepUnits = activeScaleFactor && activeScaleFactor > 0 ? gridStepM / activeScaleFactor : 0;
   const plan = { drawing_id: drawing.id, drawing_revision: drawing.revision, page };
   const sourcePoint = (clientX: number, clientY: number): Point2D | null => {
     const ctm = rotGroupRef.current?.getScreenCTM();
@@ -776,21 +1021,18 @@ export default function DrawingSurface({
     const ctm = rotGroupRef.current?.getScreenCTM();
     return !!ctm && Math.hypot(a[0] - b[0], a[1] - b[1]) * Math.hypot(ctm.a, ctm.b) <= pixels;
   };
-  const validPolygon = (pts: Point2D[]) => {
-    const unique = new Set(pts.slice(0, -1).map((p) => p.join(',')));
-    return unique.size === pts.length - 1 && unique.size >= 3 && polygonAreaM2(pts, 1) > 0 && !isPolygonSelfIntersecting(pts, true);
-  };
   const finishDrawing = () => {
     if (!authoring || authoring.disabled || marks.length < 3) return;
     const closed = [...marks, marks[0]];
-    if (!validPolygon(closed)) { setToolError('分区须有面积，边界不可交叉。'); return; }
+    if (!validRoomRing(closed, geometryScale ?? 0)) { setToolError('分区须有面积，边界不可交叉。'); return; }
     authoring.addRoom(closed, plan);
     openTool(null);
   };
   const addMark = (event: MouseEvent<SVGSVGElement>) => {
     if (!tool || !authoring || authoring.disabled || !loaded) return;
     if (tool === 'calibrate' && marks.length >= 2) return;
-    const point = sourcePoint(event.clientX, event.clientY);
+    const raw = sourcePoint(event.clientX, event.clientY);
+    const point = raw && tool === 'draw' ? draftSnap(raw, event).point : raw;
     if (!point) return;
     const last = marks.at(-1);
     if (tool === 'draw' && marks.length >= 3 && (event.detail > 1 || nearMark(point, marks[0], 10))) {
@@ -798,7 +1040,7 @@ export default function DrawingSurface({
       return;
     }
     if (last && nearMark(last, point, 2)) return;
-    if (marks.length >= 59) { setToolError('最多可绘制 59 个顶点。'); return; }
+    if (marks.length >= EDIT_VERTEX_LIMIT) { setToolError('最多可绘制 59 个顶点。'); return; }
     setToolError('');
     setMarks([...marks, point]);
   };
@@ -818,12 +1060,13 @@ export default function DrawingSurface({
   const guide = tool ? [...marks, ...(pointer && marks.length && (tool === 'draw' || marks.length === 1) ? [pointer] : [])].map(toView) : [];
   const dimensionMid = guide.length === 2 ? [(guide[0][0] + guide[1][0]) / 2, (guide[0][1] + guide[1][1]) / 2] : null;
 
-  // Room-anchored grid pattern origin for the selected room
   const selectedWallPts = selectedZone ? getWallPoints(selectedZone) : [];
-  const selectedWallBounds = selectedWallPts.length >= 4 ? polygonBounds(selectedWallPts) : null;
-  const gridOriginView = selectedWallBounds && bounds
-    ? toView([selectedWallBounds.minX, selectedWallBounds.minY])
-    : [0, 0] as Point2D;
+  const origin = vertexDrag.current?.wallOrigin ?? resolveGridOrigin(grid, selectedWallPts, bounds);
+  const metrics = computeGridOverlayMetrics(grid, origin, geometryScale ?? 0, toView);
+  const draftSnap = (p: Point2D, event: { shiftKey: boolean; altKey: boolean }) =>
+    resolveSnap({ point: p, anchor: marks.at(-1), index: buildSnapIndex({ ...pageRings(),
+      ...(marks.length ? { draft: [...marks, marks[0]] } : {}) }), settings: snap, viewScale: screenScale || 1,
+      shiftKey: event.shiftKey, altKey: event.altKey, grid: { ...grid, origin, stepUnits: metrics.stepUnits } });
 
   return (
     <div className="drawing-surface">
@@ -868,29 +1111,36 @@ export default function DrawingSurface({
             <ScanLine size={16} /><span>边界</span>
           </button>
         )}
+        {authoring && <label><input type="checkbox" checked={showUnderlay} onChange={e => setShowUnderlay(e.target.checked)} />底图</label>}
         <label htmlFor="ds-overlay-toggle"><input id="ds-overlay-toggle" name="ds_overlay" type="checkbox" checked={overlay} onChange={e => setOverlay(e.target.checked)} />地面</label>
         {liveEditEnabled && (
           <>
             <label htmlFor="ds-walls-toggle" className="ds-wall-toggle"><input id="ds-walls-toggle" name="ds_walls" type="checkbox" checked={showWalls} onChange={e => setShowWalls(e.target.checked)} />墙面</label>
             <label htmlFor="ds-dims-toggle"><input id="ds-dims-toggle" name="ds_dims" type="checkbox" checked={showDims} onChange={e => setShowDims(e.target.checked)} />标注</label>
-            <div className="ds-grid-snap" title="类似 Revit 建筑模数网格捕捉（以当前房间墙角为 0.00m 原点）">
-              <label htmlFor="ds-snap-toggle">
-                <input id="ds-snap-toggle" name="ds_snap" type="checkbox" checked={snapEnabled} onChange={e => setSnapEnabled(e.target.checked)} />
-                <Grid3X3 size={11} />捕捉
-              </label>
-              <select
-                id="ds-snap-step"
-                name="ds_snap_step"
-                aria-label="网格捕捉步长"
-                value={gridStepM}
-                disabled={!snapEnabled}
-                onChange={e => setGridStepM(Number(e.target.value))}
-              >
-                <option value={0.05}>50mm</option>
-                <option value={0.1}>0.1m</option>
-                <option value={0.3}>0.3m</option>
-                <option value={0.6}>0.6m 砖模</option>
+            <div className="ds-grid-snap ds-drafting">
+              <label><input type="checkbox" checked={grid.visible} onChange={e => setGrid({ ...grid, visible: e.target.checked })} /><Grid3X3 size={11} />网格显示</label>
+              <label><input type="checkbox" checked={grid.snapEnabled} onChange={e => setGrid({ ...grid, snapEnabled: e.target.checked })} />网格捕捉</label>
+              <select aria-label="网格捕捉步长" value={grid.stepM} onChange={e => setGrid({ ...grid, stepM: Number(e.target.value) })}>
+                {GRID_STEPS.map(s => <option key={s} value={s}>{s * 1000}mm</option>)}
               </select>
+              <select aria-label="网格原点" value={grid.originMode} onChange={e => {
+                const originMode = e.target.value as GridSettings['originMode'];
+                setGrid({ ...grid, originMode });
+                setPicking(originMode === 'custom' && !grid.customOrigin);
+              }}>
+                <option value="room">房间角点</option><option value="drawing">图纸原点</option><option value="custom">自定义原点</option>
+              </select>
+              <button type="button" aria-pressed={picking} onClick={() => { openTool(null); setPicking(!picking); }}>拾取原点</button>
+              <label title="Alt 暂停捕捉"><input type="checkbox" checked={snap.enabled} onChange={e => setSnap({ ...snap, enabled: e.target.checked })} />对象捕捉 F3</label>
+              <select aria-label="方向约束" value={snap.polarMode} onChange={e => setSnap({ ...snap, polarMode: e.target.value as SnapSettings['polarMode'] })}>
+                <option value="off">自由方向</option><option value="ortho">正交</option><option value="polar45">极轴 45°</option>
+              </select>
+              {authoring?.editableGeometry && <>
+                <label><input type="checkbox" checked={cascade} onChange={e => setCascade(e.target.checked)} />共享墙联动</label>
+                <label><input type="checkbox" disabled={!selectedWallPts.length}
+                  checked={constraints.some(c => c.active && c.kind === 'orthogonal' && c.zoneId === selectedZone?.id && c.vertexIndex === undefined)}
+                  onChange={() => selectedZone && toggleLock(selectedZone.id)} />正交锁定</label>
+              </>}
             </div>
           </>
         )}
@@ -982,8 +1232,12 @@ export default function DrawingSurface({
             </form>
           )}
           {!loaded && <div className="ds-loading" role="status">正在加载图纸…</div>}
+          {liveEditEnabled && selectedWallPts.length - 1 > EDIT_VERTEX_LIMIT && (
+            <div className="ds-live-hud" role="status">当前轮廓有 {selectedWallPts.length - 1} 个顶点，超过 {EDIT_VERTEX_LIMIT} 个的轮廓仅支持查看和拼接。</div>
+          )}
           <div ref={liveHudRef} className="ds-live-hud tabular-nums" hidden aria-live="off" />
-
+          <div ref={directHud} className="ds-live-hud ds-direct" hidden role="status" />
+          {picking && <div className="ds-live-hud">点击图纸设置网格原点 · Esc 取消</div>}
           {/* Revit-style click-to-type floating edge dimension input */}
           {inlineDim && (
             <div
@@ -1005,18 +1259,12 @@ export default function DrawingSurface({
                   if (e.key === 'Enter') { e.preventDefault(); commitInlineDim(); }
                   if (e.key === 'Escape') { e.preventDefault(); setInlineDim(null); }
                 }}
-                onBlur={() => {
-                  if (Date.now() - inlineDim.openedAt < 180) return;
-                  commitInlineDim();
-                }}
               />
-              <span>m</span>
-              <button
-                type="button"
-                className="ds-inline-dim-ok"
-                aria-label="确认边长"
-                onMouseDown={e => { e.preventDefault(); commitInlineDim(); }}
-              >
+              <select aria-label="边长锚点" value={inlineDim.anchor}
+                onChange={e => setInlineDim({ ...inlineDim, anchor: e.target.value as AnchorMode })}>
+                <option value="start">固定起点</option><option value="center">居中</option><option value="end">固定终点</option>
+              </select>
+              <button type="button" className="ds-inline-dim-ok" aria-label="确认边长" onClick={commitInlineDim}>
                 <Check size={11} />
               </button>
             </div>
@@ -1024,12 +1272,16 @@ export default function DrawingSurface({
 
           <svg
             role="group"
-            ref={fixedScreenType ? setTextViewport : undefined}
+            ref={fixedScreenType || liveEditEnabled ? setTextViewport : undefined}
             tabIndex={fixedStudy ? 0 : undefined}
-            key={geometryRevision}
             onClick={addMark}
             onPointerLeave={() => { if (tool) setPointer(null); }}
             onKeyDown={e => {
+              if (e.key === 'Escape' && (vertexDrag.current || spliceDrag.current)) {
+                cancelPointerGeometry((vertexDrag.current ?? spliceDrag.current)!.pointerId);
+                e.preventDefault();
+                return;
+              }
               if (!fixedStudy || e.altKey || e.metaKey || e.ctrlKey || inlineDim) return;
               if (tool && (e.key === 'Escape' || e.key === 'Enter')) {
                 e.preventDefault();
@@ -1049,15 +1301,24 @@ export default function DrawingSurface({
               }
             }}
             aria-label={`${drawing.filename} 建筑图纸`}
-            className={loaded ? (tool ? 'ds-authoring' : '') : 'ds-not-loaded'}
+            className={loaded ? (tool || picking ? 'ds-authoring' : '') : 'ds-not-loaded'}
             viewBox={`${displayWidth * (1 - 1 / scale) / 2 - pan[0]} ${displayHeight * (1 - 1 / scale) / 2 - pan[1]} ${displayWidth / scale} ${displayHeight / scale}`}
             onPointerDown={e => {
-              if (e.button !== 0) return;
+              if (vertexDrag.current?.released) cancelPointerGeometry(vertexDrag.current.pointerId);
+              if (e.button !== 0 || vertexDrag.current || spliceDrag.current) return;
+              showDirect('');
+              markConflict();
+              if (picking) {
+                const picked = sourcePoint(e.clientX, e.clientY);
+                if (picked) { setGrid({ ...grid, originMode: 'custom', customOrigin: picked }); setPicking(false); }
+                return;
+              }
               if (tool) { e.currentTarget.focus({ preventScroll: true }); return; }
               const target = e.target as Element;
+              if (!target.closest('[data-vertex-index]')) lastVertexTap.current = null;
 
               // 0a. Click on a Revit dimension pill -> open inline typing box!
-              const dimEl = !authoring?.editableGeometry && liveEditEnabled && activeScaleFactor !== null ? target.closest('[data-dim-edge]') : null;
+              const dimEl = liveEditEnabled && activeScaleFactor !== null ? target.closest('[data-dim-edge]') : null;
               if (dimEl && canvasRef.current && activeScaleFactor !== null) {
                 const dZoneId = dimEl.getAttribute('data-dim-zone');
                 const dEdgeIdx = Number(dimEl.getAttribute('data-dim-edge'));
@@ -1065,21 +1326,24 @@ export default function DrawingSurface({
                 if (targetZone && Number.isInteger(dEdgeIdx)) {
                   e.preventDefault();
                   e.stopPropagation();
-                  const pts = getPrimaryFloorPoints(targetZone);
+                  const pts = getRoomPoints(targetZone);
                   const n = pts.length - 1;
                   const a = pts[dEdgeIdx];
                   const b = pts[(dEdgeIdx + 1) % n];
                   const curLenM = Math.hypot(b[0] - a[0], b[1] - a[1]) * activeScaleFactor;
                   const cRect = canvasRef.current.getBoundingClientRect();
                   const pRect = dimEl.getBoundingClientRect();
-                  const x = Math.max(82, Math.min(cRect.width - 82, pRect.left - cRect.left + pRect.width * 0.5));
+                  const x = Math.max(112, Math.min(cRect.width - 112, pRect.left - cRect.left + pRect.width * 0.5));
                   const y = Math.max(26, Math.min(cRect.height - 26, pRect.top - cRect.top + pRect.height * 0.5));
-                  setInlineDim({ zoneId: targetZone.id, edgeIndex: dEdgeIdx, value: curLenM.toFixed(2), x, y, openedAt: Date.now() });
+                  setTarget({ zoneId: targetZone.id, edgeIndex: dEdgeIdx });
+                  if (target.closest('[data-dim-lock]')) { toggleLock(targetZone.id, dEdgeIdx); return; }
+                  setInlineDim({ zoneId: targetZone.id, edgeIndex: dEdgeIdx, value: Number(curLenM.toFixed(6)) + 'm',
+                    anchor: smartAnchor(targetZone.id, dEdgeIdx, n), x, y, openedAt: Date.now() });
                   return;
                 }
               }
 
-              // 0b. Click on an edge midpoint "+" handle -> insert a new control point!
+              // The insert button sits off centre to leave the midpoint available for a push.
               const addEl = liveEditEnabled && geometryScale !== null ? target.closest('[data-add-vertex-edge]') : null;
               if (addEl && geometryScale !== null) {
                 const aZoneId = addEl.getAttribute('data-add-vertex-zone');
@@ -1088,8 +1352,11 @@ export default function DrawingSurface({
                 if (targetZone && Number.isInteger(aEdgeIdx)) {
                   e.stopPropagation();
                   setInlineDim(null);
-                  const currentPts = getPrimaryFloorPoints(targetZone);
+                  setTarget(null);
+                  if (constraints.some(c => involves(c, targetZone.id))) { onGeometryNotice?.('请先解除该分区的约束，再添加顶点。'); return; }
+                  const currentPts = getRoomPoints(targetZone);
                   const nextPts = insertPolygonVertex(currentPts, aEdgeIdx);
+                  if (!validRoomRing(nextPts, geometryScale)) { onGeometryNotice?.('无法在此边添加控制点。'); return; }
                   const areaM2 = polygonAreaM2(nextPts, geometryScale);
                   commitLiveGeometry({
                     kind: 'vertex',
@@ -1119,6 +1386,7 @@ export default function DrawingSurface({
                   const wallPoly = getWallPoints(targetZone);
                   const wb = polygonBounds(wallPoly);
                   spliceDrag.current = {
+                    altKey: e.altKey,
                     pointerId: e.pointerId,
                     zoneId: targetZone.id,
                     zoneName: targetZone.name,
@@ -1139,29 +1407,42 @@ export default function DrawingSurface({
                 }
               }
 
-              // 2. Floor vertex handle drag (grid-snapped + strictly clamped INSIDE room walls!)
-              const vertexEl = liveEditEnabled && geometryScale !== null ? target.closest('[data-vertex-index]') : null;
+              // Freeze the grid origin and transform until this gesture ends.
+              const vertexEl = liveEditEnabled && geometryScale !== null ? target.closest('[data-vertex-index],[data-push-edge]') : null;
               if (vertexEl && rotGroupRef.current && geometryScale !== null) {
+                const edge = vertexEl.hasAttribute('data-push-edge');
                 const vZoneId = vertexEl.getAttribute('data-vertex-zone');
-                const vIndex = Number(vertexEl.getAttribute('data-vertex-index'));
+                const vIndex = Number(vertexEl.getAttribute(edge ? 'data-push-edge' : 'data-vertex-index'));
                 const targetZone = matching.find(z => z.id === vZoneId);
                 const invMatrix = rotGroupRef.current.getScreenCTM()?.inverse();
                 if (targetZone && Number.isInteger(vIndex) && invMatrix) {
                   e.stopPropagation();
                   const wallPoly = getWallPoints(targetZone).map(([x, y]) => [x, y] as Point2D);
-                  const wb = polygonBounds(wallPoly);
-                  const cloned: Point2D[] = getPrimaryFloorPoints(targetZone).map(([x, y]) => [x, y]);
-                  const viewPts = cloned.map(p => toView(p));
-                  const inwardSign = signedViewArea(viewPts) >= 0 ? 1 : -1;
+                  const base = pageRings();
+                  setTarget({ zoneId: targetZone.id, edgeIndex: vIndex, vertex: !edge });
+                  e.preventDefault();
+                  if (edge) e.currentTarget.focus({ preventScroll: true });
+                  else (vertexEl as SVGCircleElement).focus({ preventScroll: true });
+                  const original = getRoomPoints(targetZone);
+                  const cloned: Point2D[] = original.map(([x, y]) => [x, y]);
+                  const f = edge ? edgeFrame(original, vIndex) : null;
+                  const indices = edge ? [vIndex, (vIndex + 1) % (original.length - 1)] : [vIndex];
                   vertexDrag.current = {
+                    edge, base, anchor: f?.mid ?? original[vIndex], direction: f?.normal,
+                    delta: [0, 0], altKey: e.altKey, shiftKey: e.shiftKey,
+                    index: buildSnapIndex(base, targetZone.id, indices),
+                    links: autoLink ? detectSharedWallDependencies(base, pageScales(base)) : [], preview: {},
                     pointerId: e.pointerId,
                     zoneId: targetZone.id,
                     zoneName: targetZone.name,
                     vertexIndex: vIndex,
                     points: cloned,
+                    original,
+                    startX: e.clientX,
+                    startY: e.clientY,
                     wallPoly,
-                    wallOrigin: [wb.minX, wb.minY],
-                    gridStepUnits: snapEnabled ? gridStepUnits : 0,
+                    wallOrigin: origin,
+                    gridStepUnits: metrics.stepUnits,
                     snapTol: wallSnapTol,
                     invMatrix,
                     activeScaleFactor: geometryScale,
@@ -1169,14 +1450,13 @@ export default function DrawingSurface({
                     latestClientY: e.clientY,
                     moved: false,
                     clampedToWall: false,
-                    inwardSign,
-                    dimOffset,
                   };
                   e.currentTarget.setPointerCapture(e.pointerId);
                   return;
                 }
               }
 
+              setTarget(null);
               // 3. Canvas pan / zone selection
               const matrix = e.currentTarget.getScreenCTM()?.inverse();
               if (!matrix) return;
@@ -1188,12 +1468,16 @@ export default function DrawingSurface({
             }}
             onPointerMove={e => {
               if (tool) {
-                if (marks.length && (tool === 'draw' || marks.length === 1)) setPointer(sourcePoint(e.clientX, e.clientY));
+                if (marks.length && (tool === 'draw' || marks.length === 1)) {
+                  const p = sourcePoint(e.clientX, e.clientY);
+                  setPointer(p && tool === 'draw' ? draftSnap(p, e).point : p);
+                }
                 return;
               }
               const sd = spliceDrag.current;
               if (sd && sd.pointerId === e.pointerId) {
-                sd.latestClientX = e.clientX;
+                  sd.altKey = e.altKey;
+                  sd.latestClientX = e.clientX;
                 sd.latestClientY = e.clientY;
                 sd.moved = true;
                 if (spliceRaf.current === null) {
@@ -1202,7 +1486,10 @@ export default function DrawingSurface({
                 return;
               }
               const vd = vertexDrag.current;
-              if (vd && vd.pointerId === e.pointerId) {
+              if (vd && !vd.released && vd.pointerId === e.pointerId) {
+                if (!vd.moved && !passedDragThreshold(e.clientX, e.clientY, vd.startX, vd.startY)) return;
+                vd.altKey = e.altKey;
+                vd.shiftKey = e.shiftKey;
                 vd.latestClientX = e.clientX;
                 vd.latestClientY = e.clientY;
                 vd.moved = true;
@@ -1251,56 +1538,49 @@ export default function DrawingSurface({
 
               const vd = vertexDrag.current;
               if (vd && vd.pointerId === e.pointerId) {
+                const needsFlush = vertexRaf.current !== null || vd.latestClientX !== e.clientX || vd.latestClientY !== e.clientY ||
+                  vd.altKey !== e.altKey || vd.shiftKey !== e.shiftKey;
+                vd.altKey = e.altKey;
+                vd.shiftKey = e.shiftKey;
                 if (vertexRaf.current !== null) {
                   cancelAnimationFrame(vertexRaf.current);
+                  vertexRaf.current = null;
+                }
+                if (needsFlush && (vd.moved || passedDragThreshold(e.clientX, e.clientY, vd.startX, vd.startY))) {
+                  vd.moved = true;
+                  vd.latestClientX = e.clientX;
+                  vd.latestClientY = e.clientY;
                   flushVertexFrame();
                 }
-                const wallEl = wallBoundaryRefs.current[vd.zoneId];
-                if (wallEl) wallEl.classList.remove('ds-wall-boundary-hit');
-                const n = vd.points.length - 1;
-                for (let ei = 0; ei < n; ei++) {
-                  dimGroupRefs.current[`${vd.zoneId}:${ei}`]?.classList.remove('is-active');
+                // Direct entry retains the frozen direction until Enter or Esc.
+                paintSnap();
+                if (directText.current) {
+                  vd.released = true;
+                  if (liveHudRef.current) liveHudRef.current.hidden = true;
+                  return;
                 }
                 vertexDrag.current = null;
                 if (liveHudRef.current) { liveHudRef.current.hidden = true; liveHudRef.current.classList.remove('is-warm'); }
                 if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
                 const at = performance.now();
                 const last = lastVertexTap.current;
-                lastVertexTap.current = vd.moved ? null : { zoneId: vd.zoneId, index: vd.vertexIndex, at };
-                if (!vd.moved && last?.zoneId === vd.zoneId && last.index === vd.vertexIndex && at - last.at < 450) {
-                  lastVertexTap.current = null;
-                  if (vd.points.length <= 4) return;
-                  const points = removePolygonVertex(vd.points, vd.vertexIndex);
-                  if (authoring?.editableGeometry && !validPolygon(points)) {
-                    onGeometryNotice?.('删除此点会形成无效分区。');
-                    return;
+                lastVertexTap.current = vd.moved || vd.edge ? null : { zoneId: vd.zoneId, index: vd.vertexIndex, at };
+                if (!vd.moved) {
+                  if (!vd.edge && last?.zoneId === vd.zoneId && last.index === vd.vertexIndex && at - last.at < 450) {
+                    deleteVertex(vd.zoneId, vd.vertexIndex);
                   }
-                  commitLiveGeometry({ kind: 'vertex', zoneId: vd.zoneId, points, scaleFactor: vd.activeScaleFactor,
-                    areaM2: polygonAreaM2(points, vd.activeScaleFactor), clampedToWall: false,
-                    noteOverride: `删除控制点 V${vd.vertexIndex + 1}` });
-                } else if (vd.moved) {
-                  if (authoring?.editableGeometry && !validPolygon(vd.points)) {
-                    const original = matching.find((z) => z.id === vd.zoneId);
-                    if (original) {
-                      const points = getPrimaryFloorPoints(original);
-                      onLiveGeometryFrame?.({ kind: 'vertex', zoneId: vd.zoneId, points,
-                        areaM2: polygonAreaM2(points, vd.activeScaleFactor), scaleFactor: vd.activeScaleFactor, clampedToWall: false });
-                    }
-                    onLiveGeometryEnd?.();
-                    onGeometryNotice?.('分区边界无效，已恢复上一次几何。');
-                    setGeometryRevision((n) => n + 1);
-                    return;
-                  }
-                  const finalArea = polygonAreaM2(vd.points, vd.activeScaleFactor);
-                  commitLiveGeometry({
-                    kind: 'vertex',
-                    zoneId: vd.zoneId,
-                    points: vd.points.map(([x, y]) => [x, y] as Point2D),
-                    areaM2: finalArea,
-                    scaleFactor: vd.activeScaleFactor,
-                    clampedToWall: vd.clampedToWall,
-                  });
+                  return;
                 }
+                const accepted = liveEditEnabled && !vd.conflict && Object.keys(vd.preview).length > 0;
+                paintPreview(vd, accepted ? vd.preview : {}, false);
+                if (!accepted) {
+                  onLiveGeometryEnd?.();
+                  if (vd.conflict) onGeometryNotice?.(vd.conflict);
+                  return;
+                }
+                commitLiveGeometry({ kind: 'vertex', zoneId: vd.zoneId, points: vd.points, multiZones: vd.preview,
+                  areaM2: polygonAreaM2(vd.points, vd.activeScaleFactor), scaleFactor: vd.activeScaleFactor,
+                  clampedToWall: vd.clampedToWall });
                 return;
               }
               const current = drag.current;
@@ -1309,38 +1589,25 @@ export default function DrawingSurface({
               drag.current = null;
               if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
             }}
-            onPointerCancel={cancelPointerGeometry}
-            onLostPointerCapture={onLiveGeometryEnd ? (event) => {
-              if (vertexDrag.current?.pointerId === event.pointerId || spliceDrag.current?.pointerId === event.pointerId) {
-                cancelPointerGeometry();
-              }
-            } : undefined}
+            onPointerCancel={event => cancelPointerGeometry(event.pointerId)}
+            onLostPointerCapture={event => {
+              if (!directText.current || vertexDrag.current?.pointerId !== event.pointerId) cancelPointerGeometry(event.pointerId);
+            }}
           >
             <defs>
-              {/* Room-anchored Revit drafting snap grid */}
-              {liveEditEnabled && snapEnabled && gridStepUnits > 1 && (
-                <pattern
-                  id="ds-room-grid"
-                  patternUnits="userSpaceOnUse"
-                  x={gridOriginView[0]}
-                  y={gridOriginView[1]}
-                  width={gridStepUnits}
-                  height={gridStepUnits}
-                >
-                  <path
-                    d={`M ${gridStepUnits} 0 L 0 0 0 ${gridStepUnits}`}
-                    fill="none"
-                    stroke="#46637F"
-                    strokeOpacity="0.16"
-                    strokeWidth={Math.max(0.5, maxSpan / 900 / scale)}
-                  />
-                  <circle
-                    cx={0}
-                    cy={0}
-                    r={Math.max(0.6, maxSpan / 620 / scale)}
-                    fill="#46637F"
-                    fillOpacity="0.34"
-                  />
+              {liveEditEnabled && grid.visible && metrics.minor > 0 && (
+                <pattern id="ds-room-grid" patternUnits="userSpaceOnUse"
+                  x={metrics.phase[0]} y={metrics.phase[1]} width={metrics.major} height={metrics.major}>
+                  {Array.from({ length: grid.majorEvery + 1 }, (_, k) => {
+                    const t = k * metrics.minor;
+                    const major = k % grid.majorEvery === 0;
+                    // Suppress sub-pixel aliases without changing the snap spacing or phase.
+                    const pitch = (major ? metrics.major : metrics.minor) * screenScale;
+                    const fade = Math.min(1, Math.max(0, (pitch - 1) / 3));
+                    return <path key={k} d={'M' + t + ' 0V' + metrics.major + 'M0 ' + t + 'H' + metrics.major}
+                      stroke="var(--hud-signal, #46637F)" fill="none" strokeOpacity={fade * (major ? .32 : .14)}
+                      strokeWidth={(major ? 1 : .65) / (screenScale || 1)} />;
+                  })}
                 </pattern>
               )}
 
@@ -1354,7 +1621,7 @@ export default function DrawingSurface({
                 return (
                   <g key={z.id}>
                     <clipPath id={`wall-clip-${z.id}`}>
-                      <polygon points={wallPtsStr} />
+                      <polygon ref={el => { clipRefs.current[z.id] = el; }} points={wallPtsStr} />
                     </clipPath>
                     <pattern id={`hatch-${z.id}`} patternUnits="userSpaceOnUse" width={size} height={size}>
                       {z.hatch_pattern === 'dots' ? (
@@ -1381,6 +1648,8 @@ export default function DrawingSurface({
                 key={`${preview}-${retry}`}
                 className={drawing.format.toLowerCase() === 'dxf' ? 'ds-vector-preview' : 'ds-raster-preview'}
                 href={preview}
+                style={authoring ? { opacity: showUnderlay ? (authoring.editableGeometry && overlay ? .45 : 1) : 0 } : undefined}
+                pointerEvents="none"
                 x={0}
                 y={0}
                 width={bounds!.width}
@@ -1390,15 +1659,17 @@ export default function DrawingSurface({
                 onError={() => { setLoaded(false); setError('原图加载失败。未显示材料叠加，请重试或查看原文件。'); }}
               />
 
+              {liveEditEnabled && grid.visible && metrics.minor > 0 && <rect width={bounds!.width} height={bounds!.height}
+                fill="url(#ds-room-grid)" pointerEvents="none" opacity={.68} />}
               {/* Architectural Room Layers */}
-              {loaded && matching.map(z => {
+              {loaded && paintOrder.map(z => {
                 const wallPts = getWallPoints(z);
                 const wallViewPts = wallPts.map(p => toView(p).join(',')).join(' ');
                 const splice = roomSplices?.[z.id];
-                const split = splice?.enabled ? clipPolygonByAxis(wallPts, splice.axis, splice.ratio) : null;
-                const primaryPts = split ? split.primary : getPrimaryFloorPoints(z);
-                const primaryViewPts = primaryPts.map(p => toView(p));
-                const inwardSign = signedViewArea(primaryViewPts) >= 0 ? 1 : -1;
+                const roomPts = getRoomPoints(z);
+                const room = projectRoom(roomPts, toView, splice);
+                const { split, view: roomView, handle: seamMid } = room;
+                const inwardSign = signedViewArea(roomView) >= 0 ? 1 : -1;
                 const index = board.finishes.findIndex(f => f.id === z.finish_id);
                 const state = computed?.compliance[z.id]?.status ?? 'not_configured';
                 const fill = mode === 'checks'
@@ -1413,11 +1684,10 @@ export default function DrawingSurface({
                 const perimM = activeScaleFactor ? polygonPerimeterM(wallPts, activeScaleFactor) : 0;
                 const netWallM2 = wallCfg && wallSpec ? Math.max(0, perimM * wallCfg.heightM - wallCfg.openingDeductionM2) : 0;
 
-                const seamView = split?.seam ? [toView(split.seam[0]), toView(split.seam[1])] as [Point2D, Point2D] : null;
-                const seamMid = seamView ? [(seamView[0][0] + seamView[1][0]) * 0.5, (seamView[0][1] + seamView[1][1]) * 0.5] as Point2D : null;
                 const detailInfo = splice?.enabled ? getDetailAssembly(splice.detailId) : null;
                 const seamMeters = split && activeScaleFactor ? split.seamLengthUnits * activeScaleFactor : 0;
-                const numEdges = Math.max(0, primaryPts.length - 1);
+                const numEdges = Math.max(0, roomPts.length - 1);
+                const editableRing = numEdges <= EDIT_VERTEX_LIMIT && (!splice?.enabled || authoring?.editableGeometry);
 
                 return (
                   <g
@@ -1429,11 +1699,11 @@ export default function DrawingSurface({
                     aria-pressed={isSelected}
                     onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(z.id); } }}
                   >
-                    {/* 0. Subtle room-anchored snap grid inside the selected room */}
-                    {isSelected && liveEditEnabled && snapEnabled && gridStepUnits > 1 && (
+                    {liveEditEnabled && grid.visible && metrics.minor > 0 && (
                       <polygon
+                        ref={el => { gridRefs.current[z.id] = el; }}
                         points={wallViewPts}
-                        fill="url(#ds-room-grid)"
+                        fill="url(#ds-room-grid)" opacity={.45}
                         pointerEvents="none"
                       />
                     )}
@@ -1443,10 +1713,10 @@ export default function DrawingSurface({
                       <polygon
                         ref={el => { polygonRefs.current[z.id] = el; }}
                         className="ds-floor-patch"
-                        points={primaryViewPts.map(p => p.join(',')).join(' ')}
+                        points={room.primary}
                         fill={mode === 'material' && (z.hatch_pattern || 'diagonal') !== 'solid' ? `url(#hatch-${z.id})` : fill}
                         fillOpacity={mode === 'material' && (z.hatch_pattern || 'diagonal') !== 'solid' ? (isSelected ? .44 : .22) : isSelected ? .22 : .10}
-                        stroke={isSelected ? 'var(--hud-signal, #46637F)' : fill}
+                        stroke={split ? 'none' : isSelected ? 'var(--hud-signal, #46637F)' : fill}
                         strokeWidth={isSelected ? 2.4 : 1.1}
                         vectorEffect="non-scaling-stroke"
                       />
@@ -1456,11 +1726,10 @@ export default function DrawingSurface({
                     {overlay && split && split.secondary.length >= 4 && (
                       <polygon
                         ref={el => { secondaryPolyRefs.current[z.id] = el; }}
-                        points={split.secondary.map(p => toView(p).join(',')).join(' ')}
+                        points={room.secondary}
                         fill={`url(#hatch-sec-${z.id})`}
                         fillOpacity={0.72}
-                        stroke="var(--orange, #D9844E)"
-                        strokeWidth={isSelected ? 2 : 1.3}
+                        stroke="none"
                         vectorEffect="non-scaling-stroke"
                       />
                     )}
@@ -1468,6 +1737,7 @@ export default function DrawingSurface({
                     {/* 3. Architectural Wall Finish Inward Band */}
                     {showWalls && wallSpec && (
                       <polygon
+                        ref={el => { wallBandRefs.current[z.id] = el; }}
                         className="ds-wall-finish-band"
                         points={wallViewPts}
                         fill="none"
@@ -1481,7 +1751,7 @@ export default function DrawingSurface({
                       </polygon>
                     )}
 
-                    {/* 4. Architectural Room Wall Hard Boundary Lock Frame */}
+                    {/* 4. Architectural room perimeter */}
                     <polygon
                       ref={el => { wallBoundaryRefs.current[z.id] = el; }}
                       className={`ds-wall-boundary ${isSelected ? 'is-selected' : ''}`}
@@ -1494,14 +1764,12 @@ export default function DrawingSurface({
                     />
 
                     {/* 5. Draggable Warm-Orange Splice Seam & Handle */}
-                    {overlay && seamView && seamMid && (
+                    {overlay && split && seamMid && (
                       <g className="ds-splice-seam-group">
-                        <line
+                        <path
                           ref={el => { spliceLineRefs.current[z.id] = el; }}
-                          x1={seamView[0][0]}
-                          y1={seamView[0][1]}
-                          x2={seamView[1][0]}
-                          y2={seamView[1][1]}
+                          d={room.seamPath}
+                          fill="none"
                           stroke="var(--orange, #D9844E)"
                           strokeWidth={isSelected ? 3.2 : 2.2}
                           strokeDasharray="6 3"
@@ -1536,12 +1804,13 @@ export default function DrawingSurface({
                       </g>
                     )}
 
-                    {/* 5b. Read-only Room Name & Area Label (never mutated during 60fps drag) */}
-                    {showDims && overlay && primaryViewPts.length >= 3 && (() => {
-                      const [lx, ly] = labelAnchor(primaryViewPts);
-                      const areaVal = activeScaleFactor != null ? polygonAreaM2(primaryPts, activeScaleFactor) : null;
+                    {/* 5b. Whole-room label, independent of finish split */}
+                    {showDims && overlay && (!compact || isSelected) && roomView.length >= 3 && (() => {
+                      const [lx, ly] = room.anchor;
+                      const areaVal = activeScaleFactor != null ? polygonAreaM2(roomPts, activeScaleFactor) : null;
                       return (
                         <g
+                          ref={el => { labelRefs.current[z.id] = el; }}
                           className={`ds-zone-label ${isSelected ? 'is-on' : ''}`}
                           transform={`translate(${lx} ${ly})`}
                           pointerEvents="none"
@@ -1551,7 +1820,7 @@ export default function DrawingSurface({
                             {z.name.split(' · ')[0]}
                           </text>
                           {areaVal != null && (
-                            <text className="ds-zone-label-area" textAnchor="middle" fontSize={screenScale ? 12 / screenScale : dimFontSize * 0.94} dy={screenScale ? 14 / screenScale : dimFontSize * 1.08}>
+                            <text ref={el => { areaRefs.current[z.id] = el; }} className="ds-zone-label-area" textAnchor="middle" fontSize={screenScale ? 12 / screenScale : dimFontSize * 0.94} dy={screenScale ? 14 / screenScale : dimFontSize * 1.08}>
                               {`图形 ${fmtArea(areaVal)}`}
                             </text>
                           )}
@@ -1560,28 +1829,54 @@ export default function DrawingSurface({
                     })()}
 
                     {/* 6. Revit-Style Click-to-Type Edge Dimensions & "+" Add-Control-Point Midpoint Handles */}
-                    {overlay && isSelected && liveEditEnabled && !splice?.enabled && geometryScale !== null && numEdges < 60 && Array.from({ length: numEdges }, (_, eIdx) => {
-                      const pa = primaryPts[eIdx];
-                      const pb = primaryPts[(eIdx + 1) % numEdges];
-                      const va = primaryViewPts[eIdx];
-                      const vb = primaryViewPts[(eIdx + 1) % numEdges];
+                    {overlay && isSelected && liveEditEnabled && editableRing && geometryScale !== null && Array.from({ length: numEdges }, (_, eIdx) => {
+                      const pa = roomPts[eIdx];
+                      const pb = roomPts[(eIdx + 1) % numEdges];
+                      const va = roomView[eIdx];
+                      const vb = roomView[(eIdx + 1) % numEdges];
                       const viewLen = Math.hypot(vb[0] - va[0], vb[1] - va[1]);
                       const realLenM = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) * (activeScaleFactor ?? 0);
                       const mx = (va[0] + vb[0]) * 0.5;
                       const my = (va[1] + vb[1]) * 0.5;
-                      const [dx, dy] = edgeDimPosition(va, vb, inwardSign, dimOffset);
+                      const [dx, dy] = dimensionPosition(va, vb, inwardSign, dimOffset);
                       const eKey = `${z.id}:${eIdx}`;
-
+                      const active = selectedEdge?.zoneId === z.id && selectedEdge.edgeIndex === eIdx;
+                      const listening = selectedEdge?.zoneId === z.id &&
+                        [eIdx, (eIdx + 1) % numEdges, (eIdx + numEdges - 1) % numEdges].includes(selectedEdge.edgeIndex);
+                      const locked = constraints.some(c => c.active && c.kind === 'edge_length' && c.zoneId === z.id && c.edgeIndex === eIdx);
                       return (
                         <g key={eKey}>
-                          {/* "+" Edge midpoint button to insert a new control point */}
-                          {(numEdges < 59 || !authoring?.editableGeometry) && viewLen > vertexRadius * 4.5 && (
+                          <line ref={el => { edgeRefs.current[eKey] = el; }}
+                            className={'ds-edge' + (active ? ' is-selected' : '')}
+                            x1={va[0]} y1={va[1]} x2={vb[0]} y2={vb[1]}
+                            data-vertex-zone={z.id} data-push-edge={eIdx} vectorEffect="non-scaling-stroke"
+                            tabIndex={0} role="button" aria-label={'选择边 L' + (eIdx + 1)} aria-pressed={active}
+                            onKeyDown={event => {
+                              if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                event.stopPropagation();
+                                setTarget({ zoneId: z.id, edgeIndex: eIdx });
+                              }
+                            }} />
+                          <line className="ds-edge-ink" ref={el => { edgeInk.current[eKey] = el; }}
+                            x1={va[0]} y1={va[1]} x2={vb[0]} y2={vb[1]} vectorEffect="non-scaling-stroke" />
+                          {active ? (
+                            <g ref={el => { addMidGroupRefs.current[eKey] = el; }}
+                              className="ds-push-grip" transform={'translate(' + mx + ' ' + my + ')'}
+                              data-vertex-zone={z.id} data-push-edge={eIdx}>
+                              <circle r={dimFontSize * .9} fill="transparent" />
+                              <rect x={-dimFontSize * .48} y={-dimFontSize * .48} width={dimFontSize * .96} height={dimFontSize * .96}
+                                vectorEffect="non-scaling-stroke" transform="rotate(45)" />
+                              <title>拖动平移墙边 · 输入精确位移</title>
+                            </g>
+                          ) : numEdges < EDIT_VERTEX_LIMIT && (
                             <g
                               ref={el => { addMidGroupRefs.current[eKey] = el; }}
+                              style={{ display: viewLen > vertexRadius * 4.5 ? '' : 'none' }}
                               className="ds-add-vertex"
                               data-add-vertex-zone={z.id}
                               data-add-vertex-edge={eIdx}
-                              transform={`translate(${mx} ${my})`}
+                              transform={'translate(' + along(va, sub(vb, va), .34) + ')'}
                             >
                               <circle r={vertexRadius * 1.9} fill="transparent" />
                               <circle r={vertexRadius * 0.88} fill="#FCF1E8" stroke="#D9844E" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
@@ -1596,10 +1891,11 @@ export default function DrawingSurface({
                           )}
 
                           {/* Revit-style clickable edge length pill */}
-                          {showDims && activeScaleFactor !== null && viewLen > dimFontSize * 2.2 && (
+                          {showDims && activeScaleFactor !== null && (
                             <g
                               ref={el => { dimGroupRefs.current[eKey] = el; }}
-                              className="ds-dim-pill"
+                              style={{ display: viewLen > dimFontSize * 2.2 ? '' : 'none' }}
+                              className={'ds-dim-pill' + (listening ? ' is-listening' : '') + (locked ? ' is-locked' : '')}
                               data-dim-zone={z.id}
                               data-dim-edge={eIdx}
                               transform={`translate(${dx} ${dy})`}
@@ -1619,7 +1915,24 @@ export default function DrawingSurface({
                               >
                                 {`${realLenM.toFixed(2)}\u202Fm`}
                               </text>
-                              <title>{`L${eIdx + 1}: ${realLenM.toFixed(3)} m${authoring?.editableGeometry ? '' : '（点击修改边长）'}`}</title>
+                              {authoring?.editableGeometry && (
+                                <g data-dim-lock="" className="ds-lock" role="button" aria-pressed={locked} aria-label={locked ? '解锁边长' : '锁定边长'}
+                                  tabIndex={0} onKeyDown={event => {
+                                    if (event.key === 'Enter' || event.key === ' ') {
+                                      event.preventDefault();
+                                      event.stopPropagation();
+                                      toggleLock(z.id, eIdx);
+                                    }
+                                  }}
+                                  transform={'translate(' + ((compact && dx < mx ? -1 : 1) * (dimPillW / 2 + dimFontSize * .72)) + ' 0) scale(' + dimFontSize / 14 + ')'}>
+                                  <rect x="-10" y="-11" width="20" height="22" rx="3" />
+                                  <path fill="none" stroke="currentColor" strokeWidth="1.6" d={locked
+                                    ? 'M-5 -1H5V6H-5ZM-3 -1V-4A3 3 0 0 1 3 -4V-1M0 1V4'
+                                    : 'M-5 -1H5V6H-5ZM-3 -1V-4A3 3 0 0 1 3 -4'} />
+                                  <title>{locked ? '解除尺寸锁定' : '锁定当前边长'}</title>
+                                </g>
+                              )}
+                              <title>{`L${eIdx + 1}: ${realLenM.toFixed(3)} m（点击修改边长）`}</title>
                             </g>
                           )}
                         </g>
@@ -1627,13 +1940,13 @@ export default function DrawingSurface({
                     })}
 
                     {/* 7. Draggable Vertex Control Points (double-click to delete when > 3 vertices) */}
-                    {overlay && isSelected && !splice?.enabled && numEdges < 60 && primaryViewPts.slice(0, numEdges).map((p, i) => {
+                    {overlay && isSelected && editableRing && roomView.slice(0, numEdges).map((p, i) => {
                       const vKey = `${z.id}:${i}`;
                       return (
                         <g key={i}>
                           <circle
                             ref={el => { vertexRefs.current[vKey] = el; }}
-                            className={liveEditEnabled ? 'ds-vertex-dot' : undefined}
+                            className={liveEditEnabled ? 'ds-vertex-dot' + (target?.vertex && target.zoneId === z.id && target.edgeIndex === i ? ' is-selected' : '') : undefined}
                             cx={p[0]}
                             cy={p[1]}
                             r={liveEditEnabled ? vertexRadius : Math.max(bounds!.width, bounds!.height) / 350 / scale}
@@ -1646,6 +1959,15 @@ export default function DrawingSurface({
                             <circle
                               ref={el => { hitVertexRefs.current[vKey] = el; }}
                               className="ds-vertex-handle"
+                              tabIndex={0}
+                              onFocus={() => { setInlineDim(null); setTarget({ zoneId: z.id, edgeIndex: i, vertex: true }); }}
+                              aria-label={'控制点 V' + (i + 1) + '，按 Delete 或退格键删除'}
+                              onKeyDown={event => {
+                                if (event.key !== 'Delete' && event.key !== 'Backspace') return;
+                                event.preventDefault();
+                                event.stopPropagation();
+                                if (!event.repeat) deleteVertex(z.id, i);
+                              }}
                               data-vertex-zone={z.id}
                               data-vertex-index={i}
                               cx={p[0]}
@@ -1666,7 +1988,10 @@ export default function DrawingSurface({
                   </g>
                 );
               })}
-
+              <g ref={snapOverlay} className="ds-snap-overlay" pointerEvents="none" aria-hidden="true">
+                <path strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
+                <path vectorEffect="non-scaling-stroke" />
+              </g>
               {tool && guide.length > 0 && (
                 <g className="ds-author-guide" aria-hidden="true" pointerEvents="none">
                   <polyline points={guide.map((p) => p.join(',')).join(' ')} fill="none" vectorEffect="non-scaling-stroke" />

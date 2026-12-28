@@ -10,14 +10,14 @@ type CursorState =
   | 'resize'
   | 'not-allowed';
 
-const CARDS = '.ed-cmp-card, .ed-disc-card, .ed-arch-card, .ed-macro-card';
+const CARDS = '.ed-cmp-card, .ed-disc-card, .ed-arch-card, .ed-macro-card, .dt-card';
 const TEXT_INPUT = 'input:not([type="checkbox"]):not([type="range"]):not([type="file"]), textarea, [contenteditable]';
-const RANGE_INPUT = 'input[type="range"]';
+const RANGE_INPUT = 'input[type="range"], .dt-sheet-resize-edge';
 const DISABLED = ':disabled, [aria-disabled="true"]';
 const INTERACTIVE =
-  'button, a, select, label, [role="button"], [role="option"], input[type="checkbox"], .ea-zone-item, .ed-cmp-apply, .ed-chip, .ea-skin-option';
+  'button, a, select, label, [role="button"], [role="option"], [role="tab"], input[type="checkbox"], .ea-zone-item, .ed-cmp-apply, .ed-chip, .ea-skin-option, .ds-dim-pill, .ds-lock, .dt-swatch-sq, .dt-mode-swatch';
 const CROSSHAIR = '.ds-canvas :is(.ds-authoring, .ds-add-vertex)';
-const GRABBABLE = '.ds-canvas :is(.ds-vertex-handle, .ds-splice-handle), .ed-axon-host, .ed-cmp-3d';
+const GRABBABLE = '.ds-canvas :is(.ds-vertex-handle, .ds-splice-handle, .ds-push-grip, .ds-edge-hit), .ed-axon-host, .ed-cmp-3d';
 
 export default function AuroraCursor({ rootRef }: { rootRef: RefObject<HTMLDivElement | null> }) {
   const layerRef = useRef<HTMLDivElement>(null);

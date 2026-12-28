@@ -20,6 +20,7 @@ const spatial = await loadTs('../src/spatialCost.ts', {});
 const inspectStore = await loadTs('../src/editions/inspectabilityStore.ts', {});
 const guestMod = await loadTs('../src/editions/guestProvider.ts', {
   '../spatialCost': spatial,
+  './providerCapabilities': await loadTs('../src/editions/providerCapabilities.ts'),
   './inspectabilityStore': inspectStore,
 });
 const apiMod = await loadTs('../src/api.ts', {});
@@ -576,4 +577,67 @@ test('GuestProvider serves vector drawing view bounds, validates IDs/revisions, 
     { x_min: Number.NaN, y_min: 0, width: 100, height: 100, coordinate_system: 'source_xy_y_up' },
   );
   assert.equal(decodeURIComponent(badSvgUrl).includes('NaN'), false);
+});
+
+for (const surface of ['floor', 'wall', 'ceiling']) {
+  test(`Guest materials POST binds ${surface} to the requested zone and preserves the unsaved budget`, async () => {
+    const rt = guestMod.createGuestRuntime(bundle);
+    const initial = await rt.handle('demo', 'poc');
+    const changes = structuredClone(initial.study.changes);
+    const zone = initial.study.source.zones[1].id;
+    const card = bundle.catalogBySurface[surface][0];
+    const path = 'poc/studies/' + initial.study.id + '/materials';
+    changes.budget = '32123.45';
+    assert.notEqual(changes.selected_zone, zone);
+    const body = { expected_revision: initial.study.revision, changes, canvas: false,
+      bind_zone_id: zone, materials: [{ material_id: card.id }] };
+    const saved = await rt.handle('demo', path, 'POST', body);
+    const applied = saved.study.changes;
+    assert.equal(applied.budget, changes.budget);
+    assert.equal(applied.selected_zone, zone);
+    assert.equal(saved.study.revision, initial.study.revision + 1);
+    assert.equal(saved.replacement.board.budget, changes.budget);
+    if (surface === 'floor') {
+      assert.equal(applied.assignments[zone], card.id);
+      const board = saved.replacement.board;
+      const room = board.zones.find(z => z.id === zone);
+      assert.equal(board.finishes.find(f => f.id === room.finish_id).material_id, card.id);
+    } else {
+      const key = surface + 's';
+      const selection = applied.spatial_config[key][zone];
+      assert.equal(selection.enabled, true);
+      assert.equal(selection.materialId, card.id);
+      assert.deepEqual(applied.assignments, changes.assignments);
+      if (surface === 'wall') assert.equal(selection.heightM, changes.spatial_config.walls[zone].heightM);
+      else assert.equal(selection.moduleSize, '按覆盖面积');
+    }
+    assert.ok(saved.spatial.rows.some(r => r.surface === surface && r.id === card.id && r.zoneIds.includes(zone)));
+    assert.deepEqual(initial.study.changes, bundle.studyResult.study.changes);
+    await assert.rejects(rt.handle('demo', path, 'POST', body), { status: 409 });
+    assert.deepEqual(await rt.handle('demo', 'poc'), saved);
+    const report = await rt.handle('demo', 'poc/reports', 'POST', {
+      expected_revision: saved.study.revision, zone_id: zone, surface,
+      candidate_ids: [bundle.catalogBySurface[surface][1].id],
+    });
+    assert.equal(report.candidates[0].id, card.id);
+    assert.equal(report.candidates[0].isCurrent, true);
+    assert.equal(report.candidates[1].isCurrent, false);
+    assert.deepEqual(await rt.handle('demo', 'poc'), saved);
+  });
+}
+
+test('Guest rejects invalid material commits atomically and still accepts legacy apply/zone_id', async () => {
+  const rt = guestMod.createGuestRuntime(bundle);
+  const initial = await rt.handle('demo', 'poc');
+  const zone = initial.study.source.zones[1].id;
+  const card = bundle.catalogBySurface.floor[0];
+  const body = { materials: [{ material_id: card.id }], bind_zone_id: zone };
+  const commit = payload => rt.handle('demo', 'poc/materials', 'POST', payload);
+  await assert.rejects(commit(body), { status: 422 });
+  const expected_revision = initial.study.revision;
+  await assert.rejects(commit({ ...body, expected_revision, bind_zone_id: 'missing' }), /分区不存在/);
+  await assert.rejects(commit({ ...body, expected_revision, materials: [{ material_id: 'missing' }, ...body.materials] }), /材料/);
+  assert.deepEqual(await rt.handle('demo', 'poc'), initial);
+  const result = await commit({ materials: [{ id: card.id }], apply: true, zone_id: zone });
+  assert.equal(result.study.changes.assignments[zone], card.id);
 });

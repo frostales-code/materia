@@ -74,7 +74,7 @@ type Subtotal = {
 export type SpatialEstimate = Subtotal & {
   budgetGap: string | null; layers: Record<Layer, Subtotal>; surfaces: Record<Surface, Subtotal>;
   rows: SpatialRow[];
-  rooms: Record<string, Record<'floor' | 'floorPrimary' | 'floorSecondary' | 'wall' | 'ceiling' | 'seam' | 'skirting' | 'cove', string | null>>;
+  rooms: Record<string, Record<'perimeter' | 'floor' | 'floorPrimary' | 'floorSecondary' | 'wall' | 'ceiling' | 'seam' | 'skirting' | 'cove', string | null>>;
 };
 
 // Finite base-ten values. Keep the exact coefficient through waste, packaging,
@@ -203,53 +203,131 @@ export function spatialPolygonArea(points: readonly Point[], scale: Numeric): st
   return abs.multiply(d('.5')).multiply(factor).multiply(factor).text();
 }
 
+function segmentsIntersect(a: Point, b: Point, c: Point, d: Point, includeTouch: boolean): boolean {
+  const cross = (p: Point, q: Point, r: Point) =>
+    (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  const d1 = cross(a, b, c);
+  const d2 = cross(a, b, d);
+  const d3 = cross(c, d, a);
+  const d4 = cross(c, d, b);
+  if (d1 * d2 < 0 && d3 * d4 < 0) return true;
+  if (!includeTouch) return false;
+  const contains = (p: Point, q: Point, r: Point) =>
+    r[0] >= Math.min(p[0], q[0]) && r[0] <= Math.max(p[0], q[0]) &&
+    r[1] >= Math.min(p[1], q[1]) && r[1] <= Math.max(p[1], q[1]);
+  return (d1 === 0 && contains(a, b, c)) || (d2 === 0 && contains(a, b, d)) ||
+    (d3 === 0 && contains(c, d, a)) || (d4 === 0 && contains(c, d, b));
+}
+
+export function isPolygonSelfIntersecting(points: readonly Point[], includeTouch = false): boolean {
+  const len = points.length;
+  if (len < 4) return false;
+  const closed = points[0][0] === points[len - 1][0] && points[0][1] === points[len - 1][1];
+  const n = closed ? len - 1 : len;
+  if (n < 4) return false;
+  for (let i = 0; i < n; i++) {
+    const a = points[i];
+    const b = points[(i + 1) % n];
+    for (let j = i + 2; j < n; j++) {
+      if (i === 0 && j === n - 1) continue;
+      if (segmentsIntersect(a, b, points[j], points[(j + 1) % n], includeTouch)) return true;
+    }
+  }
+  return false;
+}
+
+export function validRoomRing(points: readonly Point[], scale = 0): boolean {
+  if (points.length < 4 || points.length > 501 ||
+      points.some(p => !Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite))) return false;
+  const end = points[points.length - 1];
+  if (points[0][0] !== end[0] || points[0][1] !== end[1]) return false;
+  const vertices = points.slice(0, -1);
+  if (new Set(vertices.map(p => p.join(','))).size !== vertices.length || isPolygonSelfIntersecting(points, true)) return false;
+  const area = twiceArea(vertices) / 2;
+  return Number.isFinite(area) && area > 0 && (!scale || (area * scale * scale >= .01 && area * scale * scale <= 1000000));
+}
+
+function twiceArea(poly: readonly Point[]) {
+  if (poly.length < 3) return 0;
+  const [x, y] = poly[0];
+  let twice = 0;
+  for (let i = 1; i < poly.length - 1; i++) {
+    const a = poly[i], b = poly[i + 1];
+    twice += (a[0] - x) * (b[1] - y) - (b[0] - x) * (a[1] - y);
+  }
+  return Math.abs(twice);
+}
+
+type XY = [number, number];
+type Segment = [XY, XY];
+
+export function splitRoom(points: readonly Point[], axis: 'x' | 'y', ratio: number) {
+  const ix = axis === 'y' ? 1 : 0, iy = 1 - ix;
+  const coords = points.map(p => p[ix]);
+  const min = Math.min(...coords), max = Math.max(...coords);
+  const cutCoord = points.length ? min + (max - min) * Math.max(.12, Math.min(.88, ratio)) : 0;
+  const atCut = (other: number): XY => ix === 0 ? [cutCoord, other] : [other, cutCoord];
+  const primary: XY[] = [], secondary: XY[] = [];
+  const left: number[] = [], right: number[] = [];
+  const push = (out: XY[], p: Point) => {
+    const last = out[out.length - 1];
+    if (!last || p[0] !== last[0] || p[1] !== last[1]) out.push([p[0], p[1]]);
+  };
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i], b = points[(i + 1) % points.length];
+    if (a[ix] <= cutCoord) push(primary, a);
+    if (a[ix] >= cutCoord) push(secondary, a);
+    const l = (a[ix] < cutCoord) !== (b[ix] < cutCoord);
+    const r = (a[ix] > cutCoord) !== (b[ix] > cutCoord);
+    if (!l && !r) continue;
+    const t = (cutCoord - a[ix]) / (b[ix] - a[ix]);
+    const other = t === 0 ? a[iy] : t === 1 ? b[iy] : a[iy] + (b[iy] - a[iy]) * t;
+    if (l) left.push(other);
+    if (r) right.push(other);
+    if (l && r) {
+      push(primary, atCut(other));
+      push(secondary, atCut(other));
+    }
+  }
+  for (const ring of [primary, secondary]) if (ring.length) push(ring, ring[0]);
+
+  // Intersect the interior intervals on BOTH sides of the cut. A coincident
+  // exterior wall, a notch or a tangent vertex must never add billed length.
+  left.sort((a, b) => a - b);
+  right.sort((a, b) => a - b);
+  const seams: Segment[] = [];
+  let seam: Segment | null = null, longest = 0, seamLengthUnits = 0;
+  for (let i = 0, j = 0; i + 1 < left.length && j + 1 < right.length;) {
+    const lo = Math.max(left[i], right[j]), hi = Math.min(left[i + 1], right[j + 1]);
+    if (hi > lo) {
+      const segment: Segment = [atCut(lo), atCut(hi)];
+      seams.push(segment);
+      seamLengthUnits += hi - lo;
+      if (hi - lo > longest) { longest = hi - lo; seam = segment; }
+    }
+    if (left[i + 1] < right[j + 1]) i += 2;
+    else j += 2;
+  }
+  return { primary, secondary, seams, seam, seamLengthUnits, cutCoord };
+}
+
 function polygonMetrics(points: readonly Point[] | null | undefined, scale: Numeric | null, splice?: SpliceConfig) {
   const result: { perimeter: DecimalValue | null; fraction: DecimalValue | null; seam: DecimalValue | null } =
     { perimeter: null, fraction: null, seam: null };
   if (!points || points.length < 3) return result;
-  const end = points[points.length - 1];
-  const vertices = points[0][0] === end[0] && points[0][1] === end[1] ? points.slice(0, -1) : points;
   const normalized = (value: number, places: number) => new DecimalValue(BigInt(Math.floor(value * 10 ** places + .5)), places);
-  const ix = splice?.axis === 'y' ? 1 : 0;
-  const iy = 1 - ix;
-  const coords = splice ? vertices.map(p => p[ix]) : [];
-  const cut = splice ? Math.min(...coords) + (Math.max(...coords) - Math.min(...coords)) * Number(splice.ratio) : 0;
-  const clipped: Point[] = [];
-  const crossings: number[] = [];
   let perimeter = 0;
-  for (let i = 0; i < vertices.length; i++) {
-    const a = vertices[i];
-    const b = vertices[(i + 1) % vertices.length];
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i], b = points[(i + 1) % points.length];
     const dx = b[0] - a[0], dy = b[1] - a[1];
     perimeter += Math.sqrt(dx * dx + dy * dy);
-    if (!splice) continue;
-    const belowA = a[ix] <= cut, belowB = b[ix] <= cut;
-    if (belowA !== belowB) {
-      const t = (cut - a[ix]) / (b[ix] - a[ix]);
-      const other = a[iy] + (b[iy] - a[iy]) * t;
-      clipped.push(ix === 0 ? [cut, other] : [other, cut]);
-      crossings.push(other);
-    }
-    if (belowB) clipped.push(b);
   }
   if (scale != null) result.perimeter = normalized(perimeter * Number(scale), 6);
   if (!splice) return result;
-  const twiceArea = (poly: readonly Point[]) => {
-    if (poly.length < 3) return 0;
-    const [x, y] = poly[0];
-    let twice = 0;
-    for (let i = 1; i < poly.length - 1; i++) {
-      const a = poly[i], b = poly[i + 1];
-      twice += (a[0] - x) * (b[1] - y) - (b[0] - x) * (a[1] - y);
-    }
-    return Math.abs(twice);
-  };
-  const full = twiceArea(vertices);
-  if (full) result.fraction = normalized(twiceArea(clipped) / full, 9);
-  crossings.sort((a, b) => a - b);
-  let seam = 0;
-  for (let i = 1; i < crossings.length; i += 2) seam += crossings[i] - crossings[i - 1];
-  if (scale != null) result.seam = normalized(seam * Number(scale), 6);
+  const split = splitRoom(points, splice.axis, Number(splice.ratio));
+  const full = twiceArea(points);
+  if (full) result.fraction = normalized(twiceArea(split.primary) / full, 9);
+  if (scale != null) result.seam = normalized(split.seamLengthUnits * Number(scale), 6);
   return result;
 }
 
@@ -345,7 +423,7 @@ export function calculateSpatial(changes: SpatialChanges, zones: readonly Spatia
       addDetail(ceiling.coveDetailId, zone, cove);
       addLabor('ceiling', zone, net);
     }
-    rooms[id] = { floor: text(net), floorPrimary: text(primary), floorSecondary: text(secondary), wall: text(wallArea),
+    rooms[id] = { perimeter: text(perimeter), floor: text(net), floorPrimary: text(primary), floorSecondary: text(secondary), wall: text(wallArea),
       ceiling: ceiling?.enabled ? text(net) : null, seam: text(seam), skirting: text(skirting), cove: text(cove) };
   }
 

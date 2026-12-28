@@ -1,7 +1,8 @@
 import { compareSelection } from './compareSelection';
 import { procurementStats } from '@/spatialCost';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { HttpError, registerGuestFallback, request, url, withRequestDeadline } from '@/api';
+import { HttpError, registerGuestFallback, request, requestServerExport, url } from '@/api';
+import { guestUnavailable, providerCapabilities } from './providerCapabilities';
 import { activateGuestMode, handleGuestRequest, isGuestModeActive } from './guestProvider';
 import { trackFunnelEvent } from './telemetry';
 
@@ -38,10 +39,11 @@ import { inspectSnapshot, type CatalogSnapshot } from '@/PocCatalog';
 import { sameChanges as same } from '@/pocChanges';
 import type { Context, State, Workspace } from '@/types';
 import type { WorkbenchBoard, WorkbenchResponse } from '@/workbenchTypes';
-import { authoringZones, crateShare, scaleFromCalibration, startCanvas, updateCanvas,
+import { involves } from '../lib/constraintSolver';
+import { cadFeedback, cadOptions, type CadOptions, type CadCleanupReport, authoringZones, canPromote, editRooms, geometryHistory, crateShare, scaleFromCalibration, startCanvas, updateCanvas,
   type CadPreviewResult, type CanvasZone, type Calibration, type Floorplan, type PlanPage, type StudyCanvas } from './studyCanvas';
 import { AUTHENTIC_TILE_COLORS, catalogToCard, formatAreaDisplay, JOINT_NOTES, type NovaCard as BaseCard } from '@/nova/novaShared';
-import { fmtMoney } from './fmt';
+import { fmtArea, fmtMoney } from './fmt';
 import { createCrateCrossingTracker, setDatumInteractionLock } from './edition-b/datumMotion';
 
 export type MaterialSurface = 'floor' | 'wall' | 'ceiling';
@@ -255,6 +257,15 @@ export type Changes = {
   canvas?: StudyCanvas;
   spatial_config?: SpatialConfig;
 };
+type MaterialBinding = { zoneId: string; surface: MaterialSurface; materialId: string };
+const bindingError = '返回的分区材料与所选材料不一致，请重新载入试算后核对。';
+
+function hasMaterialBinding(changes: Changes, { zoneId, surface, materialId }: MaterialBinding) {
+  if (surface === 'floor') return changes.assignments[zoneId] === materialId;
+  const selected = changes.spatial_config?.[surface === 'wall' ? 'walls' : 'ceilings'][zoneId];
+  return selected?.enabled === true && selected.materialId === materialId;
+}
+
 export type Study = {
   id: string;
   revision: number;
@@ -510,6 +521,7 @@ export function useAuroraEngine(canvasEnabled = false) {
   const [budget, setBudget] = useState('');
   const [formError, setFormError] = useState('');
   const [pinned, setPinned] = useState<string[]>([]);
+  const pinStudy = useRef<string | null>(null);
   const pool = useMemo(() => Object.values(saved?.study.pool_materials ?? {}), [saved]);
   const [pointsByZone, setPointsByZone] = useState<Record<string, Point2D[]>>({});
   const [scaleMultiplier, setScaleMultiplier] = useState(1);
@@ -562,6 +574,10 @@ export function useAuroraEngine(canvasEnabled = false) {
   // Direct-DOM 60fps targets (zero React reconciliation during vertex drag)
   const ledgerRef = useRef<HTMLElement>(null);
   const totalAreaRef = useRef<HTMLSpanElement>(null);
+  const geometryAreaRefs = useRef<Record<string, HTMLElement | null>>({});
+  const geometryLabelRef = useRef<HTMLSpanElement>(null);
+  const wallAreaRef = useRef<HTMLElement>(null);
+  const ceilingAreaRef = useRef<HTMLElement>(null);
   const zoneAreaRefs = useRef<Record<string, HTMLElement | null>>({});
   const baselineRef = useRef<HTMLElement>(null);
   const replacementRef = useRef<HTMLElement>(null);
@@ -586,6 +602,7 @@ export function useAuroraEngine(canvasEnabled = false) {
   const areaInputRef = useRef<HTMLInputElement>(null);
   const activeZoneAreaRef = useRef<HTMLSpanElement>(null);
 
+  const capabilities = providerCapabilities[isGuestModeActive() ? 'guest' : 'local'];
   const workspace: Workspace = target.kind === 'confirmed' ? target.workspace : 'demo';
   const studyPath = target.kind === 'confirmed' ? `poc/studies/${target.studyId}` : 'poc';
   const floorplan = canvasEnabled ? saved?.study.floorplan : null;
@@ -593,17 +610,21 @@ export function useAuroraEngine(canvasEnabled = false) {
   const planBaseScale = (drawingId: string, revision: number) => {
     const drawing = state.drawings.find((d) => d.id === drawingId && d.revision === revision);
     const frozen = saved?.study.provenance?.drawings?.find((d) => d.id === drawingId && d.revision === revision);
-    const value = drawing?.scale_factor ?? frozen?.scale_factor;
+    const value = drawing ? (drawing.scale_confirmed ? drawing.scale_factor : null) : frozen?.scale_factor;
     return value != null && Number(value) > 0 ? value : null;
   };
   const scaleForCalibration = (calibration: Calibration) => same(saved?.study.changes.canvas?.calibration, calibration)
     ? saved?.study.scale_factor ?? scaleFromCalibration(calibration) : scaleFromCalibration(calibration);
+  const [history] = useState(() => geometryHistory());
   const draftCanvas = draft?.canvas;
+  const editableGeometry = canvasEnabled && (!!draftCanvas || canPromote(saved?.replacement.board.zones ?? []));
   const canvasSource = useMemo(() => {
     if (!saved || !draftCanvas) return saved?.study.source;
     const origin = floorplan ? saved.replacement.board.zones : saved.study.source.zones;
-    return { ...saved.study.source, zones: authoringZones(origin, draftCanvas) };
-  }, [saved, draftCanvas, floorplan]);
+    return { ...saved.study.source, zones: authoringZones(origin, draftCanvas).map(z => ({
+      ...z, quantity: draft.measurements[z.id]?.quantity ?? null,
+    })) };
+  }, [saved, draftCanvas, floorplan, draft?.measurements]);
   const isConfirmed = saved?.study.kind === 'confirmed_workbench_study';
   const defaultMaterial = isConfirmed ? (Object.values(saved?.study.baseline_assignments ?? {})[0] ?? saved?.study.default_selection) : 'poc-tile-01';
   const draftKey = pricingKey(draft);
@@ -638,7 +659,8 @@ export function useAuroraEngine(canvasEnabled = false) {
   const schemeRef = useRef(scheme);
   schemeRef.current = scheme;
   const liveAreas = useRef<Record<string, number | null>>({});
-  const applyCanvasRef = useRef<(canvas: StudyCanvas) => void>(() => {});
+  const roomCommitRef = useRef<(commit: Extract<LiveGeometryCommit, { kind: 'vertex' }>) => boolean>(() => false);
+  const previewRooms = useRef(new Set<string>());
 
   useEffect(() => {
     if (!notice || error) return;
@@ -671,11 +693,10 @@ export function useAuroraEngine(canvasEnabled = false) {
     if (floorplan) return null;
     const drawingId = zone?.drawing_id ?? defaultPlanZone?.drawing_id;
     if (!drawingId) return null;
-    const live = state.drawings.find((d) => d.id === drawingId);
-    if (live?.scale_factor && Number(live.scale_factor) > 0) return Number(live.scale_factor);
-    const frozen = saved?.study.provenance?.drawings?.find((d) => d.id === drawingId);
-    return frozen?.scale_factor && Number(frozen.scale_factor) > 0 ? Number(frozen.scale_factor) : null;
-  }, [zone?.drawing_id, zone?.page, defaultPlanZone, state.drawings, saved, draftCanvas?.calibration, floorplan]);
+    const revision = zone?.drawing_revision ?? defaultPlanZone?.drawing_revision;
+    const factor = revision && planBaseScale(drawingId, revision);
+    return factor ? Number(factor) : null;
+  }, [zone?.drawing_id, zone?.drawing_revision, zone?.page, defaultPlanZone, state.drawings, saved, draftCanvas?.calibration, floorplan]);
 
   const activeScale = (baseScaleFactor ?? 0.0254) * scaleMultiplier;
 
@@ -883,6 +904,16 @@ export function useAuroraEngine(canvasEnabled = false) {
   }
 
   function adopt(data: StudyResult, t: StudyTarget = target) {
+    // Server compare_ids seed a study once. Reloads, edits and restores must
+    // not overwrite the user's explicit pin/unpin choices for this session.
+    const key = JSON.stringify([t.kind, t.kind === 'confirmed' ? t.workspace : 'demo', data.study.id]);
+    if (pinStudy.current !== key) {
+      pinStudy.current = key;
+      setPinned([...new Set(data.study.compare_ids ?? [])].slice(-3));
+    }
+    if (saved?.study.id !== data.study.id || saved?.study.floorplan?.id !== data.study.floorplan?.id) {
+      history.clear();
+    }
     seq.current++;
     previewCtrl.current?.abort();
     if (previewTimer.current !== null) {
@@ -925,9 +956,11 @@ export function useAuroraEngine(canvasEnabled = false) {
       ]);
       if (s !== loadSeq.current) return;
       setState(catalog);
-      setPinned(data.study?.compare_ids ?? []);
+      history.clear();
       if (data.study) adopt(data as StudyResult, t);
       else {
+        pinStudy.current = null;
+        setPinned([]);
         setSaved(null);
         setDraft(null);
         setAvailable((data as { source_available: boolean }).source_available);
@@ -1029,8 +1062,8 @@ export function useAuroraEngine(canvasEnabled = false) {
       const cal = draft.canvas?.calibration;
       if (cal && cal.drawing_id === zone.drawing_id && cal.page === (zone.page ?? 1)) {
         scales[zone.id] = scaleForCalibration(cal);
-      } else if (!(zone.id in scales)) {
-        scales[zone.id] = planBaseScale(zone.drawing_id ?? '', zone.drawing_revision ?? 0);
+      } else if (!(zone.id in scales) || saved?.study.changes.canvas?.calibration) {
+        scales[zone.id] = floorplan ? null : planBaseScale(zone.drawing_id ?? '', zone.drawing_revision ?? 0);
       }
     }
     return { ...base, scales };
@@ -1156,7 +1189,11 @@ export function useAuroraEngine(canvasEnabled = false) {
       const el = zoneAreaRefs.current[zid];
       if (el) el.textContent = formatQtyFast(v, 2);
     }
-    const selVal = snap.zoneAreas[selectedIdRef.current];
+    const id = selectedIdRef.current;
+    const room = sp.rooms[id];
+    if (wallAreaRef.current) wallAreaRef.current.textContent = fmtArea(room?.wall);
+    if (ceilingAreaRef.current) ceilingAreaRef.current.textContent = fmtArea(room?.ceiling);
+    const selVal = snap.zoneAreas[id];
     if (areaInputRef.current && selVal != null) areaInputRef.current.value = formatAreaDisplay(formatAreaForBackend(selVal));
     if (activeZoneAreaRef.current && selVal != null) activeZoneAreaRef.current.textContent = formatQtyFast(selVal, 2);
     if (baselineRef.current) baselineRef.current.textContent = formatMoneyFast(snap.baseline.total);
@@ -1225,6 +1262,12 @@ export function useAuroraEngine(canvasEnabled = false) {
     liveTimer.current = window.setTimeout(() => ledgerRef.current?.classList.remove('is-live'), 700);
   }, []);
 
+  const paintGeometryArea = (id: string, area: number | null) => {
+    const cell = geometryAreaRefs.current[id];
+    if (cell) cell.textContent = area == null ? '—' : area.toFixed(2);
+    if (geometryLabelRef.current && selectedIdRef.current === id) geometryLabelRef.current.textContent = fmtArea(area);
+  };
+
   const onFrame = useCallback(
     (frame: LiveGeometryFrame, datum = false) => {
       const c = lockedRef.current;
@@ -1256,12 +1299,20 @@ export function useAuroraEngine(canvasEnabled = false) {
         measurements[id] = { ...measurements[id], quantity, confirmed: quantity !== null };
       };
       if (frame.kind === 'vertex') {
-        zones = spatialZones.map(z => z.id === frame.zoneId ? { ...z, points: frame.points } : z);
-        scales[frame.zoneId] = draft.canvas ? spatialInputs.scales[frame.zoneId] ?? null : frame.scaleFactor || null;
-        const scale = scales[frame.zoneId];
-        const quantity = scale == null ? null : draft.canvas
-          ? spatialPolygonArea(frame.points, scale) : formatAreaForBackend(frame.areaM2);
-        nextArea(frame.zoneId, quantity);
+        const moved = frame.multiZones ?? { [frame.zoneId]: frame.points };
+        zones = spatialZones.map(z => {
+          const points = moved[z.id];
+          if (!points && !previewRooms.current.has(z.id)) return z;
+          const scale = draft.canvas ? spatialInputs.scales[z.id] ?? null : frame.scaleFactor || null;
+          const ring = points ?? z.points;
+          const quantity = scale && ring?.length ? spatialPolygonArea(ring, scale) : null;
+          paintGeometryArea(z.id, quantity === null ? null : Number(quantity));
+          if (!points) return z;
+          scales[z.id] = scale;
+          nextArea(z.id, !draft.canvas && z.id === frame.zoneId && scale ? formatAreaForBackend(frame.areaM2) : quantity);
+          return { ...z, points };
+        });
+        previewRooms.current = new Set(Object.keys(moved));
       } else if (frame.kind === 'splice') {
         const splice = cfg.splices[frame.zoneId];
         if (!splice) return;
@@ -1284,6 +1335,13 @@ export function useAuroraEngine(canvasEnabled = false) {
     setDatumInteractionLock(false);
     if (!datumGeometryActive.current) return;
     datumGeometryActive.current = false;
+    const { spatialZones, spatialInputs } = spatialFrameRef.current;
+    for (const { id, points } of spatialZones) {
+      if (!previewRooms.current.has(id)) continue;
+      const scale = spatialInputs.scales[id];
+      paintGeometryArea(id, points?.length && scale ? Number(spatialPolygonArea(points, scale)) : null);
+    }
+    previewRooms.current.clear();
     const locked = lockedRef.current;
     if (locked) paint(evaluateFastCalc(locked, liveAreas.current), spatialFrameRef.current.spatial, false);
     if (liveTimer.current !== null) {
@@ -1305,10 +1363,7 @@ export function useAuroraEngine(canvasEnabled = false) {
     const ms = { ...d.measurements };
     const areas = { ...liveAreas.current };
     if (commit.kind === 'vertex') {
-      if (d.canvas) {
-        applyCanvasRef.current({ ...d.canvas, zones: d.canvas.zones.map((z) => z.id === commit.zoneId ? { ...z, points: commit.points } : z) });
-        return;
-      }
+      if (roomCommitRef.current(commit)) return;
       setPointsByZone((p) => ({ ...p, [commit.zoneId]: commit.points }));
       const f = formatAreaForBackend(commit.areaM2);
       areas[commit.zoneId] = Number(f);
@@ -1316,7 +1371,11 @@ export function useAuroraEngine(canvasEnabled = false) {
     } else if (commit.kind === 'splice') {
       const cfg = d.spatial_config ?? emptyConfig;
       const splice = cfg.splices[commit.zoneId];
-      if (splice) change({ ...d, spatial_config: { ...cfg, splices: { ...cfg.splices, [commit.zoneId]: { ...splice, ratio: commit.ratio } } } });
+      if (splice) {
+        const next = { ...d, spatial_config: { ...cfg, splices: { ...cfg.splices, [commit.zoneId]: { ...splice, ratio: commit.ratio } } } };
+        if (d.canvas) history.record({ ...d, canvas: d.canvas }, { ...next, canvas: d.canvas });
+        change(next);
+      }
       return;
     } else {
       setScaleMultiplier(commit.scaleMultiplier);
@@ -1359,8 +1418,12 @@ export function useAuroraEngine(canvasEnabled = false) {
     setDraft(next);
   }
 
-  function applyCanvas(canvas: StudyCanvas, assignments = draft?.assignments, selected = selectedId) {
+  function applyCanvas(canvas: StudyCanvas, assignments = draft?.assignments, selected = selectedId, record = true) {
     if (!draft || !saved || !source || mutation.current || !assignments) return;
+    if ((!editableGeometry && source.zones.length > 0) || canvas.zones.length > 100) {
+      setNotice('请确认所有房间已绑定图纸，且画布不超过 100 个房间、每个房间不超过 500 个顶点。');
+      return;
+    }
     const scaleForZone = (z: CanvasZone) => {
       if (canvas.calibration?.drawing_id === z.drawing_id && canvas.calibration.page === z.page) {
         return scaleForCalibration(canvas.calibration);
@@ -1372,8 +1435,14 @@ export function useAuroraEngine(canvasEnabled = false) {
     const cfg = draft.spatial_config ?? emptyConfig;
     const kept = <T,>(map: Record<string, T>) => Object.fromEntries(Object.entries(map).filter(([id]) => id in next.assignments));
     next.spatial_config = { ...cfg, walls: kept(cfg.walls), ceilings: kept(cfg.ceilings), splices: kept(cfg.splices) };
+    if (record) history.record({ ...draft, canvas: previous }, { ...next, canvas });
+    installGeometry(next, canvas);
+  }
+
+  function installGeometry(next: Changes, canvas: StudyCanvas) {
+    if (!source || !saved) return;
     const projected = { ...source, zones: authoringZones(source.zones, canvas) };
-    const areas = Object.fromEntries(Object.entries(next.measurements).map(([id, m]) => [id, m.quantity == null ? null : Number(m.quantity)]));
+    const areas = Object.fromEntries(Object.entries(next.measurements).map(([id, m]) => [id, !m.confirmed || m.quantity == null ? null : Number(m.quantity)]));
     liveAreas.current = areas;
     setPointsByZone({});
     setScaleMultiplier(1);
@@ -1382,9 +1451,16 @@ export function useAuroraEngine(canvasEnabled = false) {
     change(next);
   }
 
-  applyCanvasRef.current = applyCanvas;
-
   const currentCanvas = () => draftCanvas ?? startCanvas(saved?.replacement.board.zones ?? [], pointsByZone);
+
+  roomCommitRef.current = commit => {
+    if (!editableGeometry) return false;
+    const canvas = currentCanvas();
+    const moved = commit.multiZones ?? { [commit.zoneId]: commit.points };
+    const next = editRooms(canvas, moved, commit.constraints);
+    if (!same(canvas, next)) applyCanvas(next);
+    return true;
+  };
 
   function addRoom(points: Point2D[], plan: PlanPage) {
     if (!defaultMaterial) return;
@@ -1400,24 +1476,44 @@ export function useAuroraEngine(canvasEnabled = false) {
     const canvas = currentCanvas();
     const trimmed = name.trim();
     if (!trimmed || zone?.name === trimmed) return;
-    applyCanvas({ ...canvas, zones: canvas.zones.map((z) => z.id === selectedId ? { ...z, name: trimmed } : z) });
+    applyCanvas({ ...canvas, zones: canvas.zones.map((z) => z.id === selectedId ? { ...z, name: trimmed } : z) }, draft?.assignments, selectedId, false);
   }
 
   function deleteRoom() {
     const canvas = currentCanvas();
-    applyCanvas({ ...canvas, zones: canvas.zones.filter((z) => z.id !== selectedId) });
+    applyCanvas({ ...canvas, zones: canvas.zones.filter((z) => z.id !== selectedId),
+      constraints: canvas.constraints?.filter(c => !involves(c, selectedId)) });
   }
 
   function calibrate(calibration: Calibration) {
-    applyCanvas({ ...currentCanvas(), calibration });
+    const canvas = currentCanvas();
+    const page = canvas.zones.filter(z => z.drawing_id === calibration.drawing_id && z.page === calibration.page);
+    const changesLockedScale = canvas.constraints?.some(c => c.active &&
+      (c.kind === 'edge_length' || (c.kind === 'shared_edge' && c.mode === 'offset' && c.offsetM)) &&
+      page.some(z => involves(c, z.id)));
+    if (changesLockedScale && Math.abs(scaleFromCalibration(calibration) - (baseScaleFactor ?? 0)) > 1e-12) {
+      setNotice('此图纸有已锁定的尺寸或墙距，请先解锁再校准。');
+      return;
+    }
+    applyCanvas({ ...canvas, calibration });
   }
 
-  async function moveFloorplan(file?: File) {
+  async function moveFloorplan(file?: File, undoReplacement = false) {
+    if (!capabilities.floorplanImport) return setNotice(guestUnavailable.floorplanImport);
     if (!saved || !draft || mutation.current || loading || uncertain) return;
     if (hasDraft) {
       setNotice('请先保存或撤销当前修改');
       return;
     }
+    if (file?.name.toLowerCase().endsWith('.dwg')) {
+      setError('请在 AutoCAD 中绑定参照并另存为 DXF，核对图纸单位后上传。');
+      return;
+    }
+    if ((floorplan || draft.canvas?.zones.length) && !window.confirm(
+      undoReplacement ? '恢复替换前的底图、分区和材料设置？此后的画布修改将被覆盖。'
+        : file ? '导入将替换当前底图与分区。可从画布工具恢复替换前的版本，继续吗？'
+        : '恢复默认底图将移除当前导入的底图、分区和材料设置，继续吗？',
+    )) return;
     mutation.current = true;
     setBusy(true);
     setError('');
@@ -1427,11 +1523,15 @@ export function useAuroraEngine(canvasEnabled = false) {
         form.append('file', file);
         form.append('expected_revision', String(saved.study.revision));
       }
-      const path = file ? `${studyPath}/drawing` : `${studyPath}/drawing?expected_revision=${saved.study.revision}`;
-      const data = await request<StudyResult>(workspace, path, file ? 'POST' : 'DELETE', file ? form : undefined, beginOp());
+      const action = undoReplacement ? '/undo-replacement' : '';
+      const path = file ? `${studyPath}/drawing` : `${studyPath}/drawing${action}?expected_revision=${saved.study.revision}`;
+      const data = await request<StudyResult>(workspace, path, file || undoReplacement ? 'POST' : 'DELETE', file ? form : undefined, beginOp());
+      history.clear();
       adopt(data);
       setCanvasView('2d');
-      setNotice(file ? '底图已保存' : '已恢复默认底图');
+      const plan = data.study.floorplan;
+      const feedback = plan?.cleanup_report ? cadFeedback(plan.cleanup_report) : plan?.warnings;
+      setNotice(file ? ['底图已保存', ...(feedback ?? [])].join(' · ') : undoReplacement ? '已恢复替换前的底图与分区' : '已恢复默认底图');
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -1557,10 +1657,11 @@ export function useAuroraEngine(canvasEnabled = false) {
     await persist({ revision: saved.study.revision, changes: structuredClone(normalized) });
   }
 
-  async function persist(sent: { revision: number; changes: Changes }) {
+  async function persist(sent: { revision: number; changes: Changes }, binding?: MaterialBinding) {
     mutation.current = true;
     setBusy(true);
     setError('');
+    setNotice('');
     const path = studyPath;
     try {
       const data = await request<StudyResult>(
@@ -1570,14 +1671,20 @@ export function useAuroraEngine(canvasEnabled = false) {
         { expected_revision: sent.revision, changes: sent.changes },
         beginOp(),
       );
+      if (binding && !hasMaterialBinding(data.study.changes, binding)) {
+        setError(bindingError);
+        return false;
+      }
       adopt(data);
-      setNotice(`已冻结保存 v${data.study.revision}`);
+      setNotice(isGuestModeActive() ? '已保存至当前演示会话' : `已冻结保存 v${data.study.revision}`);
       void refreshStudies();
+      return true;
     } catch (e) {
       if (!(e instanceof HttpError) || e.status === 409 || e.status >= 500) {
         setUncertain(sent);
         setError('保存回执未确认，请核对。');
       } else setError(errorText(e));
+      return false;
     } finally {
       mutation.current = false;
       setBusy(false);
@@ -1609,11 +1716,49 @@ export function useAuroraEngine(canvasEnabled = false) {
     }
   }
 
+  function stepGeometry(redo = false) {
+    if (!saved || !draft || !source || mutation.current || loading || uncertain || budgetDirty || areaDirty ||
+        datumGeometryActive.current) return false;
+    const next = history.step(draft, redo);
+    if (!next) return false;
+    installGeometry(next, next.canvas);
+    setNotice(redo ? '已重做几何修改' : '已撤销几何修改');
+    return true;
+  }
+
+  // The edition shell handles unsaved changes only. Capture a history action
+  // once, even after autosave clears dirty state. Leave native text undo alone.
+  useEffect(() => {
+    if (!canvasEnabled || realm !== 'studio' || tab !== 'plan' || presentation) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey || event.defaultPrevented ||
+          (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable=true]')) ||
+          document.querySelector('[role="dialog"]')) return;
+      const key = event.key.toLowerCase();
+      if (key !== 'z' && key !== 'y') return;
+      if (stepGeometry(key === 'y' || event.shiftKey)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  });
+
   function revert() {
-    if (saved && !uncertain) {
-      adopt(saved);
-      setNotice('已撤销未保存修改');
-    }
+    if (mutation.current || datumGeometryActive.current || stepGeometry()) return;
+    // A second Ctrl+Z during the debounce window must not re-adopt the
+    // still-saved geometry and silently redo the last undo.
+    if (history.hasRedo && draft?.canvas && !same(draft.canvas, saved?.study.changes.canvas)) return;
+    discardDraft();
+  }
+
+  // Explicit global discard bypasses the plan's geometry-first undo stack.
+  function discardDraft() {
+    if (!saved || mutation.current || loading || uncertain || datumGeometryActive.current) return;
+    adopt(saved);
+    setArea(formatAreaDisplay(saved.study.changes.measurements[saved.study.changes.selected_zone]?.quantity));
+    setNotice('已撤销未保存修改');
   }
 
   function selectZone(id: string, autoFocusTab?: RightTab) {
@@ -1653,35 +1798,25 @@ export function useAuroraEngine(canvasEnabled = false) {
     change({ ...draft, budget: budget || null });
   }
 
-  async function exportCadDxf(mode: 'overlay' | 'source_copy' = 'overlay') {
-    if (!saved || hasDraft || mutation.current || uncertain) return;
+  async function exportFile(format: 'dxf' | 'csv', mode: 'overlay' | 'source_copy' = 'overlay') {
+    if (!capabilities.serverFileExports) return setNotice(guestUnavailable.serverFileExports);
+    if (!saved || hasDraft || mutation.current || loading || uncertain) return;
     mutation.current = true;
     setBusy(true);
     setError('');
-    const baseUrl =
-      target.kind === 'confirmed'
-        ? `/api/poc/studies/${target.studyId}/export-dxf?workspace=${target.workspace}&expected_revision=${saved.study.revision}`
-        : `/api/poc/export-dxf?expected_revision=${saved.study.revision}`;
+    const revision = saved.study.revision;
+    const route = format === 'dxf' ? `export-dxf?mode=${mode}` : 'export?spatial=true';
+    const path = `${studyPath}/${route}&expected_revision=${revision}${canvasEnabled ? '&canvas=true' : ''}`;
     try {
-      const blob = await withRequestDeadline(async (signal) => {
-        const r = await fetch(`${baseUrl}&mode=${mode}${canvasEnabled ? '&canvas=true' : ''}`, { signal });
-        if (!r.ok) {
-          let detail = 'CAD DXF 导出失败';
-          try {
-            const j = await r.json();
-            if (typeof j.detail === 'string') detail = j.detail;
-          } catch { /* ignore */ }
-          throw new Error(detail);
-        }
-        return r.blob();
-      }, beginOp());
+      const blob = await requestServerExport(workspace, path, format, beginOp());
       const a = document.createElement('a');
       const href = URL.createObjectURL(blob);
       a.href = href;
-      a.download = `MATERIA-CAD-v${saved.study.revision}.dxf`;
+      a.download = `MATERIA-${format === 'dxf' ? 'CAD-' : ''}v${revision}.${format}`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(href), 5000);
-      setNotice(`已导出 AutoCAD R2010 DXF 图纸 (v${saved.study.revision})`);
+      if (format === 'dxf') setNotice(`已导出 AutoCAD R2010 DXF 图纸 (v${revision})`);
+      else trackFunnelEvent('report_exported', { mode: 'local_api', format: 'study_csv', isStale: false });
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -1690,12 +1825,8 @@ export function useAuroraEngine(canvasEnabled = false) {
     }
   }
 
-  async function previewContours(opts: {
-    include_layers?: string[] | null;
-    bridge_openings?: boolean;
-    include_blocks?: boolean;
-    min_area_ratio?: number;
-  } = {}): Promise<{ data: CadPreviewResult | null; error?: string }> {
+  async function previewContours(opts: CadOptions = {}): Promise<{ data: CadPreviewResult | null; error?: string }> {
+    if (!capabilities.cadContourExtraction) return { data: null, error: guestUnavailable.cadContourExtraction };
     if (!saved || !floorplan || uncertain) return { data: null };
     try {
       const data = await request<CadPreviewResult>(
@@ -1705,12 +1836,8 @@ export function useAuroraEngine(canvasEnabled = false) {
         {
           expected_revision: saved.study.revision,
           adopt: false,
+          ...cadOptions(opts, floorplan.page_index),
           apply_unit_scale: true,
-          include_lines: true,
-          bridge_openings: opts.bridge_openings ?? true,
-          include_blocks: opts.include_blocks ?? true,
-          ...(opts.include_layers != null ? { include_layers: opts.include_layers } : {}),
-          ...(opts.min_area_ratio != null ? { min_area_ratio: opts.min_area_ratio } : {}),
         },
         { timeoutMs: TIMEOUT },
       );
@@ -1720,47 +1847,46 @@ export function useAuroraEngine(canvasEnabled = false) {
     }
   }
 
-  async function extractContours(opts: {
-    include_layers?: string[] | null;
+  async function extractContours(opts: CadOptions & {
+    page_only?: boolean;
+    confirm_replace?: boolean;
+    confirmed_scale?: string;
     selected_ids?: string[];
     name_overrides?: Record<string, string>;
-    bridge_openings?: boolean;
-    include_blocks?: boolean;
     apply_unit_scale?: boolean;
-    min_area_ratio?: number;
   } = {}): Promise<boolean> {
-    if (!saved || !floorplan || mutation.current || uncertain) return false;
+    if (!capabilities.cadContourExtraction) {
+      setNotice(guestUnavailable.cadContourExtraction);
+      return false;
+    }
+    if (!saved || !floorplan || mutation.current || uncertain || hasDraft || loading) return false;
     mutation.current = true;
     setBusy(true);
     setError('');
     try {
-      const res = await request<StudyResult & { cleanup_report?: { cleanedCount: number; removedNoise: number; removedDuplicates: number; removedFrames: number; namedFromText: number; bridgedOpenings?: number } }>(
+      const res = await request<StudyResult & { cleanup_report?: CadCleanupReport }>(
         workspace,
         `${studyPath}/drawing/extract-contours`,
         'POST',
         {
           expected_revision: saved.study.revision,
           adopt: true,
+          ...cadOptions(opts, floorplan.page_index),
+          page_only: opts.page_only ?? false,
+          confirm_replace: opts.confirm_replace ?? false,
+          confirmed_scale: opts.confirmed_scale,
           apply_unit_scale: opts.apply_unit_scale ?? true,
-          include_lines: true,
-          bridge_openings: opts.bridge_openings ?? true,
-          include_blocks: opts.include_blocks ?? true,
-          ...(opts.include_layers != null ? { include_layers: opts.include_layers } : {}),
-          ...(opts.selected_ids ? { selected_ids: opts.selected_ids } : {}),
-          ...(opts.name_overrides ? { name_overrides: opts.name_overrides } : {}),
-          ...(opts.min_area_ratio != null ? { min_area_ratio: opts.min_area_ratio } : {}),
+          selected_ids: opts.selected_ids,
+          name_overrides: opts.name_overrides,
         },
         beginOp(),
       );
+      history.clear();
       adopt(res);
       const rpt = res.cleanup_report;
-      const dropped = rpt ? rpt.removedNoise + rpt.removedDuplicates + rpt.removedFrames : 0;
-      const adoptedCount = res.study.changes.canvas?.zones.length ?? rpt?.cleanedCount ?? 0;
-      setNotice(
-        rpt
-          ? `已采纳 ${adoptedCount} 个房间轮廓（过滤 ${dropped} 处噪点/重线/图框${rpt.bridgedOpenings ? ` · 桥接 ${rpt.bridgedOpenings} 处门洞` : ''}${rpt.namedFromText ? ` · 识别 ${rpt.namedFromText} 个房名` : ''}）`
-          : '已完成 CAD 轮廓提取与清理',
-      );
+      const adoptedCount = res.study.changes.canvas?.zones.length ?? 0;
+      setNotice([opts.page_only ? '已切换底图页' : `已采纳 ${adoptedCount} 个房间`,
+        ...(rpt ? cadFeedback(rpt) : [])].join(' · '));
       return true;
     } catch (e) {
       setError(errorText(e));
@@ -1771,38 +1897,8 @@ export function useAuroraEngine(canvasEnabled = false) {
     }
   }
 
-  async function exportCsv() {
-    if (!saved || hasDraft || mutation.current || uncertain) return;
-    mutation.current = true;
-    setBusy(true);
-    const exportUrl =
-      target.kind === 'confirmed'
-        ? `/api/poc/studies/${target.studyId}/export?workspace=${target.workspace}&expected_revision=${saved.study.revision}`
-        : `/api/poc/export?expected_revision=${saved.study.revision}`;
-    try {
-      const blob = await withRequestDeadline(async (signal) => {
-        const r = await fetch(`${exportUrl}&spatial=true${canvasEnabled ? "&canvas=true" : ""}`, { signal });
-        if (!r.ok) throw new Error('导出失败');
-        return r.blob();
-      }, beginOp());
-      const a = document.createElement('a');
-      const href = URL.createObjectURL(blob);
-      a.href = href;
-      a.download = `MATERIA-v${saved.study.revision}.csv`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(href), 5000);
-      trackFunnelEvent('report_exported', {
-        mode: isGuestModeActive() ? 'guest_static' : 'local_api',
-        format: 'study_csv',
-        isStale: false,
-      });
-    } catch (e) {
-      setError(errorText(e));
-    } finally {
-      mutation.current = false;
-      setBusy(false);
-    }
-  }
+  const exportCsv = () => exportFile('csv');
+  const exportCadDxf = (mode: 'overlay' | 'source_copy' = 'overlay') => exportFile('dxf', mode);
 
   const switchStudy = (raw: string) => {
     if (hasDraft || uncertain || busy || loading) {
@@ -1958,23 +2054,28 @@ export function useAuroraEngine(canvasEnabled = false) {
   const budgetPct = budgetNum && spatial.total != null ? Math.min(100, (Number(spatial.total) / budgetNum) * 100) : 0;
 
   const canSave = dirty && !pending && !!current && !busy && !loading && !areaDirty && !budgetDirty && !error && !uncertain;
-  const canExport = !!saved && !hasDraft && !busy && !loading && !uncertain;
+  const canFreezeReport = !!saved && !hasDraft && !busy && !loading && !uncertain;
+  const canExport = capabilities.serverFileExports && canFreezeReport;
   const editLocked = busy || loading || !!uncertain || areaDirty || !!zone?.locked;
-  const canApply = (card: NovaCard) => !!selectedId && !!card.applyToken && !editLocked;
+  const canApply = (card: NovaCard) => !!selectedId && !!card.applyToken && !editLocked && !budgetDirty;
 
-  const applyCard = (card: NovaCard, saveNow = false) => {
-    if (!draft || !canApply(card) || !card.applyToken) return;
-    if (pool.some(p => p.id === card.id)) { void commitMaterials([card], { apply: true }); return; }
+  const applyCard = async (card: NovaCard, saveNow = false) => {
+    if (!draft || !canApply(card) || !card.applyToken || mutation.current) return false;
+    if (pool.some(p => p.id === card.id)) return commitMaterials([card], { apply: true });
     const changes = changesWithCard(card);
-    if (!changes) return;
+    if (!changes) return false;
+    if (saveNow) {
+      if (!saved || !await persist({ revision: saved.study.revision, changes },
+        { zoneId: selectedId, surface: card.domain, materialId: card.applyToken })) return false;
+    } else change(changes);
     setScheme('replacement');
-    if (saveNow && saved) void persist({ revision: saved.study.revision, changes });
-    else change(changes);
+    return true;
   };
 
   const togglePin = (id: string) => setPinned((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id].slice(-3)));
 
   async function savePdfReview<T>(operation: 'recrop' | 'confirm', body: Record<string, unknown>) {
+    if (!capabilities.serverMaterialIntake) throw new Error(guestUnavailable.serverMaterialIntake);
     if (!saved || mutation.current || editLocked || hasDraft || budgetDirty) throw new Error('请先保存研究修改。');
     mutation.current = true;
     setBusy(true);
@@ -2055,12 +2156,19 @@ export function useAuroraEngine(canvasEnabled = false) {
     mutation.current = true;
     setBusy(true);
     setError('');
+    setNotice('');
     try {
       const data = await request<StudyResult>(workspace, studyPath + '/materials', 'POST', {
         expected_revision: saved.study.revision, changes: draft, canvas: canvasEnabled, compare,
         materials: cards.map((card, index) => ({ material_id: card.id, match_gaps: card.matchGaps, ...(index === 0 ? review : undefined) })),
         ...(apply ? { bind_zone_id: selectedId } : {}),
       }, beginOp());
+      if (apply && !hasMaterialBinding(data.study.changes, {
+        zoneId: selectedId, surface: review?.surface ?? cards[0].domain, materialId: cards[0].id,
+      })) {
+        setError(bindingError);
+        return false;
+      }
       adopt(data);
       trackFunnelEvent('material_selected', {
         mode: isGuestModeActive() ? 'guest_static' : 'local_api',
@@ -2074,7 +2182,7 @@ export function useAuroraEngine(canvasEnabled = false) {
       setRightTab(review?.surface ?? cards[0].domain);
       if (compare) {
         setCompareScope('micro');
-        setPinned(cards.map(c => c.id));
+        if (!apply) setPinned(previous => [...new Set([...previous, ...cards.map(c => c.id)])].slice(-3));
         setRealm('studio');
         setTab('compare');
       }
@@ -2107,7 +2215,7 @@ export function useAuroraEngine(canvasEnabled = false) {
             'POST', action === 'save' ? { ...body, label: value, note: note?.trim() || null } : body, beginOp());
       adopt(data);
       if (action === 'restore') {
-        setPinned(data.study.compare_ids ?? []);
+        history.clear();
         setScheme('replacement');
         setCanvasView('2d');
         setRealm('studio');
@@ -2182,12 +2290,15 @@ export function useAuroraEngine(canvasEnabled = false) {
     hasDraft,
     hasGeometryEdits,
     canSave,
+    capabilities,
+    canFreezeReport,
     canExport,
     editLocked,
 
     floorplan,
     drawingPreview: floorplan ? url(`${studyPath}/drawing/${floorplan.id}/preview`, displayWorkspace) : undefined,
     defaultPlanZone,
+    editableGeometry,
     canvasLocked: !saved || busy || loading || !!uncertain || areaDirty || budgetDirty,
     moveFloorplan,
     addRoom,
@@ -2286,6 +2397,10 @@ export function useAuroraEngine(canvasEnabled = false) {
       ledgerRef,
       totalAreaRef,
       zoneAreaRefs,
+      geometryAreaRefs,
+      geometryLabelRef,
+      wallAreaRef,
+      ceilingAreaRef,
       baselineRef,
       replacementRef,
       diffLabelRef,
@@ -2315,6 +2430,8 @@ export function useAuroraEngine(canvasEnabled = false) {
     save,
     verifySave,
     revert,
+    discardDraft,
+    redo: () => stepGeometry(true),
     exportCsv,
     exportCadDxf,
     previewContours,

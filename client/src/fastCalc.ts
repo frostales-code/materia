@@ -9,7 +9,7 @@
 import type { Material, Quote } from './types';
 import type { WorkbenchBoard, WorkbenchResponse } from './workbenchTypes';
 import { getDetailAssembly, getWallMaterial } from './detailLibrary';
-import { calculateSpatial, DecimalValue } from './spatialCost';
+import { calculateSpatial, DecimalValue, splitRoom, validRoomRing } from './spatialCost';
 
 const DEC_ZERO = DecimalValue.from(0);
 const DEC_ONE = DecimalValue.from(1);
@@ -157,38 +157,7 @@ export function polygonAreaM2(points: readonly Point2D[], metersPerUnit: number)
   return shoelaceRawArea(points) * metersPerUnit * metersPerUnit;
 }
 
-function segmentsIntersect(a: Point2D, b: Point2D, c: Point2D, d: Point2D, includeTouch: boolean): boolean {
-  const cross = (p: Point2D, q: Point2D, r: Point2D) =>
-    (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
-  const d1 = cross(a, b, c);
-  const d2 = cross(a, b, d);
-  const d3 = cross(c, d, a);
-  const d4 = cross(c, d, b);
-  if (d1 * d2 < 0 && d3 * d4 < 0) return true;
-  if (!includeTouch) return false;
-  const contains = (p: Point2D, q: Point2D, r: Point2D) =>
-    r[0] >= Math.min(p[0], q[0]) && r[0] <= Math.max(p[0], q[0]) &&
-    r[1] >= Math.min(p[1], q[1]) && r[1] <= Math.max(p[1], q[1]);
-  return (d1 === 0 && contains(a, b, c)) || (d2 === 0 && contains(a, b, d)) ||
-    (d3 === 0 && contains(c, d, a)) || (d4 === 0 && contains(c, d, b));
-}
-
-export function isPolygonSelfIntersecting(points: readonly Point2D[], includeTouch = false): boolean {
-  const len = points.length;
-  if (len < 4) return false;
-  const closed = points[0][0] === points[len - 1][0] && points[0][1] === points[len - 1][1];
-  const n = closed ? len - 1 : len;
-  if (n < 4) return false;
-  for (let i = 0; i < n; i++) {
-    const a = points[i];
-    const b = points[(i + 1) % n];
-    for (let j = i + 2; j < n; j++) {
-      if (i === 0 && j === n - 1) continue;
-      if (segmentsIntersect(a, b, points[j], points[(j + 1) % n], includeTouch)) return true;
-    }
-  }
-  return false;
-}
+export { isPolygonSelfIntersecting } from './spatialCost';
 
 export function roundMoney(value: number): number {
   return Math.round((value + Math.sign(value) * 1e-12) * 100) / 100;
@@ -795,103 +764,11 @@ export function clampPointToPolygon(
   return { point: pt, clamped: false, snapped: false };
 }
 
-function clipHalfPlane(verts: readonly Point2D[], axis: 'x' | 'y', cut: number, keepLower: boolean): Point2D[] {
-  const n = verts.length;
-  if (n < 3) return [];
-  const idx = axis === 'x' ? 0 : 1;
-  const inside = (p: Point2D) => keepLower ? p[idx] <= cut + 1e-9 : p[idx] >= cut - 1e-9;
-  const intersect = (a: Point2D, b: Point2D): Point2D => {
-    const denom = b[idx] - a[idx];
-    if (Math.abs(denom) < 1e-12) return [a[0], a[1]];
-    const t = Math.max(0, Math.min(1, (cut - a[idx]) / denom));
-    return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])];
-  };
+export type SpliceSplitGeometry = ReturnType<typeof splitRoom>;
 
-  const out: Point2D[] = [];
-  for (let i = 0; i < n; i++) {
-    const curr = verts[i];
-    const prev = verts[(i + n - 1) % n];
-    const currIn = inside(curr);
-    const prevIn = inside(prev);
-    if (currIn) {
-      if (!prevIn) out.push(intersect(prev, curr));
-      out.push(curr);
-    } else if (prevIn) {
-      out.push(intersect(prev, curr));
-    }
-  }
-
-  // Deduplicate adjacent tiny segments and close ring
-  const cleaned: Point2D[] = [];
-  for (const p of out) {
-    const last = cleaned[cleaned.length - 1];
-    if (!last || Math.hypot(p[0] - last[0], p[1] - last[1]) > 1e-6) {
-      cleaned.push(p);
-    }
-  }
-  if (cleaned.length >= 2) {
-    const first = cleaned[0];
-    const last = cleaned[cleaned.length - 1];
-    if (Math.hypot(first[0] - last[0], first[1] - last[1]) <= 1e-6) cleaned.pop();
-  }
-  if (cleaned.length < 3) return [];
-  return [...cleaned, [cleaned[0][0], cleaned[0][1]]];
-}
-
-export interface SpliceSplitGeometry {
-  primary: Point2D[];
-  secondary: Point2D[];
-  seam: [Point2D, Point2D] | null;
-  seamLengthUnits: number;
-  cutCoord: number;
-}
-
-/**
- * Splits a room wall polygon cleanly along an axis ('x' vertical cut or 'y' horizontal cut)
- * at normalized ratio (0.12..0.88), returning exact primary/secondary closed polygons
- * and the architectural splice seam line segment.
- */
-export function clipPolygonByAxis(
-  wallPoly: readonly Point2D[],
-  axis: 'x' | 'y',
-  ratio: number,
-): SpliceSplitGeometry {
-  const verts = openVertices(wallPoly);
-  const b = polygonBounds(verts);
-  const clampedRatio = Math.max(0.12, Math.min(0.88, ratio));
-  const cutCoord = axis === 'x'
-    ? b.minX + (b.maxX - b.minX) * clampedRatio
-    : b.minY + (b.maxY - b.minY) * clampedRatio;
-
-  const primary = clipHalfPlane(verts, axis, cutCoord, true);
-  const secondary = clipHalfPlane(verts, axis, cutCoord, false);
-
-  // Extract seam endpoints where polygon edges cross cutCoord
-  const idx = axis === 'x' ? 0 : 1;
-  const other = axis === 'x' ? 1 : 0;
-  const crossings: Point2D[] = [];
-  for (let i = 0; i < verts.length; i++) {
-    const a = verts[i];
-    const c = verts[(i + 1) % verts.length];
-    const da = a[idx] - cutCoord;
-    const dc = c[idx] - cutCoord;
-    if ((da <= 1e-7 && dc >= -1e-7) || (da >= -1e-7 && dc <= 1e-7)) {
-      if (Math.abs(c[idx] - a[idx]) > 1e-9) {
-        const t = Math.max(0, Math.min(1, (cutCoord - a[idx]) / (c[idx] - a[idx])));
-        const pt: Point2D = [a[0] + t * (c[0] - a[0]), a[1] + t * (c[1] - a[1])];
-        if (!crossings.some(p => Math.hypot(p[0] - pt[0], p[1] - pt[1]) < 1e-4)) {
-          crossings.push(pt);
-        }
-      }
-    }
-  }
-  crossings.sort((p, q) => p[other] - q[other]);
-  const seam: [Point2D, Point2D] | null = crossings.length >= 2
-    ? [crossings[0], crossings[crossings.length - 1]]
-    : null;
-  const seamLengthUnits = seam ? Math.hypot(seam[1][0] - seam[0][0], seam[1][1] - seam[0][1]) : 0;
-
-  return { primary, secondary, seam, seamLengthUnits, cutCoord };
+// Keep the existing fast-calc API while sharing the actual cut with spatial costing.
+export function clipPolygonByAxis(wallPoly: readonly Point2D[], axis: 'x' | 'y', ratio: number): SpliceSplitGeometry {
+  return splitRoom(wallPoly, axis, ratio);
 }
 
 export interface RoomWallConfig {
@@ -1199,13 +1076,14 @@ export interface EdgeResizeResult {
   actualLengthM: number;
   clampedToWall: boolean;
   mode: 'orthogonal_side' | 'vertex';
+  invalid?: boolean;
 }
 
 /**
  * Revit-style exact edge length editing:
  * - For an orthogonal side (e.g. rectangle edge), translates the perpendicular opposite side cleanly.
  * - For arbitrary/chamfered control-point edges, moves the edge endpoint along the edge vector.
- * - Strictly clamps against the room's architectural wall boundary via collinear binary search.
+ * - Retain wall containment for finish-only edits. A room perimeter has no enclosing wall.
  */
 export function resizePolygonEdge(
   points: readonly Point2D[],
@@ -1213,12 +1091,14 @@ export function resizePolygonEdge(
   edgeIndex: number,
   targetLengthM: number,
   metersPerUnit: number,
+  constraint: 'clamped-to-wall' | 'unconstrained' = 'clamped-to-wall',
 ): EdgeResizeResult {
   const verts = openVertices(points).map(([x, y]) => [x, y] as Point2D);
   const n = verts.length;
-  if (n < 3 || edgeIndex < 0 || edgeIndex >= n || !Number.isFinite(targetLengthM) || targetLengthM <= 0 || metersPerUnit <= 0) {
+  if (n < 3 || !Number.isInteger(edgeIndex) || edgeIndex < 0 || edgeIndex >= n || !Number.isFinite(metersPerUnit) || !Number.isFinite(targetLengthM) || targetLengthM <= 0 || metersPerUnit <= 0) {
     return {
-      points: [...verts, [verts[0][0], verts[0][1]]],
+      points: points.slice(),
+      invalid: true,
       actualLengthM: 0,
       clampedToWall: false,
       mode: 'vertex',
@@ -1240,7 +1120,8 @@ export function resizePolygonEdge(
   const curLen = Math.hypot(vx, vy);
   if (curLen < 1e-9) {
     return {
-      points: [...verts, [verts[0][0], verts[0][1]]],
+      points: points.slice(),
+      invalid: true,
       actualLengthM: 0,
       clampedToWall: false,
       mode: 'vertex',
@@ -1264,53 +1145,32 @@ export function resizePolygonEdge(
   const isOrthoSide = n >= 4 && perpAtB && perpAtC && m !== j;
 
   let clampedToWall = false;
-  let mode: 'orthogonal_side' | 'vertex' = isOrthoSide ? 'orthogonal_side' : 'vertex';
-
-  if (isOrthoSide) {
-    const testAt = (t: number) => {
-      const nb: Point2D = [B[0] + dx * t, B[1] + dy * t];
-      const nc: Point2D = [C[0] + dx * t, C[1] + dy * t];
-      return pointInPolygon(nb, wallPoly) && pointInPolygon(nc, wallPoly);
-    };
-    let bestT = 1;
-    if (!testAt(1)) {
-      clampedToWall = true;
-      let lo = 0, hi = 1;
-      for (let step = 0; step < 22; step++) {
-        const mid = (lo + hi) * 0.5;
-        if (testAt(mid)) lo = mid;
-        else hi = mid;
-      }
-      bestT = lo;
+  const mode = isOrthoSide ? 'orthogonal_side' : 'vertex';
+  const translated = (p: Point2D, t: number): Point2D => [p[0] + dx * t, p[1] + dy * t];
+  const inside = (t: number) => pointInPolygon(translated(B, t), wallPoly)
+    && (!isOrthoSide || pointInPolygon(translated(C, t), wallPoly));
+  let amount = 1;
+  if (constraint === 'clamped-to-wall' && !inside(1)) {
+    clampedToWall = true;
+    let lo = 0, hi = 1;
+    for (let step = 0; step < 22; step++) {
+      const mid = (lo + hi) / 2;
+      if (inside(mid)) lo = mid;
+      else hi = mid;
     }
-    verts[j] = [B[0] + dx * bestT, B[1] + dy * bestT];
-    verts[k] = [C[0] + dx * bestT, C[1] + dy * bestT];
-  } else {
-    const testAt = (t: number) => {
-      const nb: Point2D = [B[0] + dx * t, B[1] + dy * t];
-      return pointInPolygon(nb, wallPoly);
-    };
-    let bestT = 1;
-    if (!testAt(1)) {
-      clampedToWall = true;
-      let lo = 0, hi = 1;
-      for (let step = 0; step < 22; step++) {
-        const mid = (lo + hi) * 0.5;
-        if (testAt(mid)) lo = mid;
-        else hi = mid;
-      }
-      bestT = lo;
-    }
-    verts[j] = [B[0] + dx * bestT, B[1] + dy * bestT];
+    amount = lo;
   }
+  verts[j] = translated(B, amount);
+  if (isOrthoSide) verts[k] = translated(C, amount);
 
   const nextClosed: Point2D[] = [...verts, [verts[0][0], verts[0][1]]];
   // Guard against degenerate or self-intersecting edit
-  if (isPolygonSelfIntersecting(nextClosed) || polygonAreaM2(nextClosed, metersPerUnit) < 0.01) {
+  if (!validRoomRing(nextClosed, metersPerUnit)) {
     return {
       points: points.map(([x, y]) => [x, y] as Point2D),
       actualLengthM: curLen * metersPerUnit,
-      clampedToWall: true,
+      clampedToWall,
+      invalid: true,
       mode,
     };
   }

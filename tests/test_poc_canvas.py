@@ -616,3 +616,163 @@ def test_cad_codex_geometry_and_confirmed_export_regressions(tmp_path):
 
 
 
+
+
+def test_room_growth_survives_preview_patch_and_reload(tmp_path):
+    app = create_app(tmp_path)
+    seed(app.state.store)
+    with TestClient(app) as client:
+        opened = open_study(client)
+        payload = edit(opened)
+        changes = payload["changes"]
+        fields = ("id", "name", "points", "drawing_id", "drawing_revision", "page")
+        zones = [{k: z[k] for k in fields} for z in opened["replacement"]["board"]["zones"]]
+        assert len(zones) == 4
+        room = {**zones[0], "id": "extra", "name": "Fifth room"}
+        zones.append(room)
+        zid = room["id"]
+        changes["assignments"][zid] = changes["assignments"][zones[0]["id"]]
+        changes["selected_zone"] = zid
+        changes["canvas"] = {
+            "zones": zones,
+            "calibration": {"drawing_id": room["drawing_id"], "page": room["page"],
+                            "points": [[0, 0], [4, 0]], "length_m": "4"},
+        }
+        room["points"] = [[0, 0], [4, 0], [4, 3], [0, 3], [0, 0]]
+        first = patch(client, "/api/poc", payload)
+        assert first["spatial"]["rooms"][zid]["floor"] == "12"
+        payload = edit(first)
+        expanded = [[0, 0], [5, 0], [5, 3], [0, 3], [0, 0]]
+        payload["changes"]["canvas"]["zones"][-1]["points"] = expanded
+        preview = client.post("/api/poc/preview", json=payload)
+        assert preview.status_code == 200, preview.text
+        assert client.get("/api/poc?canvas=true").json()["spatial"]["rooms"][zid]["floor"] == "12"
+        saved = patch(client, "/api/poc", payload)
+        assert client.patch("/api/poc", json=payload).status_code == 409
+        reloaded = client.get("/api/poc?canvas=true").json()
+        for result in (preview.json(), saved, reloaded):
+            assert result["study"]["source"]["zones"] == opened["study"]["source"]["zones"]
+            assert result["study"]["changes"]["assignments"] == changes["assignments"]
+            assert result["study"]["changes"]["measurements"][zid]["quantity"] == "15"
+            assert result["spatial"]["rooms"][zid]["perimeter"] == "16"
+            assert result["spatial"]["rooms"][zid]["floor"] == "15"
+            for scenario in ("baseline", "replacement"):
+                assert len(result[scenario]["board"]["zones"]) == len(result["spatial"]["rooms"]) == 5
+                zone = result[scenario]["board"]["zones"][-1]
+                assert zone["points"] == expanded and zone["id"] == zid
+                assert zone["drawing_revision"] == room["drawing_revision"]
+        invalid = edit(reloaded)
+        invalid["changes"]["canvas"]["zones"][-1]["points"] = [[0, 0], [2, 3], [0, 3], [4, 0], [0, 0]]
+        assert client.patch("/api/poc", json=invalid).status_code == 422
+        assert client.get("/api/poc?canvas=true").json()["study"]["revision"] == saved["study"]["revision"]
+
+
+def test_promotion_uses_confirmed_drawing_scale_and_preserves_other_manual_room(tmp_path):
+    app = create_app(tmp_path)
+    board, drawing = seed_case(app.state.store)
+    with TestClient(app) as client:
+        opened = client.post("/api/poc/studies", json=create_payload(board)).json()
+        path = "/api/poc/studies/" + opened["study"]["id"]
+        first, other = board["zones"]
+        original = edit(opened)
+        manual = {"quantity": "10", "confirmed": True, "note": "Field check"}
+        original["changes"]["measurements"][other["id"]] = manual
+        measured = patch(client, path, original)
+        payload = edit(measured)
+        keys = ("id", "name", "points", "drawing_id", "drawing_revision", "page")
+        zones = [{k: z[k] for k in keys} for z in measured["replacement"]["board"]["zones"]]
+        zones[0]["points"] = [[0, 0], [500, 0], [500, 300], [0, 300], [0, 0]]
+        payload["changes"]["canvas"] = {"zones": zones, "calibration": None}
+        patch(client, path, payload)
+    with TestClient(create_app(tmp_path)) as client:
+        result = client.get(path + "?canvas=true").json()
+        assert result["study"]["changes"]["measurements"][other["id"]] == manual
+        assert result["study"]["changes"]["assignments"] == measured["study"]["changes"]["assignments"]
+        assert result["spatial_inputs"]["scales"][first["id"]] == drawing["scale_factor"]
+        assert result["spatial"]["rooms"][first["id"]]["floor"] == "15"
+        assert result["spatial"]["rooms"][first["id"]]["perimeter"] == "16"
+        assert result["study"]["source"] == measured["study"]["source"]
+
+
+def test_inferred_scale_requires_explicit_matching_confirmation(tmp_path):
+    import ezdxf
+
+    doc = ezdxf.new(units=0)
+    doc.modelspace().add_lwpolyline([(0, 0), (4000, 0), (4000, 3000), (0, 3000)], close=True)
+    path = tmp_path / "unitless.dxf"
+    doc.saveas(path)
+    app = create_app(tmp_path / "study")
+    seed(app.state.store)
+    with TestClient(app) as client:
+        up = upload(client, "/api/poc", open_study(client)["study"], path.name, path.read_bytes()).json()
+        endpoint = "/api/poc/drawing/extract-contours"
+        args = {"expected_revision": up["study"]["revision"]}
+        preview = client.post(endpoint, json={**args, "adopt": False}).json()
+        assert preview["report"]["suggestedScaleFactor"] == "0.001"
+        assert not preview["report"]["scaleConfirmed"]
+        assert client.post(endpoint, json={**args, "confirmed_scale": "1"}).status_code == 422
+        adopted = client.post(endpoint, json={**args, "confirmed_scale": "0.001"}).json()
+        assert Decimal(adopted["replacement"]["computed"]["area"]) == 12
+        assert adopted["cleanup_report"]["scaleConfirmed"]
+        assert adopted["cleanup_report"]["scaleProvenance"] == "inferred"
+
+def test_linked_rooms_single_revision_constraints_and_rollback(tmp_path):
+    app = create_app(tmp_path)
+    with TestClient(app) as client:
+        board, _ = seed_case(app.state.store)
+        study = client.post("/api/poc/studies", json=create_payload(board)).json()["study"]
+        path = f"/api/poc/studies/{study['id']}"
+        drawing = upload(client, path, study, "rooms.png", image_bytes("PNG")).json()
+        payload = edit(drawing)
+        changes = payload["changes"]
+        plan_id = drawing["study"]["floorplan"]["id"]
+        common = dict(drawing_id=plan_id, drawing_revision=1, page=1)
+        material = next(iter(study["selections"]))
+        changes.update(assignments={"a": material, "b": material}, selected_zone="a")
+
+        def box(x, right):
+            return [[x, 0], [right, 0], [right, 300], [x, 300], [x, 0]]
+
+        changes["canvas"] = {
+            "zones": [dict(common, id="a", name="A", points=box(0, 300)),
+                      dict(common, id="b", name="B", points=box(300, 600))],
+            "calibration": dict(drawing_id=plan_id, page=1, length_m="1", points=[[0, 0], [100, 0]]),
+        }
+        saved = patch(client, path, payload)
+        payload = edit(saved)
+        canvas = payload["changes"]["canvas"]
+        canvas["zones"][0]["points"] = box(0, 350)
+        canvas["zones"][1]["points"] = box(350, 600)
+        shared = dict(a=dict(zoneId="a", edgeIndex=1), b=dict(zoneId="b", edgeIndex=3))
+        constraints = canvas["constraints"] = [
+            dict(id="wall", active=True, kind="shared_edge", mode="coincident", **shared),
+            dict(id="length", active=True, kind="edge_length", zoneId="a", edgeIndex=1, lengthM=3),
+            dict(id="square", active=True, kind="orthogonal", zoneId="b"),
+            *(dict(id=k, active=True, kind=k, **shared) for k in ["parallel", "collinear", "equal_length"]),
+        ]
+        revision = payload["expected_revision"]
+        for invalid in [
+            dict(constraints[1], lengthM=4), dict(constraints[1], lengthM=0),
+            dict(constraints[1], zoneId="missing"), dict(constraints[1], edgeIndex=4),
+            dict(constraints[2], vertexIndex=-1), dict(constraints[2], active=1),
+            dict(constraints[0], mode="offset", offsetM=.1), dict(constraints[0], kind="other"),
+            dict(constraints[0], id="square"),
+        ]:
+            bad = deepcopy(payload)
+            bad["changes"]["canvas"]["constraints"][0] = invalid
+            assert client.post(path + "/preview", json=bad).status_code == 422
+            assert client.patch(path, json=bad).status_code == 422
+        preview = client.post(path + "/preview", json=payload)
+        assert preview.status_code == 200, preview.text
+        assert client.get(path + "?canvas=true").json()["study"]["revision"] == revision
+        committed = patch(client, path, payload)
+        assert client.patch(path, json=payload).status_code == 409
+
+    with TestClient(create_app(tmp_path)) as client:
+        loaded = client.get(path + "?canvas=true").json()
+        for result in [preview.json(), committed, loaded]:
+            live = result["study"]["changes"]
+            assert live["canvas"] == canvas
+            assert live["measurements"]["a"]["quantity"] == "10.5"
+            assert live["measurements"]["b"]["quantity"] == "7.5"
+        assert loaded["study"]["revision"] == committed["study"]["revision"] == revision + 1

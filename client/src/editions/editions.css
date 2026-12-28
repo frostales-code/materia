@@ -3722,7 +3722,7 @@
   border-radius: 50%;
   border: 1.5px solid var(--ed-accent);
   pointer-events: none;
-  z-index: 999;
+  z-index: 9998;
   opacity: 0;
   will-change: transform, opacity;
 }
@@ -3742,9 +3742,24 @@
   left: 0;
   width: 0;
   height: 0;
-  z-index: 1000;
+  z-index: 9999;
   opacity: 0;
   pointer-events: none;
+}
+
+.dt-workstation {
+  --ed-cursor-body: #14161b;
+  --ed-cursor-edge: #ffffff;
+  --ed-accent: var(--hud-signal, var(--cobalt, #0a8b64));
+  --ed-bad: #dc2626;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dt-workstation[data-theme='dark'] {
+  --ed-cursor-body: #f4f5f7;
+  --ed-cursor-edge: #131416;
+  --ed-accent: var(--hud-signal, var(--cobalt, #49c598));
+  --ed-bad: #f87171;
 }
 
 .ea-vector-cursor .ea-cursor-glyph {
@@ -3859,8 +3874,8 @@
 .ea-cursor-dis-ring { stroke: var(--ed-bad); }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .edition-a.ea-has-vector-cursor,
-  .edition-a.ea-has-vector-cursor * {
+  .ea-has-vector-cursor,
+  .ea-has-vector-cursor * {
     cursor: none !important;
   }
 

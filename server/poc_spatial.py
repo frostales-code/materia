@@ -255,17 +255,22 @@ def polygon_metrics(points, scale, splice):
     iy = 1 - ix
     coords = [p[ix] for p in vertices]
     cut = min(coords) + (max(coords) - min(coords)) * float(splice["ratio"])
-    clipped, crossings = [], []
+    clipped, left, right = [], [], []
     for a, b in edges:
-        below_a, below_b = a[ix] <= cut, b[ix] <= cut
-        if below_a != below_b:
-            t = (cut - a[ix]) / (b[ix] - a[ix])
-            other = a[iy] + (b[iy] - a[iy]) * t
-            point = [cut, other] if ix == 0 else [other, cut]
-            clipped.append(point)
-            crossings.append(other)
-        if below_b:
-            clipped.append(b)
+        if a[ix] <= cut:
+            clipped.append(a)
+        lower = (a[ix] < cut) != (b[ix] < cut)
+        upper = (a[ix] > cut) != (b[ix] > cut)
+        if not lower and not upper:
+            continue
+        t = (cut - a[ix]) / (b[ix] - a[ix])
+        other = a[iy] if t == 0 else b[iy] if t == 1 else a[iy] + (b[iy] - a[iy]) * t
+        if lower:
+            left.append(other)
+        if upper:
+            right.append(other)
+        if lower and upper:
+            clipped.append((cut, other) if ix == 0 else (other, cut))
 
     def twice_area(poly):
         if len(poly) < 3:
@@ -278,10 +283,20 @@ def polygon_metrics(points, scale, splice):
 
     total = twice_area(vertices)
     fraction = normalized(twice_area(clipped) / total, 9) if total else None
-    crossings.sort()
+    # Match splitRoom: a seam requires flooring on both sides of the cut.
+    left.sort()
+    right.sort()
+    i = j = 0
     seam = 0.0
-    for a, b in zip(crossings[::2], crossings[1::2]):
-        seam += b - a
+    while i + 1 < len(left) and j + 1 < len(right):
+        lo = max(left[i], right[j])
+        hi = min(left[i + 1], right[j + 1])
+        if hi > lo:
+            seam += hi - lo
+        if left[i + 1] < right[j + 1]:
+            i += 2
+        else:
+            j += 2
     return perimeter, fraction, normalized(seam * float(scale), 6) if scale else None
 
 
@@ -385,7 +400,7 @@ def _calculate(changes, zones, inputs):
             cove = perim if ceiling["coveLengthM"] is None else Decimal(str(ceiling["coveLengthM"]))
             add_detail(ceiling["coveDetailId"], z, cove)
             add_labor("ceiling", z, net)
-        room[zid] = {"floor": compact(net), "floorPrimary": compact(primary), "floorSecondary": compact(secondary),
+        room[zid] = {"perimeter": compact(perim), "floor": compact(net), "floorPrimary": compact(primary), "floorSecondary": compact(secondary),
                      "wall": compact(wall_area), "ceiling": compact(net) if ceiling and ceiling["enabled"] else None,
                      "seam": compact(seam), "skirting": compact(skirting), "cove": compact(cove)}
 

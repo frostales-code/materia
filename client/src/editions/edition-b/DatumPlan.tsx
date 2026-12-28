@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -27,6 +27,8 @@ import { formatAreaDisplay } from '@/nova/novaShared';
 import DetailDiagram from '@/DetailDiagram';
 import { Specimen } from './Specimen';
 import { CadContours } from './CadContours';
+import { guestUnavailable } from '../providerCapabilities';
+import { cadFeedback } from '../studyCanvas';
 import { transitionDatumView } from './datumMotion';
 
 const KEY_PANEL_STORAGE = 'aurora_datum_key_open_v2';
@@ -54,7 +56,30 @@ export function DatumPlan({
   onToggleInspector?: () => void;
 }) {
   const file = useRef<HTMLInputElement>(null);
+  const canImport = e.capabilities.floorplanImport;
+  const importFloorplan = (picked?: File) => {
+    if (!canImport) return e.setNotice(guestUnavailable.floorplanImport);
+    if (e.canvasLocked) return;
+    if (picked) void e.moveFloorplan(picked);
+    else file.current?.click();
+  };
   const [cadToolsOpen, setCadToolsOpen] = useState(false);
+  const sheet = useRef<HTMLDivElement>(null);
+  const drawer = useRef<HTMLDivElement>(null);
+  // Reserve only the portion of the drawing toolbar covered by the floating
+  // scheme chooser. Its height can change when import controls wrap.
+  useEffect(() => {
+    const panel = drawer.current, stage = sheet.current;
+    if (!cadToolsOpen || !panel || !stage) return;
+    const measure = () => {
+      const top = stage.getBoundingClientRect().top + parseFloat(getComputedStyle(stage).paddingTop);
+      stage.style.setProperty('--ds-tools-inset', Math.max(0, panel.getBoundingClientRect().bottom + 8 - top) + 'px');
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(panel);
+    observer.observe(stage);
+    return () => { observer.disconnect(); stage.style.removeProperty('--ds-tools-inset'); };
+  }, [cadToolsOpen, underlayMode]);
   const [renamingZoneId, setRenamingZoneId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
   const [keyOpen, setKeyOpen] = useState<boolean>(readKeyOpen);
@@ -194,7 +219,9 @@ export function DatumPlan({
                 </button>
               ))}
             </div>
-            <button disabled={e.canvasLocked} onClick={() => file.current?.click()}>
+            <button disabled={e.canvasLocked} aria-disabled={!canImport || e.canvasLocked}
+              title={canImport ? undefined : guestUnavailable.floorplanImport}
+              onClick={() => importFloorplan()}>
               导入底图
             </button>
             <input
@@ -202,12 +229,13 @@ export function DatumPlan({
               name="floorplan_file"
               ref={file}
               type="file"
+              disabled={!canImport}
               hidden
-              accept=".dxf,.pdf,.png,.jpg,.jpeg"
+              accept=".dxf,.dwg,.pdf,.png,.jpg,.jpeg"
               onChange={(event) => {
                 const picked = event.currentTarget.files?.[0];
                 event.currentTarget.value = '';
-                if (picked) void e.moveFloorplan(picked);
+                if (picked) importFloorplan(picked);
               }}
             />
             <div className="dt-tools-right">
@@ -234,7 +262,7 @@ export function DatumPlan({
           </div>
         )}
         {!underlayMode && cadToolsOpen && (
-          <div className="dt-cad-drawer">
+          <div ref={drawer} className="dt-cad-drawer">
             <select
               id="dt-cad-scheme"
               name="cad_scheme"
@@ -245,14 +273,27 @@ export function DatumPlan({
               <option value="baseline">方案 A · 基准</option>
               <option value="replacement">方案 B · 推演</option>
             </select>
-            {e.floorplan && (
+            {canImport && e.floorplan && (
               <button disabled={e.canvasLocked} onClick={() => void e.moveFloorplan()}>
                 恢复底图
               </button>
             )}
             <CadContours key={e.floorplan?.id} engine={e} />
+            {canImport && e.floorplan?.rollback_revision && (
+              <button disabled={e.canvasLocked || e.hasDraft} onClick={() => void e.moveFloorplan(undefined, true)}>
+                恢复替换前版本
+              </button>
+            )}
+            {e.floorplan && (
+              <details className="dt-cad-disclosure">
+                <summary>底图说明{e.floorplan.page_count ? ` · 第 ${(e.floorplan.page_index ?? 0) + 1} 页` : ''}</summary>
+                {Array.from(new Set([...e.floorplan.warnings, ...(e.floorplan.cleanup_report
+                  ? cadFeedback(e.floorplan.cleanup_report) : [])])).map(text => <p key={text}>{text}</p>)}
+              </details>
+            )}
             <button
               disabled={!e.canExport}
+              title={e.capabilities.serverFileExports ? undefined : guestUnavailable.serverFileExports}
               onClick={() => void e.exportCadDxf(e.floorplan?.format === 'dxf' ? 'source_copy' : 'overlay')}
             >
               导出 DXF
@@ -260,6 +301,7 @@ export function DatumPlan({
           </div>
         )}
         <div
+          ref={sheet}
           className="dt-sheet"
           data-view={underlayMode ? '2d' : e.canvasView}
           data-cad-tools={!underlayMode && cadToolsOpen ? 'open' : undefined}
@@ -270,10 +312,10 @@ export function DatumPlan({
           onDrop={(event) => {
             event.preventDefault();
             const f = event.dataTransfer.files[0];
-            if (f && !e.canvasLocked) void e.moveFloorplan(f);
+            if (f) importFloorplan(f);
           }}
         >
-          <LiveCanvasStage engine={e} variant="b" theme={theme} force2D={underlayMode} onImportFloorplan={() => file.current?.click()} />
+          <LiveCanvasStage engine={e} variant="b" theme={theme} force2D={underlayMode} onImportFloorplan={() => importFloorplan()} />
           {!underlayMode && (
           <aside id="dt-drawing-key" className="dt-drawing-key">
             <div className="dt-key-head">
@@ -307,7 +349,7 @@ export function DatumPlan({
                       <th>
                         <button onClick={() => e.selectZone(z.id)}>{z.name.split(' · ')[0]}</button>
                       </th>
-                      <td>{polygon && scale ? polygonAreaM2(polygon, Number(scale)).toFixed(2) : '—'}</td>
+                      <td ref={el => { e.refs.geometryAreaRefs.current[z.id] = el; }}>{polygon && scale ? polygonAreaM2(polygon, Number(scale)).toFixed(2) : '—'}</td>
                       <td
                         ref={(el) => {
                           e.refs.zoneAreaRefs.current[z.id] = el;
@@ -554,11 +596,11 @@ export function DatumPlan({
 
                 <div className="dt-qty-foot">
                   <span>
-                    {e.draft?.canvas
-                      ? `图形联动重算（测算 ${fmtArea(geometry)}）`
-                      : geometry != null
-                        ? `图纸图形测算 ${fmtArea(geometry)}`
-                        : '按确认净量计价 · 整箱向上取整'}
+                    {e.draft?.canvas || geometry != null ? <>
+                      {e.draft?.canvas ? '图形联动重算（测算 ' : '图纸图形测算 '}
+                      <span ref={e.refs.geometryLabelRef}>{fmtArea(geometry)}</span>
+                      {e.draft?.canvas ? '）' : ''}
+                    </> : '按确认净量计价 · 整箱向上取整'}
                   </span>
                   {geometry != null && !e.draft?.canvas && Math.abs(geometry - Number(measured)) > 0.01 && (
                     <button
@@ -576,7 +618,7 @@ export function DatumPlan({
               <div className="dt-qty-stack">
                 <div className="dt-qty-row">
                   <span>墙面展开净量</span>
-                  <strong className="dt-qty-readout">{wall.enabled ? fmtArea(room?.wall) : '未启用'}</strong>
+                  <strong ref={wall.enabled ? e.refs.wallAreaRef : undefined} className="dt-qty-readout">{wall.enabled ? fmtArea(room?.wall) : '未启用'}</strong>
                 </div>
                 {wall.enabled && (
                   <div className="dt-dim-grid">
@@ -616,7 +658,7 @@ export function DatumPlan({
               <div className="dt-qty-stack">
                 <div className="dt-qty-row">
                   <span>吊顶投影净量</span>
-                  <strong className="dt-qty-readout">{ceiling.enabled ? fmtArea(room?.ceiling) : '未启用'}</strong>
+                  <strong ref={ceiling.enabled ? e.refs.ceilingAreaRef : undefined} className="dt-qty-readout">{ceiling.enabled ? fmtArea(room?.ceiling) : '未启用'}</strong>
                 </div>
                 {ceiling.enabled && (
                   <div className="dt-dim-grid">
@@ -874,9 +916,9 @@ export function DatumPlan({
                         </select>
                       </label>
                       <label>
-                        <span>主材占比 {Math.round(splice.ratio * 100)}%</span>
+                        <span>切线位置 {Math.round(splice.ratio * 100)}%</span>
                         <input
-                          aria-label="双拼主材比例"
+                          aria-label="双拼切线位置"
                           type="range"
                           min={12}
                           max={88}
