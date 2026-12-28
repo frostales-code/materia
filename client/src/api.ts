@@ -6,6 +6,20 @@ export type GuestFallbackHandler = {
  activate: (reason: string) => void;
  handle: <T>(workspace: Workspace, path: string, method: string, body?: unknown) => Promise<T>;
 };
+export function isDesktopRuntime() {
+ if (typeof window === 'undefined') return false;
+ if (new URLSearchParams(window.location?.search).get('desktop') === '1') {
+  try { window.sessionStorage.setItem('materia.desktop', '1'); } catch { /* storage disabled */ }
+  return true;
+ }
+ try { return window.sessionStorage.getItem('materia.desktop') === '1'; } catch { return false; }
+}
+
+// Capture the launch flag before the edition router changes the URL.
+isDesktopRuntime();
+
+export const LOCAL_ENGINE_ERROR = '无法连接本地算量引擎，请检查服务后重试。';
+
 type BackendMode = 'undecided' | 'live' | 'auto_guest';
 let guestFallback: GuestFallbackHandler | null = null;
 let backendMode: BackendMode = 'undecided';
@@ -65,7 +79,7 @@ export class HttpError extends Error {
  constructor(message: string, readonly status: number) {super(message);}
 }
 export class RequestInterruptedError extends Error {
- constructor(readonly reason: 'timeout' | 'cancelled') {super(reason === 'timeout' ? '等待超过 15 秒，已停止等待；草稿保留。' : '已取消等待；草稿保留。');}
+ constructor(readonly reason: 'timeout' | 'cancelled', timeoutMs = 15_000) {super(reason === 'timeout' ? `等待超过 ${timeoutMs / 1000} 秒，已停止等待；草稿保留。` : '已取消等待；草稿保留。');}
 }
 // Opt-in: existing imports, CAD conversion and model tasks retain their own timing.
 export async function withRequestDeadline<T>(operation: (signal?: AbortSignal) => Promise<T>, options?: RequestOptions): Promise<T> {
@@ -77,14 +91,14 @@ export async function withRequestDeadline<T>(operation: (signal?: AbortSignal) =
  if (options.signal?.aborted) cancel();
  const timer = options.timeoutMs ? setTimeout(() => {timedOut = true; controller.abort();}, options.timeoutMs) : undefined;
  try {return await operation(controller.signal);}
- catch (error) {if (controller.signal.aborted) throw new RequestInterruptedError(timedOut ? 'timeout' : 'cancelled'); throw error;}
+ catch (error) {if (controller.signal.aborted) throw new RequestInterruptedError(timedOut ? 'timeout' : 'cancelled', options.timeoutMs); throw error;}
  finally {clearTimeout(timer); options.signal?.removeEventListener('abort', cancel);}
 }
 // File responses must never enter JSON auto-fallback or trigger a download
 // from the static site's HTML catch-all route.
 export async function requestServerExport(
  workspace: Workspace, path: string, format: 'csv' | 'dxf', options?: RequestOptions,
-): Promise<Blob> {
+): Promise<Blob & { dxfMode?: string | null }> {
  if (guestFallback?.isActive()) throw new Error('离线演示模式 · 导出 DXF/CSV 需连接本地 FastAPI 服务');
  const expected = format === 'csv' ? 'text/csv' : 'application/dxf';
  return withRequestDeadline(async signal => {
@@ -98,7 +112,7 @@ export async function requestServerExport(
   if (type !== expected) throw new Error(`${label} 导出响应格式异常，请检查本地 FastAPI 服务。`);
   const blob = await response.blob();
   if (!blob.size) throw new Error(`${label} 导出内容为空。`);
-  return blob;
+  return format === 'dxf' ? Object.assign(blob, { dxfMode: response.headers.get('X-Aurora-CAD-Mode') }) : blob;
  }, options);
 }
 
@@ -113,6 +127,7 @@ export async function request<T>(workspace:Workspace,path:string,method='GET',bo
   const finishProbe = joinStartupBarrier ? beginUndecidedProbe() : null;
   const tryAutoGuest = async (reason: string): Promise<{ handled: true; value: T } | { handled: false }> => {
    finishProbe?.();
+   if (isDesktopRuntime()) throw new Error(LOCAL_ENGINE_ERROR);
    if (!guestFallback || !isReadOnly || epoch !== backendSessionEpoch) return { handled: false };
    while (epoch === backendSessionEpoch && backendMode === 'undecided' && undecidedInFlight > 0) {
     await waitForUndecidedPeers(signal);

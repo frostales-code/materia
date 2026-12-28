@@ -337,6 +337,9 @@ export default function AuroraEditionA({ engine, onSwitch }: { engine: AuroraEng
   const [cadPreviewError, setCadPreviewError] = useState('');
   const cadPreviewSeqRef = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
+  const importFloorplan = () => {
+    if (engine.canImportFloorplan()) fileInput.current?.click();
+  };
 
   useEffect(() => {
     if (!cadModalOpen) return;
@@ -903,17 +906,29 @@ export default function AuroraEditionA({ engine, onSwitch }: { engine: AuroraEng
             onDragOver={(e) => {
               if (engine.tab === 'plan' && e.dataTransfer.types.includes('Files')) {
                 e.preventDefault();
-                e.dataTransfer.dropEffect = engine.canvasLocked ? 'none' : 'copy';
+                e.dataTransfer.dropEffect = 'copy';
               }
             }}
             onDrop={(e) => {
               if (engine.tab !== 'plan' || !e.dataTransfer.files.length) return;
               e.preventDefault();
-              if (!engine.canvasLocked) void engine.moveFloorplan(e.dataTransfer.files[0]);
+              void engine.moveFloorplan(e.dataTransfer.files[0]);
             }}
           >
             {isPlanCanvas && (
               <div className="ea-stage-host rn-fullbleed-host">
+                <input
+                  ref={fileInput}
+                  type="file"
+                  accept=".dxf,.pdf,.png,.jpg,.jpeg,.webp"
+                  hidden
+                  aria-label="选择底图文件"
+                  onChange={(e) => {
+                    const file = e.currentTarget.files?.[0];
+                    e.currentTarget.value = '';
+                    if (file) void engine.moveFloorplan(file);
+                  }}
+                />
                 {(engine.error || engine.notice || (engine.floorplan && !engine.baseScaleFactor)) && (
                   <div className="ea-canvas-status rn-float-toast code-mono" role={engine.error ? 'alert' : 'status'}>
                     <span>{engine.error || engine.notice || '底图待校准'}</span>
@@ -938,7 +953,7 @@ export default function AuroraEditionA({ engine, onSwitch }: { engine: AuroraEng
                     )}
                   </div>
                 )}
-                <LiveCanvasStage engine={engine} variant="a" theme={theme} />
+                <LiveCanvasStage engine={engine} variant="a" theme={theme} onImportFloorplan={importFloorplan} />
               </div>
             )}
 
@@ -1897,24 +1912,12 @@ export default function AuroraEditionA({ engine, onSwitch }: { engine: AuroraEng
 
                 {/* Right cluster: Plan file / Room edit / Reset geometry */}
                 <div className="rn-dock-group">
-                  <input
-                    ref={fileInput}
-                    type="file"
-                    accept=".dxf,.pdf,.png,.jpg,.jpeg"
-                    hidden
-                    aria-label="选择底图文件"
-                    onChange={(e) => {
-                      const file = e.currentTarget.files?.[0];
-                      e.currentTarget.value = '';
-                      if (file) void engine.moveFloorplan(file);
-                    }}
-                  />
                   <button
                     type="button"
                     className="rn-dock-btn"
-                    disabled={engine.canvasLocked}
-                    title={engine.floorplan ? engine.floorplan.filename : '导入 DXF / PDF / PNG / JPG 底图'}
-                    onClick={() => fileInput.current?.click()}
+                    aria-disabled={engine.canvasLocked || engine.hasDraft || !engine.capabilities.floorplanImport}
+                    title={engine.floorplan ? engine.floorplan.filename : '导入 DXF / PDF / PNG / JPG / WebP 底图'}
+                    onClick={importFloorplan}
                   >
                     <FileUp size={13} />
                     <span>底图</span>

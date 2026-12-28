@@ -96,6 +96,11 @@ fn attach_kill_on_close_job(child: &Child) -> Option<WinJobHandle> {
 }
 
 fn pick_free_loopback_port() -> Result<u16, String> {
+    for port in 18765..=18775 {
+        if TcpListener::bind(("127.0.0.1", port)).is_ok() {
+            return Ok(port);
+        }
+    }
     let listener = TcpListener::bind("127.0.0.1:0")
         .map_err(|e| format!("无法绑定本机回环端口 127.0.0.1:0: {e}"))?;
     listener
@@ -218,7 +223,7 @@ fn resolve_data_dir() -> Result<PathBuf, String> {
     Ok(data_dir)
 }
 
-fn probe_health(port: u16) -> bool {
+fn probe_http(port: u16, path: &str) -> bool {
     let addr: SocketAddr = ([127, 0, 0, 1], port).into();
     let Ok(mut stream) = TcpStream::connect_timeout(&addr, Duration::from_millis(250)) else {
         return false;
@@ -226,7 +231,7 @@ fn probe_health(port: u16) -> bool {
     let _ = stream.set_read_timeout(Some(Duration::from_millis(400)));
     let _ = stream.set_write_timeout(Some(Duration::from_millis(400)));
     let req = format!(
-        "GET /api/health HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: close\r\n\r\n"
+        "GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: close\r\n\r\n"
     );
     if stream.write_all(req.as_bytes()).is_err() {
         return false;
@@ -249,9 +254,20 @@ fn set_splash_status(window: &tauri::WebviewWindow, msg: &str, is_error: bool) {
 
 fn spawn_backend(port: u16, data_dir: &Path) -> Result<(Child, String), String> {
     let (launcher, workdir) = resolve_launcher()?;
-    let log_path = data_dir.join("desktop-backend.log");
-    let log_file = fs::File::create(&log_path)
-        .map_err(|e| format!("无法创建后端日志 {}: {e}", log_path.display()))?;
+    let mut log_path = data_dir.join("desktop-backend.log");
+    let prev_log = data_dir.join("desktop-backend.prev.log");
+    if log_path.is_file() {
+        let _ = fs::remove_file(&prev_log);
+        let _ = fs::rename(&log_path, &prev_log);
+    }
+    let log_file = match fs::File::create(&log_path) {
+        Ok(f) => f,
+        Err(_) => {
+            log_path = data_dir.join(format!("desktop-backend-{port}.log"));
+            fs::File::create(&log_path)
+                .map_err(|e| format!("无法创建后端日志 {}: {e}", log_path.display()))?
+        }
+    };
     let log_err = log_file
         .try_clone()
         .map_err(|e| format!("无法复制日志句柄: {e}"))?;
@@ -357,10 +373,17 @@ pub fn run() {
 
                 let deadline = Instant::now() + Duration::from_secs(20);
                 while Instant::now() < deadline {
-                    if probe_health(port) {
-                        let target = format!("http://127.0.0.1:{port}/");
-                        if let Ok(url) = Url::parse(&target) {
-                            let _ = window.navigate(url);
+                    if probe_http(port, "/api/health") {
+                        if !probe_http(port, "/") {
+                            set_splash_status(&window, "工作台首页不可用，请检查前端资源。", true);
+                            return;
+                        }
+                        let target = format!("http://127.0.0.1:{port}/?desktop=1");
+                        let navigation = Url::parse(&target)
+                            .map_err(|e| e.to_string())
+                            .and_then(|url| window.navigate(url).map_err(|e| e.to_string()));
+                        if let Err(err) = navigation {
+                            set_splash_status(&window, &format!("无法打开工作台：{err}"), true);
                         }
                         return;
                     }

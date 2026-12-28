@@ -7,7 +7,7 @@ export function parseDimensionInput(input: string, currentLengthM?: number) {
   const match = /^([+-]?)(\d+(?:\.\d*)?|\.\d+)\s*(mm|cm|m)?$/i.exec(input.trim());
   if (!match) throw new Error('请输入尺寸，如 4.5m、450cm、4500mm 或 +250mm。');
   const magnitude = Number(match[2]);
-  const unit = match[3]?.toLowerCase() ?? (magnitude >= 100 ? 'mm' : 'm');
+  const unit = match[3]?.toLowerCase() ?? 'm';
   const valueM = (match[1] === '-' ? -magnitude : magnitude) / (unit === 'mm' ? 1000 : unit === 'cm' ? 100 : 1);
   const relative = !!match[1];
   const lengthM = relative && currentLengthM !== undefined ? currentLengthM + valueM : valueM;

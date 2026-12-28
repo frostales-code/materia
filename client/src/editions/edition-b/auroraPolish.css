@@ -3738,10 +3738,49 @@
     border-top: 1px solid var(--hud-hairline);
   }
 
+  & .ds-author-guide polyline,
+  & .ds-author-guide circle {
+    stroke: var(--hud-signal-text);
+    stroke-width: 1.5;
+  }
+  & .ds-author-guide circle { fill: var(--paper); }
+  & .ds-author-guide text { fill: var(--ink); }
+
+  & .ds-navigation {
+    color: var(--ink);
+    background: var(--hud-glass-float);
+    border: 1px solid var(--hud-cut-edge);
+    box-shadow: inset 0 1px 0 var(--hud-cut-specular), var(--hud-float-shadow);
+    backdrop-filter: blur(16px);
+  }
+  & .dt-sheet .ds-navigation button {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  & .dt-sheet .ds-navigation button:first-child { border-right: 1px solid var(--hud-hairline); }
+  & .dt-sheet .ds-navigation button:last-child { border-left: 1px solid var(--hud-hairline); }
+  & .dt-sheet .ds-navigation button:hover:not(:disabled) { background: var(--hud-hover-wash); }
+  & .dt-sheet .ds-navigation button[aria-pressed="true"] { color: var(--hud-signal-text); background: var(--hud-active-wash); }
+
+  & .dt-sheet[data-drag-over="true"] {
+    outline: 2px solid var(--hud-signal);
+    outline-offset: -3px;
+  }
+
   /* Floating Status Notice */
   & .dt-notice {
     position: fixed;
-    top: 62px;
+    bottom: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    max-width: min(620px, 90vw);
+    overflow-wrap: anywhere;
+
+    top: 100px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 55;
@@ -3752,6 +3791,12 @@
     color: var(--ink);
     font-size: 13px;
     box-shadow: var(--hud-float-shadow);
+
+    @media (max-width: 760px) { top: 142px; }
+    &[role="status"] { pointer-events: none; }
+    &[data-tone="error"] { border-color: var(--ed-bad); }
+    & button { flex: none; color: inherit; border-bottom: 1px solid var(--hud-hairline-strong); }
+    & button:hover { color: var(--hud-signal-text); }
   }
 
   /* Native Create-Study Modal Harmonized with Active Skin */

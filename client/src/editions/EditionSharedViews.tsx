@@ -3159,7 +3159,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
                   <X size={13} />
                 </button>
               </div>
-              <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleFile(f); }} />
+              <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (f) void handleFile(f); }} />
               <button
                 type="button"
                 className={`ed-dropzone ${dragOver ? 'is-over' : ''}`}
@@ -3187,6 +3187,7 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
                 <span className="ed-prov-tag is-blue">● 联网补全</span>
                 <span className="ed-prov-tag is-amber">● 待补充</span>
               </div>
+              {draft?.ocr_warning && <p role="status">{draft.ocr_warning}</p>}
               {intakeError && <p role="alert" style={{ margin: 0, color: 'var(--ed-bad)', fontSize: 12 }}>{intakeError}</p>}
             </div>
 

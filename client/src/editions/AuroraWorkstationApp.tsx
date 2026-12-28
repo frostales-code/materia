@@ -1,3 +1,4 @@
+import { hasOpenOverlay } from './overlayGuard';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useAuroraEngine } from './useAuroraEngine';
 import { readEdition, selectEdition, type Edition } from './edition-b/editionPreference';
@@ -12,15 +13,24 @@ export default function AuroraWorkstationApp() {
   const [edition, setEdition] = useState(readEdition);
   const switchTo = (next: Edition) => { selectEdition(next); setEdition(next); };
   useEffect(() => {
+    const guardFiles = (event: DragEvent) => {
+      if (event.dataTransfer?.types.includes('Files')) event.preventDefault();
+    };
+    document.addEventListener('dragover', guardFiles, true);
+    document.addEventListener('drop', guardFiles, true);
     const sync = () => setEdition(readEdition());
     window.addEventListener('popstate', sync);
-    return () => window.removeEventListener('popstate', sync);
+    return () => {
+      document.removeEventListener('dragover', guardFiles, true);
+      document.removeEventListener('drop', guardFiles, true);
+      window.removeEventListener('popstate', sync);
+    };
   }, []);
   const engine = useAuroraEngine(edition !== 'c');
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || document.querySelector('[role="dialog"]')) return;
+      if (e.defaultPrevented || hasOpenOverlay()) return;
       if (e.key === 'Escape' && engine.presentation) {
         e.preventDefault();
         engine.setPresentation(false);

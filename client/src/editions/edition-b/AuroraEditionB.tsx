@@ -1,3 +1,4 @@
+import { hasOpenOverlay } from '../overlayGuard';
 import {
   lazy,
   Suspense,
@@ -314,7 +315,7 @@ export default function AuroraEditionB({
       const inField = Boolean(
         (ev.target as HTMLElement)?.closest('input, textarea, select, [contenteditable="true"]'),
       );
-      if (document.querySelector('[role="dialog"]')) return;
+      if (hasOpenOverlay()) return;
       if ((ev.ctrlKey || ev.metaKey) && !ev.altKey) {
         const k = ev.key.toLowerCase();
         if (k === 's') {
@@ -687,7 +688,7 @@ export default function AuroraEditionB({
       return (
         <section className="dt-empty">
           <h2>{e.loading ? '正在连接算量引擎…' : e.error ? '研究读取失败' : '打开试算研究'}</h2>
-          <p>
+          <p role={e.error ? 'alert' : undefined}>
             {e.error ||
               (e.available
                 ? '选择已有研究，或打开四区域室内试算样本。'
@@ -1050,16 +1051,21 @@ export default function AuroraEditionB({
           )}
 
           <div className="dt-stage-scroll">{renderChannelContent()}</div>
-
-          {(e.formError || (ready && (view.id === 'plan' || view.id === 'schedule') && (e.notice || e.error))) && (
-            <div className="dt-notice" role="status">
-              {e.formError || e.error || e.notice}
-              {e.error && e.hasDraft && !e.uncertain && (
-                <button onClick={() => e.setAttempt((n) => n + 1)}>重试同步</button>
-              )}
-            </div>
-          )}
         </main>
+      )}
+
+      {(e.formError || (ready && (view.id === 'plan' || view.id === 'schedule') && (e.notice || e.error))) && (
+        <div className="dt-notice" role={e.formError || e.error ? 'alert' : 'status'}
+          data-tone={e.formError || e.error ? 'error' : undefined}>
+          <span>{e.formError || e.error || e.notice}</span>
+          {e.error && e.hasDraft && !e.uncertain && (
+            <button onClick={() => e.setAttempt((n) => n + 1)}>重试同步</button>
+          )}
+          {e.connectionFailed && !e.hasDraft && !e.uncertain && (
+            <button onClick={() => void e.load()}>重试连接</button>
+          )}
+          {(e.formError || e.error) && <button aria-label="关闭提示" onClick={e.dismissError}>×</button>}
+        </div>
       )}
 
       {/* LAYER 3-BOTTOM: Single Permanently-Mounted Floating Translucent 60fps Telemetry Strip */}

@@ -3874,10 +3874,18 @@
 .ea-cursor-dis-ring { stroke: var(--ed-bad); }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .ea-has-vector-cursor,
-  .ea-has-vector-cursor * {
+  .ea-has-vector-cursor:not(:has(dialog[open])),
+  .ea-has-vector-cursor:not(:has(dialog[open])) * {
     cursor: none !important;
   }
+
+  .ea-has-vector-cursor:has(dialog[open]) .ea-vector-cursor {
+    visibility: hidden !important;
+  }
+
+  dialog[open], dialog[open]::backdrop { cursor: default; }
+  dialog[open] :is(button, a[href], select, input[type="file"], input[type="checkbox"]):not(:disabled) { cursor: pointer; }
+  dialog[open] :is(textarea, input:not([type]), input[type="text"], input[type="number"], [contenteditable]) { cursor: text; }
 
   .ea-vector-cursor[data-visible="true"] {
     opacity: 1;

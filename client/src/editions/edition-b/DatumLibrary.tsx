@@ -1,3 +1,4 @@
+import { hasOpenOverlay } from '../overlayGuard';
 import { searchEvidence, type RagResult } from '../ragClient';
 import './rag.css';
 import { openDatumComparison } from '../compareSelection';
@@ -421,7 +422,7 @@ export function DatumLibrary({ engine }: { engine: AuroraEngine }) {
         event.altKey ||
         event.metaKey ||
         (event.target as HTMLElement)?.closest('input,select,textarea,[contenteditable="true"]') ||
-        document.querySelector('[role="dialog"]')
+        hasOpenOverlay()
       )
         return;
       event.preventDefault();

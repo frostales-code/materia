@@ -24,13 +24,13 @@ const solve = (editedPoints, constraints = [], overrides = {}) => solveGeometryC
   editedIndices: [0], constraints, autoSharedWallCascade: false, ...overrides,
 });
 test('dimension units, relative offsets and invalid lengths', () => {
-  for (const value of ['4.5', '4.5m', '4500', '4500mm', '450cm', ' 450 CM ']) {
+  for (const value of ['4.5', '4.5m', '4500mm', '450cm', ' 450 CM ']) {
     assert.deepEqual(parseDimensionInput(value), { relative: false, valueM: 4.5, lengthM: 4.5 });
   }
   for (const value of ['+0.5','+500mm','+50cm']) assert.equal(parseDimensionInput(value, 4).lengthM, 4.5);
   assert.equal(parseDimensionInput('-250mm').valueM, -.25);
   assert.equal(parseDimensionInput('-0.3', 1).lengthM, .7);
-  assert.equal(parseDimensionInput('100').lengthM, .1);
+  assert.equal(parseDimensionInput('100').lengthM, 100);
   for (const input of ['NaN','1e2','Infinity','', '0', '-0', '+', '3ft','1.2.3', '-401cm','-4']) {
     assert.throws(() => parseDimensionInput(input, 4));
   }

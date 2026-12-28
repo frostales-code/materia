@@ -141,8 +141,9 @@ export function CadContours({ engine }: { engine: AuroraEngine }) {
     setOpen(false);
   };
   const adopt = async (pageOnly: boolean) => {
-    if (!adoption || !result || stale || pending) return;
+    if (stale || pending || (pageOnly ? !pageChanged : !!error)) return;
     const state = pageOnly ? cadAdoption(engine.draft?.canvas, result, [], names, true) : adoption;
+    if (!state) return;
     if (state.needsConfirmation && !window.confirm(
       `将移除或覆盖 ${state.removed} 个现有分区及其材料、墙面和拼接设置。${state.losesCalibration ? '换页将清除当前校准。' : ''}可从画布工具恢复替换前的版本。确认继续？`,
     )) return;
@@ -150,7 +151,7 @@ export function CadContours({ engine }: { engine: AuroraEngine }) {
       selected_ids: state.selected_ids, name_overrides: state.name_overrides,
       bridge_openings: bridge, include_blocks: blocks, include_layers: layers,
       page_index: page, page_only: pageOnly, confirm_replace: state.needsConfirmation,
-      confirmed_scale: confirmScale ? result.report.suggestedScaleFactor ?? undefined : undefined,
+      confirmed_scale: !pageOnly && confirmScale ? result?.report.suggestedScaleFactor ?? undefined : undefined,
     });
     if (ok) close();
     else setAdoptionFailed(true);
@@ -348,8 +349,8 @@ export function CadContours({ engine }: { engine: AuroraEngine }) {
                   采纳所选 {selected.length} 个房间
                 </button>
                 {pageChanged && <button
-                  disabled={!result || pending || stale || engine.busy || engine.hasDraft || !!error}
-                  onClick={() => void adopt(true)}>仅使用此页底图</button>}
+                  disabled={pending || stale || engine.busy || engine.hasDraft}
+                  onClick={() => void adopt(true)}>切换此页为底图</button>}
               </div>
             </div>
           </section>

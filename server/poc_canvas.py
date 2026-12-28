@@ -22,7 +22,7 @@ from .workbench import Input, Zone, decimal, parse
 
 COLLECTION = "poc_studies"
 PREVIEW_TYPES = {"dxf": "image/svg+xml", "pdf": "image/png", "png": "image/png",
-                 "jpg": "image/jpeg", "jpeg": "image/jpeg"}
+                 "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/png"}
 Point = tuple[StrictFloat, StrictFloat]
 Identity = Annotated[StrictStr, Field(min_length=1, max_length=200)]
 
@@ -201,6 +201,28 @@ def _check_constraints(constraints, zones, scales):
             raise ValueError("图形不满足已启用的约束，请检查锁定尺寸和关联边。")
 
 
+def _retained_constraints(canvas, zones):
+    before = {z["id"]: z["points"] for z in canvas.get("zones", [])}
+    after = {z["id"]: z["points"] for z in zones}
+
+    def unchanged(ref):
+        old, new = before.get(ref["zoneId"]), after.get(ref["zoneId"])
+        if not old or not new:
+            return False
+        if "edgeIndex" in ref:
+            index = ref["edgeIndex"]
+            old, new = old[index:index+2], new[index:index+2]
+        elif ref.get("vertexIndex") is not None:
+            index = ref["vertexIndex"]
+            if index >= len(new) - 1:
+                return False
+            old, new = ([ring[index-1 if index else -2], ring[index], ring[index+1]] for ring in (old, new))
+        return len(old) == len(new) and all(math.dist(a, b) <= 1e-7 for a, b in zip(old, new))
+
+    return [c for c in canvas.get("constraints", [])
+            if unchanged(c.get("a", c)) and ("b" not in c or unchanged(c["b"]))]
+
+
 class ExtractContours(Input):
     expected_revision: StrictInt = Field(ge=1)
     adopt: StrictBool = True
@@ -366,7 +388,7 @@ def prepare_upload(store, workspace, study, file_name, raw, page_index=0):
     if page_index and format_name != "pdf":
         raise ValueError("仅 PDF 支持选择页面。")
     if len(filename) > 200 or not filename.isprintable() or format_name not in PREVIEW_TYPES:
-        raise ValueError("请选择 DXF、PDF、PNG 或 JPG 底图。")
+        raise ValueError("请选择 DXF、PDF、PNG、JPG 或 WebP 底图。")
     # Text DXF starts with a group code followed by SECTION or a comment group.
     if format_name == "dxf":
         valid = raw.startswith(b"AutoCAD Binary DXF\r\n\x1a\x00") or (
@@ -375,7 +397,7 @@ def prepare_upload(store, workspace, study, file_name, raw, page_index=0):
     elif format_name == "pdf":
         valid = raw.startswith(b"%PDF-") and b"%%EOF" in raw[-2048:]
     else:
-        valid = raster_type(raw) == PREVIEW_TYPES[format_name]
+        valid = raster_type(raw) == ("image/webp" if format_name == "webp" else PREVIEW_TYPES[format_name])
     if not valid:
         raise ValueError("底图内容与文件扩展名不匹配。")
 
@@ -533,17 +555,27 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
         calibration = old_canvas.get("calibration") if same_page else None
         inferred = calibration and calibration == plan.get("confirmed_inference")
         manual = calibration and calibration != plan.get("declared_calibration")
-        extracted = _cached_extract_contours(
-            src_path,
-            plan["format"],
-            plan["bounds"],
-            min_area_ratio=payload.min_area_ratio,
-            include_lines=payload.include_lines,
-            bridge_openings=payload.bridge_openings,
-            include_blocks=payload.include_blocks,
-            include_layers=payload.include_layers, page_index=page,
-            calibrated_scale=calibration_scale(calibration) if manual else None,
-        )
+        if payload.page_only:
+            if plan["format"] != "pdf" or same_page or not payload.adopt:
+                raise ValueError("请选择不同的 PDF 页面。")
+            pages = drawing_view(src_path)["pages"]
+            if page >= len(pages):
+                raise ValueError("PDF 页码超出范围。")
+            # Manual tracing only needs a renderable page, never a vector extraction.
+            extracted = {"bounds": pages[page], "contours": [], "report": {
+                "cleanedCount": 0, "scaleProvenance": "inferred", "warnings": []}}
+        else:
+            extracted = _cached_extract_contours(
+                src_path,
+                plan["format"],
+                plan["bounds"],
+                min_area_ratio=payload.min_area_ratio,
+                include_lines=payload.include_lines,
+                bridge_openings=payload.bridge_openings,
+                include_blocks=payload.include_blocks,
+                include_layers=payload.include_layers, page_index=page,
+                calibrated_scale=calibration_scale(calibration) if manual else None,
+            )
         contours = extracted["contours"]
         report = extracted["report"]
         report["scaleConfirmed"] = bool(calibration)
@@ -557,8 +589,6 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
                 c.update(name=old["name"], existingZoneId=old["id"])
         if not payload.adopt:
             return extracted
-        if payload.page_only and (plan["format"] != "pdf" or same_page):
-            raise ValueError("请选择不同的 PDF 页面。")
         if payload.selected_ids is not None:
             available_ids = {c["id"] for c in contours}
             stale_ids = [sid for sid in payload.selected_ids if sid not in available_ids]
@@ -566,8 +596,6 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
                 raise ValueError("所选轮廓与当前预览不一致或已过期，请重新预览后再采纳。")
             wanted = set(payload.selected_ids)
             contours = [c for c in contours if c["id"] in wanted]
-        if payload.page_only:
-            contours = []
         if not contours and not payload.page_only:
             raise ValueError("未能从该图纸提取出有效闭合房间轮廓，可手动描区、勾选图层或调低最小面积过滤比例。")
 
@@ -628,7 +656,8 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
             "spatial_config": retained_spatial,
             "selected_zone": (active_study["changes"]["selected_zone"]
                               if active_study["changes"]["selected_zone"] in retained else zones[0]["id"] if zones else ""),
-            "canvas": {"zones": zones, "calibration": calibration},
+            "canvas": {"zones": zones, "calibration": calibration,
+                       "constraints": _retained_constraints(old_canvas, zones) if same_page else []},
         }
         report["scaleConfirmed"] = bool(calibration)
         updated_plan = {**plan, "cleanup_report": report, "extracted_contour_count": len(zones)}

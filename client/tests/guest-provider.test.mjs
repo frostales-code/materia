@@ -641,3 +641,39 @@ test('Guest rejects invalid material commits atomically and still accepts legacy
   const result = await commit({ materials: [{ id: card.id }], apply: true, zone_id: zone });
   assert.equal(result.study.changes.assignments[zone], card.id);
 });
+
+test('desktop launch and session navigation never auto-activate Guest on missing backend', async t => {
+  const storage = new Map();
+  const originalWindow = globalThis.window;
+  const api = await loadTs('../src/api.ts');
+  let activated = false;
+  api.registerGuestFallback({ isActive: () => activated, activate: () => { activated = true; },
+    handle: async () => assert.fail('unexpected Guest request') });
+  globalThis.window = { location: { search: '?desktop=1' },
+    sessionStorage: { setItem: (k, v) => storage.set(k, v), getItem: k => storage.get(k) } };
+  t.after(() => {
+    if (originalWindow === undefined) delete globalThis.window;
+    else globalThis.window = originalWindow;
+  });
+  const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new TypeError('Failed to fetch'); });
+  await assert.rejects(api.request('local', 'poc'), /本地算量引擎/);
+  assert.equal(storage.get('materia.desktop'), '1');
+  window.location.search = '';
+  for (const status of [200, 404, 503]) {
+    fetch.mock.mockImplementation(async () => new Response('<html>', { status, headers: { 'content-type': 'text/html' } }));
+    await assert.rejects(api.request('local', 'poc'), /本地算量引擎/);
+  }
+  assert.equal(activated, false);
+  fetch.mock.mockImplementation(async () => Response.json({ connected: true }));
+  assert.deepEqual(await api.request('local', 'poc'), { connected: true });
+});
+
+test('DXF download retains the actual server mode when source copy fell back to overlay', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('DXF', {
+    headers: { 'Content-Type': 'application/dxf', 'X-Aurora-CAD-Mode': 'overlay' },
+  }));
+  const api = await loadTs('../src/api.ts');
+  const file = await api.requestServerExport('local', 'poc/export-dxf?mode=source_copy', 'dxf');
+  assert.equal(file.dxfMode, 'overlay');
+  assert.equal(await file.text(), 'DXF');
+});

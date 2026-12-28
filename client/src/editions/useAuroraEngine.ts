@@ -1,7 +1,8 @@
+import { hasOpenOverlay } from './overlayGuard';
 import { compareSelection } from './compareSelection';
 import { procurementStats } from '@/spatialCost';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { HttpError, registerGuestFallback, request, requestServerExport, url } from '@/api';
+import { HttpError, LOCAL_ENGINE_ERROR, RequestInterruptedError, registerGuestFallback, request, requestServerExport, url } from '@/api';
 import { guestUnavailable, providerCapabilities } from './providerCapabilities';
 import { activateGuestMode, handleGuestRequest, isGuestModeActive } from './guestProvider';
 import { trackFunnelEvent } from './telemetry';
@@ -206,6 +207,7 @@ export function fallbackAnchorFor(card: {
 }
 
 export type NovaCard = Omit<BaseCard, 'domain' | 'sourceKind' | 'fireEvidence' | 'slipEvidence' | 'finishes'> & {
+  ocr_warning?: string;
   domain: MaterialSurface;
   sourceKind: BaseCard['sourceKind'] | 'intake' | 'web_manufacturer' | 'pdf_knowledge' | 'open_epd' | 'team_private';
   provenance?: Record<string, { state: 'vision' | 'researched' | 'pending'; basis: string }>;
@@ -479,9 +481,11 @@ export function spatialCrates(estimate: SpatialEstimate, zoneId: string, surface
   };
 }
 
+const STUDY_KEY = 'aurora.edition-a.study';
+
 function readTarget(): StudyTarget {
   try {
-    const value = JSON.parse(sessionStorage.getItem('aurora.edition-a.study') ?? 'null');
+    const value = JSON.parse(sessionStorage.getItem(STUDY_KEY) ?? localStorage.getItem(STUDY_KEY) ?? 'null');
     if (value?.kind === 'confirmed' && ['demo', 'local'].includes(value.workspace) && typeof value.studyId === 'string') return value;
   } catch { /* storage may be unavailable */ }
   return { kind: 'legacy' };
@@ -490,7 +494,9 @@ function readTarget(): StudyTarget {
 export function useAuroraEngine(canvasEnabled = false) {
   const [target, setTarget] = useState<StudyTarget>(() => canvasEnabled ? readTarget() : { kind: 'legacy' });
   const [studies, setStudies] = useState<StudyListItem[]>([]);
-  const [saved, setSaved] = useState<StudyResult | null>(null);
+  const [loaded, setLoaded] = useState<StudyResult | null>(null);
+  // Every study write and export requires this committed, identity-checked snapshot.
+  const saved = target.kind === 'confirmed' && loaded?.study.id !== target.studyId ? null : loaded;
   const [draft, setDraft] = useState<Changes | null>(null);
   const [preview, setPreview] = useState<StudyResult | null>(null);
   const [liveSnapshot, setLiveSnapshot] = useState<FastCalcSnapshot | null>(null);
@@ -663,10 +669,10 @@ export function useAuroraEngine(canvasEnabled = false) {
   const previewRooms = useRef(new Set<string>());
 
   useEffect(() => {
-    if (!notice || error) return;
+    if (!notice || error || busy) return;
     const t = window.setTimeout(() => setNotice(''), 2800);
     return () => clearTimeout(t);
-  }, [notice, error]);
+  }, [notice, error, busy]);
 
   useEffect(() => {
     if ((tab !== 'compare' || realm !== 'studio') && presentation) setPresentation(false);
@@ -904,6 +910,7 @@ export function useAuroraEngine(canvasEnabled = false) {
   }
 
   function adopt(data: StudyResult, t: StudyTarget = target) {
+    if (t.kind === 'confirmed' && data.study.id !== t.studyId) throw new Error('研究编号不匹配，已停止同步。');
     // Server compare_ids seed a study once. Reloads, edits and restores must
     // not overwrite the user's explicit pin/unpin choices for this session.
     const key = JSON.stringify([t.kind, t.kind === 'confirmed' ? t.workspace : 'demo', data.study.id]);
@@ -921,7 +928,7 @@ export function useAuroraEngine(canvasEnabled = false) {
       previewTimer.current = null;
     }
     setUncertain(null);
-    setSaved(data);
+    setLoaded(data);
     setDraft(structuredClone(data.study.changes));
     setPreview(null);
     setLiveSnapshot(null);
@@ -946,6 +953,7 @@ export function useAuroraEngine(canvasEnabled = false) {
     const s = ++loadSeq.current;
     const opts = beginOp();
     setLoading(true);
+    setNotice('');
     setError('');
     try {
       const base = t.kind === 'confirmed' ? `poc/studies/${t.studyId}` : 'poc';
@@ -955,19 +963,23 @@ export function useAuroraEngine(canvasEnabled = false) {
         request<State>(ws, 'state', 'GET', undefined, opts),
       ]);
       if (s !== loadSeq.current) return;
-      setState(catalog);
-      history.clear();
       if (data.study) adopt(data as StudyResult, t);
       else {
+        if (t.kind === 'confirmed') throw new Error('未找到所选研究。');
         pinStudy.current = null;
         setPinned([]);
-        setSaved(null);
+        setLoaded(null);
         setDraft(null);
         setAvailable((data as { source_available: boolean }).source_available);
       }
+      setState(catalog);
+      history.clear();
+      setTarget(t);
       void refreshStudies();
     } catch (e) {
-      if (s === loadSeq.current) setError(errorText(e));
+      if (s === loadSeq.current) {
+        setError(t === target || !saved ? errorText(e) : '切换研究失败，已保留当前研究。' + errorText(e));
+      }
     } finally {
       if (s === loadSeq.current) setLoading(false);
     }
@@ -982,13 +994,14 @@ export function useAuroraEngine(canvasEnabled = false) {
       previewCtrl.current?.abort();
       if (previewTimer.current !== null) clearTimeout(previewTimer.current);
     };
-  }, [target.kind, target.kind === 'confirmed' ? target.workspace : '', target.kind === 'confirmed' ? target.studyId : '']);
+  }, []);
 
   useEffect(() => {
-    if (canvasEnabled) {
-      try { sessionStorage.setItem('aurora.edition-a.study', JSON.stringify(target)); } catch { /* optional navigation state */ }
-    }
-  }, [target, canvasEnabled]);
+    if (!canvasEnabled || (!saved && target.kind === 'confirmed')) return;
+    const value = JSON.stringify(target);
+    try { sessionStorage.setItem(STUDY_KEY, value); } catch { /* optional navigation state */ }
+    try { localStorage.setItem(STUDY_KEY, value); } catch { /* optional across launches */ }
+  }, [target, canvasEnabled, saved?.study.id]);
 
   useEffect(() => {
     setArea(formatAreaDisplay(measurement?.quantity));
@@ -1419,10 +1432,10 @@ export function useAuroraEngine(canvasEnabled = false) {
   }
 
   function applyCanvas(canvas: StudyCanvas, assignments = draft?.assignments, selected = selectedId, record = true) {
-    if (!draft || !saved || !source || mutation.current || !assignments) return;
+    if (!draft || !saved || !source || mutation.current || loading || uncertain || !assignments) return false;
     if ((!editableGeometry && source.zones.length > 0) || canvas.zones.length > 100) {
       setNotice('请确认所有房间已绑定图纸，且画布不超过 100 个房间、每个房间不超过 500 个顶点。');
-      return;
+      return false;
     }
     const scaleForZone = (z: CanvasZone) => {
       if (canvas.calibration?.drawing_id === z.drawing_id && canvas.calibration.page === z.page) {
@@ -1437,6 +1450,7 @@ export function useAuroraEngine(canvasEnabled = false) {
     next.spatial_config = { ...cfg, walls: kept(cfg.walls), ceilings: kept(cfg.ceilings), splices: kept(cfg.splices) };
     if (record) history.record({ ...draft, canvas: previous }, { ...next, canvas });
     installGeometry(next, canvas);
+    return true;
   }
 
   function installGeometry(next: Changes, canvas: StudyCanvas) {
@@ -1462,14 +1476,17 @@ export function useAuroraEngine(canvasEnabled = false) {
     return true;
   };
 
-  function addRoom(points: Point2D[], plan: PlanPage) {
-    if (!defaultMaterial) return;
+  function addRoom(points: Point2D[], plan: PlanPage): boolean {
+    if (!defaultMaterial) {
+      setNotice('缺少默认材料，暂时无法添加分区。');
+      return false;
+    }
     const canvas = currentCanvas();
     const id = crypto.randomUUID();
     let serial = canvas.zones.length + 1;
     while (canvas.zones.some((z) => z.name === `分区 ${serial}`)) serial++;
     const room = { ...plan, id, name: `分区 ${serial}`, points };
-    applyCanvas({ ...canvas, zones: [...canvas.zones, room] }, { ...draft?.assignments, [id]: defaultMaterial }, id);
+    return applyCanvas({ ...canvas, zones: [...canvas.zones, room] }, { ...draft?.assignments, [id]: defaultMaterial }, id);
   }
 
   function renameRoom(name: string) {
@@ -1485,7 +1502,7 @@ export function useAuroraEngine(canvasEnabled = false) {
       constraints: canvas.constraints?.filter(c => !involves(c, selectedId)) });
   }
 
-  function calibrate(calibration: Calibration) {
+  function calibrate(calibration: Calibration): boolean {
     const canvas = currentCanvas();
     const page = canvas.zones.filter(z => z.drawing_id === calibration.drawing_id && z.page === calibration.page);
     const changesLockedScale = canvas.constraints?.some(c => c.active &&
@@ -1493,19 +1510,25 @@ export function useAuroraEngine(canvasEnabled = false) {
       page.some(z => involves(c, z.id)));
     if (changesLockedScale && Math.abs(scaleFromCalibration(calibration) - (baseScaleFactor ?? 0)) > 1e-12) {
       setNotice('此图纸有已锁定的尺寸或墙距，请先解锁再校准。');
-      return;
+      return false;
     }
-    applyCanvas({ ...canvas, calibration });
+    return applyCanvas({ ...canvas, calibration });
+  }
+
+  function canImportFloorplan() {
+    const reason = !capabilities.floorplanImport ? guestUnavailable.floorplanImport
+      : uncertain ? '请先核对上次保存结果。'
+      : busy || mutation.current || loading ? '正在同步中，请稍候…'
+      : !saved || !draft ? '请先打开研究。'
+      : hasDraft ? '请先保存或撤销当前修改' : '';
+    if (reason) setNotice(reason);
+    return !reason;
   }
 
   async function moveFloorplan(file?: File, undoReplacement = false) {
-    if (!capabilities.floorplanImport) return setNotice(guestUnavailable.floorplanImport);
-    if (!saved || !draft || mutation.current || loading || uncertain) return;
-    if (hasDraft) {
-      setNotice('请先保存或撤销当前修改');
-      return;
-    }
+    if (!canImportFloorplan() || !saved || !draft) return;
     if (file?.name.toLowerCase().endsWith('.dwg')) {
+      setNotice('');
       setError('请在 AutoCAD 中绑定参照并另存为 DXF，核对图纸单位后上传。');
       return;
     }
@@ -1517,6 +1540,7 @@ export function useAuroraEngine(canvasEnabled = false) {
     mutation.current = true;
     setBusy(true);
     setError('');
+    setNotice(file ? '正在导入并解析底图…' : '');
     try {
       const form = new FormData();
       if (file) {
@@ -1525,7 +1549,8 @@ export function useAuroraEngine(canvasEnabled = false) {
       }
       const action = undoReplacement ? '/undo-replacement' : '';
       const path = file ? `${studyPath}/drawing` : `${studyPath}/drawing${action}?expected_revision=${saved.study.revision}`;
-      const data = await request<StudyResult>(workspace, path, file || undoReplacement ? 'POST' : 'DELETE', file ? form : undefined, beginOp());
+      const data = await request<StudyResult>(workspace, path, file || undoReplacement ? 'POST' : 'DELETE',
+        file ? form : undefined, { ...beginOp(), timeoutMs: 45_000 });
       history.clear();
       adopt(data);
       setCanvasView('2d');
@@ -1533,6 +1558,26 @@ export function useAuroraEngine(canvasEnabled = false) {
       const feedback = plan?.cleanup_report ? cadFeedback(plan.cleanup_report) : plan?.warnings;
       setNotice(file ? ['底图已保存', ...(feedback ?? [])].join(' · ') : undoReplacement ? '已恢复替换前的底图与分区' : '已恢复默认底图');
     } catch (e) {
+      setNotice('');
+      // A dropped response does not imply that the server rolled the upload back.
+      const needsCheck = e instanceof HttpError ? e.status === 409
+        : e instanceof RequestInterruptedError ? e.reason === 'timeout' : true;
+      if (needsCheck) {
+        try {
+          const latest = await request<StudyResult>(workspace, `${studyPath}?canvas=true`, 'GET', undefined, beginOp());
+          const plan = latest.study?.floorplan;
+          if (latest.study?.id === saved.study.id && latest.study.revision > saved.study.revision &&
+              plan?.id !== floorplan?.id && (plan || !file)) {
+            adopt(latest);
+            setCanvasView('2d');
+            setNotice(plan ? '底图已在后台保存并已同步 · ' + plan.filename : '默认底图已在后台恢复并已同步');
+            return;
+          }
+        } catch {
+          setError(errorText(e) + ' 未能核对底图，请重新连接。');
+          return;
+        }
+      }
       setError(errorText(e));
     } finally {
       mutation.current = false;
@@ -1658,6 +1703,7 @@ export function useAuroraEngine(canvasEnabled = false) {
   }
 
   async function persist(sent: { revision: number; changes: Changes }, binding?: MaterialBinding) {
+    if (!saved || mutation.current || loading || uncertain) return false;
     mutation.current = true;
     setBusy(true);
     setError('');
@@ -1733,7 +1779,7 @@ export function useAuroraEngine(canvasEnabled = false) {
     const onKey = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey || event.defaultPrevented ||
           (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable=true]')) ||
-          document.querySelector('[role="dialog"]')) return;
+          hasOpenOverlay()) return;
       const key = event.key.toLowerCase();
       if (key !== 'z' && key !== 'y') return;
       if (stepGeometry(key === 'y' || event.shiftKey)) {
@@ -1815,7 +1861,12 @@ export function useAuroraEngine(canvasEnabled = false) {
       a.download = `MATERIA-${format === 'dxf' ? 'CAD-' : ''}v${revision}.${format}`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(href), 5000);
-      if (format === 'dxf') setNotice(`已导出 AutoCAD R2010 DXF 图纸 (v${revision})`);
+      if (format === 'dxf') {
+        const detail = blob.dxfMode === 'source_copy' ? '含原图副本'
+          : blob.dxfMode !== 'overlay' ? '未返回导出模式'
+          : mode === 'source_copy' ? '原图未能合并，已改为仅导出叠加层' : '仅叠加层';
+        setNotice(`已导出 DXF (v${revision}) · ${detail}`);
+      }
       else trackFunnelEvent('report_exported', { mode: 'local_api', format: 'study_csv', isStale: false });
     } catch (e) {
       setError(errorText(e));
@@ -1900,7 +1951,7 @@ export function useAuroraEngine(canvasEnabled = false) {
   const exportCsv = () => exportFile('csv');
   const exportCadDxf = (mode: 'overlay' | 'source_copy' = 'overlay') => exportFile('dxf', mode);
 
-  const switchStudy = (raw: string) => {
+  const switchStudy = async (raw: string) => {
     if (hasDraft || uncertain || busy || loading) {
       setNotice('有未保存修改，请先保存或撤销');
       return;
@@ -1908,11 +1959,10 @@ export function useAuroraEngine(canvasEnabled = false) {
     if (raw.startsWith('confirmed:')) {
       const [, ws, id] = raw.split(':');
       if ((ws === 'local' || ws === 'demo') && id) {
-        setTarget({ kind: 'confirmed', workspace: ws, studyId: id });
-        return;
+        return load({ kind: 'confirmed', workspace: ws, studyId: id });
       }
     }
-    setTarget({ kind: 'legacy' });
+    return load({ kind: 'legacy' });
   };
 
   const displayWorkspace = saved?.study.source_workspace ?? 'demo';
@@ -2060,7 +2110,7 @@ export function useAuroraEngine(canvasEnabled = false) {
   const canApply = (card: NovaCard) => !!selectedId && !!card.applyToken && !editLocked && !budgetDirty;
 
   const applyCard = async (card: NovaCard, saveNow = false) => {
-    if (!draft || !canApply(card) || !card.applyToken || mutation.current) return false;
+    if (!saved || !draft || !canApply(card) || !card.applyToken || mutation.current) return false;
     if (pool.some(p => p.id === card.id)) return commitMaterials([card], { apply: true });
     const changes = changesWithCard(card);
     if (!changes) return false;
@@ -2271,6 +2321,12 @@ export function useAuroraEngine(canvasEnabled = false) {
     pending,
     uncertain,
     error,
+    connectionFailed: error.includes(LOCAL_ENGINE_ERROR) || error.includes('请重新连接'),
+    dismissError: () => {
+      if (formError) setFormError('');
+      else setError('');
+      setNotice('');
+    },
     notice,
     available,
     isConfirmed,
@@ -2300,6 +2356,7 @@ export function useAuroraEngine(canvasEnabled = false) {
     defaultPlanZone,
     editableGeometry,
     canvasLocked: !saved || busy || loading || !!uncertain || areaDirty || budgetDirty,
+    canImportFloorplan,
     moveFloorplan,
     addRoom,
     renameRoom,
@@ -2460,8 +2517,16 @@ export function useAuroraEngine(canvasEnabled = false) {
       setTab('plan');
       setScheme('replacement');
       setPresentation(false);
+      setCanvasView('2d');
       adopt(data, next);
       setTarget(next);
+      void refreshStudies();
+      const seq = ++loadSeq.current;
+      void request<State>(ws, 'state', 'GET', undefined, { timeoutMs: TIMEOUT }).then(catalog => {
+        if (seq === loadSeq.current) setState(catalog);
+      }).catch(err => {
+        if (seq === loadSeq.current) setError(errorText(err));
+      });
     },
     setNotice,
     setAttempt,

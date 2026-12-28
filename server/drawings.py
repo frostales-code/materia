@@ -388,32 +388,34 @@ def raster_type(raw):
         return "image/png"
     if raw.startswith(b"\xff\xd8\xff"):
         return "image/jpeg"
+    if raw.startswith(b"RIFF") and raw[8:12] == b"WEBP":
+        return "image/webp"
     return None
 
 
 def read_raster(path):
     path = _check_path(path)
     from PIL import Image, ImageOps
-    media_type = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    media_type = {".png": "image/png", ".webp": "image/webp"}.get(path.suffix.lower(), "image/jpeg")
     try:
         with path.open("rb") as stream:
-            if raster_type(stream.read(8)) != media_type:
+            if raster_type(stream.read(12)) != media_type:
                 raise ValueError("图片内容与扩展名不匹配")
         with Image.open(path) as image:
             width, height = image.size
             if max(width, height) > MAX_RASTER_SIDE or width * height > MAX_RASTER_PIXELS:
                 raise ValueError("图片尺寸超过底图预览限制")
             image.verify()
-        # Decode both formats to catch broken pixel data and normalize orientation
+        # Decode the raster to catch broken pixel data and normalize orientation
         # so browser display and the drawing coordinates use the same image.
         preview = None
         with Image.open(path) as image:
             image.load()
-            if image.getexif().get(274, 1) != 1:
+            if image.format == "WEBP" or image.getexif().get(274, 1) != 1:
                 oriented = ImageOps.exif_transpose(image)
                 width, height = oriented.size
                 output = BytesIO()
-                oriented.save(output, format=image.format, quality=95)
+                oriented.save(output, format="PNG" if image.format == "WEBP" else image.format, quality=95)
                 preview = output.getvalue()
     except (OSError, SyntaxError, Image.DecompressionBombError):
         raise ValueError("底图图片无法解码") from None
@@ -424,7 +426,7 @@ def read_raster(path):
 def drawing_view(path):
     """Read-only original-document view metadata; not a room/area interpretation."""
     path = _check_path(path)
-    if path.suffix.lower() in {".png", ".jpg", ".jpeg"}:
+    if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
         bounds, _ = read_raster(path)
         return {"pages": [bounds], "preview_supported": True, "warnings": []}
     if path.suffix.lower() == ".dwg":

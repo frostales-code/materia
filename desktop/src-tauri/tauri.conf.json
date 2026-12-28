@@ -11,6 +11,7 @@
     "windows": [
       {
         "label": "main",
+        "dragDropEnabled": false,
         "title": "MATERIA · 材研",
         "width": 1440,
         "height": 900,

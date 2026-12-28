@@ -515,6 +515,31 @@
     background-color: var(--paper);
     background-image: none;
   }
+  & .ds-navigation {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: var(--dt-control-radius);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .ds-navigation button {
+    display: grid;
+    place-items: center;
+    height: 28px;
+    min-width: 28px;
+    padding: 0 6px;
+    color: inherit;
+    font: inherit;
+  }
+  & .ds-navigation .ds-zoom-value { min-width: 52px; }
+  & .dt-sheet .ds-navigation svg { width: 15px; height: 15px; cursor: inherit; }
+  & .ds-canvas[data-hand] > svg, & .ds-canvas[data-hand] > svg * { cursor: grab; }
+  & .ds-canvas[data-hand] > svg:active { cursor: grabbing; }
   & .dt-titleblock,
   & .dt-zone-index,
   & .dt-caption,

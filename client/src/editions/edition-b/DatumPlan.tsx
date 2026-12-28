@@ -57,11 +57,9 @@ export function DatumPlan({
 }) {
   const file = useRef<HTMLInputElement>(null);
   const canImport = e.capabilities.floorplanImport;
-  const importFloorplan = (picked?: File) => {
-    if (!canImport) return e.setNotice(guestUnavailable.floorplanImport);
-    if (e.canvasLocked) return;
-    if (picked) void e.moveFloorplan(picked);
-    else file.current?.click();
+  const [dragOver, setDragOver] = useState(false);
+  const importFloorplan = () => {
+    if (e.canImportFloorplan()) file.current?.click();
   };
   const [cadToolsOpen, setCadToolsOpen] = useState(false);
   const sheet = useRef<HTMLDivElement>(null);
@@ -210,6 +208,20 @@ export function DatumPlan({
       data-underlay={underlayMode ? 'true' : undefined}
     >
       <section className="dt-paper">
+        <input
+          id="dt-floorplan-file"
+          name="floorplan_file"
+          ref={file}
+          type="file"
+          disabled={!canImport}
+          hidden
+          accept=".dxf,.pdf,.png,.jpg,.jpeg,.webp"
+          onChange={(event) => {
+            const picked = event.currentTarget.files?.[0];
+            event.currentTarget.value = '';
+            if (picked) void e.moveFloorplan(picked);
+          }}
+        />
         {!underlayMode && (
           <div className="dt-tools">
             <div className="dt-seg">
@@ -219,25 +231,11 @@ export function DatumPlan({
                 </button>
               ))}
             </div>
-            <button disabled={e.canvasLocked} aria-disabled={!canImport || e.canvasLocked}
+            <button aria-disabled={!canImport || e.canvasLocked || e.hasDraft}
               title={canImport ? undefined : guestUnavailable.floorplanImport}
-              onClick={() => importFloorplan()}>
+              onClick={importFloorplan}>
               导入底图
             </button>
-            <input
-              id="dt-floorplan-file"
-              name="floorplan_file"
-              ref={file}
-              type="file"
-              disabled={!canImport}
-              hidden
-              accept=".dxf,.dwg,.pdf,.png,.jpg,.jpeg"
-              onChange={(event) => {
-                const picked = event.currentTarget.files?.[0];
-                event.currentTarget.value = '';
-                if (picked) importFloorplan(picked);
-              }}
-            />
             <div className="dt-tools-right">
               {e.canvasView === '2d' && (
                 <button
@@ -303,19 +301,27 @@ export function DatumPlan({
         <div
           ref={sheet}
           className="dt-sheet"
+          data-drag-over={dragOver || undefined}
           data-view={underlayMode ? '2d' : e.canvasView}
           data-cad-tools={!underlayMode && cadToolsOpen ? 'open' : undefined}
           data-key-hidden={underlayMode || !keyOpen ? 'true' : undefined}
           onDragOver={(event) => {
-            if (event.dataTransfer.types.includes('Files')) event.preventDefault();
+            if (underlayMode || !event.dataTransfer.types.includes('Files')) return;
+            event.preventDefault();
+            setDragOver(true);
+          }}
+          onDragLeave={event => {
+            if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) setDragOver(false);
           }}
           onDrop={(event) => {
             event.preventDefault();
+            setDragOver(false);
             const f = event.dataTransfer.files[0];
-            if (f) importFloorplan(f);
+            if (f && !underlayMode) void e.moveFloorplan(f);
           }}
         >
-          <LiveCanvasStage engine={e} variant="b" theme={theme} force2D={underlayMode} onImportFloorplan={() => importFloorplan()} />
+          <LiveCanvasStage engine={e} variant="b" theme={theme} force2D={underlayMode}
+            onImportFloorplan={underlayMode ? undefined : importFloorplan} />
           {!underlayMode && (
           <aside id="dt-drawing-key" className="dt-drawing-key">
             <div className="dt-key-head">
@@ -718,9 +724,9 @@ export function DatumPlan({
                 aria-label="选择地面材料"
                 disabled={disabled}
                 value={card?.id || ''}
-                onChange={(ev) => {
+                onChange={async (ev) => {
                   const next = e.allCards.find((c) => c.id === ev.target.value);
-                  if (next) e.applyCard(next);
+                  if (!next || !await e.applyCard(next)) e.setNotice('地面材料未应用，请核对分区和材料状态。');
                 }}
               >
                 <option value="">选择地面材料</option>

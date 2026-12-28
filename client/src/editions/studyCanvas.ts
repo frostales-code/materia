@@ -137,9 +137,9 @@ export function cadDimensions(contour: CadPreviewContour, report: CadCleanupRepo
   return `${estimated ? '推测 ' : ''}${span(0)} × ${span(1)} m · ${(contour.areaRaw * scale * scale).toFixed(2)} m²`;
 }
 
-export function cadAdoption(canvas: StudyCanvas | undefined, result: CadPreviewResult,
+export function cadAdoption(canvas: StudyCanvas | undefined, result: CadPreviewResult | undefined,
   selected: string[], names: Record<string, string>, pageChanged: boolean) {
-  const chosen = result.contours.filter(c => selected.includes(c.id));
+  const chosen = result?.contours.filter(c => selected.includes(c.id)) ?? [];
   const kept = new Set(chosen.map(c => c.existingZoneId).filter(Boolean));
   const removed = canvas?.zones.filter(z => !kept.has(z.id)).length ?? 0;
   const losesCalibration = pageChanged && !!canvas?.calibration;

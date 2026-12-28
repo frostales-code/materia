@@ -11,12 +11,14 @@ type CursorState =
   | 'not-allowed';
 
 const CARDS = '.ed-cmp-card, .ed-disc-card, .ed-arch-card, .ed-macro-card, .dt-card';
-const TEXT_INPUT = 'input:not([type="checkbox"]):not([type="range"]):not([type="file"]), textarea, [contenteditable]';
+// Includes file pickers as well as text-like inputs.
+const NATIVE_CURSOR = 'dialog[open], iframe, select, input:not([type="checkbox"]):not([type="range"]), textarea, [contenteditable]';
 const RANGE_INPUT = 'input[type="range"], .dt-sheet-resize-edge';
 const DISABLED = ':disabled, [aria-disabled="true"]';
 const INTERACTIVE =
   'button, a, select, label, [role="button"], [role="option"], [role="tab"], input[type="checkbox"], .ea-zone-item, .ed-cmp-apply, .ed-chip, .ea-skin-option, .ds-dim-pill, .ds-lock, .dt-swatch-sq, .dt-mode-swatch';
 const CROSSHAIR = '.ds-canvas :is(.ds-authoring, .ds-add-vertex)';
+const HAND = '.ds-canvas[data-hand] > svg';
 const GRABBABLE = '.ds-canvas :is(.ds-vertex-handle, .ds-splice-handle, .ds-push-grip, .ds-edge-hit), .ed-axon-host, .ed-cmp-3d';
 
 export default function AuroraCursor({ rootRef }: { rootRef: RefObject<HTMLDivElement | null> }) {
@@ -73,6 +75,7 @@ export default function AuroraCursor({ rootRef }: { rootRef: RefObject<HTMLDivEl
       if (target.closest(RANGE_INPUT)) return 'resize';
       const disabledEl = target.closest(DISABLED);
       if (disabledEl && !disabledEl.closest('.ea-save-btn:disabled')) return 'not-allowed';
+      if (target.closest(HAND)) return 'grab';
       if (target.closest(CROSSHAIR)) return 'crosshair';
       if (target.closest(GRABBABLE)) return 'grab';
       const interactive = target.closest(INTERACTIVE);
@@ -83,6 +86,11 @@ export default function AuroraCursor({ rootRef }: { rootRef: RefObject<HTMLDivEl
       if (target.closest(CARDS)) return 'card';
       return 'default';
     }
+
+    const isSuspended = () => Boolean(document.querySelector('dialog[open]'));
+    const observer = new MutationObserver(() => {
+      if (isSuspended()) hide();
+    });
 
     function move(event: PointerEvent) {
       if (
@@ -100,7 +108,7 @@ export default function AuroraCursor({ rootRef }: { rootRef: RefObject<HTMLDivEl
       const target = event.target;
       x = event.clientX;
       y = event.clientY;
-      if (target.closest(TEXT_INPUT)) {
+      if (isSuspended() || target.closest(NATIVE_CURSOR)) {
         hide();
         return;
       }
@@ -123,12 +131,15 @@ export default function AuroraCursor({ rootRef }: { rootRef: RefObject<HTMLDivEl
     }
 
     function press(event: PointerEvent) {
-      if (event.pointerType !== 'mouse') {
+      if (event.pointerType !== 'mouse' || isSuspended() ||
+          (event.target instanceof Element && event.target.closest(NATIVE_CURSOR))) {
         hide();
         return;
       }
-      if (event.button !== 0 || !(event.target instanceof Element)) return;
-      if (event.target.closest(GRABBABLE)) {
+      if (!(event.target instanceof Element)) return;
+      const middlePan = event.button === 1 && event.target.closest('.ds-canvas > svg');
+      if (event.button !== 0 && !middlePan) return;
+      if (middlePan || event.target.closest(HAND) || event.target.closest(GRABBABLE)) {
         dragPointer = event.pointerId;
         dragMode = 'grabbing';
         layer.dataset.state = 'grabbing';
@@ -170,6 +181,10 @@ export default function AuroraCursor({ rootRef }: { rootRef: RefObject<HTMLDivEl
         window.addEventListener('pointerup', release);
         window.addEventListener('pointercancel', hide);
         window.addEventListener('blur', hide);
+        document.addEventListener('visibilitychange', hide);
+        document.addEventListener('cancel', hide, true);
+        document.addEventListener('close', hide, true);
+        observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
       } else {
         removeTracking();
       }
@@ -184,6 +199,10 @@ export default function AuroraCursor({ rootRef }: { rootRef: RefObject<HTMLDivEl
       window.removeEventListener('pointerup', release);
       window.removeEventListener('pointercancel', hide);
       window.removeEventListener('blur', hide);
+      document.removeEventListener('visibilitychange', hide);
+      document.removeEventListener('cancel', hide, true);
+      document.removeEventListener('close', hide, true);
+      observer.disconnect();
     }
 
     finePointer.addEventListener('change', setTracking);

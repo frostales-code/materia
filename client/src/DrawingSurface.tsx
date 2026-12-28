@@ -1,5 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import { FileUp, Maximize, Minus, RefreshCw, RotateCcw, ScanLine, Download, Plus, Check, RotateCw, Grid3X3, Ruler } from 'lucide-react';
+import { hasOpenOverlay } from './editions/overlayGuard';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import { computePointerZoom, computeViewBox, fitViewport, MAX_ZOOM, MIN_ZOOM, normalizeWheelDelta, type Viewport } from './lib/viewportMath';
+import { FileUp, Hand, Maximize, Minus, RefreshCw, RotateCcw, ScanLine, Download, Plus, Check, RotateCw, Grid3X3, Ruler } from 'lucide-react';
 import type { Context } from './types';
 import type { WorkbenchBoard, WorkbenchComputed } from './workbenchTypes';
 import { request, url } from './api';
@@ -48,8 +50,8 @@ type Authoring = {
   editableGeometry: boolean;
   constraints?: CanvasConstraint[];
   disabled: boolean;
-  addRoom: (points: Point2D[], plan: PlanPage) => void;
-  calibrate: (calibration: Calibration) => void;
+  addRoom: (points: Point2D[], plan: PlanPage) => boolean;
+  calibrate: (calibration: Calibration) => boolean;
   onImportFloorplan?: () => void;
 };
 
@@ -222,16 +224,41 @@ export default function DrawingSurface({
   const [exportMode, setExportMode] = useState<'overlay' | 'source_copy'>('overlay');
   const [boundaryMode, setBoundaryMode] = useState(false);
   const [sourceRegionId, setSourceRegionId] = useState('');
-  const [scale, setScale] = useState(1);
+  const [viewport, setViewport] = useState(fitViewport);
+  const { scale, pan } = viewport;
+  const latestView = useRef(viewport);
+  const renderedView = useRef(viewport);
+  const wheelFrame = useRef<number | null>(null);
   const [rotation, setRotation] = useState(0);
-  const [pan, setPan] = useState<[number, number]>([0, 0]);
   const [tool, setTool] = useState<'draw' | 'calibrate' | null>(null);
+  const [panMode, setPanMode] = useState(false);
+  const [spaceHeld, setSpaceHeld] = useState(false);
+  const panGesture = useRef(false);
+
+  function updateView(next: Viewport) {
+    latestView.current = next;
+    setViewport(next);
+  }
+  function fit() { updateView(fitViewport()); }
+  function zoomBy(factor: number) {
+    const view = latestView.current;
+    updateView({ ...view, scale: Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, view.scale * factor)) });
+  }
+  useLayoutEffect(() => {
+    renderedView.current = viewport;
+    setInlineDim(null);
+    if (tool) {
+      setPointer(null);
+      paintSnap();
+    }
+  }, [viewport, rotation]);
+
   const [marks, setMarks] = useState<Point2D[]>([]);
   const [pointer, setPointer] = useState<Point2D | null>(null);
   const [knownLength, setKnownLength] = useState('');
   const [toolError, setToolError] = useState('');
 
-  const drag = useRef<{ id: number; x: number; y: number; start: [number, number]; matrix: DOMMatrix; zone?: string; region?: string } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number; moved: boolean; zone?: string; region?: string } | null>(null);
   const vertexDrag = useRef<VertexDragState | null>(null);
   const lastVertexTap = useRef<{ zoneId: string; index: number; at: number } | null>(null);
   const spliceDrag = useRef<SpliceDragState | null>(null);
@@ -240,7 +267,10 @@ export default function DrawingSurface({
   const scaleRaf = useRef<number | null>(null);
   const pendingScaleMult = useRef<number | null>(null);
   const scaleDragging = useRef(false);
-  const moved = useRef(false);
+  function startPan(e: PointerEvent<SVGSVGElement>, zone?: string, region?: string) {
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, zone, region };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
 
   // Direct DOM refs for 60fps zero-re-render vertex, splice, dimension & HUD updates
   const canvasRef = useRef<HTMLDivElement | null>(null);
@@ -284,6 +314,8 @@ export default function DrawingSurface({
 
   function openTool(next: typeof tool) {
     setTool(next);
+    setPanMode(false);
+    paintSnap();
     setMarks([]);
     setPointer(null);
     setKnownLength('');
@@ -324,8 +356,7 @@ export default function DrawingSurface({
     setSourceRegionId('');
     setError('');
     setLoaded(false);
-    setScale(1);
-    setPan([0, 0]);
+    fit();
     setRotation(0);
     setExportMode('overlay');
     openTool(null);
@@ -360,8 +391,7 @@ export default function DrawingSurface({
   useEffect(() => {
     setLoaded(false);
     setError('');
-    setScale(1);
-    setPan([0, 0]);
+    fit();
     setRotation(0);
   }, [page]);
 
@@ -401,6 +431,70 @@ export default function DrawingSurface({
     observer.observe(textViewport);
     return () => observer.disconnect();
   }, [textViewport, displayWidth, displayHeight, scale]);
+  useEffect(() => {
+    const svg = textViewport;
+    if (!svg) return;
+    const wheel = (event: WheelEvent) => {
+      if (event.cancelable) event.preventDefault();
+      if ((vertexDrag.current && !vertexDrag.current.released) || spliceDrag.current) return;
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+      const current = latestView.current;
+      const rendered = renderedView.current;
+      // While a frame is pending the CTM still describes the previous view.
+      const ratio = rendered.scale / current.scale;
+      const q: Point2D = [
+        displayWidth / 2 - current.pan[0] + (point.x - displayWidth / 2 + rendered.pan[0]) * ratio,
+        displayHeight / 2 - current.pan[1] + (point.y - displayHeight / 2 + rendered.pan[1]) * ratio,
+      ];
+      const delta = normalizeWheelDelta(event.deltaY, event.deltaMode, event.ctrlKey);
+      latestView.current = computePointerZoom(current.scale, current.pan, displayWidth, displayHeight,
+        q, current.scale * Math.exp(-delta * 0.002));
+      if (wheelFrame.current === null) wheelFrame.current = requestAnimationFrame(() => {
+        wheelFrame.current = null;
+        setViewport(latestView.current);
+      });
+    };
+    svg.addEventListener('wheel', wheel, { passive: false });
+    return () => {
+      svg.removeEventListener('wheel', wheel);
+      if (wheelFrame.current !== null) cancelAnimationFrame(wheelFrame.current);
+      wheelFrame.current = null;
+    };
+  }, [textViewport, displayWidth, displayHeight]);
+
+  useEffect(() => {
+    if (!textViewport) return;
+    function spaceDown(event: KeyboardEvent) {
+      if (event.code !== 'Space' || event.ctrlKey || event.metaKey || event.altKey || event.isComposing ||
+          hasOpenOverlay() || (event.target instanceof Element &&
+            (event.target.closest('input,textarea,select,[contenteditable],[role="textbox"]') ||
+              (event.target.closest('button') && !textViewport?.matches(':hover'))))) return;
+      event.preventDefault();
+      setSpaceHeld(true);
+    }
+    function spaceUp(event: KeyboardEvent) {
+      if (event.code === 'Space') setSpaceHeld(false);
+    }
+    function reset() {
+      setSpaceHeld(false);
+      const id = drag.current?.id;
+      drag.current = null;
+      if (id !== undefined && textViewport?.hasPointerCapture(id)) textViewport.releasePointerCapture(id);
+    }
+    window.addEventListener('keydown', spaceDown);
+    window.addEventListener('keyup', spaceUp);
+    window.addEventListener('blur', reset);
+    document.addEventListener('visibilitychange', reset);
+    return () => {
+      window.removeEventListener('keydown', spaceDown);
+      window.removeEventListener('keyup', spaceUp);
+      window.removeEventListener('blur', reset);
+      document.removeEventListener('visibilitychange', reset);
+    };
+  }, [textViewport]);
+
   const rotationTransform =
     rotation === 90 ? `translate(${bounds?.height} 0) rotate(90)`
       : rotation === 180 ? `translate(${bounds?.width} ${bounds?.height}) rotate(180)`
@@ -910,7 +1004,7 @@ export default function DrawingSurface({
     function keys(e: KeyboardEvent) {
       if (!liveEditEnabled || e.ctrlKey || e.metaKey || e.isComposing ||
           (e.target instanceof Element && e.target.closest('input,select,textarea,[contenteditable=true]')) ||
-          document.querySelector('[role="dialog"]')) return;
+          hasOpenOverlay()) return;
       const vd = vertexDrag.current;
       if (e.key === 'Shift' || e.key === 'Alt') {
         const sd = spliceDrag.current;
@@ -981,12 +1075,11 @@ export default function DrawingSurface({
         <FileUp size={30} />
         <h2>从建筑图纸开始</h2>
         <p>导入 PDF、DXF 或平面图片，保留墙线、门窗与文字，再校准比例并叠加材料区域。</p>
-        <button
-          disabled={canDirectImport ? authoring.disabled : false}
+        {(!authoring || canDirectImport) && <button
           onClick={() => (canDirectImport ? authoring.onImportFloorplan?.() : ctx.navigate('projects'))}
         >
           {canDirectImport ? '导入底图（PDF / DXF / 图片）' : '去项目导入图纸'}
-        </button>
+        </button>}
         <small>DWG 请先从 CAD 软件导出 PDF / DXF，或直接拖拽底图到画布。</small>
         {unbound.length > 0 && <details><summary>已有 {unbound.length} 个材料区域 · 尚未绑定图纸</summary>{regionList}</details>}
       </div>
@@ -1025,11 +1118,10 @@ export default function DrawingSurface({
     if (!authoring || authoring.disabled || marks.length < 3) return;
     const closed = [...marks, marks[0]];
     if (!validRoomRing(closed, geometryScale ?? 0)) { setToolError('分区须有面积，边界不可交叉。'); return; }
-    authoring.addRoom(closed, plan);
-    openTool(null);
+    if (authoring.addRoom(closed, plan)) openTool(null);
   };
   const addMark = (event: MouseEvent<SVGSVGElement>) => {
-    if (!tool || !authoring || authoring.disabled || !loaded) return;
+    if (panGesture.current || !tool || !authoring || authoring.disabled || !loaded) return;
     if (tool === 'calibrate' && marks.length >= 2) return;
     const raw = sourcePoint(event.clientX, event.clientY);
     const point = raw && tool === 'draw' ? draftSnap(raw, event).point : raw;
@@ -1054,8 +1146,7 @@ export default function DrawingSurface({
     const decimals = fraction.length + (parsed[2].toLowerCase() === 'mm' ? 3 : 0);
     const padded = digits.padStart(decimals + 1, '0');
     const lengthM = decimals ? padded.slice(0, -decimals) + '.' + padded.slice(-decimals) : padded;
-    authoring.calibrate({ points: [marks[0], marks[1]], length_m: lengthM, drawing_id: plan.drawing_id, page });
-    openTool(null);
+    if (authoring.calibrate({ points: [marks[0], marks[1]], length_m: lengthM, drawing_id: plan.drawing_id, page })) openTool(null);
   };
   const guide = tool ? [...marks, ...(pointer && marks.length && (tool === 'draw' || marks.length === 1) ? [pointer] : [])].map(toView) : [];
   const dimensionMid = guide.length === 2 ? [(guide[0][0] + guide[1][0]) / 2, (guide[0][1] + guide[1][1]) / 2] : null;
@@ -1198,10 +1289,12 @@ export default function DrawingSurface({
         )}
 
         <div>
-          <button aria-label="逆时针旋转图纸" title="逆时针旋转，仅改变观看方向" disabled={!available || !!error} onClick={() => { setRotation(r => (r + 270) % 360); setScale(1); setPan([0, 0]); setInlineDim(null); }}><RotateCcw size={15} /></button>
-          <button aria-label="缩小图纸" disabled={!available || !!error} onClick={() => { setScale(s => Math.max(1, s / 1.5)); setInlineDim(null); }}><Minus size={15} /></button>
-          <button aria-label="适合图面" disabled={!available || !!error} onClick={() => { setScale(1); setPan([0, 0]); setInlineDim(null); }}><Maximize size={15} /><span>{Math.round(scale * 100)}%</span></button>
-          <button aria-label="放大图纸" disabled={!available || !!error} onClick={() => { setScale(s => Math.min(12, s * 1.5)); setInlineDim(null); }}><Plus size={15} /></button>
+          <button aria-label="逆时针旋转图纸" title="逆时针旋转，仅改变观看方向" disabled={!available || !!error} onClick={() => { setRotation(r => (r + 270) % 360); fit(); }}><RotateCcw size={15} /></button>
+          {!fixedScreenType && <>
+            <button aria-label="缩小图纸" disabled={!available || !!error} onClick={() => zoomBy(1 / 1.5)}><Minus size={15} /></button>
+            <button aria-label="适合图面" disabled={!available || !!error} onClick={fit}><Maximize size={15} /><span>{Math.round(scale * 100)}%</span></button>
+            <button aria-label="放大图纸" disabled={!available || !!error} onClick={() => zoomBy(1.5)}><Plus size={15} /></button>
+          </>}
         </div>
       </div>
 
@@ -1212,7 +1305,17 @@ export default function DrawingSurface({
       ) : !available ? (
         <div className="ds-failure">此图纸暂不能生成预览，请查看原文件或导出 PDF / DXF。</div>
       ) : (
-        <div ref={canvasRef} className="ds-canvas">
+        <div ref={canvasRef} className="ds-canvas" data-hand={panMode || spaceHeld || undefined}>
+          {fixedScreenType && (
+            <div className="ds-navigation" role="group" aria-label="图纸导航">
+              <button type="button" aria-label="抓手" title="抓手 · 空格或中键拖动" aria-pressed={panMode}
+                onClick={() => setPanMode(on => !on)}><Hand size={15} /></button>
+              <button type="button" aria-label="缩小图纸" disabled={scale <= MIN_ZOOM} onClick={() => zoomBy(1 / 1.25)}><Minus size={14} /></button>
+              <button type="button" className="ds-zoom-value" title="适合图面" onClick={fit}>{Math.round(scale * 100)}%</button>
+              <button type="button" aria-label="放大图纸" disabled={scale >= MAX_ZOOM} onClick={() => zoomBy(1.25)}><Plus size={14} /></button>
+              <button type="button" aria-label="适合图面" onClick={fit}>适合</button>
+            </div>
+          )}
           {tool && (
             <form className="ds-author-prompt" onSubmit={(event) => { event.preventDefault(); if (tool === 'calibrate') applyCalibration(); else finishDrawing(); }}>
               {tool === 'calibrate' && marks.length === 2 ? (
@@ -1272,11 +1375,13 @@ export default function DrawingSurface({
 
           <svg
             role="group"
-            ref={fixedScreenType || liveEditEnabled ? setTextViewport : undefined}
+            ref={setTextViewport}
             tabIndex={fixedStudy ? 0 : undefined}
             onClick={addMark}
-            onPointerLeave={() => { if (tool) setPointer(null); }}
+            onAuxClick={e => { if (e.button === 1) e.preventDefault(); }}
+            onPointerLeave={() => { if (tool) { setPointer(null); paintSnap(); } }}
             onKeyDown={e => {
+              if (hasOpenOverlay()) return;
               if (e.key === 'Escape' && (vertexDrag.current || spliceDrag.current)) {
                 cancelPointerGeometry((vertexDrag.current ?? spliceDrag.current)!.pointerId);
                 e.preventDefault();
@@ -1291,21 +1396,33 @@ export default function DrawingSurface({
                 return;
               }
               const step = (e.shiftKey ? .24 : .08) / scale;
-              if (e.key === 'Home') { e.preventDefault(); setScale(1); setPan([0, 0]); }
+              if (e.key === 'Home') { e.preventDefault(); fit(); }
               else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
                 e.preventDefault();
-                setPan(([x, y]) => [
+                const view = latestView.current;
+                const [x, y] = view.pan;
+                updateView({ ...view, pan: [
                   x + (e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0) * displayWidth * step,
                   y + (e.key === 'ArrowUp' ? 1 : e.key === 'ArrowDown' ? -1 : 0) * displayHeight * step,
-                ]);
+                ] });
               }
             }}
             aria-label={`${drawing.filename} 建筑图纸`}
             className={loaded ? (tool || picking ? 'ds-authoring' : '') : 'ds-not-loaded'}
-            viewBox={`${displayWidth * (1 - 1 / scale) / 2 - pan[0]} ${displayHeight * (1 - 1 / scale) / 2 - pan[1]} ${displayWidth / scale} ${displayHeight / scale}`}
+            viewBox={computeViewBox(displayWidth, displayHeight, scale, pan).join(' ')}
             onPointerDown={e => {
+              if (e.button === 1) e.preventDefault();
               if (vertexDrag.current?.released) cancelPointerGeometry(vertexDrag.current.pointerId);
-              if (e.button !== 0 || vertexDrag.current || spliceDrag.current) return;
+              if (vertexDrag.current || spliceDrag.current || drag.current) return;
+              panGesture.current = e.button === 1 || (e.button === 0 && (panMode || spaceHeld));
+              if (panGesture.current) {
+                e.preventDefault();
+                setPointer(null);
+                paintSnap();
+                startPan(e);
+                return;
+              }
+              if (e.button !== 0) return;
               showDirect('');
               markConflict();
               if (picking) {
@@ -1457,20 +1574,35 @@ export default function DrawingSurface({
               }
 
               setTarget(null);
-              // 3. Canvas pan / zone selection
-              const matrix = e.currentTarget.getScreenCTM()?.inverse();
-              if (!matrix) return;
-              const zone = target.closest('[data-zone-id]')?.getAttribute('data-zone-id') ?? undefined;
-              const region = target.closest('[data-region-id]')?.getAttribute('data-region-id') ?? undefined;
-              drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, start: [...pan], matrix, zone, region };
-              moved.current = false;
-              e.currentTarget.setPointerCapture(e.pointerId);
+              // Only a select-mode click may select a zone or source region.
+              startPan(e, target.closest('[data-zone-id]')?.getAttribute('data-zone-id') ?? undefined,
+                target.closest('[data-region-id]')?.getAttribute('data-region-id') ?? undefined);
             }}
             onPointerMove={e => {
+              const current = drag.current;
+              if (current?.id === e.pointerId) {
+                const dx = e.clientX - current.x, dy = e.clientY - current.y;
+                if (!current.moved && Math.hypot(dx, dy) <= 4) return;
+                const matrix = e.currentTarget.getScreenCTM()?.inverse();
+                if (!matrix) return;
+                // Use incremental deltas so a wheel event during a pan cannot reset the anchor.
+                const view = latestView.current;
+                const ratio = renderedView.current.scale / view.scale;
+                updateView({ ...view, pan: [
+                  view.pan[0] + (matrix.a * dx + matrix.c * dy) * ratio,
+                  view.pan[1] + (matrix.b * dx + matrix.d * dy) * ratio,
+                ] });
+                current.x = e.clientX;
+                current.y = e.clientY;
+                current.moved = true;
+                return;
+              }
               if (tool) {
-                if (marks.length && (tool === 'draw' || marks.length === 1)) {
+                if (tool === 'draw' || marks.length === 1) {
                   const p = sourcePoint(e.clientX, e.clientY);
-                  setPointer(p && tool === 'draw' ? draftSnap(p, e).point : p);
+                  const resolution = p && tool === 'draw' ? draftSnap(p, e) : undefined;
+                  paintSnap(resolution);
+                  setPointer(resolution?.point ?? p);
                 }
                 return;
               }
@@ -1497,17 +1629,6 @@ export default function DrawingSurface({
                   vertexRaf.current = requestAnimationFrame(flushVertexFrame);
                 }
                 return;
-              }
-              const current = drag.current;
-              if (!current || current.id !== e.pointerId) return;
-              const dx = e.clientX - current.x;
-              const dy = e.clientY - current.y;
-              if (Math.hypot(dx, dy) > 4) moved.current = true;
-              if (moved.current) {
-                setPan([
-                  current.start[0] + current.matrix.a * dx + current.matrix.c * dy,
-                  current.start[1] + current.matrix.b * dx + current.matrix.d * dy,
-                ]);
               }
             }}
             onPointerUp={e => {
@@ -1584,13 +1705,15 @@ export default function DrawingSurface({
                 return;
               }
               const current = drag.current;
-              if (current?.id === e.pointerId && !moved.current && current.zone) onSelect(current.zone);
-              if (current?.id === e.pointerId && !moved.current && current.region) setSourceRegionId(current.region);
+              if (current?.id !== e.pointerId) return;
+              if (!current.moved && current.zone) onSelect(current.zone);
+              if (!current.moved && current.region) setSourceRegionId(current.region);
               drag.current = null;
               if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
             }}
             onPointerCancel={event => cancelPointerGeometry(event.pointerId)}
             onLostPointerCapture={event => {
+              setSpaceHeld(false);
               if (!directText.current || vertexDrag.current?.pointerId !== event.pointerId) cancelPointerGeometry(event.pointerId);
             }}
           >

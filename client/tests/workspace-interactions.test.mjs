@@ -265,3 +265,92 @@ test('Local plan accepts file drops and allows contour preview', async () => {
   const contours = await mount("export { CadContours as render } from './editions/edition-b/CadContours';");
   assert.equal(button(contours({ engine }), '提取轮廓').disabled, false);
 });
+
+async function localEngine(t) {
+  const render = await mount("export { useAuroraEngine as render } from './editions/useAuroraEngine';",
+    { './telemetry': { trackFunnelEvent() {} } });
+  const view = () => render(true);
+  const data = structuredClone(bundle.studyResult);
+  data.study.id = 'study-A';
+  data.study.floorplan = null;
+  data.study.changes.canvas = { zones: [], calibration: null, constraints: [] };
+  const calls = [];
+  const backend = { data, upload: () => Response.json(data) };
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    calls.push([url, init.method]);
+    if (url.startsWith('/api/state?')) return Response.json(bundle.state);
+    if (url.startsWith('/api/poc/studies?')) return Response.json([]);
+    if (url.includes('/drawing?')) return backend.upload(init.signal);
+    return Response.json(backend.data);
+  });
+  await view().load({ kind: 'confirmed', workspace: 'local', studyId: data.study.id });
+  assert.equal(view().error, '');
+  assert.equal(view().hasDraft, false);
+  return { view, backend, calls };
+}
+
+test('a mismatched switch never retargets the next floorplan write', async t => {
+  const { view, backend, calls } = await localEngine(t);
+  const pending = view().switchStudy('confirmed:local:study-B');
+  assert.equal(view().loading, true);
+  assert.equal(view().target.studyId, 'study-A');
+  await pending;
+  assert.match(view().error, /切换研究失败/);
+  assert.equal(view().target.studyId, view().saved.study.id);
+  assert.equal(view().target.studyId, 'study-A');
+  await view().moveFloorplan(new File(['img'], 'a.png'));
+  assert.deepEqual(calls.filter(([, method]) => method === 'POST'),
+    [['/api/poc/studies/study-A/drawing?workspace=local', 'POST']]);
+  backend.data.study.id = 'study-B';
+  await view().switchStudy('confirmed:local:study-B');
+  assert.equal(view().target.studyId, 'study-B');
+  assert.equal(view().saved.study.id, 'study-B');
+});
+
+test('lost upload response reconciles only a newer floorplan and leaves unchanged revisions retryable', async t => {
+  const { view, backend } = await localEngine(t);
+  const file = new File(['img'], 'a.webp');
+  backend.upload = () => { throw new TypeError('Failed to fetch'); };
+  const failed = view().moveFloorplan(file);
+  assert.match(view().notice, /正在导入并解析底图/);
+  await failed;
+  assert.equal(view().busy, false);
+  assert.match(view().error, /连接失败/);
+  assert.equal(view().canImportFloorplan(), true);
+  assert.equal(view().floorplan, null);
+  backend.data.study.revision++;
+  backend.data.study.floorplan = { id: 'persisted', filename: 'a.webp', format: 'webp', warnings: [] };
+  backend.upload = () => Response.json({ detail: 'conflict' }, { status: 409 });
+  await view().moveFloorplan(file);
+  assert.equal(view().floorplan.id, 'persisted');
+  assert.match(view().notice, /底图已在后台保存并已同步/);
+  assert.equal(view().error, '');
+});
+
+test('a dirty budget blocks the picker and drop, and a new study resets the view', async t => {
+  const { view, backend, calls } = await localEngine(t);
+  view().setBudget('654321');
+  assert.equal(view().canImportFloorplan(), false);
+  await view().moveFloorplan(new File(['img'], 'a.png'));
+  assert.match(view().notice, /保存或撤销/);
+  assert.equal(calls.some(([, method]) => method === 'POST'), false);
+  view().setCanvasView('split');
+  view().openCreatedStudy(backend.data, 'local');
+  assert.equal(view().canvasView, '2d');
+});
+
+test('the upload deadline is 45 seconds and a timed-out write can still reconcile', async t => {
+  const { view, backend } = await localEngine(t);
+  const original = globalThis.setTimeout;
+  const timers = t.mock.method(globalThis, 'setTimeout', (fn, ms) => original(fn, ms === 45_000 ? 1 : ms));
+  backend.upload = signal => new Promise((_, reject) => {
+    backend.data.study.revision++;
+    backend.data.study.floorplan = { id: 'late', filename: 'late.png', format: 'png', warnings: [] };
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+  });
+  await view().moveFloorplan(new File(['img'], 'late.png'));
+  assert.equal(timers.mock.calls[0].arguments[1], 45_000);
+  assert.equal(view().floorplan.id, 'late');
+  assert.match(view().notice, /底图已在后台保存并已同步/);
+  assert.equal(view().busy, false);
+});

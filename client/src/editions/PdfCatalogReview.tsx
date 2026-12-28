@@ -47,7 +47,7 @@ export function PdfCropDialog({ engine, card, reviewId, create, onClose, onApply
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
-  return <dialog ref={dialog} className="pdf-crop" aria-label="原页裁切" onCancel={e => { e.preventDefault(); if (!busy) onClose(); }}>
+  return <dialog role="dialog" ref={dialog} className="pdf-crop" aria-label="原页裁切" onCancel={e => { e.preventDefault(); if (!busy) onClose(); }}>
     <header><h3>{create ? '从原页新增一张卡' : '微调裁切框'}</h3>
       <button type="button" disabled={busy} onClick={onClose}>关闭</button></header>
     <fieldset disabled={busy}><legend>{card.name}</legend>

@@ -39,10 +39,10 @@ def photo(raw, cropped):
     return image, texture, "#" + bytes(rgb).hex()
 
 
-def read_label(image):
+def read_label(image) -> str | None:
     key = os.getenv("AURORA_VISION_API_KEY") or os.getenv("OPENAI_API_KEY")
     if not key:
-        return ""
+        return None
     buf = BytesIO()
     image.save(buf, format="JPEG", quality=86)
     data = base64.b64encode(buf.getvalue()).decode("ascii")
@@ -54,9 +54,11 @@ def read_label(image):
                   "Transcribe only visible product label text, model, pack coverage, dimensions and ratings. Preserve units. If unreadable return empty text. Do not infer properties."},
                   {"type":"image_url","image_url":{"url":"data:image/jpeg;base64," + data}}]}]})
         value = res.raise_for_status().json()["choices"][0]["message"]["content"]
-        return value[:3000] if isinstance(value, str) else ""
-    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
-        return ""
+        if not isinstance(value, str):
+            raise ValueError("Invalid OCR response")
+        return value[:3000].strip()
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
+        raise RuntimeError("OCR provider failed") from exc
 
 
 # Older intake cards copied catalog values into SKU fields. Keep only explicit
@@ -90,7 +92,12 @@ def isolate_reference(c):
 
 def analyze(raw, filename, surface, cropped, study, directory, url_prefix, workspace):
     image, texture, color = photo(raw, cropped)
-    ocr = read_label(image)
+    try:
+        label = read_label(image)
+        status = "unconfigured" if label is None else "ok" if label else "no_text"
+        ocr = label or ""
+    except RuntimeError:
+        status, ocr = "provider_error", ""
     name = Path(filename.replace("\\", "/")).stem[:180] or "实物小样"
     combined = (name + " " + ocr).casefold()
     hint = None
@@ -156,5 +163,12 @@ def analyze(raw, filename, surface, cropped, study, directory, url_prefix, works
     if c["packSizeM2"] is not None and c["packUnit"] == PENDING:
         c["packUnit"] = "桶" if "桶" in combined else "箱"
     isolate_reference(c)
+    c["ocr_status"] = status
+    if status != "ok":
+        c["ocr_warning"] = {
+            "unconfigured": "未配置图像文字识别，请手动补充标签信息。",
+            "provider_error": "图像文字识别服务出错，请稍后重试或手动补充。",
+            "no_text": "图片中未识别到可读文字，请手动补充标签信息。",
+        }[status]
     texture.save(directory / (mid + ".png"), format="PNG")
     return c
