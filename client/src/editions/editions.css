@@ -1,11 +1,11 @@
 @import '../auroraFonts.css';
 
 .aurora-editions {
-  --ed-cjk-body: 'MiSans';
-  --ed-cjk-display: 'MiSans';
-  --ed-cjk-tracking: 0.008em;
-  --ed-font-sans: 'InterTightVar', var(--ed-cjk-body, 'MiSans'), 'NSCAuroraVar', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
-  --ed-font-display: 'OutfitVar', 'InterTightVar', var(--ed-cjk-display, var(--ed-cjk-body, 'MiSans')), 'NSCAuroraVar', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --ed-cjk-body: 'LXGW Neo XiHei';
+  --ed-cjk-display: 'LXGW Neo XiHei';
+  --ed-cjk-tracking: 0.014em;
+  --ed-font-sans: 'InterTightVar', var(--ed-cjk-body, 'LXGW Neo XiHei'), 'NSCAuroraVar', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --ed-font-display: 'OutfitVar', 'InterTightVar', var(--ed-cjk-display, var(--ed-cjk-body, 'LXGW Neo XiHei')), 'NSCAuroraVar', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
   height: 100dvh;
   width: 100%;
   max-width: 100%;
@@ -96,7 +96,7 @@
 }
 
 .aurora-editions .code-mono {
-  font-family: 'JBM', 'JetBrains Mono', var(--ed-cjk-body, 'MiSans'), ui-monospace, monospace;
+  font-family: 'JBM', 'JetBrains Mono', var(--ed-cjk-body, 'LXGW Neo XiHei'), ui-monospace, monospace;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }

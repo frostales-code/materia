@@ -14,7 +14,6 @@ import {
 import {
   Activity,
   ArrowLeft,
-  ArrowLeftRight,
   Check,
   ChevronDown,
   Columns2,
@@ -34,19 +33,15 @@ import { detectViewportClass, trackFunnelEvent } from '../telemetry';
 import { activateGuestMode } from '../guestProvider';
 import { getInspectabilitySnapshot, subscribeInspectability } from '../inspectabilityStore';
 import {
-  EDITION_A_CJK_FONTS,
+  DEFAULT_RELEASE_CJK_FONT_ID,
   EDITION_B_ACCENTS,
   ensureEditionACjkFontLoaded,
   getEditionACjkFont,
   getEditionBAccent,
-  preloadAllEditionACjkFonts,
-  readEditionACjkFont,
   readEditionBAccent,
   readEditionBMode,
-  saveEditionACjkFont,
   saveEditionBAccent,
   saveEditionBMode,
-  type EditionACjkFontId,
   type EditionATheme,
   type EditionBAccentId,
 } from '../editionATheme';
@@ -87,12 +82,14 @@ const SHEET_PRESET_VW: Record<SheetWidthPreset, number> = {
   expand: 90,
 };
 
+const RELEASE_CJK_FONT = getEditionACjkFont(DEFAULT_RELEASE_CJK_FONT_ID);
+
 export default function AuroraEditionB({
   engine: e,
-  onSwitch,
+  onSwitch: _onSwitch,
 }: {
   engine: AuroraEngine;
-  onSwitch: () => void;
+  onSwitch?: () => void;
 }) {
   const [creating, setCreating] = useState(false);
   const shellRef = useRef<HTMLDivElement>(null);
@@ -101,7 +98,6 @@ export default function AuroraEditionB({
 
   const [themeMode, setThemeMode] = useState<EditionATheme>(readEditionBMode);
   const [accentId, setAccentId] = useState<EditionBAccentId>(readEditionBAccent);
-  const [cjkFontId, setCjkFontId] = useState<EditionACjkFontId>(readEditionACjkFont);
   const [hudMode, setHudMode] = useState<HudVisualMode>(() => {
     try {
       const saved = window.localStorage.getItem('aurora_hud_mode');
@@ -112,7 +108,6 @@ export default function AuroraEditionB({
     }
   });
   const [appearanceOpen, setAppearanceOpen] = useState(false);
-  const [appearanceTab, setAppearanceTab] = useState<'skins' | 'fonts'>('skins');
   const [editing, setEditing] = useState<NovaCard | null>(null);
   const [inspectOpen, setInspectOpen] = useState(false);
   const inspectSnap = useSyncExternalStore(subscribeInspectability, getInspectabilitySnapshot);
@@ -133,7 +128,6 @@ export default function AuroraEditionB({
   const accentSpec = getEditionBAccent(accentId);
   const activeAccentHex = themeMode === 'dark' ? accentSpec.darkHex : accentSpec.lightHex;
   const baseBackdropHex = themeMode === 'dark' ? '#131416' : '#F4F5F6';
-  const cjkFontSpec = getEditionACjkFont(cjkFontId);
   const view = e.realm === 'archive' ? archive : views.find((v) => v.id === e.tab)!;
   const zones = e.source?.zones ?? [];
   const firstPending = e.spatial.rows.find((r) => r.status === 'unpriced' && r.zoneIds.length);
@@ -203,18 +197,18 @@ export default function AuroraEditionB({
   }, [themeMode, accentId, baseBackdropHex]);
 
   useLayoutEffect(() => {
-    ensureEditionACjkFontLoaded(cjkFontId);
+    ensureEditionACjkFontLoaded(DEFAULT_RELEASE_CJK_FONT_ID);
     const el = shellRef.current;
     if (el) {
-      el.style.setProperty('--ed-cjk-body', cjkFontSpec.bodyFamily);
-      el.style.setProperty('--ed-cjk-display', cjkFontSpec.displayFamily);
-      el.style.setProperty('--ed-cjk-tracking', cjkFontSpec.letterSpacing);
+      el.style.setProperty('--ed-cjk-body', RELEASE_CJK_FONT.bodyFamily);
+      el.style.setProperty('--ed-cjk-display', RELEASE_CJK_FONT.displayFamily);
+      el.style.setProperty('--ed-cjk-tracking', RELEASE_CJK_FONT.letterSpacing);
     }
     const root = document.documentElement;
-    root.style.setProperty('--ed-cjk-body', cjkFontSpec.bodyFamily);
-    root.style.setProperty('--ed-cjk-display', cjkFontSpec.displayFamily);
-    root.style.setProperty('--ed-cjk-tracking', cjkFontSpec.letterSpacing);
-  }, [cjkFontId, cjkFontSpec]);
+    root.style.setProperty('--ed-cjk-body', RELEASE_CJK_FONT.bodyFamily);
+    root.style.setProperty('--ed-cjk-display', RELEASE_CJK_FONT.displayFamily);
+    root.style.setProperty('--ed-cjk-tracking', RELEASE_CJK_FONT.letterSpacing);
+  }, []);
 
   const wasInspectOpenRef = useRef(false);
 
@@ -360,12 +354,6 @@ export default function AuroraEditionB({
     saveEditionBAccent(next);
   };
 
-  const selectFont = (next: EditionACjkFontId) => {
-    ensureEditionACjkFontLoaded(next);
-    setCjkFontId(next);
-    saveEditionACjkFont(next);
-  };
-
   const selectHudMode = (next: HudVisualMode) => {
     setHudMode(next);
     try {
@@ -441,20 +429,23 @@ export default function AuroraEditionB({
             </option>
           ))}
         </select>
-        <ChevronDown size={12} />
       </label>
-      <button
-        type="button"
-        className="dt-ghost-trigger"
-        disabled={creationLocked}
-        title={inspectSnap.mode === 'guest' ? '静态访客模式不支持新建持久化项目，请连接本地 FastAPI 服务' : '新建正式试算项目'}
-        onClick={() => setCreating(true)}
-      >
-        新建
-      </button>
+      {inspectSnap.mode !== 'guest' && (
+        <button
+          type="button"
+          className="dt-ghost-trigger"
+          disabled={creationLocked}
+          title="新建正式试算项目"
+          onClick={() => setCreating(true)}
+        >
+          新建
+        </button>
+      )}
     </div>
     );
   };
+
+  const showSaveControl = e.hasDraft || e.busy || e.pending || !!e.uncertain;
 
   const renderSystemControls = () => (
     <div className="dt-header-actions">
@@ -478,41 +469,12 @@ export default function AuroraEditionB({
         </button>
       )}
 
-      <div className="dt-hud-mode-switch" role="tablist" aria-label="空间视觉模式">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={hudMode === 'grid'}
-          className={hudMode === 'grid' ? 'is-on' : ''}
-          onClick={() => selectHudMode('grid')}
-        >
-          网格
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={hudMode === 'wireframe'}
-          className={hudMode === 'wireframe' ? 'is-on' : ''}
-          onClick={() => selectHudMode('wireframe')}
-        >
-          线框
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={hudMode === 'fluted'}
-          className={hudMode === 'fluted' ? 'is-on' : ''}
-          onClick={() => selectHudMode('fluted')}
-        >
-          长虹
-        </button>
-      </div>
-
       <div ref={skinPickerRef} className="dt-appearance-wrap">
         <button
           type="button"
-          className="dt-appearance-btn"
-          aria-label="外观设置：切换配色方案与中文字体"
+          className="dt-appearance-btn is-swatch-only"
+          aria-label="切换配色与画布背景"
+          title="配色与背景"
           aria-expanded={appearanceOpen}
           aria-haspopup="dialog"
           onClick={() => setAppearanceOpen((v) => !v)}
@@ -524,174 +486,129 @@ export default function AuroraEditionB({
               background: `linear-gradient(135deg, ${baseBackdropHex} 48%, ${activeAccentHex} 48%)`,
             }}
           />
-          <span>{themeMode === 'dark' ? '深灰' : '白底'} · {accentSpec.label}</span>
-          <ChevronDown size={11} />
         </button>
 
         {appearanceOpen && (
-          <div className="dt-appearance-pop" role="dialog" aria-label="工作台外观与字体">
-            <div className="dt-pop-head">
-              <strong>外观设置</strong>
-              <div className="dt-seg" role="tablist" aria-label="外观分类">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={appearanceTab === 'skins'}
-                  aria-pressed={appearanceTab === 'skins'}
-                  onClick={() => setAppearanceTab('skins')}
-                >
-                  配色
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={appearanceTab === 'fonts'}
-                  aria-pressed={appearanceTab === 'fonts'}
-                  onClick={() => {
-                    setAppearanceTab('fonts');
-                    preloadAllEditionACjkFonts();
-                  }}
-                >
-                  字体 ({cjkFontSpec.shortLabel})
-                </button>
-              </div>
-            </div>
-
-            {appearanceTab === 'skins' ? (
-              <div className="dt-pop-groups">
-                <div className="dt-pop-group">
-                  <small className="dt-pop-group-lbl">底色模式（统一中性底）</small>
-                  <div className="dt-mode-switch" role="radiogroup" aria-label="明暗底色模式">
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={themeMode === 'light'}
-                      className={`dt-mode-btn ${themeMode === 'light' ? 'is-on' : ''}`}
-                      onClick={() => selectThemeMode('light')}
-                    >
-                      <i className="dt-mode-chip" style={{ background: '#FFFFFF' }} aria-hidden="true" />
-                      <span>浅色 · 白底</span>
-                    </button>
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={themeMode === 'dark'}
-                      className={`dt-mode-btn ${themeMode === 'dark' ? 'is-on' : ''}`}
-                      onClick={() => selectThemeMode('dark')}
-                    >
-                      <i className="dt-mode-chip" style={{ background: '#1B1C1E' }} aria-hidden="true" />
-                      <span>深色 · 深灰</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="dt-pop-group">
-                  <small className="dt-pop-group-lbl">高亮强调色 · Highlight ({EDITION_B_ACCENTS.length})</small>
-                  <div className="dt-accent-grid" role="listbox" aria-label="高亮强调色">
-                    {EDITION_B_ACCENTS.map((item) => {
-                      const on = item.id === accentId;
-                      const swatch = themeMode === 'dark' ? item.darkHex : item.lightHex;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          role="option"
-                          aria-selected={on}
-                          className={`dt-accent-btn ${on ? 'is-on' : ''}`}
-                          onClick={() => selectAccent(item.id)}
-                        >
-                          <i className="dt-accent-dot" style={{ background: swatch }} aria-hidden="true" />
-                          <span>{item.label}</span>
-                          {on && <Check size={12} />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="dt-skin-list" role="listbox" aria-label="中文字体">
-                {EDITION_A_CJK_FONTS.map((item) => {
-                  const on = item.id === cjkFontId;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="option"
-                      aria-selected={on}
-                      className={`dt-skin-item ${on ? 'is-on' : ''}`}
-                      onClick={() => selectFont(item.id)}
-                    >
-                      <span
-                        className="dt-font-glyph"
-                        style={{ fontFamily: `${item.displayFamily}, sans-serif` }}
-                        aria-hidden="true"
-                      >
-                        {item.specimen}
-                      </span>
-                      <span className="dt-skin-txt">
-                        <strong style={{ fontFamily: `${item.displayFamily}, sans-serif` }}>{item.label}</strong>
-                        <small>{item.subtitle}</small>
-                      </span>
-                      {on && <Check size={12} />}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            <div className="dt-pop-foot">
+          <div className="dt-appearance-pop is-compact-swatches" role="dialog" aria-label="配色与背景">
+            <div className="dt-mode-switch" role="radiogroup" aria-label="明暗底色">
               <button
                 type="button"
-                className="dt-pop-switch-btn"
-                onClick={() => {
-                  setAppearanceOpen(false);
-                  onSwitch();
-                }}
-              >
-                <ArrowLeftRight size={13} />
-                <span>切换至经典版 (Edition A)</span>
-              </button>
+                role="radio"
+                aria-checked={themeMode === 'light'}
+                aria-label="浅色底"
+                title="浅色"
+                className={`dt-mode-swatch ${themeMode === 'light' ? 'is-on' : ''}`}
+                style={{ background: '#F7F8F9' }}
+                onClick={() => selectThemeMode('light')}
+              />
+              <button
+                type="button"
+                role="radio"
+                aria-checked={themeMode === 'dark'}
+                aria-label="深色底"
+                title="深色"
+                className={`dt-mode-swatch ${themeMode === 'dark' ? 'is-on' : ''}`}
+                style={{ background: '#18191B' }}
+                onClick={() => selectThemeMode('dark')}
+              />
+            </div>
+
+            <div className="dt-accent-swatches" role="listbox" aria-label="强调色">
+              {EDITION_B_ACCENTS.map((item) => {
+                const on = item.id === accentId;
+                const swatch = themeMode === 'dark' ? item.darkHex : item.lightHex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="option"
+                    aria-selected={on}
+                    aria-label={item.label}
+                    title={item.label}
+                    className={`dt-swatch-sq ${on ? 'is-on' : ''}`}
+                    style={{ background: swatch }}
+                    onClick={() => selectAccent(item.id)}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="dt-pop-backdrop-row">
+              <div className="dt-hud-mode-switch" role="tablist" aria-label="空间视觉模式">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={hudMode === 'grid'}
+                  className={hudMode === 'grid' ? 'is-on' : ''}
+                  onClick={() => selectHudMode('grid')}
+                >
+                  网格
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={hudMode === 'wireframe'}
+                  className={hudMode === 'wireframe' ? 'is-on' : ''}
+                  onClick={() => selectHudMode('wireframe')}
+                >
+                  线框
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={hudMode === 'fluted'}
+                  className={hudMode === 'fluted' ? 'is-on' : ''}
+                  onClick={() => selectHudMode('fluted')}
+                >
+                  长虹
+                </button>
+              </div>
             </div>
           </div>
         )}
       </div>
 
-      {ready && (
+      {ready && (stagePosture === 'infinite-horizon' || showSaveControl || inspectSnap.mode !== 'guest') && (
         <div className="dt-sync-cluster">
-          <button
-            type="button"
-            className="dt-icon-action"
-            aria-label="打开可观测追踪台"
-            aria-expanded={inspectOpen}
-            title={
-              inspectSnap.mode === 'guest'
-                ? 'Inspectability 可观测抽屉（当前：Static Guest 42 实材模式）'
-                : 'Inspectability 可观测抽屉（规则阈值 / 算式 / 引文 / 成本）'
-            }
-            onClick={() => setInspectOpen((v) => !v)}
-          >
-            <Activity size={14} />
-          </button>
-          <button
-            type="button"
-            className="dt-icon-action"
-            title="撤销未保存修改 (Ctrl+Z)"
-            aria-label="撤销未保存修改"
-            disabled={!e.hasDraft || e.busy || !!e.uncertain}
-            onClick={e.revert}
-          >
-            <Undo2 size={14} />
-          </button>
-          <button
-            type="button"
-            className={`dt-save-trigger ${e.canSave ? 'dt-save-armed' : ''}`}
-            disabled={e.uncertain ? e.busy : !e.canSave}
-            onClick={() => void (e.uncertain ? e.verifySave() : e.save())}
-          >
-            <Check size={13} />
-            <span>{syncLabel}</span>
-          </button>
+          {stagePosture === 'infinite-horizon' && (
+            <button
+              type="button"
+              className="dt-icon-action"
+              aria-label="打开可观测追踪台"
+              aria-expanded={inspectOpen}
+              title="可观测追踪台"
+              onClick={() => setInspectOpen((v) => !v)}
+            >
+              <Activity size={14} />
+            </button>
+          )}
+          {e.hasDraft && !e.uncertain && (
+            <button
+              type="button"
+              className="dt-icon-action"
+              title="撤销未保存修改 (Ctrl+Z)"
+              aria-label="撤销未保存修改"
+              disabled={e.busy}
+              onClick={e.revert}
+            >
+              <Undo2 size={14} />
+            </button>
+          )}
+          {showSaveControl ? (
+            <button
+              type="button"
+              className={`dt-save-trigger ${e.canSave ? 'dt-save-armed' : ''}`}
+              disabled={e.uncertain ? e.busy : !e.canSave}
+              onClick={() => void (e.uncertain ? e.verifySave() : e.save())}
+            >
+              <Check size={13} />
+              <span>{syncLabel}</span>
+            </button>
+          ) : inspectSnap.mode !== 'guest' && e.saved ? (
+            <span className="dt-save-quiet" title={`已同步至版本 v${e.saved.study.revision}`}>
+              v{e.saved.study.revision}
+            </span>
+          ) : null}
         </div>
       )}
     </div>
@@ -837,22 +754,6 @@ export default function AuroraEditionB({
                 GUEST · {inspectSnap.realSkuCount}
               </button>
             )}
-
-            {ready && (
-              <div className="dt-edge-live-cost" title="全屋实时造价">
-                <span>{spatialMoney(e.spatial, true)}</span>
-                {budgetVal > 0 && (
-                  <i className={`dt-edge-budget-rail ${isOverBudget ? 'is-over' : ''}`} aria-hidden="true">
-                    <b style={{ width: `${budgetPct.toFixed(1)}%` }} />
-                  </i>
-                )}
-                {e.zone && (
-                  <small className="dt-edge-zone-tag">
-                    当前 · {activeZoneShort}
-                  </small>
-                )}
-              </div>
-            )}
           </div>
 
           <nav className="dt-edge-nav" aria-label="主工作流程">
@@ -942,18 +843,6 @@ export default function AuroraEditionB({
         <header className="dt-horizon-bar is-plan-float" aria-label="空间画布顶栏">
           <div className="dt-horizon-left">
             {renderStudySelector('float')}
-            {ready && view.id === 'plan' && (
-              <button
-                type="button"
-                className="dt-ghost-trigger"
-                aria-expanded={planInspectorOpen}
-                title="收起/展开右侧属性边栏 (快捷键 \\)"
-                onClick={() => setPlanInspectorOpen((v) => !v)}
-              >
-                {planInspectorOpen ? <PanelRightClose size={14} /> : <PanelRightOpen size={14} />}
-                <span>{planInspectorOpen ? '收起边栏' : '展开属性'}</span>
-              </button>
-            )}
             {sheetOpen && sheetCollapsed && (
               <button
                 type="button"

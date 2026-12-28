@@ -102,18 +102,20 @@ const CJK_FONT_MAP = new Map<string, EditionACjkFontSpec>(
 
 const injectedFontStylesheets = new Set<string>();
 
+export const DEFAULT_RELEASE_CJK_FONT_ID: EditionACjkFontId = 'lxgw-neo-xihei';
+
 export function getEditionACjkFont(id: string | null | undefined): EditionACjkFontSpec {
   if (id && CJK_FONT_MAP.has(id)) return CJK_FONT_MAP.get(id)!;
-  return EDITION_A_CJK_FONTS[0];
+  return CJK_FONT_MAP.get(DEFAULT_RELEASE_CJK_FONT_ID) ?? EDITION_A_CJK_FONTS[0];
 }
 
 export function readEditionACjkFont(): EditionACjkFontId {
   try {
     const stored = localStorage.getItem(EDITION_A_CJK_FONT_KEY);
     if (stored && CJK_FONT_MAP.has(stored)) return stored as EditionACjkFontId;
-    return 'misans';
+    return DEFAULT_RELEASE_CJK_FONT_ID;
   } catch {
-    return 'misans';
+    return DEFAULT_RELEASE_CJK_FONT_ID;
   }
 }
 
