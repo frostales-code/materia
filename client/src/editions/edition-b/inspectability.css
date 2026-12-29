@@ -1,7 +1,4 @@
-.dt-inspect-drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
+.dt-inspect-drawer::backdrop {
   background: color-mix(in oklab, #0b0d11 26%, transparent);
   backdrop-filter: blur(2px);
 }
@@ -11,9 +8,13 @@
   top: 0;
   right: 0;
   bottom: 0;
-  z-index: 91;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
   width: min(560px, 94vw);
-  display: flex;
   flex-direction: column;
   background: var(--hud-sheet-bg, var(--paper, #fbfbfa));
   color: var(--ink, #17181a);
@@ -24,6 +25,8 @@
   border-radius: 0;
   font-family: var(--ed-font-sans, system-ui, sans-serif);
 }
+
+.dt-inspect-drawer[open] { display: flex; }
 
 .dt-inspect-drawer * {
   border-radius: 0;

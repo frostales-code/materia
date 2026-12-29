@@ -265,14 +265,25 @@ export default function TectonicWorkspace({
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <button
                   type="button"
-                  disabled={engine.busy}
-                  onClick={() => void engine.create()}
+                  disabled={engine.busy || engine.loading}
+                  onClick={() => {
+                    if (engine.available) void engine.create();
+                    else { engine.setRealm('studio'); engine.setTab('plan'); }
+                  }}
                   className="dt-hud-action-plate is-primary inline-flex h-10 items-center gap-2 px-5 text-sm font-bold"
                 >
                   <Sparkles className="w-4 h-4" />
-                  <span>打开四区域样本</span>
+                  <span>{engine.available ? '打开四区域样本' : '返回画布选择或新建项目'}</span>
                 </button>
               </div>
+            </div>
+          ) : engine.source && !engine.source.zones.length ? (
+            <div className="dt-hud-panel grid justify-items-center gap-4 px-8 py-14 text-center">
+              <h2 className="font-display text-xl font-bold text-foreground">暂无可核验的分区</h2>
+              <button type="button" className="dt-hud-action-plate is-primary h-10 px-5"
+                onClick={() => { engine.setRealm('studio'); engine.setTab('plan'); engine.setCanvasView('2d'); }}>
+                去画布新增分区
+              </button>
             </div>
           ) : (
             <div className="space-y-8">

@@ -268,8 +268,11 @@ function Matrix({ engine, edit }: { engine: AuroraEngine; edit: (card: NovaCard)
                 {!current && (
                   <button
                     disabled={!engine.canApply(card)}
+                    title={!card.applyToken ? '此候选仅供参考，无法直接采用' :
+                      !engine.canApply(card) ? '请先完成输入并检查分区锁定状态' : undefined}
                     onClick={async () => {
                       if (await engine.applyCard(card, true)) engine.setNotice(`已应用至 ${zone}`);
+                      else engine.setNotice('未能采用材料，请检查当前分区与方案版本。');
                     }}
                   >
                     采用至 {zone}
@@ -299,7 +302,7 @@ export function DatumCompare(props: {
 }) {
   return (
     <FrozenReportPanel key={props.engine.targetValue + '/' + props.engine.saved?.study.id}
-      engine={{ ...props.engine, canExport: props.engine.canFreezeReport }}>
+      engine={props.engine}>
       <LiveCompareView
         engine={props.engine}
         variant="b"

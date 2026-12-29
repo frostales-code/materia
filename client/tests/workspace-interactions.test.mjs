@@ -9,7 +9,7 @@ const bundle = JSON.parse(await readFile(new URL('../public/data/guest_demo_bund
 
 // Exercise the TSX handlers and the engine without a DOM. Retain hook state
 // between explicit renders, leaving browser-only effects to the Chromium suite.
-async function mount(entry, mocks = {}) {
+async function mount(entry, mocks = {}, effects) {
   let cursor;
   const slots = [];
   function useRef(initial) {
@@ -28,7 +28,7 @@ async function mount(entry, mocks = {}) {
         state.current = typeof value === 'function' ? value(state.current) : value;
       }];
     },
-    useMemo: fn => fn(), useCallback: fn => fn, useEffect() {},
+    useMemo: fn => fn(), useCallback: fn => fn, useLayoutEffect() {}, useEffect(fn, deps) { effects?.push({ fn, deps }); },
     useSyncExternalStore: (_, read) => read(),
   };
   const imports = { react, ...mocks };
@@ -353,4 +353,129 @@ test('the upload deadline is 45 seconds and a timed-out write can still reconcil
   assert.equal(view().floorplan.id, 'late');
   assert.match(view().notice, /底图已在后台保存并已同步/);
   assert.equal(view().busy, false);
+});
+
+
+const planFile = {
+  id: 'test-plan', format: 'dxf', filename: 'plan.dxf', warnings: [], extracted_contour_count: 2,
+  bounds: { page: 1, width: 100, height: 100, x_min: 0, y_min: 0, coordinate_system: 'source_xy_y_up' },
+};
+
+test('fixed study suppresses both Workbench entry points, including empty import and broken document links', async () => {
+  const effects = [];
+  const render = await mount("export { default as render } from './DrawingSurface';", {}, effects);
+  const props = {
+    ctx: { state: { drawings: [] }, navigate: () => assert.fail('Workbench navigation') },
+    board: { zones: [], finishes: [] }, selected: [], fixedStudy: true, adoptionDisabled: true,
+    authoring: { floorplan: planFile, preview: '/test-image', editableGeometry: true,
+      primary: { empty: true }, disabled: false },
+  };
+  const view = () => render(props);
+  const legacy = /尚未分配区域|选择边界|定义边界|先保存草稿|校准 \/ 描区/;
+  for (const [fixedStudy, adoptionDisabled] of [[true, true], [true, false], [false, true]]) {
+    const tree = render({ ...props, fixedStudy, adoptionDisabled });
+    assert.doesNotMatch(text(tree), legacy);
+    assert.ok(!nodes(tree).some(n => n.type === 'a' || n.props['aria-label'] === '选择候选边界'));
+  }
+  assert.doesNotMatch(text(render({ ...props, authoring: undefined })), /去项目导入/);
+  effects.length = 0;
+  assert.equal(button(view(), '手绘分区').disabled, true);
+  // Run the drawing load effect only. The SVG load event enables authoring.
+  effects.find(effect => effect.deps?.includes(planFile.id)).fn();
+  nodes(view()).find(n => n.type === 'image').props.onLoad();
+  for (const [label, prompt] of [['校准比例', '选点 A'], ['手绘分区', '点击顶点']]) {
+    const action = button(view(), label);
+    assert.equal(action.disabled, false);
+    action.onClick();
+    assert.ok(text(view()).includes(prompt));
+    assert.ok(!nodes(view()).some(n => n.props.className === 'ds-plan-actions'));
+    button(view(), '取消').onClick();
+  }
+  props.authoring.primary.empty = false;
+  props.baseScaleFactor = .001;
+  assert.match(text(view()), /已校准.*新增分区/);
+});
+
+test('primary CAD and drawer share one dialog, and both zero-result exits request the right tool', async () => {
+  const engine = { ...(await mountEngine())(), capabilities: { cadContourExtraction: true, floorplanImport: true },
+    floorplan: planFile, source: { zones: [] }, canvasView: '3d', setCanvasView: mode => { engine.canvasView = mode; },
+    previewContours: async () => ({ data: { contours: [], layers: [], report: { excludedReview: 5 } } }) };
+  const plan = await mount("export { DatumPlan as render } from './editions/edition-b/DatumPlan';", {
+    '../EditionSharedViews': { LiveCanvasStage: 'stage' }, './Specimen': {}, '@/DetailDiagram': {},
+  });
+  const view = () => plan({ engine });
+  const drafting = () => nodes(view()).find(n => n.type === 'stage').props.drafting;
+  const primary = drafting().contours;
+  const trigger = await mount("export { CadContours as render } from './editions/edition-b/CadContours';");
+  button(trigger(primary.props), '提取 CAD 轮廓 (2)').onClick();
+  for (const [label, tool] of [['关闭并校准比例', 'calibrate'], ['关闭并手绘分区', 'draw']]) {
+    const dialogs = () => nodes(view()).filter(n => n.props.start && n.props.onClose);
+    assert.equal(dialogs().length, 1);
+    const effects = [];
+    const modal = await mount("export { CadContourDialog as render } from './editions/edition-b/CadContours';", {}, effects);
+    const modalView = () => modal(dialogs()[0].props);
+    modalView();
+    effects[0].fn();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.match(text(modalView()), /嵌套边界/);
+    button(modalView(), label).onClick();
+    assert.equal(dialogs().length, 0);
+    assert.equal(engine.canvasView, '2d');
+    assert.equal(drafting().tool, tool);
+    drafting().consume();
+    assert.equal(drafting().tool, null);
+    if (tool === 'calibrate') {
+      button(view(), '画布工具').onClick();
+      const secondary = nodes(view()).find(n => n.props.onOpen && n.props.engine);
+      button(trigger(secondary.props), '提取轮廓').onClick();
+    }
+  }
+});
+
+test('empty split and 3D axons launch drawing or calibration for the current room', async () => {
+  const render = await mount(`
+    import { LiveCanvasStage } from './editions/EditionSharedViews';
+    export function render(engine, start) {
+      const stage = LiveCanvasStage({ engine, variant: 'b', theme: 'dark', drafting: { start } });
+      const axon = stage.props.children[1];
+      return axon.type(axon.props);
+    }
+  `);
+  const engine = { ...(await mountEngine())(), floorplan: planFile, baseScaleFactor: null,
+    pointsByZone: {}, draft: { canvas: { zones: [] } } };
+  for (const canvasView of ['split', '3d']) {
+    for (const [zone, label, expected] of [[null, '去平面新增分区', 'draw'],
+      [{ points: [[0,0], [2,0], [2,2], [0,0]] }, '去平面校准比例', 'calibrate']]) {
+      let tool;
+      const action = button(render({ ...engine, canvasView, zone }, value => { tool = value; }), label);
+      assert.equal(action.disabled, false);
+      action.onClick();
+      assert.equal(tool, expected);
+    }
+  }
+});
+
+test('truncated previews require selection and applying a DXF scale requires confirmation', async () => {
+  for (const confirm of [false, true]) {
+    const effects = [];
+    const modal = await mount("export { CadContourDialog as render } from './editions/edition-b/CadContours';", {}, effects);
+    const data = { contours: [{ id: 'room', name: 'Office', points: [[0,0],[1,0],[1,1],[0,0]], areaRaw: 0.5 }],
+      layers: [], bounds: planFile.bounds, report: { scaleProvenance: 'declared', suggestedScaleFactor: '0.001',
+        scaleConfirmed: false, truncation: { rooms: 3 } } };
+    let sent;
+    const engine = { floorplan: planFile, previewContours: async () => ({ data }),
+      extractContours: async opts => { sent = opts; return true; } };
+    const view = () => modal({ engine, onClose() {} });
+    view();
+    effects[0].fn();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(button(view(), '采纳所选 0 个房间').disabled, true);
+    button(view(), '全选').onClick();
+    const scale = nodes(view()).find(n => n.type === 'label' && text(n).includes('确认每图纸单位'));
+    const checkbox = nodes(scale).find(n => n.type === 'input');
+    assert.equal(checkbox.props.checked, false);
+    if (confirm) checkbox.props.onChange({ target: { checked: true } });
+    button(view(), '采纳所选 1 个房间').onClick();
+    assert.equal(sent.apply_unit_scale, confirm);
+  }
 });

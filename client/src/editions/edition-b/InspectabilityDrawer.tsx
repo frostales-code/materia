@@ -64,14 +64,13 @@ export function InspectabilityDrawer({
   const probeInFlight = useRef(false);
   const [probeError, setProbeError] = useState('');
 
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (!open) return;
-    const onKey = (ev: KeyboardEvent) => {
-      if (ev.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+    const panel = dialog.current;
+    if (!open || !panel) return;
+    panel.showModal();
+    return () => panel.close();
+  }, [open]);
 
   if (!open) return null;
 
@@ -107,9 +106,12 @@ export function InspectabilityDrawer({
   }
 
   return (
-    <>
-      <div className="dt-inspect-drawer-backdrop" onClick={onClose} aria-hidden="true" />
-      <aside
+      <dialog
+        ref={dialog}
+        onCancel={ev => { ev.preventDefault(); onClose(); }}
+        onClick={ev => {
+          if (ev.target === ev.currentTarget && ev.clientX < ev.currentTarget.getBoundingClientRect().left) onClose();
+        }}
         className="dt-inspect-drawer"
         role="dialog"
         aria-modal="true"
@@ -221,7 +223,11 @@ export function InspectabilityDrawer({
 
               <section className="dt-ins-card">
                 <h4>触发的阻断守门规则 (formalBlockedReasons · {blockedReasons.length})</h4>
-                {blockedReasons.length === 0 ? (
+                {!spatial.rows.length ? (
+                  <p>暂无算量条目，添加分区并选材后再核对报价。</p>
+                ) : blockedReasons.length === 0 && spatial.formalTotal == null ? (
+                  <p>当前无法确认正式总账，请核对算量与报价。</p>
+                ) : blockedReasons.length === 0 ? (
                   <div className="dt-ins-gate-item" style={{ borderLeftColor: '#147a4c' }}>
                     <ShieldCheck size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 5 }} />
                     所有参与算量条目均具备已核验正式报价与完整箱规，已解锁正式总账。
@@ -383,8 +389,8 @@ export function InspectabilityDrawer({
                           c.sources?.slice(0, 2).map((s, idx) => (
                             <div key={idx} className="dt-ins-cite-quote">
                               {s.kind || '来源'}：{s.title}{' '}
-                              {s.url && (
-                                <a href={s.url} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
+                              {s.url && /^(?:https?:\/\/|\/api\/)\S+$/i.test(s.url) && (
+                                <a aria-label={`打开来源 · ${s.title || s.url}`} href={s.url} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
                                   <ExternalLink size={10} style={{ display: 'inline' }} />
                                 </a>
                               )}
@@ -468,7 +474,6 @@ export function InspectabilityDrawer({
             </>
           )}
         </div>
-      </aside>
-    </>
+      </dialog>
   );
 }

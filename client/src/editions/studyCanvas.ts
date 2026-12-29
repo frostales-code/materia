@@ -113,7 +113,7 @@ export function cadRegistration(bounds: PageBounds) {
 
 export function cadFeedback(report: CadCleanupReport) {
   const scale = report.scaleProvenance === 'calibrated' ? '已手动校准'
-    : report.scaleProvenance === 'declared' ? `声明单位 ${report.unit} · ${report.scaleConfirmed ? '已应用' : '采纳时应用，请核对'}`
+    : report.scaleProvenance === 'declared' ? `声明单位 ${report.unit} · ${report.scaleConfirmed ? '已应用' : '比例待核对'}`
     : report.scaleConfirmed ? '已确认推测比例' : '比例未确认 · 请两点校准';
   const limits: Record<string, string> = { rooms: '房间', segments: '线段', vertices: '顶点' };
   const cuts = Object.entries(report.truncation ?? {}).map(([key, n]) => `${limits[key] ?? key}超限 ${n}`);
@@ -133,7 +133,7 @@ export function cadDimensions(contour: CadPreviewContour, report: CadCleanupRepo
     const values = contour.points.map(p => p[axis]);
     return ((Math.max(...values) - Math.min(...values)) * scale).toFixed(2);
   };
-  const estimated = !report.scaleConfirmed && report.scaleProvenance === 'inferred';
+  const estimated = !report.scaleConfirmed;
   return `${estimated ? '推测 ' : ''}${span(0)} × ${span(1)} m · ${(contour.areaRaw * scale * scale).toFixed(2)} m²`;
 }
 

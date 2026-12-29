@@ -25,7 +25,7 @@ export function FrozenReportPanel({ engine: e, children }: { engine: AuroraEngin
     finally { setBusy(false); }
   }
   function freeze() {
-    if (!extraCandidates.length || extraCandidates.length > 3) return;
+    if (busy || !e.zone || !e.canFreezeReport || !extraCandidates.length || extraCandidates.length > 3) return;
     void run(async () => {
       const result = await request<FrozenReport>(e.workspace, path, 'POST', {
         expected_revision: e.saved!.study.revision, canvas: e.canvasEnabled, zone_id: e.selectedId,
@@ -93,14 +93,16 @@ export function FrozenReportPanel({ engine: e, children }: { engine: AuroraEngin
         <div className="dt-frozen-actions">
           <button onClick={download}>下载冻结 HTML</button>
           <button onClick={() => frame.current?.contentWindow?.print()}>打印此快照</button>
-          {getInspectabilitySnapshot().mode !== 'guest' && (
+          {e.capabilities.serverFileExports && (
             <button disabled={busy} onClick={downloadCsv}>下载同口径 CSV</button>
           )}
           <button onClick={() => { setReport(null); setError(''); }}>返回实时比选</button>
         </div>
       </> : <>
         <div className="dt-frozen-actions">
-          <button disabled={dirty || busy || !e.canExport || !e.zone || extraCandidates.length < 1 || extraCandidates.length > 3}
+          <button disabled={dirty || busy || !e.canFreezeReport || !e.zone || extraCandidates.length < 1 || extraCandidates.length > 3}
+            title={!e.zone ? '请先在画布选择分区' : dirty ? '请先保存当前修改' :
+              !extraCandidates.length || extraCandidates.length > 3 ? '请选择 1–3 款同部位候选' : undefined}
             onClick={freeze}>冻结汇报快照</button>
           <button aria-expanded={history !== null} disabled={busy} onClick={() => {
             if (history) setHistory(null);

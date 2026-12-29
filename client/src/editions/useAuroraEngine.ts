@@ -1555,7 +1555,11 @@ export function useAuroraEngine(canvasEnabled = false) {
       adopt(data);
       setCanvasView('2d');
       const plan = data.study.floorplan;
-      const feedback = plan?.cleanup_report ? cadFeedback(plan.cleanup_report) : plan?.warnings;
+      const report = plan?.cleanup_report;
+      const feedback = report ? [
+        cadFeedback(report)[0],
+        report.truncation?.rooms ? '候选已达上限，请逐一核对' : report.excludedReview ? report.excludedReview + ' 个边界待复核' : '',
+      ].filter(Boolean) : plan?.warnings;
       setNotice(file ? ['底图已保存', ...(feedback ?? [])].join(' · ') : undoReplacement ? '已恢复替换前的底图与分区' : '已恢复默认底图');
     } catch (e) {
       setNotice('');
@@ -1937,7 +1941,7 @@ export function useAuroraEngine(canvasEnabled = false) {
       const rpt = res.cleanup_report;
       const adoptedCount = res.study.changes.canvas?.zones.length ?? 0;
       setNotice([opts.page_only ? '已切换底图页' : `已采纳 ${adoptedCount} 个房间`,
-        ...(rpt ? cadFeedback(rpt) : [])].join(' · '));
+        ...(rpt ? cadFeedback(rpt).slice(0, 1) : [])].join(' · '));
       return true;
     } catch (e) {
       setError(errorText(e));
@@ -1971,7 +1975,7 @@ export function useAuroraEngine(canvasEnabled = false) {
     workspace: displayWorkspace,
     run: async (a) => a(),
     reload: async () => {},
-    navigate: () => {},
+    navigate: page => setTab(page === 'materials' || page === 'sources' ? 'discover' : 'plan'),
     edit: () => {},
     importData: () => {},
   };

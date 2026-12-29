@@ -35,7 +35,9 @@ class Recognition:
         self.allowed = None if layers is None else {s.strip().casefold() for s in layers}
         self.lines, self.blocks, self.bridge = lines, blocks, bridge
         self.page_index = page_index
-        self.scale = float(calibration) if calibration else None
+        self.scale = float(calibration) if calibration is not None else None
+        if self.scale is not None and (not math.isfinite(self.scale) or self.scale <= 0):
+            raise ValueError("校准比例必须为有限正数。")
         self.labels = []
         self.raw = []
         self.segments = []
@@ -47,7 +49,7 @@ class Recognition:
         self.warning_codes = set()
         self.report = {
             "unit": "unknown", "suggestedScaleFactor": None, "scaleProvenance": "inferred",
-            "scaleConfirmed": bool(calibration), "pageIndex": page_index,
+            "scaleConfirmed": self.scale is not None, "pageIndex": page_index,
             "warnings": [], "truncation": {}, "rings": [], "excludedVoids": 0, "excludedReview": 0,
             "excludedNoise": 0, "removedInvalid": 0, "removedDuplicates": 0, "removedFrames": 0,
             "removedNoise": 0, "namedFromText": 0, "bridgedOpenings": 0, "skippedNoiseBlocks": 0,
@@ -76,8 +78,9 @@ class Recognition:
         return default
 
     def tolerances(self, pdf=False):
-        # Physical distances in metres. Without a scale use small, fixed
-        # source-unit thresholds and disable inferred doorway closures.
+        # Declared DXF units can size the geometric tolerances, but only an
+        # explicit calibration confirms scale. Never bridge from a size guess
+        # (suggested later in finish) or from PDF paper units.
         self.snap = .005 / self.scale if self.scale else (.1 if pdf else .001)
         self.merge = self.snap / 10
         self.error = .001 / self.scale if self.scale else (.05 if pdf else .001)
@@ -124,7 +127,8 @@ class Recognition:
         if declared:
             unit, factor = declared
             self.report.update(unit=unit, suggestedScaleFactor=factor, scaleProvenance="declared")
-            self.scale = self.scale or float(factor)
+            if self.scale is None:
+                self.scale = float(factor)
         elif not self.scale:
             self.warn("unknown_units", f"DXF 单位未声明或不支持（INSUNITS={unit_code}）。推测比例仅供参考，请两点校准。")
         self.tolerances()

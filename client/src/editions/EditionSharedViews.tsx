@@ -1,3 +1,4 @@
+import type { DraftTool } from '@/DrawingSurface';
 import { useDiscoveryJob, DiscoveryJobBar } from './useDiscoveryJob';
 import { guestUnavailable } from './providerCapabilities';
 import type { DiscoveryJob } from './discoveryJobs';
@@ -159,7 +160,14 @@ function detectWebGLSupport(): boolean {
 /* ==========================================================================
  * 1. LIVE SPATIAL CANVAS STAGE (Real DrawingSurface + ArchitecturalAxon3D)
  * ========================================================================== */
-export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = false, onImportFloorplan }: {
+export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = false, onImportFloorplan, drafting }: {
+  drafting?: {
+    tool: DraftTool | null;
+    start: (tool: DraftTool) => void;
+    consume: () => void;
+    closeDrawers: () => void;
+    contours?: React.ReactNode;
+  };
   engine: AuroraEngine;
   variant: Variant;
   theme?: 'dark' | 'light';
@@ -173,6 +181,9 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
     previewRef.current?.(null);
     engine.settleDatumGeometry();
   }, [engine.settleDatumGeometry]);
+  const editable = !engine.canvasLocked && !force2D;
+  const project = engine.scene?.board.project_id;
+  const hasDrawing = engine.floorplan || (project && engine.ctx.state.drawings.some(d => d.project_id === project));
   const show2D = force2D || engine.canvasView === '2d' || engine.canvasView === 'split';
   const show3D = !force2D && (engine.canvasView === '3d' || engine.canvasView === 'split');
 
@@ -188,12 +199,15 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
                 floorplan: engine.floorplan,
                 preview: engine.drawingPreview,
                 defaultDrawingId: engine.defaultPlanZone?.drawing_id,
-                disabled: engine.canvasLocked,
+                disabled: !editable,
                 editableGeometry: engine.editableGeometry,
                 constraints: engine.draft?.canvas?.constraints,
                 addRoom: engine.addRoom,
                 calibrate: engine.calibrate,
                 onImportFloorplan,
+                primary: drafting && { empty: !engine.source?.zones.length, contours: drafting.contours },
+                request: drafting?.tool ? { tool: drafting.tool, consume: drafting.consume } : undefined,
+                onDraftStart: drafting?.closeDrawers,
               } : undefined}
               board={engine.scene.board}
               computed={engine.current?.[engine.scheme].computed}
@@ -204,7 +218,7 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
               adoptionDisabled
               fixedStudy
               fixedScreenType={variant === 'b'}
-              liveEditEnabled={!engine.canvasLocked}
+              liveEditEnabled={editable}
               baseScaleFactor={engine.baseScaleFactor}
               scaleMultiplier={engine.scaleMultiplier}
               pointsByZone={engine.pointsByZone}
@@ -226,7 +240,9 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
       )}
 
       {show3D && (
-        <SelectedRoomAxon {...{ engine, variant, dark, uiPalette, previewRef }} />
+        <SelectedRoomAxon {...{ engine, variant, dark, uiPalette, previewRef }}
+          start={drafting && hasDrawing ? drafting.start : undefined}
+          onImportFloorplan={onImportFloorplan} />
       )}
     </div>
   );
@@ -234,7 +250,9 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
 
 // Keep pointer frames local to the axon. Re-rendering the drawing stage
 // here would compete with its direct SVG writes and reset pointer capture.
-function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef }: {
+function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start, onImportFloorplan }: {
+  start?: (tool: DraftTool) => void;
+  onImportFloorplan?: () => void;
   engine: AuroraEngine; variant: Variant; dark: boolean;
   uiPalette: 'nordic-fjord' | 'obsidian-noir' | 'studio-horizon';
   previewRef: { current: ((frame: LiveGeometryFrame | null) => void) | null };
@@ -262,7 +280,18 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef }: {
   return (
     <div className="ed-axon-wrap">
       {!axonPts || (engine.draft?.canvas && !engine.baseScaleFactor) ? (
-        <div className="ed-axon-badge mono">{engine.zone ? '校准比例后查看轴测' : '新增分区后查看轴测'}</div>
+        <div className={variant === 'b' ? 'dt-axon-empty' : 'ed-axon-badge mono'}>
+          {axonPts ? '校准比例后查看轴测' : '新增分区后查看轴测'}
+          {start ? (
+            <button type="button" disabled={engine.canvasLocked}
+              title={engine.canvasLocked ? '请先完成当前输入或等待同步' : undefined}
+              onClick={() => start(axonPts ? 'calibrate' : 'draw')}>
+              {axonPts ? '去平面校准比例' : '去平面新增分区'}
+            </button>
+          ) : variant === 'b' && onImportFloorplan && (
+            <button type="button" onClick={onImportFloorplan}>导入底图</button>
+          )}
+        </div>
       ) : <>
       <div className="ed-axon-badge mono">
         2.5D AXON // {engine.zone?.name.split(' · ')[0] ?? 'ZONE'} · H {engine.selectedWall.heightM}m · YAW {engine.axonYawDeg}°

@@ -359,13 +359,15 @@ function Wall({
             <button
               className="dt-primary"
               disabled={actions.disabled || !actions.canApplyZone}
+              title={actions.canApplyZone ? actions.zoneName : '请先在画布新增分区'}
               onClick={() => actions.onApply(card)}
             >
-              {appliedId === card.id ? '已应用至' : '应用至'} {actions.zoneName}
+              {actions.canApplyZone ? (appliedId === card.id ? '已应用至 ' : '应用至 ') + actions.zoneName : '请先在画布新增分区'}
             </button>
             <button
               className="dt-secondary"
-              disabled={actions.disabled}
+              disabled={actions.disabled || !actions.canApplyZone}
+              title={actions.canApplyZone ? undefined : '添加分区后可按用量比选，当前可先入池'}
               onClick={() => openDatumComparison(card, !inPool || Boolean(gapsChanged), actions.onAdd, onCompareCard)}
             >
               {inPool ? '去比选对决 →' : '入池并比选 →'}

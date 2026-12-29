@@ -815,12 +815,15 @@
     background: var(--hud-glass-float);
   }
 
+  & .dt-plan.is-underlay-mode :is(.ds-navigation, .ds-author-prompt, .ds-inline-dim-box, .ds-live-hud) {
+    display: none;
+  }
+
   & .dt-plan .dt-cad-drawer {
-    position: fixed;
-    top: 96px;
-    left: 112px;
-    z-index: 28;
-    display: inline-flex;
+    flex: none;
+    max-height: 18dvh;
+    overflow: auto;
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
@@ -833,11 +836,13 @@
 
   /* Open Full-Bleed Architectural Drawing Sheet */
   & .dt-sheet {
+    display: flex;
+    flex-direction: column;
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
     height: 100% !important;
-    padding: 96px 368px 80px 104px !important;
+    padding: 96px 368px 80px 112px !important;
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -845,12 +850,12 @@
   }
 
   & .dt-plan.is-inspector-collapsed .dt-sheet {
-    padding: 96px 32px 80px 104px !important;
+    padding: 96px 32px 80px 112px !important;
   }
 
   /* When Tracing-Glass Sheet is Open (Posture A): Frame Floorplan cleanly across Left Exposed Zone + Under Sheet */
   & .dt-plan.is-underlay-mode .dt-sheet {
-    padding: 40px 26vw 40px 102px !important;
+    padding: 40px 26vw 40px 112px !important;
   }
 
   & .dt-sheet .ed-stage-grid,
@@ -891,22 +896,39 @@
     fill: var(--ink) !important;
   }
 
-  & .dt-titleblock {
-    position: fixed;
-    left: 112px;
-    bottom: 20px;
-    z-index: 15;
-    display: inline-flex;
+  /* Reserve the same space for import feedback and the file caption.
+     Dismissing a notice must not move the plan between two clicks. */
+  & .dt-plan-status {
+    flex: 0 0 44px;
+    display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0;
-    background: transparent !important;
-    border: 0 !important;
-    font-size: 12px;
+    min-height: 0;
+    overflow: auto;
     color: var(--muted);
-    pointer-events: none;
+    font-size: 12px;
   }
-
+  & .dt-plan-status .dt-notice {
+    position: static;
+    transform: none;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: auto;
+    align-items: flex-start;
+    padding: 3px 8px;
+    font-size: 12px;
+    line-height: 17px;
+    box-shadow: none;
+    pointer-events: auto;
+  }
+  & .dt-plan-status .dt-titleblock {
+    display: flex;
+    min-width: 0;
+    gap: 10px;
+    white-space: nowrap;
+    align-items: center;
+    font-size: inherit;
+  }
+  & .dt-titleblock strong { overflow: hidden; text-overflow: ellipsis; }
   & .dt-titleblock span,
   & .dt-titleblock strong {
     background: transparent !important;
@@ -915,13 +937,26 @@
     color: inherit;
   }
 
-  & .dt-drawing-key {
-    position: fixed;
-    top: 100px;
-    left: 112px;
-    bottom: 84px;
-    width: 248px;
-    z-index: 27;
+  & .dt-stage-row {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+  & .dt-stage-row .ed-stage-grid {
+    min-width: 0;
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  & .dt-stage-row .ed-stage-grid.is-split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 10px;
+  }
+  & .dt-sheet .dt-drawing-key {
+    position: static;
+    order: -1;
+    flex: 0 0 min(38%, 248px);
+    max-height: 100%;
+    overflow: auto;
     background: var(--hud-pop-bg);
     backdrop-filter: blur(18px);
     border: 1px solid var(--hud-cut-edge);
@@ -966,6 +1001,10 @@
     color: var(--muted);
   }
 
+  & .dt-plan-inspector .dt-arrows {
+    flex: none;
+    flex-wrap: nowrap;
+  }
   & .dt-plan-inspector .dt-arrows button,
   & .dt-plan-inspector .dt-room-icon {
     background: transparent !important;
@@ -1618,16 +1657,6 @@
   }
 
   @container dt-sheet (max-width: 920px) {
-    & .dt-library {
-      grid-template-columns: minmax(0, 1fr) !important;
-    }
-
-    & .dt-inspect {
-      border-left: 0 !important;
-      border-top: 1px solid var(--hud-hairline) !important;
-      padding: 18px 0 0 !important;
-    }
-
     & .dt-tec-kpi-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 16px !important;
@@ -1846,6 +1875,14 @@
     padding-top: 0;
   }
 
+  /* Keep the independent scrollport above the cost controls in every channel. */
+  @media (min-width: 761px) {
+    &:not([data-presentation='true']) .dt-work:not(.dt-empty-stage, :has(.dt-frozen-board)) .dt-stage-scroll {
+      margin-bottom: 78px;
+      padding-bottom: 14px;
+      scroll-padding-bottom: 14px;
+    }
+  }
   & .dt-stage-scroll {
     flex: 1;
     min-height: 0;
@@ -2093,6 +2130,9 @@
   }
 
   & .dt-tele-action .dt-alert-btn {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: min(27vw, 320px);
     background: var(--hud-signal) !important;
     color: var(--hud-signal-fg) !important;
   }
@@ -2449,7 +2489,7 @@
   }
 
   & .dt-work .rn-lib-main {
-    gap: 10px !important;
+    gap: clamp(4px, calc(6dvh - 37px), 10px) !important;
   }
 
   /* Frameless Single-Hairline Top Command Strip (Zero Gray Slab!) */
@@ -2606,6 +2646,10 @@
     color: var(--hud-tick);
   }
 
+  & .dt-work .rn-lib-shell {
+    height: 100%;
+    overflow-y: auto;
+  }
   & .dt-work .rn-lib-stage {
     padding: 4px 0 0 !important;
   }
@@ -2615,6 +2659,42 @@
     grid-template-columns: minmax(0, 1fr) 316px;
     gap: 28px;
     align-items: start;
+  }
+
+  /* A single column used to put the selected item's actions after every SKU. */
+  @container (min-width: 540px) and (max-width: 920px) {
+    & .rn-lib-stage .dt-library {
+      grid-template-columns: minmax(0, 1fr) clamp(230px, 35cqw, 290px);
+      gap: 16px;
+      --card-w: 192px;
+    }
+    & .rn-lib-stage .dt-inspect {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      padding-left: 14px !important;
+    }
+    & .rn-lib-stage .dt-inspect-head { order: -2; }
+    & .rn-lib-stage .dt-inspect-actions { display: contents !important; }
+    & .rn-lib-stage .dt-inspect-cta-stack {
+      order: -1;
+      margin-bottom: 12px;
+    }
+    & .rn-lib-stage .dt-inspect-cta-stack button {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+  }
+  @container (max-width: 539px) {
+    & .rn-lib-stage .dt-library { grid-template-columns: minmax(0, 1fr); }
+    & .rn-lib-stage .dt-contact { max-height: 64cqh; overflow: auto; }
+    & .rn-lib-stage .dt-inspect {
+      position: static;
+      max-height: none;
+      border-left: 0 !important;
+      padding-left: 0 !important;
+    }
   }
 
   & .dt-library[data-size='紧凑'] {
@@ -3371,8 +3451,17 @@
     box-shadow: none !important;
   }
 
-  & .dt-work .rn-boq-table th,
-  & .dt-work .rn-boq-table td {
+  & .dt-work .ed-schedule-view .ed-boq-table {
+    min-width: 650px;
+    table-layout: fixed;
+  }
+  & .dt-work .ed-schedule-view .ed-boq-table :is(th, td) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-inline: 6px;
+  }
+  & .dt-work .ed-boq-table th,
+  & .dt-work .ed-boq-table td {
     border-color: var(--hud-hairline) !important;
     background: transparent !important;
   }
@@ -3746,6 +3835,109 @@
   & .ds-author-guide circle { fill: var(--paper); }
   & .ds-author-guide text { fill: var(--ink); }
 
+  & .dt-sheet .ds-canvas {
+    padding-bottom: 46px;
+  }
+  /* Dense curve samples remain interactive. Reveal the active point or zoom in. */
+  & .dt-sheet .ds-vertex-dot[data-dense]:not(.is-selected, :has(+ .ds-vertex-handle:hover)) {
+    opacity: 0;
+  }
+  & .dt-sheet .ds-navigation { bottom: 4px; right: 4px; }
+  & .dt-sheet .ds-tools {
+    flex: none;
+    overflow: auto;
+    max-height: 20dvh;
+    background: var(--hud-bar-bg);
+    color: var(--ink);
+  }
+  & .dt-sheet .ds-tools .ds-drafting { flex-wrap: wrap; min-width: 0; }
+  & .dt-sheet .ds-tools button[aria-pressed='true'] {
+    color: var(--hud-signal-text);
+    background: var(--hud-active-wash);
+  }
+  & .dt-sheet .ds-empty { background: transparent; color: var(--ink); }
+  & .dt-sheet .ds-empty :is(p, small) { color: var(--muted); }
+  & .dt-sheet .ds-empty button { color: var(--paper); background: var(--ink); }
+  & .dt-sheet :is(.ds-plan-actions, .ds-author-prompt) {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    color: var(--ink);
+    font-size: 13px;
+  }
+  & .dt-sheet :is(.ds-plan-actions, .ds-author-prompt, .dt-axon-empty) button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    min-height: 30px;
+    background: var(--hud-bar-bg);
+    color: var(--ink);
+    border: 1px solid var(--hud-hairline);
+    font: inherit;
+    white-space: nowrap;
+  }
+  & .dt-sheet :is(.ds-plan-actions, .ds-author-prompt, .dt-axon-empty) button:hover:not(:disabled) {
+    border-color: var(--hud-signal-text);
+  }
+  & .dt-sheet .ds-plan-actions button.dt-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  & .dt-sheet .ds-plan-actions button span { color: var(--hud-signal-text); }
+  & .dt-sheet .ds-author-prompt input {
+    background: var(--paper);
+    color: var(--ink);
+    width: 132px;
+    padding: 5px;
+    border: 1px solid var(--hud-hairline-strong);
+  }
+  & .dt-sheet .ds-author-prompt [role="alert"] { color: var(--ed-bad); }
+  & .dt-sheet .ds-live-hud {
+    bottom: auto;
+    top: 8px;
+    max-width: calc(100% - 24px);
+    background: var(--hud-pop-bg);
+    color: var(--ink);
+    border-color: var(--hud-signal);
+  }
+  & .dt-sheet .ds-canvas:has(.ds-inline-dim-box) .ds-live-hud,
+  & .dt-sheet .ds-live-hud:has(~ .ds-live-hud:not([hidden])) { display: none; }
+  & .dt-sheet .ds-inline-dim-box {
+    max-width: 100%;
+    color: var(--ink);
+    background: var(--hud-pop-bg);
+    border-color: var(--hud-signal);
+  }
+  & .dt-sheet .ds-inline-dim-box :is(input, label, button) { color: var(--ink); min-width: 0; }
+  & .dt-sheet .ds-inline-dim-ok { background: var(--hud-active-wash); border-color: var(--hud-signal); }
+  & .dt-sheet .ds-inline-dim-ok svg { width: 12px; height: 12px; cursor: inherit; }
+  & .dt-sheet .ed-axon-wrap, & .dt-sheet .ed-axon-badge {
+    background: var(--hud-bar-bg);
+    color: var(--ink);
+  }
+  & .dt-sheet .ed-axon-badge {
+    max-width: calc(100% - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .dt-axon-empty {
+    margin: auto;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    padding: 8px;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  &[data-theme='dark'] .dt-cad-svg-map image { filter: invert(1); }
+  & .dt-cad-empty { display: grid; gap: 6px; }
+  & .dt-cad-dialog .dt-actions { flex-wrap: wrap; }
   & .ds-navigation {
     color: var(--ink);
     background: var(--hud-glass-float);
@@ -3799,6 +3991,16 @@
     & button:hover { color: var(--hud-signal-text); }
   }
 
+  & .dt-work > .dt-notice {
+    position: static;
+    transform: none;
+    max-width: 100%;
+    align-self: center;
+    flex: none;
+    max-height: 72px;
+    overflow: auto;
+  }
+
   /* Native Create-Study Modal Harmonized with Active Skin */
   & .dt-create {
     border-radius: 0 !important;
@@ -3808,6 +4010,21 @@
     border-top: 2px solid var(--hud-signal);
     box-shadow: var(--hud-float-shadow);
   }
+
+  & .dt-create form {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(90dvh - 3rem - 4px);
+  }
+
+  & .dt-create-inputs {
+    min-height: 0;
+    overflow: auto;
+    padding: 4px;
+    margin: -4px;
+  }
+
+  & .dt-create form > [role='alert'] { max-height: 16dvh; overflow: auto; }
 
   & .dt-create input:not([type='checkbox']),
   & .dt-create select {

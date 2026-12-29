@@ -26,7 +26,8 @@ import { allocateSpatialRow, SURFACE_NAMES } from '@/spatialCost';
 import { formatAreaDisplay } from '@/nova/novaShared';
 import DetailDiagram from '@/DetailDiagram';
 import { Specimen } from './Specimen';
-import { CadContours } from './CadContours';
+import type { DraftTool } from '@/DrawingSurface';
+import { CadContours, CadContourDialog } from './CadContours';
 import { guestUnavailable } from '../providerCapabilities';
 import { cadFeedback } from '../studyCanvas';
 import { transitionDatumView } from './datumMotion';
@@ -47,6 +48,7 @@ export function DatumPlan({
   underlayMode = false,
   inspectorOpen = true,
   onToggleInspector,
+  notice,
 }: {
   engine: AuroraEngine;
   edit: (card: NovaCard) => void;
@@ -54,6 +56,7 @@ export function DatumPlan({
   underlayMode?: boolean;
   inspectorOpen?: boolean;
   onToggleInspector?: () => void;
+  notice?: React.ReactNode;
 }) {
   const file = useRef<HTMLInputElement>(null);
   const canImport = e.capabilities.floorplanImport;
@@ -62,27 +65,31 @@ export function DatumPlan({
     if (e.canImportFloorplan()) file.current?.click();
   };
   const [cadToolsOpen, setCadToolsOpen] = useState(false);
-  const sheet = useRef<HTMLDivElement>(null);
-  const drawer = useRef<HTMLDivElement>(null);
-  // Reserve only the portion of the drawing toolbar covered by the floating
-  // scheme chooser. Its height can change when import controls wrap.
+  const [cadOpen, setCadOpen] = useState(false);
+  const [draftTool, setDraftTool] = useState<DraftTool | null>(null);
+  const closeDrawers = () => {
+    setCadToolsOpen(false);
+    setKeyOpen(false);
+  };
+  const startDraft = (tool: DraftTool) => {
+    closeDrawers();
+    e.setCanvasView('2d');
+    setDraftTool(tool);
+  };
+  const openContours = () => {
+    setCadToolsOpen(false);
+    setCadOpen(true);
+  };
   useEffect(() => {
-    const panel = drawer.current, stage = sheet.current;
-    if (!cadToolsOpen || !panel || !stage) return;
-    const measure = () => {
-      const top = stage.getBoundingClientRect().top + parseFloat(getComputedStyle(stage).paddingTop);
-      stage.style.setProperty('--ds-tools-inset', Math.max(0, panel.getBoundingClientRect().bottom + 8 - top) + 'px');
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(panel);
-    observer.observe(stage);
-    return () => { observer.disconnect(); stage.style.removeProperty('--ds-tools-inset'); };
-  }, [cadToolsOpen, underlayMode]);
+    setDraftTool(null);
+    setCadOpen(false);
+  }, [e.saved?.study.id]);
   const [renamingZoneId, setRenamingZoneId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
   const [keyOpen, setKeyOpen] = useState<boolean>(readKeyOpen);
 
   const toggleKey = () => {
+    setCadToolsOpen(false);
     setKeyOpen((prev) => {
       const next = !prev;
       try {
@@ -130,6 +137,13 @@ export function DatumPlan({
     card && surface === 'floor' && e.scheme === 'baseline'
       ? (matchedSpatialRow ?? e.compareRow(card))
       : matchedSpatialRow;
+  const finishRename = () => {
+    const next = renameDraft.trim();
+    if (zone && renamingZoneId === zone.id && !e.canvasLocked && !disabled && next && next !== zone.name) {
+      e.renameRoom(next);
+    }
+    setRenamingZoneId(null);
+  };
   const isRenaming = Boolean(zone && renamingZoneId === e.selectedId && !e.canvasLocked);
 
   // Per-surface allocated status & room subtotal (powers the 3 surface tabs + sticky room footer)
@@ -232,7 +246,7 @@ export function DatumPlan({
               ))}
             </div>
             <button aria-disabled={!canImport || e.canvasLocked || e.hasDraft}
-              title={canImport ? undefined : guestUnavailable.floorplanImport}
+              title={!canImport ? guestUnavailable.floorplanImport : e.hasDraft ? '请先保存或撤销当前修改' : undefined}
               onClick={importFloorplan}>
               导入底图
             </button>
@@ -251,7 +265,7 @@ export function DatumPlan({
               <button
                 type="button"
                 aria-expanded={cadToolsOpen}
-                onClick={() => setCadToolsOpen((v) => !v)}
+                onClick={() => { setKeyOpen(false); setCadToolsOpen((v) => !v); }}
               >
                 <span>画布工具</span>
                 <ChevronDown size={12} className={cadToolsOpen ? 'dt-rot-180' : ''} />
@@ -259,47 +273,7 @@ export function DatumPlan({
             </div>
           </div>
         )}
-        {!underlayMode && cadToolsOpen && (
-          <div ref={drawer} className="dt-cad-drawer">
-            <select
-              id="dt-cad-scheme"
-              name="cad_scheme"
-              aria-label="画布方案"
-              value={e.scheme}
-              onChange={(ev) => e.setScheme(ev.target.value as typeof e.scheme)}
-            >
-              <option value="baseline">方案 A · 基准</option>
-              <option value="replacement">方案 B · 推演</option>
-            </select>
-            {canImport && e.floorplan && (
-              <button disabled={e.canvasLocked} onClick={() => void e.moveFloorplan()}>
-                恢复底图
-              </button>
-            )}
-            <CadContours key={e.floorplan?.id} engine={e} />
-            {canImport && e.floorplan?.rollback_revision && (
-              <button disabled={e.canvasLocked || e.hasDraft} onClick={() => void e.moveFloorplan(undefined, true)}>
-                恢复替换前版本
-              </button>
-            )}
-            {e.floorplan && (
-              <details className="dt-cad-disclosure">
-                <summary>底图说明{e.floorplan.page_count ? ` · 第 ${(e.floorplan.page_index ?? 0) + 1} 页` : ''}</summary>
-                {Array.from(new Set([...e.floorplan.warnings, ...(e.floorplan.cleanup_report
-                  ? cadFeedback(e.floorplan.cleanup_report) : [])])).map(text => <p key={text}>{text}</p>)}
-              </details>
-            )}
-            <button
-              disabled={!e.canExport}
-              title={e.capabilities.serverFileExports ? undefined : guestUnavailable.serverFileExports}
-              onClick={() => void e.exportCadDxf(e.floorplan?.format === 'dxf' ? 'source_copy' : 'overlay')}
-            >
-              导出 DXF
-            </button>
-          </div>
-        )}
         <div
-          ref={sheet}
           className="dt-sheet"
           data-drag-over={dragOver || undefined}
           data-view={underlayMode ? '2d' : e.canvasView}
@@ -320,81 +294,135 @@ export function DatumPlan({
             if (f && !underlayMode) void e.moveFloorplan(f);
           }}
         >
-          <LiveCanvasStage engine={e} variant="b" theme={theme} force2D={underlayMode}
-            onImportFloorplan={underlayMode ? undefined : importFloorplan} />
-          {!underlayMode && (
-          <aside id="dt-drawing-key" className="dt-drawing-key">
-            <div className="dt-key-head">
-              <h3>区域明细</h3>
-              <button
-                type="button"
-                className="dt-key-close"
-                aria-label="收起区域明细"
-                title="收起区域明细释放画布宽度"
-                onClick={toggleKey}
+          {!underlayMode && cadToolsOpen && (
+            <div className="dt-cad-drawer">
+              <select
+                id="dt-cad-scheme"
+                name="cad_scheme"
+                aria-label="画布方案"
+                value={e.scheme}
+                onChange={(ev) => e.setScheme(ev.target.value as typeof e.scheme)}
               >
-                收起
+                <option value="baseline">方案 A · 基准</option>
+                <option value="replacement">方案 B · 推演</option>
+              </select>
+              {canImport && e.floorplan && (
+                <button disabled={e.canvasLocked || e.hasDraft} title={e.hasDraft ? '请先保存或撤销当前修改' : '移除导入的底图并恢复默认底图'} onClick={() => void e.moveFloorplan()}>
+                  恢复底图
+                </button>
+              )}
+              <CadContours engine={e} onOpen={openContours} />
+              {canImport && e.floorplan?.rollback_revision && (
+                <button disabled={e.canvasLocked || e.hasDraft} title={e.hasDraft ? '请先保存当前修改' : undefined} onClick={() => void e.moveFloorplan(undefined, true)}>
+                  恢复替换前版本
+                </button>
+              )}
+              {e.floorplan && (
+                <details className="dt-cad-disclosure">
+                  <summary>底图说明{e.floorplan.page_count ? ` · 第 ${(e.floorplan.page_index ?? 0) + 1} 页` : ''}</summary>
+                  <p>{e.floorplan.filename}</p>
+                  {Array.from(new Set([...e.floorplan.warnings, ...(e.floorplan.cleanup_report
+                    ? cadFeedback(e.floorplan.cleanup_report) : [])])).map(text => <p key={text}>{text}</p>)}
+                </details>
+              )}
+              <button
+                disabled={!e.canExport}
+                title={!e.capabilities.serverFileExports ? guestUnavailable.serverFileExports : e.hasDraft ? '请先保存当前修改' : !e.canExport ? '请先等待同步完成并核对版本' : undefined}
+                onClick={() => void e.exportCadDxf(e.floorplan?.format === 'dxf' ? 'source_copy' : 'overlay')}
+              >
+                导出 DXF
               </button>
             </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>区域</th>
-                  <th>图形</th>
-                  <th>计价 m²</th>
-                </tr>
-              </thead>
-              <tbody>
-                {zones.map((z) => {
-                  const polygon = e.pointsByZone[z.id] ?? z.points;
-                  const scale =
-                    e.current?.spatial_inputs.scales[z.id] ??
-                    (z.drawing_id === e.zone?.drawing_id ? e.baseScaleFactor : null);
-                  return (
-                    <tr key={z.id} data-selected={z.id === e.selectedId}>
-                      <th>
-                        <button onClick={() => e.selectZone(z.id)}>{z.name.split(' · ')[0]}</button>
-                      </th>
-                      <td ref={el => { e.refs.geometryAreaRefs.current[z.id] = el; }}>{polygon && scale ? polygonAreaM2(polygon, Number(scale)).toFixed(2) : '—'}</td>
-                      <td
-                        ref={(el) => {
-                          e.refs.zoneAreaRefs.current[z.id] = el;
-                        }}
-                      >
-                        {formatAreaDisplay(e.draft?.measurements[z.id]?.quantity)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-            <div className="dt-key-bottom">
-              <strong>图例 · 地面</strong>
-              {[
-                ...new Map(
-                  zones.map((z) => {
-                    const id = e.materialKey(z.id, e.scheme);
-                    const material = e.allCards.find((c) => c.applyToken === id || c.id === id);
-                    return [id, material] as const;
-                  }),
-                ).values(),
-              ].map(
-                (m) =>
-                  m && (
-                    <p key={m.id}>
-                      <i style={{ backgroundColor: m.color }} />
-                      {m.name}
-                    </p>
-                  ),
-              )}
-            </div>
-          </aside>
           )}
+          {cadOpen && e.floorplan && !underlayMode && (
+            <CadContourDialog key={e.floorplan.id} engine={e} onClose={() => setCadOpen(false)} start={startDraft} />
+          )}
+          <div className="dt-stage-row">
+            <LiveCanvasStage engine={e} variant="b" theme={theme} force2D={underlayMode}
+              drafting={underlayMode ? undefined : {
+                tool: draftTool, start: startDraft, consume: () => setDraftTool(null), closeDrawers,
+                contours: !cadToolsOpen && e.capabilities.cadContourExtraction && (
+                  <CadContours engine={e} onOpen={openContours} primary={!zones.length} />
+                ),
+              }}
+              onImportFloorplan={underlayMode ? undefined : importFloorplan} />
+            {!underlayMode && (
+            <aside id="dt-drawing-key" className="dt-drawing-key">
+              <div className="dt-key-head">
+                <h3>区域明细</h3>
+                <button
+                  type="button"
+                  className="dt-key-close"
+                  aria-label="收起区域明细"
+                  title="收起区域明细释放画布宽度"
+                  onClick={toggleKey}
+                >
+                  收起
+                </button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>区域</th>
+                    <th>图形</th>
+                    <th>计价 m²</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {zones.map((z) => {
+                    const polygon = e.pointsByZone[z.id] ?? z.points;
+                    const scale =
+                      e.current?.spatial_inputs.scales[z.id] ??
+                      (z.drawing_id === e.zone?.drawing_id ? e.baseScaleFactor : null);
+                    return (
+                      <tr key={z.id} data-selected={z.id === e.selectedId}>
+                        <th>
+                          <button onClick={() => e.selectZone(z.id)}>{z.name.split(' · ')[0]}</button>
+                        </th>
+                        <td ref={el => { e.refs.geometryAreaRefs.current[z.id] = el; }}>{polygon && scale ? polygonAreaM2(polygon, Number(scale)).toFixed(2) : '—'}</td>
+                        <td
+                          ref={(el) => {
+                            e.refs.zoneAreaRefs.current[z.id] = el;
+                          }}
+                        >
+                          {formatAreaDisplay(e.draft?.measurements[z.id]?.quantity)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {!zones.length && <p>绘制或采纳分区后显示面积。</p>}
+              <div className="dt-key-bottom">
+                <strong>图例 · 地面</strong>
+                {[
+                  ...new Map(
+                    zones.map((z) => {
+                      const id = e.materialKey(z.id, e.scheme);
+                      const material = e.allCards.find((c) => c.applyToken === id || c.id === id);
+                      return [id, material] as const;
+                    }),
+                  ).values(),
+                ].map(
+                  (m) =>
+                    m && (
+                      <p key={m.id}>
+                        <i style={{ backgroundColor: m.color }} />
+                        {m.name}
+                      </p>
+                    ),
+                )}
+              </div>
+            </aside>
+            )}
+          </div>
           {!underlayMode && (
-            <div className="dt-titleblock">
-              <span>A-01</span>
-              <strong>{e.floorplan?.filename || e.studyName}</strong>
-              <span>平面图　m / m²</span>
+            <div className="dt-plan-status">
+              {notice || <div className="dt-titleblock">
+                <span>A-01</span>
+                <strong title={e.floorplan?.filename || e.studyName}>{e.floorplan?.filename || e.studyName}</strong>
+                <span>{e.canvasView === '3d' ? '轴测图' : '平面图'}　m / m²</span>
+              </div>}
             </div>
           )}
         </div>
@@ -407,15 +435,9 @@ export function DatumPlan({
           {isRenaming ? (
             <form
               className="dt-rename-form"
-              onSubmit={(ev) => {
-                ev.preventDefault();
-                if (!zone || renamingZoneId !== zone.id || e.canvasLocked || disabled) {
-                  setRenamingZoneId(null);
-                  return;
-                }
-                const next = renameDraft.trim();
-                if (next && next !== zone.name) e.renameRoom(next);
-                setRenamingZoneId(null);
+              onSubmit={(ev) => { ev.preventDefault(); finishRename(); }}
+              onBlur={(ev) => {
+                if (!ev.currentTarget.contains(ev.relatedTarget)) finishRename();
               }}
             >
               <input
@@ -426,7 +448,7 @@ export function DatumPlan({
                 disabled={disabled || e.canvasLocked}
                 onChange={(ev) => setRenameDraft(ev.target.value)}
                 onKeyDown={(ev) => {
-                  if (ev.key === 'Escape') setRenamingZoneId(null);
+                  if (!ev.nativeEvent.isComposing && ev.key === 'Escape') setRenamingZoneId(null);
                 }}
               />
               <button
@@ -450,7 +472,7 @@ export function DatumPlan({
             <div className="dt-room">
               <div className="dt-room-title">
                 <div className="dt-room-name-row">
-                  <h2>{header[0] || '选择分区'}</h2>
+                  <h2 title={zone?.name}>{header[0] || '选择分区'}</h2>
                   {zone && (
                     <div className="dt-room-tools">
                       <button
@@ -469,7 +491,7 @@ export function DatumPlan({
                       <button
                         type="button"
                         className="dt-room-icon"
-                        disabled={e.canvasLocked}
+                        disabled={disabled || e.canvasLocked}
                         title="删除当前分区"
                         aria-label="删除当前分区"
                         onClick={() => {
@@ -487,6 +509,8 @@ export function DatumPlan({
                 <button
                   type="button"
                   aria-label="上一个分区"
+                  disabled={zones.length < 2}
+                  title={zones.length < 2 ? '至少需要两个分区' : undefined}
                   onClick={() => locate(zones.findIndex((z) => z.id === e.selectedId) - 1)}
                 >
                   <ChevronLeft size={14} />
@@ -494,6 +518,8 @@ export function DatumPlan({
                 <button
                   type="button"
                   aria-label="下一个分区"
+                  disabled={zones.length < 2}
+                  title={zones.length < 2 ? '至少需要两个分区' : undefined}
                   onClick={() => locate(zones.findIndex((z) => z.id === e.selectedId) + 1)}
                 >
                   <ChevronRight size={14} />
@@ -585,6 +611,7 @@ export function DatumPlan({
                       ref={e.refs.areaInputRef}
                       value={e.area}
                       readOnly={!!e.draft?.canvas}
+                      title={e.draft?.canvas ? '按分区轮廓和比例自动计算，调整边长可修改面积' : undefined}
                       disabled={!zone || !!zone.locked || e.busy || !!e.uncertain}
                       onChange={(ev) => e.setArea(ev.target.value)}
                       onKeyDown={(ev) => {
@@ -709,7 +736,7 @@ export function DatumPlan({
           <section className="dt-flat-sec">
             <div className="dt-sec-bar">
               <h3>选材与单价</h3>
-              {surface === 'floor' && e.scheme === 'replacement' && (
+              {zone && surface === 'floor' && e.scheme === 'replacement' && (
                 <button type="button" className="dt-text-link" onClick={() => e.setScheme('baseline')}>
                   切回基准方案
                 </button>
@@ -729,7 +756,7 @@ export function DatumPlan({
                   if (!next || !await e.applyCard(next)) e.setNotice('地面材料未应用，请核对分区和材料状态。');
                 }}
               >
-                <option value="">选择地面材料</option>
+                <option value="" disabled>选择地面材料</option>
                 {e.allCards
                   .filter((c) => c.domain === 'floor' && c.applyToken)
                   .map((c) => (
@@ -865,7 +892,7 @@ export function DatumPlan({
               </div>
             ) : (
               <p className="dt-empty-hint">
-                当前部位暂未启用饰面材料，不计入房间造价。选择上方材料即可纳入算量。
+                {zone ? '选择上方材料即可纳入算量。' : '请先在平面上绘制或采纳分区，再配置材料。'}
               </p>
             )}
           </section>
@@ -880,7 +907,7 @@ export function DatumPlan({
                     ? '墙地收口节点'
                     : '灯槽与收边节点'}
               </h3>
-              {node && (
+              {zone && node && (surface !== 'floor' || splice.enabled) && (
                 <small className="dt-node-price">
                   {node.unitPrice != null ? fmtUnitPrice(node.unitPrice, 'm') : '待填价'}
                 </small>

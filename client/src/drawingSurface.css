@@ -80,7 +80,6 @@
 
 .decision-workbench .ds-tools:has(.ds-drafting) { flex-wrap: wrap }
 .dt-sheet[data-cad-tools="open"] .drawing-surface .ds-tools {
-  margin-top: var(--ds-tools-inset, 0);
   max-height: min(200px, 26dvh);
   overflow-y: auto;
 }

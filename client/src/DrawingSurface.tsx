@@ -43,7 +43,11 @@ export type LiveGeometryFrame =
 
 export type LiveGeometryCommit = LiveGeometryFrame & { noteOverride?: string };
 
+export type DraftTool = 'draw' | 'calibrate';
 type Authoring = {
+  request?: { tool: DraftTool; consume: () => void };
+  onDraftStart?: () => void;
+  primary?: { empty: boolean; contours?: React.ReactNode };
   floorplan?: Floorplan | null;
   preview?: string;
   defaultDrawingId?: string | null;
@@ -230,7 +234,7 @@ export default function DrawingSurface({
   const renderedView = useRef(viewport);
   const wheelFrame = useRef<number | null>(null);
   const [rotation, setRotation] = useState(0);
-  const [tool, setTool] = useState<'draw' | 'calibrate' | null>(null);
+  const [tool, setTool] = useState<DraftTool | null>(null);
   const [panMode, setPanMode] = useState(false);
   const [spaceHeld, setSpaceHeld] = useState(false);
   const panGesture = useRef(false);
@@ -302,6 +306,7 @@ export default function DrawingSurface({
   const drawing = imported
     ? { ...imported, revision: 1, document_id: '', scale_factor: null, scale_confirmed: false, regions: [] }
     : drawings.find(d => d.id === drawingId) ?? preferred;
+  const canAdopt = !fixedStudy && !adoptionDisabled;
   const selectedZone = board.zones.find(z => selected.includes(z.id));
 
   const drawingScaleNum = baseScaleFactor && baseScaleFactor > 0
@@ -313,6 +318,7 @@ export default function DrawingSurface({
   const geometryScale = activeScaleFactor ?? (authoring?.editableGeometry ? 0 : null);
 
   function openTool(next: typeof tool) {
+    if (next) authoring?.onDraftStart?.();
     setTool(next);
     setPanMode(false);
     paintSnap();
@@ -413,6 +419,14 @@ export default function DrawingSurface({
       if (vertexDrag.current || spliceDrag.current || scaleDragging.current) onLiveGeometryEnd?.();
     };
   }, [onLiveGeometryEnd]);
+
+  // A request can come from the axon while this drawing is still mounting.
+  // Consume it once, after the image and its coordinate system are ready.
+  useEffect(() => {
+    if (!authoring?.request || !loaded || authoring.disabled) return;
+    openTool(authoring.request.tool);
+    authoring.request.consume();
+  }, [authoring?.request, loaded, authoring?.disabled]);
 
   const bounds = view?.pages.find(p => p.page === page);
   const displayWidth = (rotation % 180 ? bounds?.height : bounds?.width) ?? 1;
@@ -1025,7 +1039,10 @@ export default function DrawingSurface({
         if (!e.repeat) setSnap(s => ({ ...s, enabled: !s.enabled }));
         return;
       }
-      if (tool) return;
+      if (tool) {
+        if (e.key === 'Escape') openTool(null);
+        return;
+      }
       if (e.key === 'Escape') {
         if (vd) cancelPointerGeometry(vd.pointerId);
         setTarget(null);
@@ -1075,7 +1092,7 @@ export default function DrawingSurface({
         <FileUp size={30} />
         <h2>从建筑图纸开始</h2>
         <p>导入 PDF、DXF 或平面图片，保留墙线、门窗与文字，再校准比例并叠加材料区域。</p>
-        {(!authoring || canDirectImport) && <button
+        {((!fixedStudy && !authoring) || canDirectImport) && <button
           onClick={() => (canDirectImport ? authoring.onImportFloorplan?.() : ctx.navigate('projects'))}
         >
           {canDirectImport ? '导入底图（PDF / DXF / 图片）' : '去项目导入图纸'}
@@ -1125,13 +1142,16 @@ export default function DrawingSurface({
     if (tool === 'calibrate' && marks.length >= 2) return;
     const raw = sourcePoint(event.clientX, event.clientY);
     const point = raw && tool === 'draw' ? draftSnap(raw, event).point : raw;
-    if (!point) return;
+    if (!point) { setToolError('请在底图范围内选点。'); return; }
     const last = marks.at(-1);
     if (tool === 'draw' && marks.length >= 3 && (event.detail > 1 || nearMark(point, marks[0], 10))) {
       finishDrawing();
       return;
     }
-    if (last && nearMark(last, point, 2)) return;
+    if (last && nearMark(last, point, 2)) {
+      setToolError('请与上一点拉开距离。');
+      return;
+    }
     if (marks.length >= EDIT_VERTEX_LIMIT) { setToolError('最多可绘制 59 个顶点。'); return; }
     setToolError('');
     setMarks([...marks, point]);
@@ -1159,10 +1179,30 @@ export default function DrawingSurface({
       ...(marks.length ? { draft: [...marks, marks[0]] } : {}) }), settings: snap, viewScale: screenScale || 1,
       shiftKey: event.shiftKey, altKey: event.altKey, grid: { ...grid, origin, stepUnits: metrics.stepUnits } });
 
+  const prompt = tool && (
+    <form className="ds-author-prompt" onSubmit={(event) => { event.preventDefault(); if (tool === 'calibrate') applyCalibration(); else finishDrawing(); }}>
+      {tool === 'calibrate' && marks.length === 2 ? (
+        <>
+          <input autoFocus aria-label="实际长度" placeholder="3600mm 或 3.6m" maxLength={32} value={knownLength} onChange={(e) => setKnownLength(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Escape') openTool(null); }} />
+          <button type="submit" disabled={authoring?.disabled}>应用比例</button>
+        </>
+      ) : (
+        <>
+          <span role="status">{tool === 'draw' ? `点击顶点 · ${marks.length} 点` : `在底图上选点 ${marks.length === 0 ? 'A' : 'B'}`}</span>
+          {tool === 'draw' && <button type="submit" disabled={marks.length < 3 || authoring?.disabled}>完成绘制</button>}
+        </>
+      )}
+      <button type="button" onClick={() => openTool(null)}>取消</button>
+      {toolError && <span role="alert">{toolError}</span>}
+    </form>
+  );
+  const primary = authoring?.primary;
+  const draftHint = error || (!loaded ? '正在载入图纸' : authoring?.disabled ? '请先完成当前输入或等待同步' : undefined);
   return (
     <div className="drawing-surface">
       <div className="ds-toolbar">
-        {fixedStudy && drawings.length === 1 ? (
+        {fixedStudy && (imported || drawings.length === 1) ? (
           <span className="ds-filename" title={drawing.filename}>{drawing.filename}</span>
         ) : (
           <select aria-label="底图文件" value={drawing.id} onChange={e => { setDrawingId(e.target.value); setPage(1); }}>
@@ -1174,9 +1214,9 @@ export default function DrawingSurface({
             {view?.pages.map(p => <option key={p.page} value={p.page}>第 {p.page} 页</option>)}
           </select>
         )}
-        <a href={url(`documents/${drawing.document_id}/file`, ctx.workspace)} target="_blank" rel="noreferrer">原文件</a>
+        {Boolean(drawing.document_id) && <a href={url(`documents/${drawing.document_id}/file`, ctx.workspace)} target="_blank" rel="noreferrer">原文件</a>}
         <span className="ds-version">v{drawing.revision}</span>
-        {matching.length > 0 && !adoptionDisabled && (
+        {matching.length > 0 && canAdopt && (
           <>
             {drawing.format.toLowerCase() === 'dxf' && (
               <select aria-label="DXF 导出模式" title="独立叠加适用于旧版 DXF；原图副本要求 R2004 及以上" value={exportMode} onChange={e => setExportMode(e.target.value as 'overlay' | 'source_copy')}>
@@ -1196,8 +1236,19 @@ export default function DrawingSurface({
         )}
       </div>
 
+      {primary && (tool ? prompt : (
+        <div className="ds-plan-actions" role="group" aria-label="平面绘制">
+          {primary.contours}
+          <button type="button" disabled={!!draftHint} title={draftHint} onClick={() => openTool('calibrate')}>
+            <Ruler size={14} />校准比例{baseScaleFactor && <span>✓ 已校准</span>}
+          </button>
+          <button type="button" disabled={!!draftHint} title={draftHint} onClick={() => openTool('draw')}>
+            <Plus size={14} />{primary.empty ? '手绘分区' : '新增分区'}
+          </button>
+        </div>
+      ))}
       <div className="ds-tools">
-        {!fixedStudy && (
+        {canAdopt && (
           <button className={boundaryMode ? 'active' : ''} aria-label="选择候选边界" aria-pressed={boundaryMode} onClick={() => { setBoundaryMode(!boundaryMode); setSourceRegionId(''); }}>
             <ScanLine size={16} /><span>边界</span>
           </button>
@@ -1217,6 +1268,7 @@ export default function DrawingSurface({
               <select aria-label="网格原点" value={grid.originMode} onChange={e => {
                 const originMode = e.target.value as GridSettings['originMode'];
                 setGrid({ ...grid, originMode });
+                if (originMode === 'custom' && !grid.customOrigin) openTool(null);
                 setPicking(originMode === 'custom' && !grid.customOrigin);
               }}>
                 <option value="room">房间角点</option><option value="drawing">图纸原点</option><option value="custom">自定义原点</option>
@@ -1277,7 +1329,7 @@ export default function DrawingSurface({
           </div>
         )}
 
-        {authoring && (
+        {authoring && !primary && (
           <div className="ds-author-tools">
             <button type="button" aria-pressed={tool === 'calibrate'} disabled={!loaded || authoring.disabled} onClick={() => openTool(tool === 'calibrate' ? null : 'calibrate')}>
               <Ruler size={13} />校准比例
@@ -1316,24 +1368,7 @@ export default function DrawingSurface({
               <button type="button" aria-label="适合图面" onClick={fit}>适合</button>
             </div>
           )}
-          {tool && (
-            <form className="ds-author-prompt" onSubmit={(event) => { event.preventDefault(); if (tool === 'calibrate') applyCalibration(); else finishDrawing(); }}>
-              {tool === 'calibrate' && marks.length === 2 ? (
-                <>
-                  <input autoFocus aria-label="实际长度" placeholder="3600mm 或 3.6m" maxLength={32} value={knownLength} onChange={(e) => setKnownLength(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === 'Escape') openTool(null); }} />
-                  <button type="submit" disabled={authoring?.disabled}>应用比例</button>
-                </>
-              ) : (
-                <>
-                  <span role="status">{tool === 'draw' ? `点击顶点 · ${marks.length} 点` : `在底图上选点 ${marks.length === 0 ? 'A' : 'B'}`}</span>
-                  {tool === 'draw' && <button type="submit" disabled={marks.length < 3 || authoring?.disabled}>完成绘制</button>}
-                </>
-              )}
-              <button type="button" onClick={() => openTool(null)}>取消</button>
-              {toolError && <span role="alert">{toolError}</span>}
-            </form>
-          )}
+          {!authoring?.primary && prompt}
           {!loaded && <div className="ds-loading" role="status">正在加载图纸…</div>}
           {liveEditEnabled && selectedWallPts.length - 1 > EDIT_VERTEX_LIMIT && (
             <div className="ds-live-hud" role="status">当前轮廓有 {selectedWallPts.length - 1} 个顶点，超过 {EDIT_VERTEX_LIMIT} 个的轮廓仅支持查看和拼接。</div>
@@ -1450,8 +1485,8 @@ export default function DrawingSurface({
                   const curLenM = Math.hypot(b[0] - a[0], b[1] - a[1]) * activeScaleFactor;
                   const cRect = canvasRef.current.getBoundingClientRect();
                   const pRect = dimEl.getBoundingClientRect();
-                  const x = Math.max(112, Math.min(cRect.width - 112, pRect.left - cRect.left + pRect.width * 0.5));
-                  const y = Math.max(26, Math.min(cRect.height - 26, pRect.top - cRect.top + pRect.height * 0.5));
+                  const x = Math.max(120, Math.min(cRect.width - 120, pRect.left - cRect.left + pRect.width * 0.5));
+                  const y = Math.max(26, Math.min(cRect.height - (fixedScreenType ? 72 : 26), pRect.top - cRect.top + pRect.height * 0.5));
                   setTarget({ zoneId: targetZone.id, edgeIndex: dEdgeIdx });
                   if (target.closest('[data-dim-lock]')) { toggleLock(targetZone.id, dEdgeIdx); return; }
                   setInlineDim({ zoneId: targetZone.id, edgeIndex: dEdgeIdx, value: Number(curLenM.toFixed(6)) + 'm',
@@ -1771,7 +1806,7 @@ export default function DrawingSurface({
                 key={`${preview}-${retry}`}
                 className={drawing.format.toLowerCase() === 'dxf' ? 'ds-vector-preview' : 'ds-raster-preview'}
                 href={preview}
-                style={authoring ? { opacity: showUnderlay ? (authoring.editableGeometry && overlay ? .45 : 1) : 0 } : undefined}
+                style={authoring ? { opacity: showUnderlay ? (authoring.editableGeometry && overlay && matching.length ? .45 : 1) : 0 } : undefined}
                 pointerEvents="none"
                 x={0}
                 y={0}
@@ -1779,7 +1814,7 @@ export default function DrawingSurface({
                 height={bounds!.height}
                 preserveAspectRatio="none"
                 onLoad={() => setLoaded(true)}
-                onError={() => { setLoaded(false); setError('原图加载失败。未显示材料叠加，请重试或查看原文件。'); }}
+                onError={() => { setLoaded(false); setError('原图加载失败，请重试或重新导入底图。'); }}
               />
 
               {liveEditEnabled && grid.visible && metrics.minor > 0 && <rect width={bounds!.width} height={bounds!.height}
@@ -1930,6 +1965,27 @@ export default function DrawingSurface({
                     {/* 5b. Whole-room label, independent of finish split */}
                     {showDims && overlay && (!compact || isSelected) && roomView.length >= 3 && (() => {
                       const [lx, ly] = room.anchor;
+                      let label = z.name.split(' · ')[0];
+                      if (fixedScreenType && screenScale) {
+                        // Keep text inside the room at fit zoom. The full name remains
+                        // available in the inspector, ledger and polygon title.
+                        const box = polygonBounds(roomView);
+                        const width = Math.min(lx - box.minX, box.maxX - lx) * 2 * screenScale;
+                        const height = Math.min(ly - box.minY, box.maxY - ly) * 2 * screenScale;
+                        const inset = isSelected && activeScaleFactor && liveEditEnabled && !compact;
+                        const space = width - (inset ? 104 : 8);
+                        if (space < 76 || height < (inset ? 100 : 40)) return null;
+                        let used = 0;
+                        const visible = [];
+                        for (const char of label) {
+                          used += char.charCodeAt(0) < 128 ? 10 : 16;
+                          if (used > space) {
+                            label = visible.slice(0, -2).join('') + '…';
+                            break;
+                          }
+                          visible.push(char);
+                        }
+                      }
                       const areaVal = activeScaleFactor != null ? polygonAreaM2(roomPts, activeScaleFactor) : null;
                       return (
                         <g
@@ -1940,7 +1996,7 @@ export default function DrawingSurface({
                           aria-hidden="true"
                         >
                           <text textAnchor="middle" fontSize={screenScale ? 16 / screenScale : dimFontSize * 1.12} dy={areaVal != null ? -dimFontSize * 0.3 : 0}>
-                            {z.name.split(' · ')[0]}
+                            {label}
                           </text>
                           {areaVal != null && (
                             <text ref={el => { areaRefs.current[z.id] = el; }} className="ds-zone-label-area" textAnchor="middle" fontSize={screenScale ? 12 / screenScale : dimFontSize * 0.94} dy={screenScale ? 14 / screenScale : dimFontSize * 1.08}>
@@ -2065,10 +2121,16 @@ export default function DrawingSurface({
                     {/* 7. Draggable Vertex Control Points (double-click to delete when > 3 vertices) */}
                     {overlay && isSelected && editableRing && roomView.slice(0, numEdges).map((p, i) => {
                       const vKey = `${z.id}:${i}`;
+                      const prev = roomView[(i + numEdges - 1) % numEdges];
+                      const next = roomView[(i + 1) % numEdges];
+                      const tight = fixedScreenType && liveEditEnabled &&
+                        Math.max(Math.hypot(prev[0] - p[0], prev[1] - p[1]),
+                          Math.hypot(next[0] - p[0], next[1] - p[1])) < vertexRadius * 3;
                       return (
                         <g key={i}>
                           <circle
                             ref={el => { vertexRefs.current[vKey] = el; }}
+                            data-dense={tight || undefined}
                             className={liveEditEnabled ? 'ds-vertex-dot' + (target?.vertex && target.zoneId === z.id && target.edgeIndex === i ? ' is-selected' : '') : undefined}
                             cx={p[0]}
                             cy={p[1]}
@@ -2129,7 +2191,7 @@ export default function DrawingSurface({
                 </g>
               )}
 
-              {loaded && boundaryMode && candidates.map(r => (
+              {canAdopt && loaded && boundaryMode && candidates.map(r => (
                 <g key={r.id} data-region-id={r.id} role="button" tabIndex={0} aria-label={`边界 ${r.name}${r.confirmed ? ' 已确认' : ' 待确认'}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSourceRegionId(r.id); } }}>
                   <polygon points={r.points.map(p => toView(p).join(',')).join(' ')} fill={sourceRegionId === r.id ? '#46637F' : '#8b9bb8'} fillOpacity={sourceRegionId === r.id ? .18 : .03} stroke={sourceRegionId === r.id ? '#46637F' : '#8491ad'} strokeDasharray={r.confirmed ? undefined : '5 4'} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
                   <title>{r.name} · {r.confirmed ? '已确认' : '待复核'}</title>
@@ -2140,13 +2202,13 @@ export default function DrawingSurface({
         </div>
       )}
 
-      {boundaryMode && (
+      {canAdopt && boundaryMode && (
         <div className="ds-boundary-action">
           {sourceRegion ? (
             <>
               <ScanLine size={18} />
               <div><strong>{sourceRegion.name}</strong><small>{sourceRegion.confirmed && drawing.scale_confirmed ? `${sourceRegion.area} m²` : '边界或尺度待确认'}</small></div>
-              <button disabled={adoptionDisabled || !sourceRegion.confirmed || !drawing.scale_confirmed} onClick={() => void onAdoptRegion(drawing.id, drawing.revision, sourceRegion.id)}><Check size={14} />采用边界</button>
+              <button disabled={!sourceRegion.confirmed || !drawing.scale_confirmed} onClick={() => void onAdoptRegion(drawing.id, drawing.revision, sourceRegion.id)}><Check size={14} />采用边界</button>
             </>
           ) : (
             <>
@@ -2154,7 +2216,6 @@ export default function DrawingSurface({
               <button onClick={() => ctx.navigate('projects')}><Plus size={14} />定义边界</button>
             </>
           )}
-          {adoptionDisabled && <small>先保存草稿，再采用边界</small>}
         </div>
       )}
 
@@ -2189,7 +2250,7 @@ export default function DrawingSurface({
         )}
       </div>
       {stale.length > 0 && <p className="ds-warning">{stale.length} 个区域版本或几何失效，已停止叠加；请回到源项目复核。</p>}
-      {matching.length === 0 && <div className="ds-note"><ScanLine size={16} /><span>尚未分配区域</span><button onClick={() => setBoundaryMode(true)}>选择边界</button><button onClick={() => ctx.navigate('projects')}>校准 / 描区</button></div>}
+      {canAdopt && !boundaryMode && matching.length === 0 && <div className="ds-note"><ScanLine size={16} /><span>尚未分配区域</span><button onClick={() => setBoundaryMode(true)}>选择边界</button><button onClick={() => ctx.navigate('projects')}>校准 / 描区</button></div>}
       {!fixedStudy && ((view?.warnings.length ?? 0) > 0 || board.zones.length > 0) && <details className="ds-detail"><summary>图纸与区域说明{view?.warnings.length ? ` · ${view.warnings.length} 条` : ''}</summary>{view?.warnings.map((w, i) => <p key={i}>{w}</p>)}{regionList}</details>}
     </div>
   );

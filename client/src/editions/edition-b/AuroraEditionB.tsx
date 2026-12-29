@@ -31,6 +31,7 @@ import AuroraCursor from '../AuroraCursor';
 import { LiveArchiveView, LiveScheduleView, MaterialEditModal } from '../EditionSharedViews';
 import { InspectabilityDrawer } from './InspectabilityDrawer';
 import { detectViewportClass, trackFunnelEvent } from '../telemetry';
+import { guestUnavailable } from '../providerCapabilities';
 import { activateGuestMode } from '../guestProvider';
 import { getInspectabilitySnapshot, subscribeInspectability } from '../inspectabilityStore';
 import {
@@ -418,7 +419,10 @@ export default function AuroraEditionB({
     const row = e.spatial.rows.find(
       (r) => r.status === 'unpriced' && r.zoneIds.includes(zoneId) && (!rowId || r.id === rowId),
     );
-    if (!row) return;
+    if (!row) {
+      e.setNotice('当前条目已更新，请在清单中核对最新计价状态。');
+      return;
+    }
     if (e.areaDirty || e.budgetDirty) {
       e.setNotice('请先确认或撤销当前计价净量或预算输入，再补价。');
       return;
@@ -463,7 +467,7 @@ export default function AuroraEditionB({
           <option value="legacy">四区域室内试算 (Demo)</option>
           {e.studies.map((s) => (
             <option key={s.workspace + s.id} value={'confirmed:' + s.workspace + ':' + s.id}>
-              {s.name} · v{s.revision}
+              {s.name} · v{e.targetValue === 'confirmed:' + s.workspace + ':' + s.id ? e.saved?.study.revision ?? s.revision : s.revision}
             </option>
           ))}
         </select>
@@ -473,7 +477,7 @@ export default function AuroraEditionB({
           type="button"
           className="dt-ghost-trigger"
           disabled={creationLocked}
-          title="新建正式试算项目"
+          title={creationLocked ? '请先保存或撤销修改并等待同步完成' : '新建正式试算项目'}
           onClick={() => setCreating(true)}
         >
           新建
@@ -669,6 +673,20 @@ export default function AuroraEditionB({
     </div>
   );
 
+  const notice = (e.formError || (ready && ['plan', 'schedule', 'tectonic'].includes(view.id) && (e.notice || e.error))) && (
+    <div className="dt-notice" role={e.formError || e.error ? 'alert' : 'status'}
+      data-tone={e.formError || e.error ? 'error' : undefined}>
+      <span>{e.formError || e.error || e.notice}</span>
+      {e.error && e.hasDraft && !e.uncertain && (
+        <button onClick={() => e.setAttempt((n) => n + 1)}>重试同步</button>
+      )}
+      {e.connectionFailed && !e.hasDraft && !e.uncertain && (
+        <button onClick={() => void e.load()}>重试连接</button>
+      )}
+      {(e.formError || e.error) && <button aria-label="关闭提示" onClick={e.dismissError}>×</button>}
+    </div>
+  );
+
   const renderChannelContent = () => {
     if (view.id === 'archive') {
       return <LiveArchiveView engine={e} variant="b" />;
@@ -777,6 +795,7 @@ export default function AuroraEditionB({
           aria-label="常驻空间平面画布"
         >
           <DatumPlan
+            notice={notice}
             engine={e}
             edit={setEditing}
             theme={themeMode}
@@ -1050,23 +1069,12 @@ export default function AuroraEditionB({
             </>
           )}
 
+          {ready && view.id !== 'plan' && notice}
           <div className="dt-stage-scroll">{renderChannelContent()}</div>
         </main>
       )}
 
-      {(e.formError || (ready && (view.id === 'plan' || view.id === 'schedule') && (e.notice || e.error))) && (
-        <div className="dt-notice" role={e.formError || e.error ? 'alert' : 'status'}
-          data-tone={e.formError || e.error ? 'error' : undefined}>
-          <span>{e.formError || e.error || e.notice}</span>
-          {e.error && e.hasDraft && !e.uncertain && (
-            <button onClick={() => e.setAttempt((n) => n + 1)}>重试同步</button>
-          )}
-          {e.connectionFailed && !e.hasDraft && !e.uncertain && (
-            <button onClick={() => void e.load()}>重试连接</button>
-          )}
-          {(e.formError || e.error) && <button aria-label="关闭提示" onClick={e.dismissError}>×</button>}
-        </div>
-      )}
+      {!ready && notice}
 
       {/* LAYER 3-BOTTOM: Single Permanently-Mounted Floating Translucent 60fps Telemetry Strip */}
       <footer className="dt-telemetry" ref={e.refs.ledgerRef} aria-label="实时造价遥测" hidden={!ready}>
@@ -1271,6 +1279,8 @@ export default function AuroraEditionB({
             <button
               className="dt-alert-btn"
               disabled={e.areaDirty || e.busy || !!e.uncertain}
+              title={e.areaDirty || e.budgetDirty ? '请先完成面积或预算输入' :
+                `补齐 ${pendingZone.name} ${SURFACE_NAMES[firstPending.surface]}单价`}
               onClick={jumpToPending}
             >
               补齐 {pendingZone.name.split(' · ')[0]} {SURFACE_NAMES[firstPending.surface]}单价 →
@@ -1280,6 +1290,8 @@ export default function AuroraEditionB({
               className="dt-export-cta"
               disabled={!e.canExport}
               title={
+                !e.capabilities.serverFileExports ? guestUnavailable.serverFileExports :
+                e.hasDraft ? '请先保存当前修改' :
                 e.anchorFillEnabled && e.anchorFilledCount > 0
                   ? '正式采购 CSV 仅导出已保存的权威实价（前端锚点预估不写入招标采购表）'
                   : '导出正式工程采购清单 CSV'

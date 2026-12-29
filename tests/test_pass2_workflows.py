@@ -1,6 +1,7 @@
 """Desktop workflows at the study API boundary."""
 from io import BytesIO
 
+import ezdxf
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -8,7 +9,7 @@ from PIL import Image
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
 
-from server import material_intake, poc_canvas
+from server import cad_pipeline, material_intake, poc_canvas
 from server.app import create_app
 from test_poc_canvas import edit, image_bytes, patch, studio_partition_dxf, upload
 from test_poc_materials import picture, post
@@ -122,3 +123,38 @@ def test_intake_ocr_status(blank, monkeypatch, status):
     assert card["ocr_status"] == status
     assert bool(card.get("ocr_warning")) == (status != "ok")
     assert card["imageUrl"]
+
+
+@pytest.mark.parametrize("units, factor", [(1, .0254), (4, .001), (6, 1)])
+def test_declared_dxf_units_bridge_without_confirming_scale(blank, tmp_path, units, factor):
+    client, path, study = blank
+    doc = ezdxf.new(units=units)
+    model = doc.modelspace()
+    # A 900 mm door on a four-metre wall, plus 2 mm of drafting error.
+    corners = [(1.9, 0), (4, 0), (4, 3), (0, 3), (0, 0), (1, 0)]
+    for i, (a, b) in enumerate(zip(corners, corners[1:])):
+        model.add_line(((a[0] + (.002 if i == 2 else 0)) / factor, a[1] / factor),
+                       (b[0] / factor, b[1] / factor))
+    file = tmp_path / "door.dxf"
+    doc.saveas(file)
+    saved = upload(client, path, study, file.name, file.read_bytes()).json()["study"]
+    endpoint = path + "/drawing/extract-contours"
+    args = {"expected_revision": saved["revision"], "adopt": False}
+    off = post(client, endpoint, json={**args, "bridge_openings": False})
+    assert not off["contours"] and off["report"]["tolerances"]["doorGap"] == 0
+    preview = post(client, endpoint, json={**args, "bridge_openings": True})
+    report = preview["report"]
+    assert len(preview["contours"]) == 1 and report["bridgedOpenings"] == 1
+    assert report["scaleProvenance"] == "declared" and report["scaleConfirmed"] is False
+    assert float(report["suggestedScaleFactor"]) == factor
+    assert report["tolerances"]["doorGap"] == pytest.approx(1.2 / factor)
+    assert report["tolerances"]["snap"] == pytest.approx(.005 / factor)
+    adopted = post(client, endpoint, json={**args, "adopt": True, "apply_unit_scale": False})
+    assert adopted["study"]["changes"]["canvas"]["calibration"] is None
+    assert adopted["cleanup_report"]["scaleConfirmed"] is False
+
+
+@pytest.mark.parametrize("scale", ["0", "-1", "nan", "inf"])
+def test_invalid_calibration_cannot_confirm_or_control_tolerances(scale):
+    with pytest.raises(ValueError, match="校准比例"):
+        cad_pipeline.Recognition(None, True, True, True, 0, scale)
