@@ -43,6 +43,10 @@ import type { WorkbenchBoard, WorkbenchResponse } from '@/workbenchTypes';
 import { involves } from '../lib/constraintSolver';
 import { cadFeedback, cadOptions, type CadOptions, type CadCleanupReport, authoringZones, canPromote, editRooms, geometryHistory, crateShare, scaleFromCalibration, startCanvas, updateCanvas,
   type CadPreviewResult, type CanvasZone, type Calibration, type Floorplan, type PlanPage, type StudyCanvas } from './studyCanvas';
+import { SPATIAL_SPECIMEN_PACK } from '@/spatial3d/materialSpecimens';
+import { buildClientWallTopology } from '@/spatial3d/wallTopology';
+import type { CapturedSpatialPasses } from '@/spatial3d/capture';
+import type { CameraPreset, MagicRoomCandidate, Opening, RenderFreshness, Spatial3D, SpatialRenderSnapshot, UnitOverride } from '@/spatial3d/types';
 import { AUTHENTIC_TILE_COLORS, catalogToCard, formatAreaDisplay, JOINT_NOTES, type NovaCard as BaseCard } from '@/nova/novaShared';
 import { fmtArea, fmtMoney } from './fmt';
 import { createCrateCrossingTracker, setDatumInteractionLock } from './edition-b/datumMotion';
@@ -1444,12 +1448,41 @@ export function useAuroraEngine(canvasEnabled = false) {
       return floorplan ? null : planBaseScale(z.drawing_id, z.drawing_revision);
     };
     const previous = draft.canvas ?? startCanvas(saved.replacement.board.zones, {});
-    const next = updateCanvas(draft, canvas, previous, scaleForZone, assignments, selected);
+    let syncedCanvas = canvas;
+    if (canvas.spatial3d) {
+      const zoneIds = new Set(canvas.zones.map((z) => z.id));
+      const roomInputs = canvas.zones
+        .filter((z): z is CanvasZone & { points: Point2D[] } => Array.isArray(z.points) && z.points.length >= 4)
+        .map((z) => ({ id: z.id, points: z.points }));
+      const calScaleStr = canvas.calibration ? scaleForCalibration(canvas.calibration) : '';
+      const effScale: string | number =
+        (Number(calScaleStr) > 0 ? calScaleStr : null)
+        ?? (activeScale > 0 ? (saved?.study.scale_factor || activeScale) : null)
+        ?? '0.001';
+      if (roomInputs.length === 0) {
+        syncedCanvas = { ...canvas, spatial3d: null };
+      } else {
+        const rebuilt = buildClientWallTopology(roomInputs, effScale, canvas.constraints ?? [], canvas.spatial3d);
+        const keptRooms = Object.fromEntries(
+          Object.entries(canvas.spatial3d.rooms ?? {}).filter(([zid]) => zoneIds.has(zid)),
+        );
+        syncedCanvas = {
+          ...canvas,
+          spatial3d: {
+            ...canvas.spatial3d,
+            walls: rebuilt.walls,
+            openings: rebuilt.openings,
+            rooms: keptRooms,
+          },
+        };
+      }
+    }
+    const next = updateCanvas(draft, syncedCanvas, previous, scaleForZone, assignments, selected);
     const cfg = draft.spatial_config ?? emptyConfig;
     const kept = <T,>(map: Record<string, T>) => Object.fromEntries(Object.entries(map).filter(([id]) => id in next.assignments));
     next.spatial_config = { ...cfg, walls: kept(cfg.walls), ceilings: kept(cfg.ceilings), splices: kept(cfg.splices) };
-    if (record) history.record({ ...draft, canvas: previous }, { ...next, canvas });
-    installGeometry(next, canvas);
+    if (record) history.record({ ...draft, canvas: previous }, { ...next, canvas: syncedCanvas });
+    installGeometry(next, syncedCanvas);
     return true;
   }
 
@@ -1476,17 +1509,53 @@ export function useAuroraEngine(canvasEnabled = false) {
     return true;
   };
 
-  function addRoom(points: Point2D[], plan: PlanPage): boolean {
+  function addRoom(points: Point2D[], plan: PlanPage, suggestedName?: string): boolean {
     if (!defaultMaterial) {
       setNotice('缺少默认材料，暂时无法添加分区。');
       return false;
     }
     const canvas = currentCanvas();
     const id = crypto.randomUUID();
-    let serial = canvas.zones.length + 1;
-    while (canvas.zones.some((z) => z.name === `分区 ${serial}`)) serial++;
-    const room = { ...plan, id, name: `分区 ${serial}`, points };
+    const baseName = suggestedName?.trim();
+    let name = baseName || '';
+    if (!name || canvas.zones.some((z) => z.name === name)) {
+      let serial = canvas.zones.length + 1;
+      const prefix = baseName ? `${baseName} ` : '分区 ';
+      while (canvas.zones.some((z) => z.name === `${prefix}${serial}`)) serial++;
+      name = `${prefix}${serial}`;
+    }
+    const room = { ...plan, id, name, points };
     return applyCanvas({ ...canvas, zones: [...canvas.zones, room] }, { ...draft?.assignments, [id]: defaultMaterial }, id);
+  }
+
+  function addRoomsBatch(entries: { points: Point2D[]; name?: string }[], plan: PlanPage): number {
+    if (!defaultMaterial) {
+      setNotice('缺少默认材料，暂时无法添加分区。');
+      return 0;
+    }
+    if (!entries.length) return 0;
+    const canvas = currentCanvas();
+    const existingNames = new Set(canvas.zones.map((z) => z.name));
+    const nextZones = [...canvas.zones];
+    const nextAssignments = { ...draft?.assignments };
+    let lastId = selectedId;
+    let serial = nextZones.length + 1;
+    for (const entry of entries) {
+      const id = crypto.randomUUID();
+      const baseName = entry.name?.trim();
+      let name = baseName || '';
+      if (!name || existingNames.has(name)) {
+        const prefix = baseName ? `${baseName} ` : '分区 ';
+        while (existingNames.has(`${prefix}${serial}`)) serial++;
+        name = `${prefix}${serial}`;
+      }
+      existingNames.add(name);
+      nextZones.push({ ...plan, id, name, points: entry.points });
+      nextAssignments[id] = defaultMaterial;
+      lastId = id;
+    }
+    const ok = applyCanvas({ ...canvas, zones: nextZones }, nextAssignments, lastId);
+    return ok ? entries.length : 0;
   }
 
   function renameRoom(name: string) {
@@ -1909,6 +1978,7 @@ export function useAuroraEngine(canvasEnabled = false) {
     selected_ids?: string[];
     name_overrides?: Record<string, string>;
     apply_unit_scale?: boolean;
+    adopt_openings?: boolean;
   } = {}): Promise<boolean> {
     if (!capabilities.cadContourExtraction) {
       setNotice(guestUnavailable.cadContourExtraction);
@@ -1930,7 +2000,8 @@ export function useAuroraEngine(canvasEnabled = false) {
           page_only: opts.page_only ?? false,
           confirm_replace: opts.confirm_replace ?? false,
           confirmed_scale: opts.confirmed_scale,
-          apply_unit_scale: opts.apply_unit_scale ?? true,
+          apply_unit_scale: opts.apply_unit_scale ?? false,
+          adopt_openings: opts.adopt_openings ?? true,
           selected_ids: opts.selected_ids,
           name_overrides: opts.name_overrides,
         },
@@ -1950,6 +2021,507 @@ export function useAuroraEngine(canvasEnabled = false) {
       mutation.current = false;
       setBusy(false);
     }
+  }
+
+  async function applyDrawingUnit(
+    unit: 'mm' | 'cm' | 'm' | 'inch' | 'ft' | 'custom',
+    customScaleFactor?: string,
+  ): Promise<boolean> {
+    if (!capabilities.magicRoomPick) {
+      setNotice(guestUnavailable.magicRoomPick);
+      return false;
+    }
+    if (!saved || !floorplan || mutation.current || uncertain || loading) return false;
+    if (hasDraft) {
+      setNotice('请先保存或撤销当前画布草稿，再切换图纸计量单位。');
+      return false;
+    }
+    mutation.current = true;
+    setBusy(true);
+    setError('');
+    try {
+      const res = await request<StudyResult>(
+        workspace,
+        `${studyPath}/drawing/apply-unit`,
+        'POST',
+        {
+          expected_revision: saved.study.revision,
+          unit,
+          ...(customScaleFactor ? { custom_scale_factor: customScaleFactor } : {}),
+        },
+        beginOp(),
+      );
+      history.clear();
+      adopt(res);
+      setNotice(`已确认按 ${unit === 'custom' ? `自定义比例 (${customScaleFactor} m)` : unit} 作为计价比例`);
+      return true;
+    } catch (e) {
+      setError(errorText(e));
+      return false;
+    } finally {
+      mutation.current = false;
+      setBusy(false);
+    }
+  }
+
+  async function pickMagicRoom(opts: {
+    point: Point2D;
+    strength?: 'strict' | 'normal' | 'aggressive';
+    manualSeals?: [Point2D, Point2D][];
+    unitOverride?: UnitOverride | null;
+  }): Promise<{ data: MagicRoomCandidate | null; error?: string }> {
+    if (!capabilities.magicRoomPick) return { data: null, error: guestUnavailable.magicRoomPick };
+    if (!saved || !floorplan || uncertain) return { data: null, error: '当前底图不可用。' };
+    try {
+      const draftRings = (draft?.canvas?.zones ?? [])
+        .map((z) => z.points)
+        .filter((pts): pts is Point2D[] => Array.isArray(pts) && pts.length >= 4);
+      const data = await request<MagicRoomCandidate>(
+        workspace,
+        `${studyPath}/drawing/pick-room`,
+        'POST',
+        {
+          expected_revision: saved.study.revision,
+          point: [opts.point[0], opts.point[1]],
+          strength: opts.strength ?? 'normal',
+          manual_seals: opts.manualSeals ?? [],
+          draft_zones: draftRings,
+          ...(opts.unitOverride ? { unit_override: opts.unitOverride } : {}),
+        },
+        { timeoutMs: TIMEOUT },
+      );
+      return { data };
+    } catch (e) {
+      return { data: null, error: errorText(e) };
+    }
+  }
+
+  async function autoDetectRooms(opts: {
+    strength?: 'strict' | 'normal' | 'aggressive';
+    unitOverride?: UnitOverride | null;
+  } = {}): Promise<{ count: number; added: number; error?: string }> {
+    if (!capabilities.magicRoomPick) {
+      setNotice(guestUnavailable.magicRoomPick);
+      return { count: 0, added: 0, error: guestUnavailable.magicRoomPick };
+    }
+    if (!saved || !floorplan || uncertain || busy || loading) return { count: 0, added: 0 };
+    setBusy(true);
+    setError('');
+    try {
+      const draftRings = (draft?.canvas?.zones ?? [])
+        .map((z) => z.points)
+        .filter((pts): pts is Point2D[] => Array.isArray(pts) && pts.length >= 4);
+      const res = await request<{ analysis_id: string; rooms: MagicRoomCandidate[]; count: number }>(
+        workspace,
+        `${studyPath}/drawing/auto-rooms`,
+        'POST',
+        {
+          expected_revision: saved.study.revision,
+          strength: opts.strength ?? 'normal',
+          draft_zones: draftRings,
+          ...(opts.unitOverride ? { unit_override: opts.unitOverride } : {}),
+        },
+        { timeoutMs: 30_000 },
+      );
+      const clean = (res.rooms ?? []).filter((r) => !r.touches_border && !r.requires_review && r.points.length >= 4);
+      if (!clean.length) {
+        setNotice('未自动识别出新的无重叠闭合房间，请尝试切换“强力”闭合或使用“魔棒识房”单点采纳。');
+        return { count: res.count ?? 0, added: 0 };
+      }
+      const planPage: PlanPage = { drawing_id: floorplan.id, drawing_revision: 1, page: 1 };
+      const added = addRoomsBatch(
+        clean.map((r, idx) => ({ points: r.points, name: r.name || `识房 ${idx + 1}` })),
+        planPage,
+      );
+      if (added > 0) setNotice(`已自动识别并添加 ${added} 个闭合房间（Ctrl+Z 可撤销）`);
+      return { count: res.count ?? clean.length, added };
+    } catch (e) {
+      const msg = errorText(e);
+      setError(msg);
+      return { count: 0, added: 0, error: msg };
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function ensureSpatial3D(canvas: StudyCanvas): Spatial3D {
+    const calScaleStr = canvas.calibration ? scaleForCalibration(canvas.calibration) : '';
+    const scaleM: string | number =
+      (Number(calScaleStr) > 0 ? calScaleStr : null)
+      ?? (activeScale > 0 ? (saved?.study.scale_factor || activeScale) : null)
+      ?? '0.001';
+    const roomInputs = canvas.zones
+      .filter((z): z is CanvasZone & { points: Point2D[] } => Array.isArray(z.points) && z.points.length >= 4)
+      .map((z) => ({ id: z.id, points: z.points }));
+    const built = buildClientWallTopology(roomInputs, scaleM, canvas.constraints ?? [], canvas.spatial3d ?? null);
+    return {
+      version: 1,
+      drawingId: floorplan?.id ?? canvas.zones[0]?.drawing_id ?? canvas.spatial3d?.drawingId ?? '',
+      drawingRevision: canvas.spatial3d?.drawingRevision ?? 1,
+      pageIndex: floorplan?.page_index ?? canvas.spatial3d?.pageIndex ?? 0,
+      topologyHash: canvas.spatial3d?.topologyHash ?? '',
+      walls: built.walls,
+      rooms: { ...(canvas.spatial3d?.rooms ?? {}) },
+      openings: built.openings,
+    };
+  }
+
+  function updateSpatial3D(mutator: (prev: Spatial3D) => Spatial3D): boolean {
+    if (!draft || editLocked || budgetDirty) return false;
+    const canvas = currentCanvas();
+    const base = ensureSpatial3D(canvas);
+    const next = mutator(base);
+    return applyCanvas({ ...canvas, spatial3d: next }, draft.assignments, selectedId, false);
+  }
+
+  function quickAddOpening(kind: 'door' | 'window', preferredWallId: string, preferredWallLenM: number): boolean {
+    if (!selectedId || !draft || editLocked || budgetDirty) return false;
+    const isDoor = kind === 'door';
+    const desiredW = isDoor ? 0.9 : 1.2;
+    const minW = 0.55;
+    const margin = 0.06;
+    let placed: { wallId: string; offsetM: number; widthM: number } | null = null;
+
+    const ok = updateSpatial3D((prev) => {
+      const scaleM = activeScale > 0 ? activeScale : 0.001;
+      const roomWalls = prev.walls
+        .filter((w) => w.faces.some((f) => f.zoneId === selectedId))
+        .map((w) => {
+          const face = w.faces.find((f) => f.zoneId === selectedId);
+          const totalLen = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) * scaleM;
+          const spanStart = face?.startM != null
+            ? Number(face.startM)
+            : (face?.startT != null ? Number(face.startT) * totalLen : 0);
+          const spanEnd = face?.endM != null
+            ? Number(face.endM)
+            : (face?.endT != null ? Number(face.endT) * totalLen : totalLen);
+          return { wall: w, spanStart, spanEnd, spanLen: Math.max(0, spanEnd - spanStart) };
+        })
+        .sort((a, b) => {
+          if (a.wall.id === preferredWallId) return -1;
+          if (b.wall.id === preferredWallId) return 1;
+          return b.spanLen - a.spanLen;
+        });
+
+      for (const { wall, spanStart, spanEnd } of roomWalls) {
+        if (spanEnd - spanStart < minW + margin * 2) continue;
+        const busy = prev.openings
+          .filter((o) => o.wallId === wall.id && o.status !== 'rejected')
+          .map((o) => [Number(o.offsetM), Number(o.offsetM) + Number(o.widthM)] as const)
+          .sort((a, b) => a[0] - b[0]);
+        let cursor = spanStart + margin;
+        let bestGap: [number, number] | null = null;
+        for (const [bs, be] of busy) {
+          const gapEnd = Math.min(spanEnd - margin, bs - margin);
+          if (gapEnd - cursor >= minW) {
+            if (!bestGap || gapEnd - cursor > bestGap[1] - bestGap[0]) bestGap = [cursor, gapEnd];
+          }
+          cursor = Math.max(cursor, be + margin);
+        }
+        const tailEnd = spanEnd - margin;
+        if (tailEnd - cursor >= minW) {
+          if (!bestGap || tailEnd - cursor > bestGap[1] - bestGap[0]) bestGap = [cursor, tailEnd];
+        }
+        if (bestGap) {
+          const avail = bestGap[1] - bestGap[0];
+          const widthM = Math.min(desiredW, avail, preferredWallLenM > 0 ? Math.max(desiredW, preferredWallLenM * 0.72) : desiredW);
+          const offsetM = bestGap[0] + (avail - widthM) * 0.5;
+          placed = { wallId: wall.id, offsetM, widthM };
+          break;
+        }
+      }
+      if (!placed) return prev;
+      const opening: Opening = {
+        id: `op-${kind}-${crypto.randomUUID().slice(0, 8)}`,
+        wallId: placed.wallId,
+        kind,
+        offsetM: placed.offsetM.toFixed(3),
+        widthM: placed.widthM.toFixed(3),
+        sillM: isDoor ? '0' : '0.900',
+        headM: isDoor ? '2.100' : '2.400',
+        source: 'manual',
+        confidence: 1,
+        status: 'confirmed',
+        heightSource: 'default',
+        interruptsSkirting: isDoor,
+        evidenceIds: [],
+      };
+      const prevRoom = prev.rooms[selectedId];
+      const nextRoom = prevRoom
+        ? { ...prevRoom, openingMode: 'structured' as const }
+        : {
+            zoneId: selectedId,
+            openingMode: 'structured' as const,
+            fallbackHeightM: String(selectedWall.heightM || 2.8),
+            heightSource: 'default' as const,
+            flooringRotationDeg: 0,
+            flooringOrigin: null,
+            groutMm: '2',
+          };
+      return {
+        ...prev,
+        openings: [...prev.openings, opening],
+        rooms: { ...prev.rooms, [selectedId]: nextRoom },
+      };
+    });
+    if (!placed) {
+      setNotice('当前房间各墙段已无足够空白间距放置新门窗洞口，请先移除已有洞口或切换其他房间。');
+      return false;
+    }
+    if (ok) {
+      setNotice(
+        isDoor
+          ? '已添加门洞并启用实体洞口算量（自动扣减墙面面积与踢脚线）'
+          : '已添加窗洞并启用实体洞口算量（自动扣减墙面面积）',
+      );
+    }
+    return ok;
+  }
+
+  function setOpeningStatus(openingId: string, status: 'confirmed' | 'rejected'): boolean {
+    if (!draft || editLocked || budgetDirty) return false;
+    let allowed = false;
+    const ok = updateSpatial3D((prev) => {
+      const targetOp = prev.openings.find((o) => o.id === openingId);
+      if (!targetOp) return prev;
+      const scaleM = activeScale > 0 ? activeScale : 0.001;
+      const wall = prev.walls.find((w) => w.id === targetOp.wallId);
+      if (selectedId && wall) {
+        const wLen = Math.hypot(wall.b[0] - wall.a[0], wall.b[1] - wall.a[1]) * scaleM;
+        const o0 = Number(targetOp.offsetM);
+        const o1 = o0 + Number(targetOp.widthM);
+        const touchesSelected = wall.faces.some((f) => {
+          if (f.zoneId !== selectedId) return false;
+          const f0 = f.startM != null ? Number(f.startM) : (f.startT != null ? Number(f.startT) * wLen : 0);
+          const f1 = f.endM != null ? Number(f.endM) : (f.endT != null ? Number(f.endT) * wLen : wLen);
+          return Math.min(o1, f1) - Math.max(o0, f0) > 0.05;
+        });
+        if (!touchesSelected) return prev;
+      }
+      allowed = true;
+      const nextOpenings = status === 'rejected'
+        ? prev.openings.filter((o) => o.id !== openingId)
+        : prev.openings.map((o) => (o.id === openingId ? { ...o, status } : o));
+      const nextRooms = { ...prev.rooms };
+      if (status === 'confirmed' && selectedId) {
+        const cur = nextRooms[selectedId];
+        nextRooms[selectedId] = cur
+          ? { ...cur, openingMode: 'structured' as const }
+          : {
+              zoneId: selectedId,
+              openingMode: 'structured' as const,
+              fallbackHeightM: String(selectedWall.heightM || 2.8),
+              heightSource: 'default' as const,
+              flooringRotationDeg: 0,
+              flooringOrigin: null,
+              groutMm: '2',
+            };
+      }
+      return { ...prev, openings: nextOpenings, rooms: nextRooms };
+    });
+    if (ok && allowed) setNotice(status === 'confirmed' ? '已确认门窗洞口并计入实体扣量' : '已移除该门窗洞口');
+    return ok && allowed;
+  }
+
+  function removeOpening(openingId: string): boolean {
+    return setOpeningStatus(openingId, 'rejected');
+  }
+
+  function toggleStructuredOpenings(): boolean {
+    if (!selectedId || !draft || editLocked || budgetDirty) return false;
+    let nextMode: 'structured' | 'legacy' = 'structured';
+    const ok = updateSpatial3D((prev) => {
+      const cur = prev.rooms[selectedId];
+      nextMode = cur?.openingMode === 'structured' ? 'legacy' : 'structured';
+      const nextRoom = cur
+        ? { ...cur, openingMode: nextMode }
+        : {
+            zoneId: selectedId,
+            openingMode: nextMode,
+            fallbackHeightM: String(selectedWall.heightM || 2.8),
+            heightSource: 'default' as const,
+            flooringRotationDeg: 0,
+            flooringOrigin: null,
+            groutMm: '2',
+          };
+      return { ...prev, rooms: { ...prev.rooms, [selectedId]: nextRoom } };
+    });
+    if (ok) {
+      setNotice(nextMode === 'structured' ? '已开启当前房间实体门窗洞口扣量' : '已切换为传统经验洞口系数模式');
+    }
+    return ok;
+  }
+
+  async function seedSpecimenPack(): Promise<boolean> {
+    if (!capabilities.serverMaterialIntake) {
+      setNotice(guestUnavailable.serverMaterialIntake);
+      return false;
+    }
+    if (!saved || !draft || mutation.current || editLocked || budgetDirty) return false;
+    if (hasDraft) {
+      setNotice('请先保存或撤销当前画布草稿，再载入 12 款空间样板材质。');
+      return false;
+    }
+    const existingSkus = new Set(allCards.map((c) => c.sku).filter(Boolean));
+    const missing = SPATIAL_SPECIMEN_PACK.filter((s) => !existingSkus.has(s.sku));
+    if (!missing.length) {
+      setNotice('12 款空间验收样板材质已在材料库中。');
+      return true;
+    }
+    const csvCell = (val: string | number) => `"${String(val).replace(/"/g, '""')}"`;
+    const surfaceLabel = { floor: '地面', wall: '墙面', ceiling: '吊顶' } as const;
+    const header = [
+      '材料名称', '品牌', '部位', '种类', '规格尺寸', '厚度',
+      '单价(元/m²)', '报价类型', '地区', '含税口径', '有效期',
+      '每箱面积(m²)', '包装单位', '防火等级', '防滑等级', '吸声NRC', '型号', '备注',
+    ];
+    const lines = [
+      header.map(csvCell).join(','),
+      ...missing.map((s) => [
+        s.name, s.brand, surfaceLabel[s.domain], s.materialType, s.spec, s.thickness,
+        s.unitPrice, '参考估算', '上海', '含税', '2027-12-31',
+        s.packSizeM2, s.packUnit, s.fireRating, s.slipRating, '', s.sku, s.priceBasis,
+      ].map(csvCell).join(',')),
+    ];
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const form = new FormData();
+    form.append('file', blob, 'materia-spatial-specimens-12.csv');
+    form.append('surface', 'floor');
+    mutation.current = true;
+    setBusy(true);
+    setError('');
+    try {
+      const imported = await request<{ items?: NovaCard[]; cards?: NovaCard[] }>(
+        workspace,
+        `${studyPath}/materials/import-batch`,
+        'POST',
+        form,
+        { ...beginOp(), timeoutMs: 30_000 },
+      );
+      const cards = imported.items ?? imported.cards ?? [];
+      if (!cards.length) {
+        setNotice('样板导入未返回新卡片。');
+        return false;
+      }
+      // Backend POST /materials enforces max_length=3 per commit; chunk sequentially advancing revision
+      let latestRev = saved.study.revision;
+      let latestChanges = draft;
+      let latestResult: StudyResult | null = null;
+      for (let i = 0; i < cards.length; i += 3) {
+        const chunk = cards.slice(i, i + 3);
+        const data = await request<StudyResult>(
+          workspace,
+          `${studyPath}/materials`,
+          'POST',
+          {
+            expected_revision: latestRev,
+            changes: latestChanges,
+            canvas: canvasEnabled,
+            compare: false,
+            materials: chunk.map((card) => ({ material_id: card.id, match_gaps: card.matchGaps })),
+          },
+          beginOp(),
+        );
+        latestResult = data;
+        latestRev = data.study.revision;
+        latestChanges = data.study.changes;
+      }
+      if (latestResult) adopt(latestResult);
+      setNotice(`已一键载入 ${cards.length} 款空间验收样板材质（地面/墙面/吊顶，标注试算参考价）`);
+      return true;
+    } catch (e) {
+      setError(errorText(e));
+      return false;
+    } finally {
+      mutation.current = false;
+      setBusy(false);
+    }
+  }
+
+  async function listSpatialRenders(): Promise<SpatialRenderSnapshot[]> {
+    if (!capabilities.cloudSpatialRender || !saved) return [];
+    const res = await request<SpatialRenderSnapshot[] | { items?: SpatialRenderSnapshot[] }>(
+      workspace,
+      `${studyPath}/spatial/renders`,
+      'GET',
+      undefined,
+      { timeoutMs: TIMEOUT },
+    );
+    return Array.isArray(res) ? res : (res.items ?? []);
+  }
+
+  async function checkSpatialRenderFreshness(renderId: string): Promise<RenderFreshness | null> {
+    if (!capabilities.cloudSpatialRender || !saved) return null;
+    return request<RenderFreshness>(
+      workspace,
+      `${studyPath}/spatial/renders/${encodeURIComponent(renderId)}/freshness`,
+      'GET',
+      undefined,
+      { timeoutMs: TIMEOUT },
+    );
+  }
+
+  function spatialRenderAssetUrl(renderId: string, kind: 'output' | 'base' | 'edges' | 'depth' | 'surface_ids'): string {
+    return url(`${studyPath}/spatial/renders/${encodeURIComponent(renderId)}/asset/${kind}`, displayWorkspace);
+  }
+
+  async function captureAndRenderSpatial(opts: {
+    passes?: CapturedSpatialPasses;
+    camera?: CameraPreset;
+    reuseCaptureId?: string;
+    onCaptureUploaded?: (captureId: string) => void;
+    mode: 'verified_base' | 'ai_enhance';
+    scheme?: 'baseline' | 'replacement';
+    provider?: 'gemini' | 'openai';
+    maxCostUsd?: string;
+    idempotencyKey?: string;
+  }): Promise<SpatialRenderSnapshot> {
+    if (!capabilities.cloudSpatialRender) throw new Error(guestUnavailable.cloudSpatialRender);
+    if (!saved) throw new Error('请先打开研究。');
+    if (hasDraft) throw new Error('画布存在未保存修改，请先点击“保存”后再冻结三维证据卡。');
+    const activeScheme = opts.scheme ?? scheme;
+    let captureId = opts.reuseCaptureId;
+    if (!captureId) {
+      if (!opts.passes || !opts.camera) throw new Error('缺少三维视口捕获通道数据。');
+      const form = new FormData();
+      form.append('expected_revision', String(saved.study.revision));
+      form.append('scheme', activeScheme);
+      form.append('camera_json', JSON.stringify(opts.camera));
+      form.append('base', opts.passes.base, 'base.png');
+      form.append('edges', opts.passes.edges, 'edges.png');
+      form.append('depth', opts.passes.depth, 'depth.png');
+      form.append('surface_ids', opts.passes.surface_ids, 'surface_ids.png');
+      const cap = await request<{ captureId: string }>(
+        workspace,
+        `${studyPath}/spatial/captures`,
+        'POST',
+        form,
+        { timeoutMs: 30_000 },
+      );
+      captureId = cap.captureId;
+      opts.onCaptureUploaded?.(captureId);
+    }
+    const snap = await request<SpatialRenderSnapshot>(
+      workspace,
+      `${studyPath}/spatial/renders`,
+      'POST',
+      {
+        expected_revision: saved.study.revision,
+        capture_id: captureId,
+        mode: opts.mode,
+        scheme: activeScheme,
+        provider: opts.provider ?? 'gemini',
+        max_cost_usd: opts.maxCostUsd ?? '0.15',
+        idempotency_key: opts.idempotencyKey ?? `render-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      },
+      { timeoutMs: 90_000 },
+    );
+    setNotice(
+      opts.mode === 'verified_base'
+        ? '已冻结三维基准证据卡（离线 · ¥0）'
+        : `已完成受控空间渲染（${snap.verification === 'ai_reviewed' ? '几何与色相校验通过' : '概念参考'}）`,
+    );
+    return snap;
   }
 
   const exportCsv = () => exportFile('csv');
@@ -2363,9 +2935,23 @@ export function useAuroraEngine(canvasEnabled = false) {
     canImportFloorplan,
     moveFloorplan,
     addRoom,
+    addRoomsBatch,
     renameRoom,
     deleteRoom,
     calibrate,
+    applyDrawingUnit,
+    pickMagicRoom,
+    autoDetectRooms,
+    updateSpatial3D,
+    quickAddOpening,
+    setOpeningStatus,
+    removeOpening,
+    toggleStructuredOpenings,
+    seedSpecimenPack,
+    listSpatialRenders,
+    checkSpatialRenderFreshness,
+    spatialRenderAssetUrl,
+    captureAndRenderSpatial,
     // UI mode & view state
     realm,
     setRealm,

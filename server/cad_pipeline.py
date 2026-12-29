@@ -11,7 +11,7 @@ import re
 from statistics import median
 from typing import Any
 
-from . import drawings
+from . import cad_openings, cad_scale, drawings
 from .cad_geometry import (_dist, _signed_area, _split_planar_segments, bounds_of, classify_rings,
                            clean_polygon, extract_line_cycles, overlapping_rooms, point_in_polygon, polygon_centroid, ring_key)
 from .cad_text import clean_text as _clean_cad_text, label_point, label_rank
@@ -31,13 +31,19 @@ MAX_PATH = 8192
 
 
 class Recognition:
-    def __init__(self, layers, lines, blocks, bridge, page_index, calibration):
+    def __init__(self, layers, lines, blocks, bridge, page_index, calibration, unit_override=None):
         self.allowed = None if layers is None else {s.strip().casefold() for s in layers}
         self.lines, self.blocks, self.bridge = lines, blocks, bridge
         self.page_index = page_index
+        self.calibrated_scale = str(calibration) if calibration is not None else None
+        self.unit_override = unit_override if unit_override and unit_override != "auto" else None
         self.scale = float(calibration) if calibration is not None else None
         if self.scale is not None and (not math.isfinite(self.scale) or self.scale <= 0):
             raise ValueError("校准比例必须为有限正数。")
+        self.geometry_scale = self.scale
+        self.declared_unit = None
+        self.scale_inference = None
+        self.openings_collector = cad_openings.OpeningCollector()
         self.labels = []
         self.raw = []
         self.segments = []
@@ -48,11 +54,14 @@ class Recognition:
         self.point_budget = 200000
         self.warning_codes = set()
         self.report = {
-            "unit": "unknown", "suggestedScaleFactor": None, "scaleProvenance": "inferred",
+            "unit": "unknown", "activeUnit": "unknown", "inferredUnit": "unknown",
+            "suggestedScaleFactor": None, "scaleProvenance": "inferred",
             "scaleConfirmed": self.scale is not None, "pageIndex": page_index,
+            "evidenceSummary": "", "unitCandidates": [],
             "warnings": [], "truncation": {}, "rings": [], "excludedVoids": 0, "excludedReview": 0,
             "excludedNoise": 0, "removedInvalid": 0, "removedDuplicates": 0, "removedFrames": 0,
             "removedNoise": 0, "namedFromText": 0, "bridgedOpenings": 0, "skippedNoiseBlocks": 0,
+            "detectedOpeningCount": 0,
         }
 
     def warn(self, code, message):
@@ -78,15 +87,16 @@ class Recognition:
         return default
 
     def tolerances(self, pdf=False):
-        # Declared DXF units can size the geometric tolerances, but only an
-        # explicit calibration confirms scale. Never bridge from a size guess
-        # (suggested later in finish) or from PDF paper units.
-        self.snap = .005 / self.scale if self.scale else (.1 if pdf else .001)
+        # Declared DXF units, manual unit overrides, or high-confidence
+        # pre-cycle physical inference can size geometric snap & doorway
+        # bridging tolerances, while only explicit calibration confirms scale.
+        eff = self.geometry_scale or self.scale
+        self.snap = .005 / eff if eff else (.1 if pdf else .001)
         self.merge = self.snap / 10
-        self.error = .001 / self.scale if self.scale else (.05 if pdf else .001)
-        self.door = 1.2 / self.scale if self.scale and self.bridge and not pdf else 0
-        if self.report["scaleConfirmed"]:
-            self.report.update(scaleProvenance="calibrated", suggestedScaleFactor=str(self.scale))
+        self.error = .001 / eff if eff else (.05 if pdf else .001)
+        self.door = 1.2 / eff if eff and self.bridge and not pdf else 0
+        if self.report["scaleConfirmed"] and self.calibrated_scale:
+            self.report.update(scaleProvenance="calibrated", suggestedScaleFactor=str(self.calibrated_scale))
 
     def path(self, pts, closed, layer, kind, group=None, loop=None):
         self.point_budget -= len(pts)
@@ -116,7 +126,7 @@ class Recognition:
             raise ValueError("轮廓数量超过安全限制，请拆分图层。")
         self.raw.append((pts, layers, kind, group, loop))
 
-    def dxf(self, path):
+    def dxf(self, path, bounds=None):
         from ezdxf.math import Matrix44
 
         doc = drawings.read_dxf(path)
@@ -126,11 +136,26 @@ class Recognition:
         declared = drawings.UNIT_CODES.get(unit_code)
         if declared:
             unit, factor = declared
-            self.report.update(unit=unit, suggestedScaleFactor=factor, scaleProvenance="declared")
+            self.declared_unit = unit
+            self.report.update(unit=unit, activeUnit=unit, suggestedScaleFactor=factor, scaleProvenance="declared")
             if self.scale is None:
                 self.scale = float(factor)
-        elif not self.scale:
+                self.geometry_scale = self.scale
+        elif not self.scale and not self.unit_override:
             self.warn("unknown_units", f"DXF 单位未声明或不支持（INSUNITS={unit_code}）。推测比例仅供参考，请两点校准。")
+        if self.unit_override:
+            override_resolved = cad_scale.resolve_geometry_scale(
+                None, self.declared_unit, None, unit_override=self.unit_override
+            )
+            self.geometry_scale = override_resolved["scale"]
+            # Keep billing scale (self.scale) strictly separate from manual override unless
+            # explicitly confirmed later by poc_canvas.
+            self.scale = None
+            self.report.update(
+                activeUnit=override_resolved["activeUnit"],
+                suggestedScaleFactor=override_resolved["scaleFactor"],
+                scaleProvenance="manual_override",
+            )
         self.tolerances()
         hidden = {l.dxf.name.casefold() for l in doc.layers if l.is_off() or l.is_frozen()}
         xrefs = {b.name.casefold() for b in doc.blocks if b.block.is_xref or b.block.is_xref_overlay}
@@ -138,6 +163,22 @@ class Recognition:
             self.warn("xref", "未读取外部参照 XREF，请先在原软件中绑定。")
         for entity in doc.modelspace():
             self.entity(entity, Matrix44(), hidden, xrefs)
+        # Pre-cycle unit inference using collected wall segments & door arcs
+        self.scale_inference = cad_scale.infer_cad_scale(
+            self.segments, self.openings_collector.arcs, bounds, declared_unit=self.declared_unit
+        )
+        self.report["unitCandidates"] = self.scale_inference["candidates"]
+        self.report["inferredUnit"] = self.scale_inference["inferredUnit"]
+        self.report["evidenceSummary"] = self.scale_inference["evidenceSummary"]
+        if not self.unit_override and self.geometry_scale is None and self.scale_inference["highConfidence"]:
+            resolved = cad_scale.resolve_geometry_scale(
+                self.calibrated_scale, self.declared_unit, self.scale_inference, unit_override=None
+            )
+            self.geometry_scale = resolved["scale"]
+            self.report["activeUnit"] = resolved["activeUnit"]
+            if self.report["suggestedScaleFactor"] is None:
+                self.report["suggestedScaleFactor"] = resolved["scaleFactor"]
+            self.tolerances()
 
     def entity(self, e, matrix, hidden, xrefs, parent="0", depth=0, visible=True, labels_only=False):
         kind = e.dxftype()
@@ -151,6 +192,11 @@ class Recognition:
                 return
             if (NOISE_BLOCK_PATTERNS.search(name) or NOISE_LAYER_PATTERNS.search(layer)) and (
                     self.allowed is None or layer.casefold() not in self.allowed):
+                if visible:
+                    block_preview = e.block()
+                    if block_preview is not None:
+                        for ref in e.multi_insert() if e.mcount > 1 else (e,):
+                            self.openings_collector.inspect_block_insert(ref, block_preview, ref.matrix44() @ matrix, layer, name)
                 self.report["skippedNoiseBlocks"] += 1
                 self.eligible(layer, False)
                 if not re.search("text|文字|房名", layer, re.I):
@@ -192,6 +238,19 @@ class Recognition:
             self.warn("external_image", "外部图片与参照底图不参与识别。")
         if kind not in {"LWPOLYLINE", "POLYLINE", "HATCH", "LINE", "ARC", "CIRCLE", "ELLIPSE", "SPLINE"}:
             return
+        if visible and kind == "ARC":
+            self.openings_collector.record_arc(e, matrix, layer)
+        elif visible and cad_openings.WINDOW_RE.search(layer) and kind in ("LINE", "LWPOLYLINE", "POLYLINE"):
+            try:
+                if kind == "LINE":
+                    p0, p1 = matrix.transform(e.dxf.start), matrix.transform(e.dxf.end)
+                    self.openings_collector.record_symbol_box("window", [(p0.x, p0.y), (p1.x, p1.y)], layer)
+                else:
+                    verts = e.vertices_in_wcs() if kind == "LWPOLYLINE" else e.points_in_wcs()
+                    pts_w = [(matrix.transform(v).x, matrix.transform(v).y) for v in verts]
+                    self.openings_collector.record_symbol_box("window", pts_w, layer)
+            except Exception:
+                pass
         if not self.eligible(layer, visible):
             return
         self.geometry(e, matrix, kind, layer)
@@ -393,8 +452,9 @@ class Recognition:
         if report["removedInvalid"]:
             self.warn("invalid", "已排除自交、回折或退化边界。")
         if self.scale is None and report["unit"] == "unknown" and rings:
-            typical = median(math.sqrt(r["areaRaw"]) for r in rings.values())
-            report["suggestedScaleFactor"] = "0.001" if typical > 500 else "0.01" if typical > 50 else "1"
+            if not (self.scale_inference and self.scale_inference.get("highConfidence") and report.get("suggestedScaleFactor")):
+                typical = median(math.sqrt(r["areaRaw"]) for r in rings.values())
+                report["suggestedScaleFactor"] = "0.001" if typical > 500 else "0.01" if typical > 50 else "1"
         usable = []
         sheet = bounds.get("width", 0) * bounds.get("height", 0)
         for r in rings.values():
@@ -437,6 +497,8 @@ class Recognition:
             room["layer"] = ", ".join(room["sourceLayers"])
             room["vertexCount"] = len(room["points"])-1
             room["areaM2"] = round(room["areaRaw"]*self.scale**2, 2) if self.scale else None
+            eff_geo_scale = self.scale or self.geometry_scale
+            room["previewAreaM2"] = round(room["areaRaw"]*eff_geo_scale**2, 2) if eff_geo_scale else None
             matches = [t for t in self.labels if x <= t[0] <= a and y <= t[1] <= b
                        and point_in_polygon(*t[:2], room["points"])]
             if matches:
@@ -451,12 +513,14 @@ class Recognition:
                 display = f"{name} #{suffix}"
             used.add(display)
             room["name"] = display
+        detected_openings = self.openings_collector.finalize(self.geometry_scale or self.scale)
+        report["detectedOpeningCount"] = len(detected_openings)
         layers = [{"name": name, "entityCount": count, "recommended": self.recommended[name],
                    "selected": self.recommended[name] if self.allowed is None else name.casefold() in self.allowed}
                   for name, count in sorted(self.layers.items())]
         report.update(cleanedCount=len(rooms), truncated=bool(report["truncation"]),
                       sourcesUsed=sorted({kind for r in rooms for kind in r["sourceKinds"]}))
-        return {"contours": rooms, "layers": layers, "bounds": bounds, "report": report}
+        return {"contours": rooms, "openings": detected_openings, "layers": layers, "bounds": bounds, "report": report}
 
 
 def world_local(path, error, tolerance):
@@ -472,11 +536,15 @@ def extract_and_clean_contours(
     include_lines: bool = True, bridge_openings: bool = True, include_blocks: bool = True,
     include_layers: list[str] | None = None, max_contours: int = 100,
     page_index: int = 0, calibrated_scale: str | None = None,
+    unit_override: str | None = None,
 ) -> dict[str, Any]:
     path = drawings._check_path(path)
-    job = Recognition(include_layers, include_lines, include_blocks, bridge_openings, page_index, calibrated_scale)
+    job = Recognition(
+        include_layers, include_lines, include_blocks, bridge_openings,
+        page_index, calibrated_scale, unit_override=unit_override,
+    )
     if format_name == "dxf" and page_index == 0:
-        job.dxf(path)
+        job.dxf(path, bounds=bounds)
     elif format_name == "pdf":
         bounds = job.pdf(path)
     else:

@@ -5,17 +5,28 @@ import type { WorkbenchZone } from '@/workbenchTypes';
 import { sameChanges } from '@/pocChanges';
 import type { Changes } from './useAuroraEngine';
 import { satisfied, type CanvasConstraint } from '../lib/constraintSolver';
+import type { DetectedCadOpening, Spatial3D, UnitCandidate, UnitOverride } from '@/spatial3d/types';
 
 export type PlanPage = { drawing_id: string; drawing_revision: number; page: number };
 export type CanvasZone = PlanPage & { id: string; name: string; points: Point2D[] | null };
 export type Calibration = Pick<PlanPage, 'drawing_id' | 'page'> & { points: [Point2D, Point2D]; length_m: string };
-export type { CanvasConstraint };
-export type StudyCanvas = { zones: CanvasZone[]; calibration: Calibration | null; constraints?: CanvasConstraint[] };
+export type { CanvasConstraint, DetectedCadOpening, Spatial3D, UnitCandidate, UnitOverride };
+export type StudyCanvas = {
+  zones: CanvasZone[];
+  calibration: Calibration | null;
+  constraints?: CanvasConstraint[];
+  spatial3d?: Spatial3D | null;
+};
 export type CadCleanupReport = {
   warnings?: { code: string; message: string }[];
   truncation?: Record<string, number>;
-  scaleProvenance?: 'declared' | 'calibrated' | 'inferred';
+  scaleProvenance?: 'declared' | 'calibrated' | 'inferred' | 'manual_override';
   scaleConfirmed?: boolean;
+  activeUnit?: string;
+  inferredUnit?: string;
+  evidenceSummary?: string;
+  unitCandidates?: UnitCandidate[];
+  detectedOpeningCount?: number;
   excludedVoids?: number;
   excludedReview?: number;
   excludedNoise?: number;
@@ -49,11 +60,13 @@ export type CadPreviewContour = {
   centroid: Point2D;
   areaRaw: number;
   areaM2: number | null;
+  previewAreaM2?: number | null;
   points: Point2D[];
 };
 export type CadPreviewResult = {
   bounds: PageBounds;
   contours: CadPreviewContour[];
+  openings?: DetectedCadOpening[];
   layers: CadLayerInfo[];
   report: CadCleanupReport;
 };
@@ -76,6 +89,7 @@ export type CadOptions = {
   bridge_openings?: boolean;
   include_blocks?: boolean;
   min_area_ratio?: number;
+  unit_override?: UnitOverride | null;
 };
 
 export function cadOptions(opts: CadOptions, activePage = 0) {
@@ -85,6 +99,7 @@ export function cadOptions(opts: CadOptions, activePage = 0) {
     bridge_openings: opts.bridge_openings ?? true,
     include_blocks: opts.include_blocks ?? true,
     include_layers: opts.include_layers ?? null,
+    ...(opts.unit_override ? { unit_override: opts.unit_override } : {}),
     ...(opts.min_area_ratio != null ? { min_area_ratio: opts.min_area_ratio } : {}),
   };
 }

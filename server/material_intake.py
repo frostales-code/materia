@@ -1,5 +1,7 @@
 """Decode source photos, retain a clean texture, and attribute each proposed field."""
+from decimal import Decimal
 import base64
+from fastapi import HTTPException
 from io import BytesIO
 import os
 from pathlib import Path
@@ -10,6 +12,7 @@ import httpx
 from PIL import Image, ImageOps, UnidentifiedImageError
 from fastapi import HTTPException
 
+from . import ai_policy
 from .material_discovery import PENDING, card, catalog_candidates, evidence, specs
 
 MAX_BYTES = 8 * 1024 * 1024
@@ -40,8 +43,14 @@ def photo(raw, cropped):
 
 
 def read_label(image) -> str | None:
+    if ai_policy.is_strict_free():
+        return None
     key = os.getenv("AURORA_VISION_API_KEY") or os.getenv("OPENAI_API_KEY")
     if not key:
+        return None
+    try:
+        reserved_day = ai_policy.check_and_reserve_budget(Decimal("0.01"), max(ai_policy.daily_cap_usd(), Decimal("0.01")))
+    except HTTPException:
         return None
     buf = BytesIO()
     image.save(buf, format="JPEG", quality=86)
@@ -53,11 +62,13 @@ def read_label(image) -> str | None:
                   "messages":[{"role":"user","content":[{"type":"text","text":
                   "Transcribe only visible product label text, model, pack coverage, dimensions and ratings. Preserve units. If unreadable return empty text. Do not infer properties."},
                   {"type":"image_url","image_url":{"url":"data:image/jpeg;base64," + data}}]}]})
-        value = res.raise_for_status().json()["choices"][0]["message"]["content"]
+        res.raise_for_status()
+        value = res.json()["choices"][0]["message"]["content"]
         if not isinstance(value, str):
             raise ValueError("Invalid OCR response")
         return value[:3000].strip()
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
+        ai_policy.release_budget(Decimal("0.01"), day=reserved_day)
         raise RuntimeError("OCR provider failed") from exc
 
 
@@ -170,5 +181,9 @@ def analyze(raw, filename, surface, cropped, study, directory, url_prefix, works
             "provider_error": "图像文字识别服务出错，请稍后重试或手动补充。",
             "no_text": "图片中未识别到可读文字，请手动补充标签信息。",
         }[status]
+    c["aspectRatio"] = round(image.width / max(1, image.height), 4)
+    c["referenceImageUrl"] = f"{url_prefix}/{mid}/reference?workspace={workspace}"
     texture.save(directory / (mid + ".png"), format="PNG")
+    # Preserve full aspect-ratio specimen up to 2048px long side for 3D UV & AI render conditioning
+    image.save(directory / (mid + ".ref.png"), format="PNG")
     return c

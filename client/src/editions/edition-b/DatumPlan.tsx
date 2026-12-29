@@ -21,7 +21,7 @@ import {
   type MaterialSurface,
   type NovaCard,
 } from '../useAuroraEngine';
-import { polygonAreaM2 } from '@/fastCalc';
+import { polygonAreaM2, type Point2D } from '@/fastCalc';
 import { allocateSpatialRow, SURFACE_NAMES } from '@/spatialCost';
 import { formatAreaDisplay } from '@/nova/novaShared';
 import DetailDiagram from '@/DetailDiagram';
@@ -29,7 +29,8 @@ import { Specimen } from './Specimen';
 import type { DraftTool } from '@/DrawingSurface';
 import { CadContours, CadContourDialog } from './CadContours';
 import { guestUnavailable } from '../providerCapabilities';
-import { cadFeedback } from '../studyCanvas';
+import { cadFeedback, type UnitOverride } from '../studyCanvas';
+import { SPATIAL_SPECIMEN_PACK } from '@/spatial3d/materialSpecimens';
 import { transitionDatumView } from './datumMotion';
 
 const KEY_PANEL_STORAGE = 'aurora_datum_key_open_v2';
@@ -67,6 +68,9 @@ export function DatumPlan({
   const [cadToolsOpen, setCadToolsOpen] = useState(false);
   const [cadOpen, setCadOpen] = useState(false);
   const [draftTool, setDraftTool] = useState<DraftTool | null>(null);
+  const [unitChoice, setUnitChoice] = useState<UnitOverride>('auto');
+  const [magicStrength, setMagicStrength] = useState<'strict' | 'normal' | 'aggressive'>('normal');
+  const [manualSeals, setManualSeals] = useState<[Point2D, Point2D][]>([]);
   const closeDrawers = () => {
     setCadToolsOpen(false);
     setKeyOpen(false);
@@ -83,7 +87,21 @@ export function DatumPlan({
   useEffect(() => {
     setDraftTool(null);
     setCadOpen(false);
-  }, [e.saved?.study.id]);
+    setUnitChoice('auto');
+    setManualSeals([]);
+  }, [e.saved?.study.id, e.floorplan?.id]);
+
+  const rawInferred = String(e.floorplan?.cleanup_report?.activeUnit || e.floorplan?.cleanup_report?.inferredUnit || '').trim().toLowerCase();
+  const inferredUnit = ['mm', 'cm', 'm', 'inch', 'ft'].includes(rawInferred) ? rawInferred : '';
+  const effectiveUnitForApply = (
+    unitChoice !== 'auto'
+      ? unitChoice
+      : (inferredUnit || null)
+  ) as 'mm' | 'cm' | 'm' | 'inch' | 'ft' | null;
+  const missingSpecimens = useMemo(() => {
+    const skus = new Set(e.allCards.map((c) => c.sku).filter(Boolean));
+    return SPATIAL_SPECIMEN_PACK.filter((s) => !skus.has(s.sku)).length;
+  }, [e.allCards]);
   const [renamingZoneId, setRenamingZoneId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
   const [keyOpen, setKeyOpen] = useState<boolean>(readKeyOpen);
@@ -250,6 +268,16 @@ export function DatumPlan({
               onClick={importFloorplan}>
               导入底图
             </button>
+            {e.capabilities.serverMaterialIntake && missingSpecimens > 0 && (
+              <button
+                type="button"
+                disabled={e.canvasLocked || e.hasDraft}
+                title={e.hasDraft ? '请先保存或撤销当前修改' : '一键载入 12 款地面/墙面/吊顶空间验收样板材质（标注试算参考价）'}
+                onClick={() => void e.seedSpecimenPack()}
+              >
+                载入 12 款空间样板
+              </button>
+            )}
             <div className="dt-tools-right">
               {e.canvasView === '2d' && (
                 <button
@@ -337,6 +365,93 @@ export function DatumPlan({
           {cadOpen && e.floorplan && !underlayMode && (
             <CadContourDialog key={e.floorplan.id} engine={e} onClose={() => setCadOpen(false)} start={startDraft} />
           )}
+          {!underlayMode && e.floorplan && e.canvasView !== '3d' && (
+            <div className="dt-scale-magic-bar" role="region" aria-label="图纸单位调整与智能识房">
+              <div className="dt-sm-group">
+                <span className={`dt-sm-pill ${e.baseScaleFactor ? 'is-ok' : 'is-warn'}`}>
+                  {e.baseScaleFactor
+                    ? `✓ 计价比例 ${Number(e.baseScaleFactor).toPrecision(4)} m/单位`
+                    : inferredUnit
+                      ? `几何预判 ${inferredUnit}（未锁计价）`
+                      : '比例待校准'}
+                </span>
+                <label className="dt-sm-field">
+                  <span>单位</span>
+                  <select
+                    aria-label="图纸单位手动调整"
+                    disabled={e.canvasLocked}
+                    value={unitChoice}
+                    onChange={(ev) => setUnitChoice(ev.target.value as UnitOverride)}
+                  >
+                    <option value="auto">自动预判{inferredUnit ? ` (${inferredUnit})` : ''}</option>
+                    <option value="mm">mm (0.001 m)</option>
+                    <option value="cm">cm (0.01 m)</option>
+                    <option value="m">m (1.0 m)</option>
+                    <option value="inch">inch (0.0254 m)</option>
+                    <option value="ft">ft (0.3048 m)</option>
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  disabled={!effectiveUnitForApply || !e.capabilities.magicRoomPick || e.canvasLocked || e.hasDraft}
+                  title={!effectiveUnitForApply ? '当前底图未预判出确定单位，请先在左侧选择单位或使用两点校准' : !e.capabilities.magicRoomPick ? guestUnavailable.magicRoomPick : e.hasDraft ? '请先保存或撤销草稿' : `按 ${effectiveUnitForApply} 确认计价比例`}
+                  onClick={() => effectiveUnitForApply && void e.applyDrawingUnit(effectiveUnitForApply)}
+                >
+                  {effectiveUnitForApply ? `确认按 ${effectiveUnitForApply} 计量` : '请先选择单位'}
+                </button>
+                <button
+                  type="button"
+                  disabled={e.canvasLocked}
+                  onClick={() => startDraft('calibrate')}
+                >
+                  两点校准
+                </button>
+              </div>
+              <div className="dt-sm-group">
+                <button
+                  type="button"
+                  aria-pressed={draftTool === 'magic'}
+                  disabled={!e.capabilities.magicRoomPick || e.canvasLocked}
+                  title={!e.capabilities.magicRoomPick ? guestUnavailable.magicRoomPick : '点一下房间空白处即可 <80ms 提取闭合分区'}
+                  onClick={() => startDraft('magic')}
+                >
+                  魔棒识房
+                </button>
+                <select
+                  aria-label="识房闭合强度"
+                  disabled={!e.capabilities.magicRoomPick || e.canvasLocked}
+                  value={magicStrength}
+                  onChange={(ev) => setMagicStrength(ev.target.value as 'strict' | 'normal' | 'aggressive')}
+                >
+                  <option value="strict">严格闭合</option>
+                  <option value="normal">标准闭合</option>
+                  <option value="aggressive">强力闭合</option>
+                </select>
+                <button
+                  type="button"
+                  aria-pressed={draftTool === 'seal'}
+                  disabled={!e.capabilities.magicRoomPick || e.canvasLocked}
+                  title="在门洞或断墙缺口处拉一条临时封口线，防止魔棒溢流"
+                  onClick={() => startDraft('seal')}
+                >
+                  补封口线{manualSeals.length ? ` (${manualSeals.length})` : ''}
+                </button>
+                {manualSeals.length > 0 && (
+                  <button type="button" onClick={() => setManualSeals([])} title="清除所有临时封口线">
+                    清封口
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={!e.capabilities.magicRoomPick || e.canvasLocked}
+                  title={!e.capabilities.magicRoomPick ? guestUnavailable.magicRoomPick : '自动扫描整张底图并批量添加闭合房间'}
+                  onClick={() => void e.autoDetectRooms({ strength: magicStrength, unitOverride: unitChoice === 'auto' ? null : unitChoice })}
+                >
+                  自动识全图
+                </button>
+              </div>
+            </div>
+          )}
           <div className="dt-stage-row">
             <LiveCanvasStage engine={e} variant="b" theme={theme} force2D={underlayMode}
               drafting={underlayMode ? undefined : {
@@ -344,6 +459,17 @@ export function DatumPlan({
                 contours: !cadToolsOpen && e.capabilities.cadContourExtraction && (
                   <CadContours engine={e} onOpen={openContours} primary={!zones.length} />
                 ),
+                magicPick: e.capabilities.magicRoomPick && e.floorplan
+                  ? (pt) => e.pickMagicRoom({
+                      point: pt,
+                      strength: magicStrength,
+                      manualSeals,
+                      unitOverride: unitChoice === 'auto' ? null : unitChoice,
+                    })
+                  : undefined,
+                manualSeals,
+                onAddSeal: (seal) => setManualSeals((prev) => [...prev, seal].slice(-32)),
+                onClearSeals: () => setManualSeals([]),
               }}
               onImportFloorplan={underlayMode ? undefined : importFloorplan} />
             {!underlayMode && (

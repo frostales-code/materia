@@ -1,4 +1,5 @@
 import type { ModuleSize, PriceTier, SpatialCatalog } from './detailLibrary';
+import type { Spatial3D } from './spatial3d/types';
 
 type Numeric = string | number;
 type Point = readonly [number, number];
@@ -27,6 +28,7 @@ export type SpatialChanges = {
   assignments: Record<string, string>;
   spatial_config: SpatialConfig;
   budget: string | null;
+  canvas?: { zones?: readonly { id: string; points?: readonly Point[] | null }[] | null; spatial3d?: Spatial3D | null } | null;
 };
 export type SpatialZone = {
   id: string; points?: readonly Point[] | null; waste_rate?: string;
@@ -402,10 +404,123 @@ export function calculateSpatial(changes: SpatialChanges, zones: readonly Spatia
     if (wall?.enabled && wall.materialId !== 'wall-none') {
       const spec = library.wall.find(row => row.id === wall.materialId)!;
       if (perimeter !== null) {
-        const openings = d(wall.openingDeductionM2);
-        wallArea = max(ZERO, perimeter.multiply(d(wall.heightM)).subtract(openings));
-        const doorWidth = openings.multiply(d(3)).divide(d(7), 2, 'half');
-        skirting = perimeter.subtract(min(perimeter.multiply(d('.4')), doorWidth));
+        const heightM = d(wall.heightM);
+        const s3d = changes.canvas?.spatial3d;
+        const room3d = s3d?.rooms?.[id];
+        if (s3d && room3d?.openingMode === 'structured') {
+          const wallMeta = new Map<string, { wall: typeof s3d.walls[number]; faces: typeof s3d.walls[number]['faces'] }>();
+          for (const w of s3d.walls) {
+            const matching = w.faces.filter(f => f.zoneId === id);
+            if (matching.length > 0) wallMeta.set(w.id, { wall: w, faces: matching });
+          }
+          const rawScale = inputs.scales[id];
+          const scaleDec = rawScale != null && Number(rawScale) > 0 ? d(rawScale) : null;
+          const zonePtsById = new Map<string, readonly Point[]>();
+          for (const zItem of zones) {
+            if (zItem?.id && zItem.points) zonePtsById.set(zItem.id, zItem.points);
+          }
+          for (const cz of changes.canvas?.zones ?? []) {
+            if (cz?.id && cz.points) zonePtsById.set(cz.id, cz.points);
+          }
+          const exactFaceIntervalM = (
+            w: typeof s3d.walls[number],
+            f: typeof s3d.walls[number]['faces'][number],
+          ): [DecimalValue, DecimalValue] | null => {
+            if (!scaleDec) return null;
+            const pts = zonePtsById.get(f.zoneId);
+            if (!pts || f.edgeIndex < 0 || f.edgeIndex >= pts.length - 1) return null;
+            const ax = d(String(w.a[0]));
+            const ay = d(String(w.a[1]));
+            const bx = d(String(w.b[0]));
+            const by = d(String(w.b[1]));
+            const p0x = d(String(pts[f.edgeIndex][0]));
+            const p0y = d(String(pts[f.edgeIndex][1]));
+            const p1x = d(String(pts[f.edgeIndex + 1][0]));
+            const p1y = d(String(pts[f.edgeIndex + 1][1]));
+            const wdx = bx.subtract(ax);
+            const wdy = by.subtract(ay);
+            const isZero = (v: DecimalValue) => !ZERO.lessThan(v) && !v.lessThan(ZERO);
+            const absDec = (v: DecimalValue) => (v.lessThan(ZERO) ? ZERO.subtract(v) : v);
+            let wlenSrc: DecimalValue;
+            let d0: DecimalValue;
+            let d1: DecimalValue;
+            if (isZero(wdy) && !isZero(wdx)) {
+              const neg = wdx.lessThan(ZERO);
+              wlenSrc = absDec(wdx);
+              d0 = neg ? ax.subtract(p0x) : p0x.subtract(ax);
+              d1 = neg ? ax.subtract(p1x) : p1x.subtract(ax);
+            } else if (isZero(wdx) && !isZero(wdy)) {
+              const neg = wdy.lessThan(ZERO);
+              wlenSrc = absDec(wdy);
+              d0 = neg ? ay.subtract(p0y) : p0y.subtract(ay);
+              d1 = neg ? ay.subtract(p1y) : p1y.subtract(ay);
+            } else {
+              const lenNum = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]);
+              if (lenNum <= 1e-9) return null;
+              wlenSrc = d(lenNum.toFixed(12));
+              d0 = p0x.subtract(ax).multiply(wdx).add(p0y.subtract(ay).multiply(wdy)).divide(wlenSrc, 14, 'half');
+              d1 = p1x.subtract(ax).multiply(wdx).add(p1y.subtract(ay).multiply(wdy)).divide(wlenSrc, 14, 'half');
+            }
+            const lo = max(ZERO, min(wlenSrc, min(d0, d1)));
+            const hi = max(lo, min(wlenSrc, max(d0, d1)));
+            return [lo.multiply(scaleDec), hi.multiply(scaleDec)];
+          };
+          let areaDeduct = ZERO;
+          let skirtingCut = ZERO;
+          const sillThresh = d('0.05');
+          for (const op of s3d.openings) {
+            if (op.status !== 'confirmed') continue;
+            const entry = wallMeta.get(op.wallId);
+            if (!entry) continue;
+            const { wall: w, faces } = entry;
+            const opStart = d(op.offsetM);
+            const opW = d(op.widthM);
+            const opEnd = opStart.add(opW);
+            const sillM = d(op.sillM);
+            const headM = min(heightM, d(op.headM));
+            const effH = max(ZERO, headM.subtract(sillM));
+            const wLenM = scaleDec
+              ? d(Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]).toFixed(12)).multiply(scaleDec)
+              : null;
+            let effW = ZERO;
+            for (const f of faces) {
+              const exactSpan = exactFaceIntervalM(w, f);
+              if (exactSpan) {
+                const [fStart, fEnd] = exactSpan;
+                const lo = max(opStart, fStart);
+                const hi = min(opEnd, fEnd);
+                effW = effW.add(max(ZERO, hi.subtract(lo)));
+              } else if (f.startM != null && f.endM != null) {
+                const fStart = d(f.startM);
+                const fEnd = d(f.endM);
+                const lo = max(opStart, fStart);
+                const hi = min(opEnd, fEnd);
+                effW = effW.add(max(ZERO, hi.subtract(lo)));
+              } else if (f.startT != null && f.endT != null && wLenM) {
+                const fStart = d(f.startT).multiply(wLenM);
+                const fEnd = d(f.endT).multiply(wLenM);
+                const lo = max(opStart, fStart);
+                const hi = min(opEnd, fEnd);
+                effW = effW.add(max(ZERO, hi.subtract(lo)));
+              } else {
+                effW = effW.add(opW);
+              }
+            }
+            effW = min(opW, effW);
+            if (!ZERO.lessThan(effW)) continue;
+            areaDeduct = areaDeduct.add(effW.multiply(effH));
+            if (op.interruptsSkirting && !sillThresh.lessThan(sillM)) {
+              skirtingCut = skirtingCut.add(effW);
+            }
+          }
+          wallArea = max(ZERO, perimeter.multiply(heightM).subtract(areaDeduct));
+          skirting = max(ZERO, perimeter.subtract(min(perimeter, skirtingCut)));
+        } else {
+          const openings = d(wall.openingDeductionM2);
+          wallArea = max(ZERO, perimeter.multiply(heightM).subtract(openings));
+          const doorWidth = openings.multiply(d(3)).divide(d(7), 2, 'half');
+          skirting = perimeter.subtract(min(perimeter.multiply(d('.4')), doorWidth));
+        }
       }
       add('material', 'wall', zone, { ...spec, pack: spec.packSizeM2 }, wallArea, spec.wasteRate);
       addDetail(wall.detailId, zone, skirting);

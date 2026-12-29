@@ -1,7 +1,8 @@
 import { hasOpenOverlay } from './editions/overlayGuard';
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { computePointerZoom, computeViewBox, fitViewport, MAX_ZOOM, MIN_ZOOM, normalizeWheelDelta, type Viewport } from './lib/viewportMath';
-import { FileUp, Hand, Maximize, Minus, RefreshCw, RotateCcw, ScanLine, Download, Plus, Check, RotateCw, Grid3X3, Ruler } from 'lucide-react';
+import { FileUp, Hand, Maximize, Minus, RefreshCw, RotateCcw, ScanLine, Download, Plus, Check, RotateCw, Grid3X3, Ruler, Wand2 } from 'lucide-react';
+import type { MagicRoomCandidate } from './spatial3d/types';
 import type { Context } from './types';
 import type { WorkbenchBoard, WorkbenchComputed } from './workbenchTypes';
 import { request, url } from './api';
@@ -43,7 +44,7 @@ export type LiveGeometryFrame =
 
 export type LiveGeometryCommit = LiveGeometryFrame & { noteOverride?: string };
 
-export type DraftTool = 'draw' | 'calibrate';
+export type DraftTool = 'draw' | 'calibrate' | 'magic' | 'seal';
 type Authoring = {
   request?: { tool: DraftTool; consume: () => void };
   onDraftStart?: () => void;
@@ -54,8 +55,12 @@ type Authoring = {
   editableGeometry: boolean;
   constraints?: CanvasConstraint[];
   disabled: boolean;
-  addRoom: (points: Point2D[], plan: PlanPage) => boolean;
+  addRoom: (points: Point2D[], plan: PlanPage, suggestedName?: string) => boolean;
   calibrate: (calibration: Calibration) => boolean;
+  magicPick?: (point: Point2D) => Promise<{ data: MagicRoomCandidate | null; error?: string }>;
+  manualSeals?: [Point2D, Point2D][];
+  onAddSeal?: (seal: [Point2D, Point2D]) => void;
+  onClearSeals?: () => void;
   onImportFloorplan?: () => void;
 };
 
@@ -235,6 +240,19 @@ export default function DrawingSurface({
   const wheelFrame = useRef<number | null>(null);
   const [rotation, setRotation] = useState(0);
   const [tool, setTool] = useState<DraftTool | null>(null);
+  const [pendingMagic, setPendingMagic] = useState<MagicRoomCandidate | null>(null);
+  const [magicBusy, setMagicBusy] = useState(false);
+  const magicSeqRef = useRef(0);
+  const authoringRef = useRef(authoring);
+  authoringRef.current = authoring;
+  useEffect(() => {
+    magicSeqRef.current += 1;
+    setMagicBusy(false);
+    setPendingMagic(null);
+  }, [tool, drawingId, page, authoring?.disabled]);
+  useEffect(() => () => {
+    magicSeqRef.current += 1;
+  }, []);
   const [panMode, setPanMode] = useState(false);
   const [spaceHeld, setSpaceHeld] = useState(false);
   const panGesture = useRef(false);
@@ -1139,6 +1157,54 @@ export default function DrawingSurface({
   };
   const addMark = (event: MouseEvent<SVGSVGElement>) => {
     if (panGesture.current || !tool || !authoring || authoring.disabled || !loaded) return;
+    if (tool === 'magic') {
+      if (magicBusy || !authoring.magicPick) return;
+      const pt = sourcePoint(event.clientX, event.clientY);
+      if (!pt) { setToolError('请在底图范围内点击房间内部。'); return; }
+      const reqSeq = ++magicSeqRef.current;
+      const planSnapshot = { ...plan };
+      setToolError('');
+      setPendingMagic(null);
+      setMagicBusy(true);
+      void authoring.magicPick(pt).then(({ data, error: pickErr }) => {
+        if (reqSeq !== magicSeqRef.current) return;
+        const latestAuth = authoringRef.current;
+        setMagicBusy(false);
+        if (!latestAuth || latestAuth.disabled) return;
+        if (!data || pickErr) {
+          const msg = pickErr || '未识别出闭合房间，可切换“强力”档或点“补封口线”封住门洞缺口。';
+          setToolError(msg);
+          onGeometryNotice?.(msg);
+          return;
+        }
+        if (data.requires_review || data.touches_border) {
+          setPendingMagic(data);
+          setToolError(data.warnings?.[0] || '该轮廓存在缺口或面积重叠提示，请确认采纳或改用封口线。');
+          return;
+        }
+        const ok = latestAuth.addRoom(data.points, planSnapshot, data.name);
+        if (ok) {
+          const ms = data.elapsed_ms != null ? `（${Math.round(data.elapsed_ms)}ms）` : '';
+          onGeometryNotice?.(`已一键识房添加分区${ms} · 可继续点击下一间或按 Ctrl+Z 撤销`);
+        }
+      });
+      return;
+    }
+    if (tool === 'seal') {
+      const pt = sourcePoint(event.clientX, event.clientY);
+      if (!pt) { setToolError('请在底图范围内放置封口线端点。'); return; }
+      if (marks.length === 0) {
+        setToolError('');
+        setMarks([pt]);
+      } else {
+        authoring.onAddSeal?.([marks[0], pt]);
+        setMarks([]);
+        setToolError('');
+        setTool('magic');
+        onGeometryNotice?.('已添加临时封口线 · 现在可直接点击房间内部识房');
+      }
+      return;
+    }
     if (tool === 'calibrate' && marks.length >= 2) return;
     const raw = sourcePoint(event.clientX, event.clientY);
     const point = raw && tool === 'draw' ? draftSnap(raw, event).point : raw;
@@ -1180,8 +1246,29 @@ export default function DrawingSurface({
       shiftKey: event.shiftKey, altKey: event.altKey, grid: { ...grid, origin, stepUnits: metrics.stepUnits } });
 
   const prompt = tool && (
-    <form className="ds-author-prompt" onSubmit={(event) => { event.preventDefault(); if (tool === 'calibrate') applyCalibration(); else finishDrawing(); }}>
-      {tool === 'calibrate' && marks.length === 2 ? (
+    <form className="ds-author-prompt" onSubmit={(event) => { event.preventDefault(); if (tool === 'calibrate') applyCalibration(); else if (tool === 'draw') finishDrawing(); }}>
+      {tool === 'magic' ? (
+        <>
+          <span role="status">
+            {magicBusy ? '正在极速识房…' : pendingMagic ? '候选轮廓待复核（可能存在门洞缺口）' : '魔棒识房：点击任意房间空白处一键成区'}
+          </span>
+          {pendingMagic && (
+            <>
+              <button type="button" className="dt-primary" onClick={() => { if (authoring?.addRoom(pendingMagic.points, plan, pendingMagic.name)) { setPendingMagic(null); setToolError(''); } }}>
+                确认采纳
+              </button>
+              <button type="button" onClick={() => { setPendingMagic(null); setMarks([]); setTool('seal'); }}>
+                改用封口线
+              </button>
+            </>
+          )}
+          <button type="button" onClick={() => { setPendingMagic(null); setMarks([]); setTool('seal'); }}>
+            补封口线{authoring?.manualSeals?.length ? ` (${authoring.manualSeals.length})` : ''}
+          </button>
+        </>
+      ) : tool === 'seal' ? (
+        <span role="status">封口线：在门洞或墙体缺口两端依次点选 2 点（{marks.length}/2），完成后自动返回魔棒识房</span>
+      ) : tool === 'calibrate' && marks.length === 2 ? (
         <>
           <input autoFocus aria-label="实际长度" placeholder="3600mm 或 3.6m" maxLength={32} value={knownLength} onChange={(e) => setKnownLength(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Escape') openTool(null); }} />
@@ -1193,7 +1280,7 @@ export default function DrawingSurface({
           {tool === 'draw' && <button type="submit" disabled={marks.length < 3 || authoring?.disabled}>完成绘制</button>}
         </>
       )}
-      <button type="button" onClick={() => openTool(null)}>取消</button>
+      <button type="button" onClick={() => { setPendingMagic(null); openTool(null); }}>{tool === 'magic' || tool === 'seal' ? '结束' : '取消'}</button>
       {toolError && <span role="alert">{toolError}</span>}
     </form>
   );
@@ -1239,6 +1326,11 @@ export default function DrawingSurface({
       {primary && (tool ? prompt : (
         <div className="ds-plan-actions" role="group" aria-label="平面绘制">
           {primary.contours}
+          {authoring?.magicPick && (
+            <button type="button" disabled={!!draftHint} title={draftHint || '点击任意房间空白处一键提取闭合分区'} onClick={() => openTool('magic')}>
+              <Wand2 size={14} />魔棒识房
+            </button>
+          )}
           <button type="button" disabled={!!draftHint} title={draftHint} onClick={() => openTool('calibrate')}>
             <Ruler size={14} />校准比例{baseScaleFactor && <span>✓ 已校准</span>}
           </button>
@@ -2177,6 +2269,20 @@ export default function DrawingSurface({
                 <path strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
                 <path vectorEffect="non-scaling-stroke" />
               </g>
+              {authoring?.manualSeals && authoring.manualSeals.length > 0 && (
+                <g className="ds-manual-seals" aria-hidden="true" pointerEvents="none">
+                  {authoring.manualSeals.map(([a, b], idx) => {
+                    const va = toView(a);
+                    const vb = toView(b);
+                    return <line key={idx} x1={va[0]} y1={va[1]} x2={vb[0]} y2={vb[1]} vectorEffect="non-scaling-stroke" />;
+                  })}
+                </g>
+              )}
+              {pendingMagic && pendingMagic.points.length >= 3 && (
+                <g className="ds-magic-candidate" aria-hidden="true" pointerEvents="none">
+                  <polygon points={pendingMagic.points.map((p) => toView(p).join(',')).join(' ')} vectorEffect="non-scaling-stroke" />
+                </g>
+              )}
               {tool && guide.length > 0 && (
                 <g className="ds-author-guide" aria-hidden="true" pointerEvents="none">
                   <polyline points={guide.map((p) => p.join(',')).join(' ')} fill="none" vectorEffect="non-scaling-stroke" />

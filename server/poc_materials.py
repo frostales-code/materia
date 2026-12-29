@@ -1032,6 +1032,17 @@ def add_routes(router, prefix, store, lookup, edit, result, default_workspace):
             raise HTTPException(404, "找不到小样")
         return FileResponse(file, media_type="image/png", headers={"X-Content-Type-Options":"nosniff"})
 
+    @router.get(path + "/{material_id}/reference")
+    def reference_swatch(material_id: str, workspace: Workspace = default_workspace, study_id: str = ""):
+        _, directory = context(workspace, study_id)
+        if not re.fullmatch(r"intake-[a-f0-9]{32}", material_id):
+            raise HTTPException(404, "找不到参考图")
+        ref = directory / (material_id + ".ref.png")
+        file = ref if ref.is_file() else (directory / (material_id + ".png"))
+        if not file.is_file():
+            raise HTTPException(404, "找不到参考图")
+        return FileResponse(file, media_type="image/png", headers={"X-Content-Type-Options": "nosniff"})
+
     def save(study, workspace, canvas):
         for pooled in study.get("pool_materials", {}).values():
             budget_card = _budget_anchor_card(pooled, str(study["source"]["as_of"]))
@@ -1605,16 +1616,18 @@ def add_routes(router, prefix, store, lookup, edit, result, default_workspace):
             review_id = uuid4().hex if dry_run and str(form.get("review") or "").strip().lower() in ("1", "true", "yes") else None
 
         def _run():
-            res = extract_pdf_skus_with_llm(
-                blob,
-                fname,
-                page_numbers=page_numbers,
-                doc_kind=doc_kind,
-                default_surface=default_surface,
-                source_url=source_url,
-                source_label=source_label,
-                provider=provider if provider in ("auto", "openai", "deepseek", "gemini") else "auto",
-            )
+            from . import ai_policy
+            with ai_policy.guard_paid_call("PDF 供应商目录智能解析", Decimal("0.03")):
+                res = extract_pdf_skus_with_llm(
+                    blob,
+                    fname,
+                    page_numbers=page_numbers,
+                    doc_kind=doc_kind,
+                    default_surface=default_surface,
+                    source_url=source_url,
+                    source_label=source_label,
+                    provider=provider if provider in ("auto", "openai", "deepseek", "gemini") else "auto",
+                )
             cards = res["cards"]
             if (review_id or not dry_run) and cards:
                 if not dry_run:

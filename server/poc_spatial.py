@@ -12,6 +12,7 @@ from typing import Literal
 
 from pydantic import Field, StrictBool, StrictFloat, StrictStr
 
+from . import spatial_3d
 from .engine import _quote_checks, ceil, fmt, money
 from .ingestion import csv_cell
 from .workbench import Input, decimal
@@ -377,11 +378,24 @@ def _calculate(changes, zones, inputs):
         if wall and wall["enabled"] and wall["materialId"] != "wall-none":
             w = wall_specs[wall["materialId"]]
             if perim is not None:
-                openings = Decimal(str(wall["openingDeductionM2"]))
-                wall_area = max(zero, perim * Decimal(str(wall["heightM"])) - openings)
-                # Width allowance (0.9m per 2.1m²), bounded at 40% of perimeter.
-                door_width = money(openings * 3 / 7)
-                skirting = perim - min(perim * Decimal(".4"), door_width)
+                height_m = Decimal(str(wall["heightM"]))
+                structured = spatial_3d.structured_opening_deductions(
+                    (changes.get("canvas") or {}).get("spatial3d"),
+                    zid,
+                    height_m,
+                    scale_m=Decimal(str(inputs["scales"][zid])) if inputs["scales"].get(zid) else None,
+                    canvas_zones=(changes.get("canvas") or {}).get("zones"),
+                )
+                if structured is not None:
+                    openings, skirting_cut = structured
+                    wall_area = max(zero, perim * height_m - openings)
+                    skirting = max(zero, perim - min(perim, skirting_cut))
+                else:
+                    openings = Decimal(str(wall["openingDeductionM2"]))
+                    wall_area = max(zero, perim * height_m - openings)
+                    # Width allowance (0.9m per 2.1m²), bounded at 40% of perimeter.
+                    door_width = money(openings * 3 / 7)
+                    skirting = perim - min(perim * Decimal(".4"), door_width)
             add("material", "wall", z, {**w, "pack": w["packSizeM2"]}, wall_area, w["wasteRate"])
             add_detail(wall["detailId"], z, skirting)
             add_labor("wall", z, wall_area)

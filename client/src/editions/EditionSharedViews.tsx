@@ -52,7 +52,12 @@ import DrawingSurface, { type LiveGeometryFrame } from '@/DrawingSurface';
 import { request, url as apiUrl } from '@/api';
 
 const ArchitecturalAxon3D = lazy(() => import('@/ArchitecturalAxon3D'));
+const MultiRoomSpatial3D = lazy(() => import('@/MultiRoomSpatial3D').then((m) => ({ default: m.MultiRoomSpatial3D })));
 const MaterialSwatch3D = lazy(() => import('@/MaterialSwatch3D'));
+import type { MultiRoomSpatial3DHandle, Spatial3DRoomInput } from '@/MultiRoomSpatial3D';
+import { SpatialRenderPanel } from './SpatialRenderPanel';
+import type { MagicRoomCandidate } from '@/spatial3d/types';
+import type { Point2D } from '@/fastCalc';
 import { normalizePoly, axonSplice, type AxonSplice } from '@/lib/axonGeometry';
 import { PRICE_TIER_LABEL, getWallMaterial } from '@/detailLibrary';
 import { allocateSpatialRow, procurementStats, LAYER_NAMES, SPATIAL_STATUS, SURFACE_NAMES } from '@/spatialCost';
@@ -167,6 +172,10 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
     consume: () => void;
     closeDrawers: () => void;
     contours?: React.ReactNode;
+    magicPick?: (point: Point2D) => Promise<{ data: MagicRoomCandidate | null; error?: string }>;
+    manualSeals?: [Point2D, Point2D][];
+    onAddSeal?: (seal: [Point2D, Point2D]) => void;
+    onClearSeals?: () => void;
   };
   engine: AuroraEngine;
   variant: Variant;
@@ -204,6 +213,10 @@ export function LiveCanvasStage({ engine, variant, theme = 'light', force2D = fa
                 constraints: engine.draft?.canvas?.constraints,
                 addRoom: engine.addRoom,
                 calibrate: engine.calibrate,
+                magicPick: drafting?.magicPick,
+                manualSeals: drafting?.manualSeals,
+                onAddSeal: drafting?.onAddSeal,
+                onClearSeals: drafting?.onClearSeals,
                 onImportFloorplan,
                 primary: drafting && { empty: !engine.source?.zones.length, contours: drafting.contours },
                 request: drafting?.tool ? { tool: drafting.tool, consume: drafting.consume } : undefined,
@@ -259,6 +272,9 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start,
 }) {
   const [webglUnsupported, setWebglUnsupported] = useState(() => !detectWebGLSupport());
   const [frame, setFrame] = useState<LiveGeometryFrame | null>(null);
+  const [viewMode, setViewMode] = useState<'dollhouse' | 'interior' | 'single'>('dollhouse');
+  const [renderPanelOpen, setRenderPanelOpen] = useState(false);
+  const spatial3dRef = useRef<MultiRoomSpatial3DHandle | null>(null);
   useEffect(() => {
     previewRef.current = frame => setFrame(frame?.kind === 'vertex' ? { ...frame, points: frame.points.slice() } : frame);
     return () => { previewRef.current = null; };
@@ -277,11 +293,73 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start,
   const splice = useMemo(() => axonPts && polygon && config?.enabled
     ? axonSplice(polygon, axonPts, config.axis, ratio, color) : null, [axonPts, polygon, config, ratio, color]);
   const wallSpec = engine.spatialCatalog.wall.find(w => w.id === engine.selectedWall.materialId) ?? getWallMaterial(engine.selectedWall.materialId);
+
+  const allSpatialRooms = useMemo<Spatial3DRoomInput[]>(() => {
+    const zones = engine.source?.zones ?? [];
+    const activeDrawingId = engine.floorplan?.id ?? engine.zone?.drawing_id ?? zones[0]?.drawing_id;
+    const out: Spatial3DRoomInput[] = [];
+    for (const z of zones) {
+      if (activeDrawingId && z.drawing_id && z.drawing_id !== activeDrawingId) continue;
+      let pts = engine.pointsByZone[z.id] ?? z.points;
+      if (frame?.kind === 'vertex') {
+        if (frame.multiZones?.[z.id]) pts = frame.multiZones[z.id];
+        else if (frame.zoneId === z.id) pts = frame.points;
+      }
+      if (!pts || pts.length < 4) continue;
+      const matKey = engine.materialKey(z.id, engine.scheme);
+      const card = engine.allCards.find((c) => c.applyToken === matKey || c.id === matKey) ?? null;
+      const wCfg = engine.spatialConfig.walls[z.id];
+      const wMat = wCfg?.enabled
+        ? (engine.spatialCatalog.wall.find((w) => w.id === wCfg.materialId) ?? getWallMaterial(wCfg.materialId))
+        : null;
+      const cCfg = engine.spatialConfig.ceilings[z.id];
+      const cMat = cCfg?.enabled
+        ? engine.spatialCatalog.ceiling.find((c) => c.id === cCfg.materialId)
+        : null;
+      out.push({
+        id: z.id,
+        name: z.name.split(' · ')[0] || z.name,
+        points: pts,
+        floorColor: card?.color ?? '#C6C5C0',
+        floorSpec: card?.spec ?? '600×600 mm',
+        floorGrain: grainOf(card),
+        floorImageUrl: card?.imageUrl,
+        wallColor: wMat?.color ?? '#EAECEF',
+        wallHeightM: wCfg?.enabled ? (Number(wCfg.heightM) || 2.8) : 2.8,
+        ceilingEnabled: Boolean(cCfg?.enabled),
+        ceilingColor: cMat?.color ?? '#F4F3EE',
+      });
+    }
+    return out;
+  }, [
+    engine.source?.zones,
+    engine.floorplan?.id,
+    engine.zone?.drawing_id,
+    engine.pointsByZone,
+    engine.scheme,
+    engine.allCards,
+    engine.spatialConfig.walls,
+    engine.spatialConfig.ceilings,
+    engine.spatialCatalog.wall,
+    engine.spatialCatalog.ceiling,
+    frame,
+  ]);
+
+  const activeScaleM = frame?.kind === 'scale'
+    ? frame.scaleFactor
+    : (engine.activeScale > 0 ? engine.activeScale : (engine.baseScaleFactor ?? 0));
+  const spatial3dData = engine.draft?.canvas?.spatial3d ?? null;
+  const structuredOpeningsActive = spatial3dData?.rooms?.[engine.selectedId]?.openingMode === 'structured';
+  const handleSelectSurface = useCallback((zId: string, surf: 'floor' | 'wall' | 'ceiling') => {
+    engine.selectZone(zId, surf);
+  }, [engine.selectZone]);
+  const handleWebGLUnsupported = useCallback(() => setWebglUnsupported(true), []);
+
   return (
     <div className="ed-axon-wrap">
       {!axonPts || (engine.draft?.canvas && !engine.baseScaleFactor) ? (
         <div className={variant === 'b' ? 'dt-axon-empty' : 'ed-axon-badge mono'}>
-          {axonPts ? '校准比例后查看轴测' : '新增分区后查看轴测'}
+          {axonPts ? '校准比例或确认图纸单位后查看三维空间' : '新增分区后查看三维空间'}
           {start ? (
             <button type="button" disabled={engine.canvasLocked}
               title={engine.canvasLocked ? '请先完成当前输入或等待同步' : undefined}
@@ -292,9 +370,54 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start,
             <button type="button" onClick={onImportFloorplan}>导入底图</button>
           )}
         </div>
+      ) : !webglUnsupported && viewMode !== 'single' && allSpatialRooms.length > 0 && activeScaleM > 0 ? (
+        <div className="ed-axon-host">
+          <Suspense fallback={<div className="code-mono rn-muted-tag" style={{ padding: 16 }}>加载整层三维空间引擎…</div>}>
+            <MultiRoomSpatial3D
+              ref={spatial3dRef}
+              rooms={allSpatialRooms}
+              selectedZoneId={engine.selectedId}
+              scaleM={activeScaleM}
+              yUp={yUp}
+              dark={dark}
+              constraints={engine.draft?.canvas?.constraints}
+              spatial3d={spatial3dData}
+              cameraMode={viewMode}
+              onCameraModeChange={setViewMode}
+              onSelectSurface={handleSelectSurface}
+              onQuickAddOpening={engine.editLocked ? undefined : (kind, wallId, wallLenM) => engine.quickAddOpening(kind, wallId, wallLenM)}
+              onSetOpeningStatus={engine.editLocked ? undefined : (id, st) => engine.setOpeningStatus(id, st)}
+              onRemoveOpening={engine.editLocked ? undefined : (id) => engine.removeOpening(id)}
+              onToggleStructuredOpenings={engine.editLocked ? undefined : () => engine.toggleStructuredOpenings()}
+              structuredOpeningsActive={structuredOpeningsActive}
+              onOpenRenderPanel={() => setRenderPanelOpen(true)}
+              onSwitchSingleRoom={() => setViewMode('single')}
+              onWebGLUnsupported={handleWebGLUnsupported}
+            />
+          </Suspense>
+          {renderPanelOpen && (
+            <SpatialRenderPanel
+              engine={engine}
+              onCapturePasses={async () => {
+                if (!spatial3dRef.current) throw new Error('三维视图尚未就绪，请稍候重试。');
+                return spatial3dRef.current.capturePasses(1024, 680);
+              }}
+              onClose={() => setRenderPanelOpen(false)}
+            />
+          )}
+        </div>
       ) : <>
       <div className="ed-axon-badge mono">
         2.5D AXON // {engine.zone?.name.split(' · ')[0] ?? 'ZONE'} · H {engine.selectedWall.heightM}m · YAW {engine.axonYawDeg}°
+        {!webglUnsupported && allSpatialRooms.length > 0 && (
+          <button
+            type="button"
+            className="ed-axon-mode-btn"
+            onClick={() => setViewMode('dollhouse')}
+          >
+            切回整层三维
+          </button>
+        )}
       </div>
       {!webglUnsupported ? (
         <div className="ed-axon-host">

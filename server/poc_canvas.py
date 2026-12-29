@@ -6,6 +6,7 @@ import re
 from decimal import Decimal, localcontext
 from pathlib import Path
 from threading import Lock
+import time
 from typing import Annotated, Literal
 from uuid import uuid4
 
@@ -14,7 +15,7 @@ from fastapi.responses import FileResponse, Response
 from pydantic import Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from starlette.concurrency import run_in_threadpool
 
-from . import cad_pipeline
+from . import cad_pipeline, cad_scale, room_segmentation, spatial_3d
 from .db import Conflict
 from .poc_spatial import config_for
 from .drawings import MAX_FILE, drawing_view, geometry_area, raster_type, read_raster, render_dxf_page, render_pdf_page
@@ -42,6 +43,7 @@ def _cached_extract_contours(
     include_layers: list[str] | None = None,
     page_index: int = 0,
     calibrated_scale: str | None = None,
+    unit_override: str | None = None,
 ) -> dict:
     st = src_path.stat()
     key = (
@@ -49,7 +51,7 @@ def _cached_extract_contours(
         st.st_mtime_ns,
         st.st_size,
         format_name,
-        min_area_ratio, page_index, calibrated_scale,
+        min_area_ratio, page_index, calibrated_scale, unit_override,
         include_lines,
         bridge_openings,
         include_blocks,
@@ -66,6 +68,7 @@ def _cached_extract_contours(
             include_lines=include_lines, bridge_openings=bridge_openings,
             include_blocks=include_blocks, include_layers=include_layers,
             page_index=page_index, calibrated_scale=calibrated_scale,
+            unit_override=unit_override,
         )
     except ValueError:
         raise
@@ -136,6 +139,7 @@ class Canvas(Input):
     zones: list[CanvasZone] = Field(max_length=100)
     calibration: Calibration | None = None
     constraints: list[CanvasConstraint] = Field(default_factory=list, max_length=2000)
+    spatial3d: spatial_3d.Spatial3D | None = None
 
 
 def _check_constraints(constraints, zones, scales):
@@ -230,6 +234,8 @@ class ExtractContours(Input):
     page_only: StrictBool = False
     confirm_replace: StrictBool = False
     confirmed_scale: StrictStr | None = Field(default=None, max_length=32)
+    unit_override: Literal["auto", "mm", "cm", "m", "inch", "ft"] | None = None
+    adopt_openings: StrictBool = True
     apply_unit_scale: StrictBool = True
     include_lines: StrictBool = True
     bridge_openings: StrictBool = True
@@ -238,6 +244,28 @@ class ExtractContours(Input):
     selected_ids: list[StrictStr] | None = Field(default=None, max_length=100)
     name_overrides: dict[StrictStr, StrictStr] | None = None
     min_area_ratio: float = Field(default=0.005, ge=0.0001, le=0.5)
+
+
+class ApplyUnitScale(Input):
+    expected_revision: StrictInt = Field(ge=1)
+    unit: Literal["mm", "cm", "m", "inch", "ft", "custom"]
+    custom_scale_factor: StrictStr | None = Field(default=None, max_length=32)
+
+
+class PickRoomRequest(Input):
+    expected_revision: StrictInt = Field(ge=1)
+    point: Point
+    strength: Literal["strict", "normal", "aggressive"] = "normal"
+    manual_seals: list[tuple[Point, Point]] = Field(default_factory=list, max_length=32)
+    draft_zones: list[list[Point]] = Field(default_factory=list, max_length=120)
+    unit_override: Literal["auto", "mm", "cm", "m", "inch", "ft"] | None = None
+
+
+class AutoRoomsRequest(Input):
+    expected_revision: StrictInt = Field(ge=1)
+    strength: Literal["strict", "normal", "aggressive"] = "normal"
+    draft_zones: list[list[Point]] = Field(default_factory=list, max_length=120)
+    unit_override: Literal["auto", "mm", "cm", "m", "inch", "ft"] | None = None
 
 
 def active(study):
@@ -284,6 +312,7 @@ def normalized_changes(store, workspace, study, changes):
     scales = {}
     measurements = {}
     zone_scales = {}
+    zone_scales_exact = {}
     for zid, zone in zones.items():
         zone["name"] = zone["name"].strip()
         key = zone["drawing_id"], zone["drawing_revision"], zone["page"]
@@ -299,6 +328,7 @@ def normalized_changes(store, workspace, study, changes):
         calibrated_zone = calibration and (key[0], key[2]) == (calibration["drawing_id"], calibration["page"])
         zone_scale = scale if calibrated_zone else scales[key]
         zone_scales[zid] = float(zone_scale or 0)
+        zone_scales_exact[zid] = str(zone_scale) if zone_scale else None
         if not plan and not calibrated_zone and zid in frozen and zone["points"] == frozen[zid].get("points"):
             measurements[zid] = study["changes"]["measurements"][zid]
             continue
@@ -318,6 +348,14 @@ def normalized_changes(store, workspace, study, changes):
         measurements[zid] = {"quantity": quantity, "confirmed": quantity is not None,
                              "note": "按底图比例与分区边界计算" if quantity is not None else "待校准或确认边界"}
     _check_constraints(canvas.get("constraints", []), zones, zone_scales)
+    if canvas.get("spatial3d") is not None:
+        sanitized_s3d = spatial_3d.sanitize_spatial3d_for_zones(
+            canvas.get("spatial3d"), zones, zone_scales_exact, constraints=canvas.get("constraints", [])
+        )
+        if sanitized_s3d is not None:
+            spatial_3d.validate_spatial3d(sanitized_s3d, zones, zone_scales)
+        canvas = {**canvas, "spatial3d": sanitized_s3d}
+        changes = {**changes, "canvas": canvas}
     # JSON form also keeps preview, save and read structurally identical.
     return {**changes, "measurements": measurements}, scale
 
@@ -483,6 +521,14 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
         except Exception:
             remove_asset(asset_dir(store, workspace, study, plan["id"]), "." + plan["format"])
             raise
+        try:
+            src_path = asset_dir(store, workspace, saved, plan["id"]) / ("source." + plan["format"])
+            if src_path.is_file():
+                room_segmentation.build_wall_mask(
+                    src_path, plan["format"], plan["bounds"], page_index=plan.get("page_index", 0)
+                )
+        except Exception:
+            pass
         return result(store, active(saved))
 
     @router.delete(prefix + "/drawing")
@@ -555,6 +601,7 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
         calibration = old_canvas.get("calibration") if same_page else None
         inferred = calibration and calibration == plan.get("confirmed_inference")
         manual = calibration and calibration != plan.get("declared_calibration")
+        override_unit = payload.unit_override if payload.unit_override and payload.unit_override != "auto" else None
         if payload.page_only:
             if plan["format"] != "pdf" or same_page or not payload.adopt:
                 raise ValueError("请选择不同的 PDF 页面。")
@@ -574,13 +621,19 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
                 bridge_openings=payload.bridge_openings,
                 include_blocks=payload.include_blocks,
                 include_layers=payload.include_layers, page_index=page,
-                calibrated_scale=calibration_scale(calibration) if manual else None,
+                calibrated_scale=calibration_scale(calibration) if (manual and not override_unit) else None,
+                unit_override=payload.unit_override,
             )
         contours = extracted["contours"]
         report = extracted["report"]
-        report["scaleConfirmed"] = bool(calibration)
-        if inferred:
-            report["scaleProvenance"] = "inferred"
+        suggested_preview = report.get("suggestedScaleFactor")
+        cal_scale_dec = Decimal(calibration_scale(calibration)) if calibration else None
+        if override_unit and suggested_preview:
+            report["scaleConfirmed"] = bool(cal_scale_dec is not None and Decimal(str(suggested_preview)) == cal_scale_dec)
+        else:
+            report["scaleConfirmed"] = bool(calibration)
+            if inferred:
+                report["scaleProvenance"] = "inferred"
         old_zones = old_canvas.get("zones", [])
         previous = {cad_pipeline.ring_key(z["points"]): z for z in old_zones if z["points"]} if same_page else {}
         for c in contours:
@@ -638,17 +691,76 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
         }
         if destructive:
             plan = {**plan, "rollback_revision": study["revision"]}
+        old_cal = old_canvas.get("calibration")
+        old_topo_scale: Decimal | str | None = None
+        if old_cal:
+            old_topo_scale = calibration_scale(old_cal)
+        elif (plan.get("cleanup_report") or {}).get("suggestedScaleFactor"):
+            old_topo_scale = str(plan["cleanup_report"]["suggestedScaleFactor"])
         suggested = report.get("suggestedScaleFactor")
         explicit = payload.confirmed_scale is not None
-        if explicit and (calibration or report["scaleProvenance"] != "inferred"
+        if explicit and (report["scaleProvenance"] not in ("inferred", "manual_override")
                          or plan["format"] != "dxf" or payload.confirmed_scale != suggested):
             raise ValueError("推测比例与预览不一致，请重新核对或手动校准。")
+        if explicit and calibration and not override_unit:
+            raise ValueError("推测比例与预览不一致，请重新核对或手动校准。")
         if not calibration and suggested and (explicit or
-                (payload.apply_unit_scale and report["scaleProvenance"] == "declared")):
+                (payload.apply_unit_scale and report["scaleProvenance"] == "declared" and not override_unit)):
             calibration = {"drawing_id": plan["id"], "page": 1,
                            "points": [[0.0, 0.0], [1.0, 0.0]], "length_m": suggested}
             if explicit:
                 plan = {**plan, "confirmed_inference": calibration}
+        elif explicit and override_unit and calibration:
+            active_locks = [c for c in old_canvas.get("constraints", [])
+                            if c.get("active") and (c.get("kind") == "edge_length" or (c.get("kind") in ("shared_edge", "collinear") and c.get("mode") == "offset"))]
+            if active_locks:
+                raise ValueError("此图纸有已锁定的尺寸或墙距，请先解锁再切换单位。")
+            calibration = {"drawing_id": plan["id"], "page": 1,
+                           "points": [[0.0, 0.0], [1.0, 0.0]], "length_m": cad_scale.UNIT_FACTORS[override_unit]}
+            plan = {**plan, "confirmed_inference": calibration}
+        elif override_unit and not explicit and calibration and suggested:
+            # User previewed a different unit override and adopted contours WITHOUT confirming scale:
+            # clear the stale calibration so billing stays pending instead of silently using the old unit!
+            if Decimal(calibration_scale(calibration)) != Decimal(str(suggested)):
+                calibration = None
+                plan = {k: v for k, v in plan.items() if k not in ("confirmed_inference", "declared_calibration")}
+        retained_constraints = _retained_constraints(old_canvas, zones) if same_page else []
+        eff_scale_for_topo = (
+            calibration_scale(calibration) if calibration
+            else (str(suggested) if suggested else None)
+        )
+        raw_openings = extracted.get("openings", []) if payload.adopt_openings else []
+        prev_s3d_for_topo = old_canvas.get("spatial3d") if same_page else None
+        if (
+            prev_s3d_for_topo
+            and old_topo_scale
+            and eff_scale_for_topo
+            and abs(float(Decimal(str(old_topo_scale))) - float(Decimal(str(eff_scale_for_topo))))
+            / max(float(Decimal(str(eff_scale_for_topo))), 1e-12)
+            > 1e-6
+            and payload.adopt_openings
+        ):
+            # When unit changes during re-adoption with fresh CAD opening extraction, keep manual/cv openings
+            # and let raw_openings re-project fresh proposed CAD openings cleanly at the new scale.
+            prev_s3d_for_topo = {
+                **prev_s3d_for_topo,
+                "openings": [
+                    o for o in prev_s3d_for_topo.get("openings", [])
+                    if o.get("source") not in ("cad_arc", "cad_block")
+                ],
+            }
+        built_spatial3d = spatial_3d.build_spatial_topology(
+            zones,
+            eff_scale_for_topo,
+            constraints=retained_constraints,
+            raw_openings=raw_openings,
+            prev_spatial3d=prev_s3d_for_topo,
+            prev_scale_factor=old_topo_scale,
+            drawing_id=plan["id"],
+            drawing_revision=1,
+            page_index=page,
+            default_opening_status="proposed",
+        ) if zones else None
         new_changes = {
             "budget": active_study["changes"].get("budget"),
             "assignments": assignments,
@@ -657,9 +769,13 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
             "selected_zone": (active_study["changes"]["selected_zone"]
                               if active_study["changes"]["selected_zone"] in retained else zones[0]["id"] if zones else ""),
             "canvas": {"zones": zones, "calibration": calibration,
-                       "constraints": _retained_constraints(old_canvas, zones) if same_page else []},
+                       "constraints": retained_constraints, "spatial3d": built_spatial3d},
         }
-        report["scaleConfirmed"] = bool(calibration)
+        final_cal_dec = Decimal(calibration_scale(calibration)) if calibration else None
+        if override_unit and suggested:
+            report["scaleConfirmed"] = bool(final_cal_dec is not None and Decimal(str(suggested)) == final_cal_dec)
+        else:
+            report["scaleConfirmed"] = bool(calibration)
         updated_plan = {**plan, "cleanup_report": report, "extracted_contour_count": len(zones)}
         if report["scaleProvenance"] == "declared":
             updated_plan["declared_calibration"] = calibration
@@ -670,6 +786,171 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
         out = result(store, active(saved))
         out["cleanup_report"] = report
         return out
+
+    @router.post(prefix + "/drawing/apply-unit")
+    def apply_unit_scale(payload: ApplyUnitScale, workspace: workspace_type = default_workspace,
+                         study_id: str = "legacy"):
+        store, study = get(workspace, study_id)
+        if payload.expected_revision != study["revision"]:
+            raise Conflict("试算版本已变化，请重开最新版本。")
+        plan = study.get("floorplan")
+        if not plan:
+            raise ValueError("请先导入底图再设置图纸单位。")
+        active_study = active(study)
+        canvas = deepcopy(active_study["changes"].get("canvas") or {"zones": [], "calibration": None, "constraints": []})
+        locked = [c for c in canvas.get("constraints", [])
+                  if c.get("active") and (c.get("kind") == "edge_length" or (c.get("kind") in ("shared_edge", "collinear") and c.get("mode") == "offset"))]
+        if locked:
+            raise ValueError("此图纸有已锁定的尺寸或墙距，请先解锁再切换单位。")
+        if payload.unit == "custom":
+            if not payload.custom_scale_factor:
+                raise ValueError("自定义比例必须填写正数换算系数（米/图元单位）。")
+            scale_text = str(decimal(payload.custom_scale_factor, "比例系数", maximum=Decimal("1000000")))
+            if Decimal(scale_text) <= 0:
+                raise ValueError("比例系数必须大于 0。")
+        else:
+            scale_text = cad_scale.UNIT_FACTORS[payload.unit]
+        prev_cal = canvas.get("calibration")
+        prev_scale_val: str | None = None
+        if prev_cal:
+            prev_scale_val = calibration_scale(prev_cal)
+        elif study.get("scale_factor"):
+            prev_scale_val = str(study["scale_factor"])
+        elif (plan.get("cleanup_report") or {}).get("suggestedScaleFactor"):
+            prev_scale_val = str(plan["cleanup_report"]["suggestedScaleFactor"])
+        cal = {"drawing_id": plan["id"], "page": 1, "points": [[0.0, 0.0], [1.0, 0.0]], "length_m": scale_text}
+        canvas["calibration"] = cal
+        if canvas.get("spatial3d") is not None and canvas.get("zones"):
+            canvas["spatial3d"] = spatial_3d.build_spatial_topology(
+                canvas["zones"],
+                scale_text,
+                constraints=canvas.get("constraints", []),
+                prev_spatial3d=canvas.get("spatial3d"),
+                prev_scale_factor=prev_scale_val,
+                drawing_id=plan["id"],
+                drawing_revision=1,
+                page_index=plan.get("page_index", 0),
+            )
+        new_changes = {**active_study["changes"], "canvas": canvas}
+        updated_plan = {**plan, "confirmed_inference": cal}
+        report = dict(updated_plan.get("cleanup_report") or {})
+        report.update(activeUnit=payload.unit, suggestedScaleFactor=scale_text, scaleProvenance="calibrated", scaleConfirmed=True)
+        updated_plan["cleanup_report"] = report
+        normalized, scale = normalized_changes(store, workspace, {**study, "floorplan": updated_plan}, new_changes)
+        updates = {"floorplan": updated_plan, "canvas_changes": normalized, "scale_factor": scale}
+        result(store, active({**study, **updates}))
+        saved = store.write(workspace, COLLECTION, updates, study["id"], study["revision"], "cad_apply_unit")
+        return result(store, active(saved))
+
+    @router.post(prefix + "/drawing/pick-room")
+    async def pick_room_at_point(payload: PickRoomRequest, workspace: workspace_type = default_workspace,
+                                 study_id: str = "legacy"):
+        store, study = get(workspace, study_id)
+        if payload.expected_revision != study["revision"]:
+            raise Conflict("试算版本已变化，请重开最新版本。")
+        plan = study.get("floorplan")
+        if not plan:
+            raise ValueError("请先导入底图再使用魔棒识房。")
+        asset_id = plan.get("asset_id", plan["id"])
+        src_path = asset_dir(store, workspace, study, asset_id) / ("source." + plan["format"])
+        if not src_path.is_file():
+            raise HTTPException(404, "底图原件不存在。")
+        active_study = active(study)
+        canvas = active_study["changes"].get("canvas") or {}
+        cal = canvas.get("calibration")
+        scale_val: float | None = None
+        scale_confirmed = False
+        if payload.unit_override and payload.unit_override != "auto":
+            scale_val = float(cad_scale.UNIT_FACTORS[payload.unit_override])
+        elif cal:
+            scale_val = float(calibration_scale(cal))
+            scale_confirmed = True
+        elif plan.get("cleanup_report", {}).get("suggestedScaleFactor"):
+            scale_val = float(plan["cleanup_report"]["suggestedScaleFactor"])
+
+        def _run():
+            t0 = time.perf_counter()
+            bundle = room_segmentation.build_wall_mask(
+                src_path, plan["format"], plan["bounds"], page_index=plan.get("page_index", 0)
+            )
+            return room_segmentation.pick_room(
+                bundle, payload.point, strength=payload.strength,
+                manual_seals=payload.manual_seals,
+                existing_zones=canvas.get("zones", []),
+                draft_zone_rings=payload.draft_zones,
+                scale_factor=scale_val, scale_confirmed=scale_confirmed,
+                t0_override=t0,
+            )
+
+        return await run_in_threadpool(_run)
+
+    @router.post(prefix + "/drawing/auto-rooms")
+    async def auto_detect_study_rooms(payload: AutoRoomsRequest, workspace: workspace_type = default_workspace,
+                                      study_id: str = "legacy"):
+        store, study = get(workspace, study_id)
+        if payload.expected_revision != study["revision"]:
+            raise Conflict("试算版本已变化，请重开最新版本。")
+        plan = study.get("floorplan")
+        if not plan:
+            raise ValueError("请先导入底图再执行自动房间识别。")
+        asset_id = plan.get("asset_id", plan["id"])
+        src_path = asset_dir(store, workspace, study, asset_id) / ("source." + plan["format"])
+        if not src_path.is_file():
+            raise HTTPException(404, "底图原件不存在。")
+        active_study = active(study)
+        canvas = active_study["changes"].get("canvas") or {}
+        cal = canvas.get("calibration")
+        scale_val: float | None = None
+        scale_confirmed = False
+        if payload.unit_override and payload.unit_override != "auto":
+            scale_val = float(cad_scale.UNIT_FACTORS[payload.unit_override])
+        elif cal:
+            scale_val = float(calibration_scale(cal))
+            scale_confirmed = True
+        elif plan.get("cleanup_report", {}).get("suggestedScaleFactor"):
+            scale_val = float(plan["cleanup_report"]["suggestedScaleFactor"])
+
+        def _run():
+            bundle = room_segmentation.build_wall_mask(
+                src_path, plan["format"], plan["bounds"], page_index=plan.get("page_index", 0)
+            )
+            rooms = room_segmentation.auto_detect_rooms(
+                bundle, strength=payload.strength, existing_zones=canvas.get("zones", []),
+                draft_zone_rings=payload.draft_zones,
+                scale_factor=scale_val, scale_confirmed=scale_confirmed,
+            )
+            return {"analysis_id": bundle.analysis_id, "rooms": rooms, "count": len(rooms)}
+
+        return await run_in_threadpool(_run)
+
+    @router.post(prefix + "/spatial/topology")
+    def rebuild_spatial_topology(expected_revision: Annotated[int, Field(ge=1)],
+                                 workspace: workspace_type = default_workspace,
+                                 study_id: str = "legacy"):
+        store, study = get(workspace, study_id)
+        if expected_revision != study["revision"]:
+            raise Conflict("试算版本已变化，请重开最新版本。")
+        active_study = active(study)
+        canvas = deepcopy(active_study["changes"].get("canvas") or {"zones": [], "calibration": None, "constraints": []})
+        plan = study.get("floorplan")
+        zones = canvas.get("zones") or []
+        cal = canvas.get("calibration")
+        scale_val = float(calibration_scale(cal)) if cal else (float(study["scale_factor"]) if study.get("scale_factor") else None)
+        topo = spatial_3d.build_spatial_topology(
+            zones, scale_val,
+            constraints=canvas.get("constraints", []),
+            prev_spatial3d=canvas.get("spatial3d"),
+            drawing_id=(plan or {}).get("id", zones[0]["drawing_id"] if zones else ""),
+            drawing_revision=1,
+            page_index=(plan or {}).get("page_index", 0),
+        ) if zones else None
+        canvas["spatial3d"] = topo
+        new_changes = {**active_study["changes"], "canvas": canvas}
+        normalized, scale = normalized_changes(store, workspace, study, new_changes)
+        updates = {"canvas_changes": normalized, "scale_factor": scale}
+        result(store, active({**study, **updates}))
+        saved = store.write(workspace, COLLECTION, updates, study["id"], study["revision"], "spatial_topology_rebuild")
+        return result(store, active(saved))
 
     @router.get(prefix + "/export-dxf")
     def export_dxf(expected_revision: Annotated[int, Field(ge=1)],

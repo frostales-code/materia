@@ -109,3 +109,15 @@
 .ds-dim-pill:is(:hover,:focus-within,.is-locked,.is-listening) .ds-lock { visibility: visible }
 .decision-workbench .ds-dim-pill .ds-lock:focus rect { stroke: currentColor }
 .decision-workbench .ds-canvas svg :is(.ds-conflict,.ds-conflict rect) { stroke: #b43f40 !important; stroke-width: 3px !important }
+.decision-workbench .ds-manual-seals line {
+  stroke: var(--orange, #D9844E);
+  stroke-width: 2.2px;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+}
+.decision-workbench .ds-magic-candidate polygon {
+  fill: rgba(217, 132, 78, 0.22);
+  stroke: var(--orange, #D9844E);
+  stroke-width: 2px;
+  stroke-dasharray: 5 3;
+}

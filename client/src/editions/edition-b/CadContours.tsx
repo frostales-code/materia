@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DraftTool } from '@/DrawingSurface';
 import type { AuroraEngine } from '../useAuroraEngine';
-import { cadAdoption, cadDimensions, cadFeedback, cadLayers, cadRegistration, cadSelection, type CadPreviewResult } from '../studyCanvas';
+import { cadAdoption, cadDimensions, cadFeedback, cadLayers, cadRegistration, cadSelection, type CadPreviewResult, type UnitOverride } from '../studyCanvas';
 import { guestUnavailable } from '../providerCapabilities';
 import './cadContours.css';
 
@@ -107,6 +107,8 @@ export function CadContourDialog({ engine, onClose, start }: {
   const [bridge, setBridge] = useState(true);
   const [blocks, setBlocks] = useState(true);
   const [layers, setLayers] = useState<string[] | null>(null);
+  const [unitOverride, setUnitOverride] = useState<UnitOverride>('auto');
+  const [adoptOpenings, setAdoptOpenings] = useState(true);
   const [confirmScale, setConfirmScale] = useState(false);
   const [page, setPage] = useState(engine.floorplan?.page_index ?? 0);
   const [previewRevision, setPreviewRevision] = useState<number>();
@@ -115,14 +117,20 @@ export function CadContourDialog({ engine, onClose, start }: {
 
   useEffect(() => {
     dialog.current?.showModal();
-    void load(bridge, blocks, layers);
+    void load(bridge, blocks, layers, page, unitOverride);
     return () => { version.current++; };
   }, []);
 
   const selectedSet = useMemo(() => new Set(selected), [selected]);
   if (!engine.floorplan) return null;
 
-  const load = async (bridgeOpenings: boolean, includeBlocks: boolean, includeLayers: string[] | null, pageIndex = page) => {
+  const load = async (
+    bridgeOpenings: boolean,
+    includeBlocks: boolean,
+    includeLayers: string[] | null,
+    pageIndex = page,
+    unit: UnitOverride = unitOverride,
+  ) => {
     const request = ++version.current;
     setPending(true);
     setAdoptionFailed(false);
@@ -134,6 +142,7 @@ export function CadContourDialog({ engine, onClose, start }: {
       include_blocks: includeBlocks,
       include_layers: includeLayers,
       page_index: pageIndex,
+      unit_override: unit === 'auto' ? null : unit,
     }).catch(err => ({ data: null, error: err instanceof Error ? err.message : '轮廓预览失败，请重试。' }));
     if (version.current !== request) return;
     setResult(response.data ?? undefined);
@@ -170,8 +179,12 @@ export function CadContourDialog({ engine, onClose, start }: {
       selected_ids: state.selected_ids, name_overrides: state.name_overrides,
       bridge_openings: bridge, include_blocks: blocks, include_layers: layers,
       page_index: page, page_only: pageOnly, confirm_replace: state.needsConfirmation,
+      unit_override: unitOverride === 'auto' ? null : unitOverride,
+      adopt_openings: !pageOnly && adoptOpenings,
       apply_unit_scale: !pageOnly && confirmScale,
-      confirmed_scale: !pageOnly && confirmScale && result?.report.scaleProvenance === 'inferred' ? result?.report.suggestedScaleFactor ?? undefined : undefined,
+      confirmed_scale: !pageOnly && confirmScale &&
+        (result?.report.scaleProvenance === 'inferred' || result?.report.scaleProvenance === 'manual_override' || unitOverride !== 'auto')
+        ? result?.report.suggestedScaleFactor ?? undefined : undefined,
     });
     if (ok) {
       close();
@@ -224,13 +237,35 @@ export function CadContourDialog({ engine, onClose, start }: {
             )}
             {engine.floorplan.format === 'dxf' && <>
               <label>
+                图纸单位{' '}
+                <select
+                  aria-label="图纸单位"
+                  disabled={engine.busy || pending}
+                  value={unitOverride}
+                  onChange={(ev) => {
+                    const nextUnit = ev.target.value as UnitOverride;
+                    setUnitOverride(nextUnit);
+                    void load(bridge, blocks, layers, page, nextUnit);
+                  }}
+                >
+                  <option value="auto">
+                    自动预判{result?.report.inferredUnit ? ` (${result.report.inferredUnit})` : ''}
+                  </option>
+                  <option value="mm">毫米 mm (0.001 m)</option>
+                  <option value="cm">厘米 cm (0.01 m)</option>
+                  <option value="m">米 m (1.0 m)</option>
+                  <option value="inch">英寸 inch (0.0254 m)</option>
+                  <option value="ft">英尺 ft (0.3048 m)</option>
+                </select>
+              </label>
+              <label>
                 <input
                   type="checkbox"
                   disabled={engine.busy}
                   checked={bridge}
                   onChange={(ev) => {
                     setBridge(ev.target.checked);
-                    void load(ev.target.checked, blocks, layers);
+                    void load(ev.target.checked, blocks, layers, page, unitOverride);
                   }}
                 />{' '}
                 桥接门洞缺口
@@ -242,10 +277,19 @@ export function CadContourDialog({ engine, onClose, start }: {
                   checked={blocks}
                   onChange={(ev) => {
                     setBlocks(ev.target.checked);
-                    void load(bridge, ev.target.checked, layers);
+                    void load(bridge, ev.target.checked, layers, page, unitOverride);
                   }}
                 />{' '}
                 展开建筑图块
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  disabled={engine.busy}
+                  checked={adoptOpenings}
+                  onChange={(ev) => setAdoptOpenings(ev.target.checked)}
+                />{' '}
+                同步门窗洞口{result?.openings?.length ? ` (${result.openings.length})` : ''}
               </label>
             </>}
             {!pending && result?.contours.length ? (
@@ -293,6 +337,13 @@ export function CadContourDialog({ engine, onClose, start }: {
           {!pending && result && (
             <div className="dt-cad-feedback" role="status">
               {!!result.report.truncation?.rooms && <strong>仅显示部分候选，可能包含图例。请核对后勾选房间。</strong>}
+              {result.report.evidenceSummary && (
+                <span>
+                  单位识别：{result.report.activeUnit || result.report.inferredUnit || result.report.unit}
+                  {' · '}
+                  {result.report.evidenceSummary}
+                </span>
+              )}
               {cadFeedback(result.report).map(message => <span key={message}>{message}</span>)}
             </div>
           )}
@@ -368,7 +419,7 @@ export function CadContourDialog({ engine, onClose, start }: {
             result.report.suggestedScaleFactor && (
               <label>
                 <input type="checkbox" checked={confirmScale} onChange={ev => setConfirmScale(ev.target.checked)} />
-                确认每图纸单位为 {result.report.suggestedScaleFactor} m（未勾选则待校准）
+                确认每图纸单位为 {result.report.suggestedScaleFactor} m（{result.report.activeUnit || result.report.inferredUnit || unitOverride}，未勾选则仅用于几何提取、保持待校准）
               </label>
             )}
           {adoption?.needsConfirmation && (pageChanged || !!selected.length) && !pending && !error && (

@@ -245,8 +245,9 @@ def create_router(store):
 
     poc_materials.add_routes(router, "", store, material_study, edit_study, result, "demo")
     poc_canvas.add_drawing_routes(router, "", drawing_study, result, DemoWorkspace, "demo")
-    from . import report_snapshots
+    from . import render_snapshots, report_snapshots
     report_snapshots.add_routes(router, "", store, material_study, result, DemoWorkspace, "demo")
+    render_snapshots.add_routes(router, "", store, material_study, result, DemoWorkspace, "demo")
     poc_snapshots.add_routes(router, "", store, material_study, result, DemoWorkspace, "demo")
 
     @router.get("")

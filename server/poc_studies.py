@@ -311,8 +311,9 @@ def create_router(store):
         return value
 
     poc_materials.add_routes(router, '/{study_id}', store, get, edit_study, result, 'local')
-    from . import report_snapshots
+    from . import render_snapshots, report_snapshots
     report_snapshots.add_routes(router, '/{study_id}', store, get, result, Workspace, 'local')
+    render_snapshots.add_routes(router, '/{study_id}', store, get, result, Workspace, 'local')
     poc_snapshots.add_routes(router, '/{study_id}', store, get, result, Workspace, 'local')
     poc_canvas.add_drawing_routes(router, '/{study_id}', lambda ws, sid: (store, get(ws, sid)), result, Workspace, 'local')
 

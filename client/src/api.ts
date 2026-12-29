@@ -76,7 +76,7 @@ async function waitForUndecidedPeers(signal?: AbortSignal): Promise<void> {
  });
 }
 export class HttpError extends Error {
- constructor(message: string, readonly status: number) {super(message);}
+ constructor(message: string, readonly status: number, readonly detail?: string) {super(message);}
 }
 export class RequestInterruptedError extends Error {
  constructor(readonly reason: 'timeout' | 'cancelled', timeoutMs = 15_000) {super(reason === 'timeout' ? `等待超过 ${timeoutMs / 1000} 秒，已停止等待；草稿保留。` : '已取消等待；草稿保留。');}
@@ -163,7 +163,7 @@ export async function request<T>(workspace:Workspace,path:string,method='GET',bo
      if (guestRes.handled) return guestRes.value;
     }
     finishProbe?.();
-    let detail='';try{const data=await res.json();detail=typeof data.detail==='string'?data.detail:errorDetail(data.detail??data)}catch(error){if(signal?.aborted)throw error;detail=res.statusText}throw new HttpError(res.status===409?'资料已在其他操作中更新。请核对已保存版本，避免覆盖新版本。':detail||`请求失败 (${res.status})`,res.status)}
+    let detail='';try{const data=await res.json();detail=typeof data.detail==='string'?data.detail:errorDetail(data.detail??data)}catch(error){if(signal?.aborted)throw error;detail=res.statusText}throw new HttpError(res.status===409?'资料已在其他操作中更新。请核对已保存版本，避免覆盖新版本。':detail||`请求失败 (${res.status})`,res.status,detail||undefined)}
    finishProbe?.();
    return res.json();
   } finally {
