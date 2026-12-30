@@ -758,7 +758,7 @@ def _normalize_price_kind(raw: str) -> str:
         return "manufacturer_list"
     if any(k in txt for k in ("中标", "政采", "招标", "bid")):
         return "bid_line"
-    if any(k in txt for k in ("批发", "1688", "公开参考", "公开价", "市场参考", "public_reference", "wholesale")):
+    if any(k in txt for k in ("批发", "1688", "公开参考", "公开价", "市场参考", "参考估算", "试算参考", "空间验收试算", "public_reference", "reference_estimate", "wholesale")):
         return "wholesale_reference"
     if any(k in txt for k in ("零售", "电商", "京东", "淘宝", "retail")):
         return "retail_snapshot"

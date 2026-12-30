@@ -273,7 +273,8 @@ def build_spatial_topology(
                 if cross > 0.025:  # ~1.4 deg tolerance
                     continue
                 overlap = min(e["u1"], cand["u1"]) - max(e["u0"], cand["u0"])
-                if overlap < 0.45 * min(e["length"], cand["length"]):
+                min_overlap_src = min(0.25 / scale, 0.35 * min(e["length"], cand["length"]))
+                if overlap <= max(0.05 / scale, 1e-6) or overlap < min_overlap_src:
                     continue
                 gap_src = abs(e["v"] - cand["v"])
                 if gap_src <= max_wall_gap_src and gap_src < best_gap:
@@ -393,11 +394,39 @@ def build_spatial_topology(
             and old_w["b"] == same_w["b"]
         ):
             wlen_m = math.hypot(float(same_w["b"][0]) - float(same_w["a"][0]), float(same_w["b"][1]) - float(same_w["a"][1])) * scale
-            if off + wid <= wlen_m + 1e-3:
+            if off >= 0 and off + wid <= wlen_m + 1e-4:
                 oid = old_op["id"]
                 if oid not in seen_op_ids:
                     seen_op_ids.add(oid)
                     openings.append({**old_op, "wallId": same_w["id"], "status": status})
+            elif off < wlen_m - 1e-4:
+                zero = Decimal(0)
+                with localcontext(prec=60):
+                    wdx_d = Decimal(str(same_w["b"][0])) - Decimal(str(same_w["a"][0]))
+                    wdy_d = Decimal(str(same_w["b"][1])) - Decimal(str(same_w["a"][1]))
+                    if wdy_d == zero:
+                        wlen_src_d = abs(wdx_d)
+                    elif wdx_d == zero:
+                        wlen_src_d = abs(wdy_d)
+                    else:
+                        wlen_src_d = (wdx_d * wdx_d + wdy_d * wdy_d).sqrt()
+                    wlen_m_d = wlen_src_d * scale_dec
+                    off_d = Decimal(str(old_op["offsetM"]))
+                    wid_d = Decimal(str(old_op["widthM"]))
+                    clip_s_d = max(zero, off_d)
+                    clip_e_d = min(wlen_m_d, off_d + wid_d)
+                    clip_w_d = clip_e_d - clip_s_d
+                if clip_w_d > Decimal("0.0001"):
+                    oid = old_op["id"]
+                    if oid not in seen_op_ids:
+                        seen_op_ids.add(oid)
+                        openings.append({
+                            **old_op,
+                            "wallId": same_w["id"],
+                            "offsetM": _fmt_exact_dec(clip_s_d),
+                            "widthM": _fmt_exact_dec(clip_w_d),
+                            "status": status,
+                        })
             continue
 
         candidates: list[dict[str, Any]] = []
@@ -515,6 +544,8 @@ def build_spatial_topology(
                 seen_op_ids.add(op["id"])
                 openings.append(op)
 
+    openings = _demote_overlapping_confirmed_openings(openings)
+
     topo_sig = hashlib.sha256(
         "|".join(sorted(w["id"] for w in walls)).encode()
     ).hexdigest()[:16]
@@ -529,6 +560,25 @@ def build_spatial_topology(
         "rooms": rooms,
         "openings": openings,
     }
+
+
+def _demote_overlapping_confirmed_openings(openings: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Ensure merged or clipped walls never carry two overlapping confirmed openings."""
+    confirmed_by_wall: dict[str, list[tuple[Decimal, Decimal]]] = {}
+    out: list[dict[str, Any]] = []
+    for op in openings:
+        if op.get("status") != "confirmed":
+            out.append(op)
+            continue
+        s = Decimal(str(op["offsetM"]))
+        e = s + Decimal(str(op["widthM"]))
+        intervals = confirmed_by_wall.setdefault(op["wallId"], [])
+        if any(not (e <= a + Decimal("0.01") or s >= b - Decimal("0.01")) for a, b in intervals):
+            out.append({**op, "status": "proposed"})
+        else:
+            intervals.append((s, e))
+            out.append(op)
+    return out
 
 
 def validate_spatial3d(
@@ -613,7 +663,7 @@ def sanitize_spatial3d_for_zones(
     zone_scales: dict[str, Any],
     constraints: list[dict[str, Any]] = (),
 ) -> dict[str, Any] | None:
-    """Prune stale deleted-zone references and rebuild topology cleanly when zones change."""
+    """Prune stale zone/edge references, sync edited polygon geometry, and clip scale-shrunk openings."""
     if not spatial3d or not isinstance(spatial3d, dict):
         return spatial3d
     zone_list = list(zones.values()) if isinstance(zones, dict) else list(zones)
@@ -627,18 +677,176 @@ def sanitize_spatial3d_for_zones(
         any(f.get("zoneId") not in zone_ids for f in (w.get("faces") or []))
         for w in walls_raw
     )
-    if not has_stale_room and not has_stale_wall:
-        return spatial3d
     scale_val = next((s for s in zone_scales.values() if s is not None and Decimal(str(s)) > 0), None)
-    return build_spatial_topology(
-        zone_list,
-        scale_val,
-        constraints=constraints,
-        prev_spatial3d=spatial3d,
-        drawing_id=str(spatial3d.get("drawingId") or ""),
-        drawing_revision=int(spatial3d.get("drawingRevision") or 1),
-        page_index=int(spatial3d.get("pageIndex") or 0),
-    )
+
+    geometry_stale = False
+    if not has_stale_room and not has_stale_wall and walls_raw:
+        expected_edges: dict[tuple[str, int], tuple[tuple[float, float], tuple[float, float]]] = {}
+        for z in zone_list:
+            zid = z.get("id")
+            pts = z.get("points") or []
+            if not zid or len(pts) < 4:
+                continue
+            for idx in range(len(pts) - 1):
+                p0 = (float(pts[idx][0]), float(pts[idx][1]))
+                p1 = (float(pts[idx + 1][0]), float(pts[idx + 1][1]))
+                if math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 1e-6:
+                    expected_edges[(zid, idx)] = (p0, p1)
+
+        face_refs: set[tuple[str, int]] = set()
+        for w in walls_raw:
+            faces = w.get("faces") or []
+            if not faces:
+                geometry_stale = True
+                break
+            wa = (float(w["a"][0]), float(w["a"][1]))
+            wb = (float(w["b"][0]), float(w["b"][1]))
+            wdx, wdy = wb[0] - wa[0], wb[1] - wa[1]
+            wlen = math.hypot(wdx, wdy)
+            if wlen <= 1e-6:
+                geometry_stale = True
+                break
+            if len(faces) == 1:
+                f = faces[0]
+                ref = (f.get("zoneId"), f.get("edgeIndex"))
+                if ref not in expected_edges:
+                    geometry_stale = True
+                    break
+                face_refs.add(ref)
+                p0, p1 = expected_edges[ref]
+                oa, ob = _order_pts(p0, p1)
+                wa_o, wb_o = _order_pts(wa, wb)
+                if math.hypot(wa_o[0] - oa[0], wa_o[1] - oa[1]) > 1e-2 or math.hypot(wb_o[0] - ob[0], wb_o[1] - ob[1]) > 1e-2:
+                    geometry_stale = True
+                    break
+            else:
+                min_st = 1.0
+                max_et = 0.0
+                max_perp = (0.25 / float(scale_val)) if (scale_val is not None and float(scale_val) > 0) else None
+                for f in faces:
+                    ref = (f.get("zoneId"), f.get("edgeIndex"))
+                    if ref not in expected_edges:
+                        geometry_stale = True
+                        break
+                    face_refs.add(ref)
+                    p0, p1 = expected_edges[ref]
+                    ta = ((p0[0] - wa[0]) * wdx + (p0[1] - wa[1]) * wdy) / (wlen * wlen)
+                    tb = ((p1[0] - wa[0]) * wdx + (p1[1] - wa[1]) * wdy) / (wlen * wlen)
+                    s_t, e_t = min(ta, tb), max(ta, tb)
+                    min_st = min(min_st, s_t)
+                    max_et = max(max_et, e_t)
+                    st_stored = float(f["startT"]) if f.get("startT") is not None else 0.0
+                    et_stored = float(f["endT"]) if f.get("endT") is not None else 1.0
+                    if 0.0 <= st_stored < et_stored <= 1.0:
+                        if abs(s_t - st_stored) > 2e-3 or abs(e_t - et_stored) > 2e-3:
+                            geometry_stale = True
+                            break
+                    if max_perp is not None:
+                        perp0 = abs((p0[0] - wa[0]) * wdy - (p0[1] - wa[1]) * wdx) / wlen
+                        perp1 = abs((p1[0] - wa[0]) * wdy - (p1[1] - wa[1]) * wdx) / wlen
+                        if max(perp0, perp1) > max_perp:
+                            geometry_stale = True
+                            break
+                if geometry_stale or min_st > 2e-3 or max_et < 1.0 - 2e-3:
+                    geometry_stale = True
+                    break
+        if not geometry_stale and face_refs != set(expected_edges.keys()):
+            geometry_stale = True
+
+    if has_stale_room or has_stale_wall or geometry_stale:
+        return build_spatial_topology(
+            zone_list,
+            scale_val,
+            constraints=constraints,
+            prev_spatial3d=spatial3d,
+            drawing_id=str(spatial3d.get("drawingId") or ""),
+            drawing_revision=int(spatial3d.get("drawingRevision") or 1),
+            page_index=int(spatial3d.get("pageIndex") or 0),
+        )
+
+    # Geometry unchanged: only clip/drop openings that overflow due to downward scale re-calibration
+    openings_raw = spatial3d.get("openings") or []
+    if not openings_raw:
+        return spatial3d
+    wall_by_id = {w["id"]: w for w in walls_raw if isinstance(w, dict) and w.get("id")}
+    needs_opening_clean = False
+    confirmed_intervals_by_wall: dict[str, list[tuple[Decimal, Decimal]]] = {}
+    wall_len_m_cache: dict[str, Decimal | None] = {}
+
+    def _wall_len_m_dec(wall: dict[str, Any]) -> Decimal | None:
+        wid = wall["id"]
+        if wid in wall_len_m_cache:
+            return wall_len_m_cache[wid]
+        faces = wall.get("faces") or []
+        raw_sc = zone_scales.get(faces[0]["zoneId"]) if faces else None
+        if raw_sc is None or Decimal(str(raw_sc)) <= 0:
+            wall_len_m_cache[wid] = None
+            return None
+        sc_d = Decimal(str(raw_sc))
+        zero = Decimal(0)
+        with localcontext(prec=60):
+            wdx_d = Decimal(str(wall["b"][0])) - Decimal(str(wall["a"][0]))
+            wdy_d = Decimal(str(wall["b"][1])) - Decimal(str(wall["a"][1]))
+            if wdy_d == zero:
+                wlen_src_d = abs(wdx_d)
+            elif wdx_d == zero:
+                wlen_src_d = abs(wdy_d)
+            else:
+                wlen_src_d = (wdx_d * wdx_d + wdy_d * wdy_d).sqrt()
+            wlen_m_d = wlen_src_d * sc_d
+        wall_len_m_cache[wid] = wlen_m_d
+        return wlen_m_d
+
+    for op in openings_raw:
+        w = wall_by_id.get(op.get("wallId"))
+        if w is None:
+            needs_opening_clean = True
+            break
+        off_d = Decimal(str(op["offsetM"]))
+        wid_d = Decimal(str(op["widthM"]))
+        wlen_m_d = _wall_len_m_dec(w)
+        if wlen_m_d is not None and (off_d < 0 or off_d + wid_d > wlen_m_d + Decimal("0.001")):
+            needs_opening_clean = True
+            break
+        if op.get("status") == "confirmed":
+            intervals = confirmed_intervals_by_wall.setdefault(w["id"], [])
+            end_d = off_d + wid_d
+            if any(not (end_d <= a + Decimal("0.01") or off_d >= b - Decimal("0.01")) for a, b in intervals):
+                needs_opening_clean = True
+                break
+            intervals.append((off_d, end_d))
+
+    if not needs_opening_clean:
+        return spatial3d
+
+    zero = Decimal(0)
+    cleaned_openings: list[dict[str, Any]] = []
+    for op in openings_raw:
+        w = wall_by_id.get(op.get("wallId"))
+        if w is None:
+            continue
+        wlen_m_d = _wall_len_m_dec(w)
+        if wlen_m_d is None:
+            cleaned_openings.append(op)
+            continue
+        off_d = Decimal(str(op["offsetM"]))
+        wid_d = Decimal(str(op["widthM"]))
+        if off_d >= zero and off_d + wid_d <= wlen_m_d + Decimal("0.001"):
+            cleaned_openings.append(op)
+            continue
+        with localcontext(prec=60):
+            clip_s_d = max(zero, off_d)
+            clip_e_d = min(wlen_m_d, off_d + wid_d)
+            clip_w_d = clip_e_d - clip_s_d
+        if clip_w_d > Decimal("0.0001"):
+            cleaned_openings.append({
+                **op,
+                "offsetM": _fmt_exact_dec(clip_s_d),
+                "widthM": _fmt_exact_dec(clip_w_d),
+            })
+
+    cleaned_openings = _demote_overlapping_confirmed_openings(cleaned_openings)
+    return {**spatial3d, "openings": cleaned_openings}
 
 
 def structured_opening_deductions(

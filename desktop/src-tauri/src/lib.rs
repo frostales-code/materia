@@ -207,10 +207,16 @@ fn resolve_launcher() -> Result<(LaunchMode, PathBuf), String> {
 }
 
 fn resolve_data_dir() -> Result<PathBuf, String> {
-    if let Ok(custom) = env::var("MATERIA_DATA_DIR") {
-        let p = PathBuf::from(custom);
-        fs::create_dir_all(&p).map_err(|e| format!("无法创建数据目录 {}: {e}", p.display()))?;
-        return Ok(p);
+    for key in ["MATERIA_DATA_DIR", "MATERIAL_ALPHA_DATA_DIR"] {
+        if let Ok(custom) = env::var(key) {
+            let trimmed = custom.trim();
+            if !trimmed.is_empty() {
+                let p = PathBuf::from(trimmed);
+                fs::create_dir_all(&p)
+                    .map_err(|e| format!("无法创建数据目录 {}: {e}", p.display()))?;
+                return Ok(p);
+            }
+        }
     }
 
     let base = env::var_os("LOCALAPPDATA")

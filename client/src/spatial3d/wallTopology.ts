@@ -188,7 +188,8 @@ export function buildClientWallTopology(
         if (cand === e || cand.used || cand.zoneId === e.zoneId) continue;
         if (Math.abs(e.ux * cand.uy - e.uy * cand.ux) > 0.025) continue;
         const overlap = Math.min(e.u1, cand.u1) - Math.max(e.u0, cand.u0);
-        if (overlap < 0.45 * Math.min(e.len, cand.len)) continue;
+        const minOverlapSrc = Math.min(0.25 / effScale, 0.35 * Math.min(e.len, cand.len));
+        if (overlap <= Math.max(0.05 / effScale, 1e-6) || overlap < minOverlapSrc) continue;
         const gap = Math.abs(e.v - cand.v);
         if (gap <= maxGapSrc && gap < bestGap) {
           bestGap = gap;
@@ -276,9 +277,31 @@ export function buildClientWallTopology(
         oldW.b[1] === sameW.b[1]
       ) {
         const wLenM = Math.hypot(sameW.b[0] - sameW.a[0], sameW.b[1] - sameW.a[1]) * effScale;
-        if (offM + widthM <= wLenM + 1e-3) {
+        if (offM >= 0 && offM + widthM <= wLenM + 1e-4) {
           seenOps.add(op.id);
           openings.push({ ...op, wallId: sameW.id });
+        } else if (offM < wLenM - 1e-4) {
+          const ZERO_D = DecimalValue.from(0);
+          const absD = (v: DecimalValue) => (v.coefficient < 0n ? new DecimalValue(-v.coefficient, v.places) : v);
+          const minD = (a: DecimalValue, b: DecimalValue) => (a.lessThan(b) ? a : b);
+          const maxD = (a: DecimalValue, b: DecimalValue) => (a.lessThan(b) ? b : a);
+          const wdxD = DecimalValue.from(String(sameW.b[0])).subtract(DecimalValue.from(String(sameW.a[0])));
+          const wdyD = DecimalValue.from(String(sameW.b[1])).subtract(DecimalValue.from(String(sameW.a[1])));
+          const wLenSrcD = wdyD.coefficient === 0n
+            ? absD(wdxD)
+            : (wdxD.coefficient === 0n
+                ? absD(wdyD)
+                : DecimalValue.from(Math.hypot(sameW.b[0] - sameW.a[0], sameW.b[1] - sameW.a[1]).toFixed(12)));
+          const wLenMD = wLenSrcD.multiply(scaleDec);
+          const offD = DecimalValue.from(op.offsetM);
+          const widD = DecimalValue.from(op.widthM);
+          const clipSD = maxD(ZERO_D, offD);
+          const clipED = minD(wLenMD, offD.add(widD));
+          const clipWD = clipED.subtract(clipSD);
+          if (DecimalValue.from('0.0001').lessThan(clipWD)) {
+            seenOps.add(op.id);
+            openings.push({ ...op, wallId: sameW.id, offsetM: clipSD.text(), widthM: clipWD.text() });
+          }
         }
         continue;
       }
@@ -397,5 +420,25 @@ export function buildClientWallTopology(
     }
   }
 
-  return { walls, openings };
+  return { walls, openings: demoteOverlappingConfirmedOpenings(openings) };
+}
+
+function demoteOverlappingConfirmedOpenings(openings: Opening[]): Opening[] {
+  const tol = DecimalValue.from('0.01');
+  const confirmedByWall = new Map<string, [DecimalValue, DecimalValue][]>();
+  return openings.map((op) => {
+    if (op.status !== 'confirmed') return op;
+    const s = DecimalValue.from(op.offsetM);
+    const e = s.add(DecimalValue.from(op.widthM));
+    const intervals = confirmedByWall.get(op.wallId) ?? [];
+    const overlaps = intervals.some(([a, b]) => {
+      const eBeforeA = !a.add(tol).lessThan(e);
+      const sAfterB = !s.lessThan(b.subtract(tol));
+      return !(eBeforeA || sAfterB);
+    });
+    if (overlaps) return { ...op, status: 'proposed' };
+    intervals.push([s, e]);
+    confirmedByWall.set(op.wallId, intervals);
+    return op;
+  });
 }

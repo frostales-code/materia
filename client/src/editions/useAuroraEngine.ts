@@ -2174,7 +2174,12 @@ export function useAuroraEngine(canvasEnabled = false) {
     return applyCanvas({ ...canvas, spatial3d: next }, draft.assignments, selectedId, false);
   }
 
-  function quickAddOpening(kind: 'door' | 'window', preferredWallId: string, preferredWallLenM: number): boolean {
+  function quickAddOpening(
+    kind: 'door' | 'window',
+    preferredWallId: string,
+    preferredWallLenM: number,
+    strictWall = false,
+  ): boolean {
     if (!selectedId || !draft || editLocked || budgetDirty) return false;
     const isDoor = kind === 'door';
     const desiredW = isDoor ? 0.9 : 1.2;
@@ -2184,7 +2189,7 @@ export function useAuroraEngine(canvasEnabled = false) {
 
     const ok = updateSpatial3D((prev) => {
       const scaleM = activeScale > 0 ? activeScale : 0.001;
-      const roomWalls = prev.walls
+      const allRoomWalls = prev.walls
         .filter((w) => w.faces.some((f) => f.zoneId === selectedId))
         .map((w) => {
           const face = w.faces.find((f) => f.zoneId === selectedId);
@@ -2202,6 +2207,9 @@ export function useAuroraEngine(canvasEnabled = false) {
           if (b.wall.id === preferredWallId) return 1;
           return b.spanLen - a.spanLen;
         });
+      const roomWalls = strictWall && preferredWallId
+        ? allRoomWalls.filter((w) => w.wall.id === preferredWallId)
+        : allRoomWalls;
 
       for (const { wall, spanStart, spanEnd } of roomWalls) {
         if (spanEnd - spanStart < minW + margin * 2) continue;
@@ -2265,7 +2273,11 @@ export function useAuroraEngine(canvasEnabled = false) {
       };
     });
     if (!placed) {
-      setNotice('当前房间各墙段已无足够空白间距放置新门窗洞口，请先移除已有洞口或切换其他房间。');
+      setNotice(
+        strictWall
+          ? '所选目标墙段剩余空间不足以放置新门窗洞口，请调整已有洞口位置/宽度或点选其他墙面。'
+          : '当前房间各墙段已无足够空白间距放置新门窗洞口，请先移除已有洞口或切换其他房间。',
+      );
       return false;
     }
     if (ok) {
@@ -2276,6 +2288,111 @@ export function useAuroraEngine(canvasEnabled = false) {
       );
     }
     return ok;
+  }
+
+  function updateOpening(
+    openingId: string,
+    patch: { offsetM?: number | string; widthM?: number | string; sillM?: number | string; headM?: number | string },
+  ): boolean {
+    if (!draft || editLocked || budgetDirty) return false;
+    let updated = false;
+    let blockedOverlap = false;
+    const fmt3 = (n: number) => {
+      const s = n.toFixed(3).replace(/\.?0+$/, '');
+      return s === '' || s === '-0' ? '0' : s;
+    };
+
+    const ok = updateSpatial3D((prev) => {
+      const target = prev.openings.find((o) => o.id === openingId);
+      if (!target) return prev;
+      const wall = prev.walls.find((w) => w.id === target.wallId);
+      if (!wall) return prev;
+      const scaleM = activeScale > 0 ? activeScale : (baseScaleFactor && baseScaleFactor > 0 ? baseScaleFactor : 0.001);
+      const wLen = Math.hypot(wall.b[0] - wall.a[0], wall.b[1] - wall.a[1]) * scaleM;
+      if (wLen <= 0.25) return prev;
+
+      const rawWidth = patch.widthM != null ? Number(patch.widthM) : Number(target.widthM);
+      const rawOffset = patch.offsetM != null ? Number(patch.offsetM) : Number(target.offsetM);
+      const rawSill = patch.sillM != null ? Number(patch.sillM) : Number(target.sillM);
+      const rawHead = patch.headM != null ? Number(patch.headM) : Number(target.headM);
+      if (![rawWidth, rawOffset, rawSill, rawHead].every(Number.isFinite)) return prev;
+
+      let nextWidth = Math.max(0.25, Math.min(wLen, rawWidth));
+      let nextOffset = Math.max(0, Math.min(Math.max(0, wLen - nextWidth), rawOffset));
+      const nextSill = Math.max(0, Math.min(4.0, rawSill));
+      const nextHead = Math.max(nextSill + 0.3, Math.min(6.0, rawHead));
+
+      if (target.status === 'confirmed') {
+        const others = prev.openings
+          .filter((o) => o.id !== openingId && o.wallId === wall.id && o.status === 'confirmed')
+          .map((o) => [Number(o.offsetM), Number(o.offsetM) + Number(o.widthM)] as const)
+          .sort((a, b) => a[0] - b[0]);
+        const collides = (s: number, w: number) =>
+          others.some(([a, b]) => !(s + w <= a + 0.01 || s >= b - 0.01));
+
+        if (collides(nextOffset, nextWidth)) {
+          let resolved = false;
+          if (patch.widthM != null && patch.offsetM == null) {
+            const blocker = others.find(([a, b]) => !(nextOffset + nextWidth <= a + 0.01 || nextOffset >= b - 0.01));
+            if (blocker && blocker[0] - nextOffset >= 0.25) {
+              const clampedW = blocker[0] - nextOffset;
+              if (!collides(nextOffset, clampedW)) {
+                nextWidth = clampedW;
+                resolved = true;
+              }
+            }
+          } else if (patch.offsetM != null) {
+            const blocker = others.find(([a, b]) => !(nextOffset + nextWidth <= a + 0.01 || nextOffset >= b - 0.01));
+            if (blocker) {
+              const leftCand = Math.max(0, blocker[0] - nextWidth);
+              const rightCand = Math.min(Math.max(0, wLen - nextWidth), blocker[1]);
+              const origOffset = Number(target.offsetM);
+              const preferred = nextOffset >= origOffset ? [leftCand, rightCand] : [rightCand, leftCand];
+              for (const cand of preferred) {
+                if (!collides(cand, nextWidth)) {
+                  nextOffset = cand;
+                  resolved = true;
+                  break;
+                }
+              }
+            }
+          }
+          if (!resolved) {
+            blockedOverlap = true;
+            return prev;
+          }
+        }
+      }
+
+      const nextOffStr = fmt3(nextOffset);
+      const nextWidStr = fmt3(nextWidth);
+      const nextSillStr = fmt3(nextSill);
+      const nextHeadStr = fmt3(nextHead);
+      if (
+        nextOffStr === target.offsetM &&
+        nextWidStr === target.widthM &&
+        nextSillStr === target.sillM &&
+        nextHeadStr === target.headM
+      ) {
+        return prev;
+      }
+
+      updated = true;
+      return {
+        ...prev,
+        openings: prev.openings.map((o) =>
+          o.id === openingId
+            ? { ...o, offsetM: nextOffStr, widthM: nextWidStr, sillM: nextSillStr, headM: nextHeadStr }
+            : o,
+        ),
+      };
+    });
+
+    if (blockedOverlap) {
+      setNotice('该位置与同一墙面上的其他已确认门窗重叠，请先错开位置。');
+      return false;
+    }
+    return ok && updated;
   }
 
   function setOpeningStatus(openingId: string, status: 'confirmed' | 'rejected'): boolean {
@@ -2373,14 +2490,14 @@ export function useAuroraEngine(canvasEnabled = false) {
     const header = [
       '材料名称', '品牌', '部位', '种类', '规格尺寸', '厚度',
       '单价(元/m²)', '报价类型', '地区', '含税口径', '有效期',
-      '每箱面积(m²)', '包装单位', '防火等级', '防滑等级', '吸声NRC', '型号', '备注',
+      '每箱面积(m²)', '包装单位', '防火等级', '防滑等级', '吸声NRC', '型号', '颜色', '备注',
     ];
     const lines = [
       header.map(csvCell).join(','),
       ...missing.map((s) => [
         s.name, s.brand, surfaceLabel[s.domain], s.materialType, s.spec, s.thickness,
-        s.unitPrice, '参考估算', '上海', '含税', '2027-12-31',
-        s.packSizeM2, s.packUnit, s.fireRating, s.slipRating, '', s.sku, s.priceBasis,
+        s.unitPrice, '公开参考', '上海', '含税', '2027-12-31',
+        s.packSizeM2, s.packUnit, s.fireRating, s.slipRating, '', s.sku, s.color, s.priceBasis,
       ].map(csvCell).join(',')),
     ];
     const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
@@ -2944,6 +3061,7 @@ export function useAuroraEngine(canvasEnabled = false) {
     autoDetectRooms,
     updateSpatial3D,
     quickAddOpening,
+    updateOpening,
     setOpeningStatus,
     removeOpening,
     toggleStructuredOpenings,

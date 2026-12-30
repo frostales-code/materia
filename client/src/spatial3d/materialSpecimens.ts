@@ -7,6 +7,16 @@ export type PhysicalTileDims = {
   isPlank: boolean;
 };
 
+/** Return true when a material spec string contains explicit W×L module dimensions (e.g. "600×1200 mm"). */
+export function hasExplicitModuleDims(spec: string | null | undefined): boolean {
+  const raw = (spec ?? '').replace(/[xX×*]/g, '×');
+  const match = raw.match(/(\d{2,4})\s*×\s*(\d{2,4})(?:\s*×\s*(\d{1,3}))?/);
+  if (!match) return false;
+  const a = Number(match[1]);
+  const b = Number(match[2]);
+  return a >= 50 && a <= 4000 && b >= 50 && b <= 4000;
+}
+
 /** Parse physical tile/plank dimensions from material spec strings like "600×600 mm" or "1900×190×15 mm". */
 export function parseMaterialDimensionsMm(spec: string | null | undefined, domain: MaterialSurface = 'floor'): PhysicalTileDims {
   const raw = (spec ?? '').replace(/[xX×*]/g, '×');
@@ -25,7 +35,7 @@ export function parseMaterialDimensionsMm(spec: string | null | undefined, domai
       };
     }
   }
-  if (domain === 'wall') return { widthMm: 600, lengthMm: 1200, groutMm: 1.5, isPlank: false };
+  if (domain === 'wall') return { widthMm: 1000, lengthMm: 1000, groutMm: 0, isPlank: false };
   if (domain === 'ceiling') return { widthMm: 600, lengthMm: 600, groutMm: 3.0, isPlank: false };
   return { widthMm: 600, lengthMm: 600, groutMm: 2.0, isPlank: false };
 }
@@ -195,8 +205,8 @@ export function renderMetricTextureCanvas(
     }
   }
 
-  // Tile grout perimeter for non-plank materials
-  if (!dims.isPlank) {
+  // Tile grout perimeter for non-plank modular materials (groutMm === 0 stays seamless)
+  if (!dims.isPlank && dims.groutMm > 0) {
     const groutPx = Math.max(2, Math.round((dims.groutMm / Math.max(150, dims.widthMm)) * size));
     ctx.strokeStyle = 'rgba(48, 50, 54, 0.32)';
     ctx.lineWidth = groutPx;

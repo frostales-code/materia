@@ -5,7 +5,7 @@ import type { Point2D } from '@/fastCalc';
 import type { CanvasConstraint } from '@/lib/constraintSolver';
 import { computeFloorplanOrigin, polygonCentroid2D, sourceToWorldXZ, worldXZToSource } from './spatial3d/coordinates';
 import { buildClientWallTopology, sliceWallAroundOpenings } from './spatial3d/wallTopology';
-import { parseMaterialDimensionsMm, renderMetricTextureCanvas } from './spatial3d/materialSpecimens';
+import { hasExplicitModuleDims, parseMaterialDimensionsMm, renderMetricTextureCanvas } from './spatial3d/materialSpecimens';
 import { captureSpatialPasses, type CapturedSpatialPasses } from './spatial3d/capture';
 import type { CameraPreset, Opening, Spatial3D } from './spatial3d/types';
 
@@ -18,10 +18,51 @@ export type Spatial3DRoomInput = {
   floorGrain: 'matte' | 'speckle' | 'ribbed' | 'gloss' | 'wood';
   floorImageUrl?: string;
   wallColor: string;
+  wallSpec?: string;
+  wallGrain?: 'matte' | 'speckle' | 'ribbed' | 'gloss' | 'wood';
+  wallImageUrl?: string;
   wallHeightM: number;
   ceilingEnabled: boolean;
   ceilingColor: string;
 };
+
+function applyWallBoxWorldUVs(
+  geo: THREE.BoxGeometry,
+  sliceX0: number,
+  sliceX1: number,
+  sliceY0: number,
+  sliceY1: number,
+  thick: number,
+  tileU: number,
+  tileV: number,
+): void {
+  const pos = geo.attributes.position;
+  const norm = geo.attributes.normal;
+  const uv = geo.attributes.uv;
+  if (!pos || !norm || !uv) return;
+  const w = sliceX1 - sliceX0;
+  const h = sliceY1 - sliceY0;
+  const safeU = Math.max(0.15, tileU);
+  const safeV = Math.max(0.15, tileV);
+  for (let i = 0; i < pos.count; i++) {
+    const px = pos.getX(i);
+    const py = pos.getY(i);
+    const pz = pos.getZ(i);
+    const nx = Math.abs(norm.getX(i));
+    const ny = Math.abs(norm.getY(i));
+    const worldX = sliceX0 + (px + w * 0.5);
+    const worldY = sliceY0 + (py + h * 0.5);
+    const worldZ = pz + thick * 0.5;
+    if (ny > 0.5) {
+      uv.setXY(i, worldX / safeU, worldZ / safeV);
+    } else if (nx > 0.5) {
+      uv.setXY(i, worldZ / safeU, worldY / safeV);
+    } else {
+      uv.setXY(i, worldX / safeU, worldY / safeV);
+    }
+  }
+  uv.needsUpdate = true;
+}
 
 export type MultiRoomSpatial3DHandle = {
   capturePasses: (width?: number, height?: number) => Promise<{ passes: CapturedSpatialPasses; camera: CameraPreset }>;
@@ -54,7 +95,8 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
   cameraMode: ViewMode;
   onCameraModeChange: (mode: ViewMode) => void;
   onSelectSurface: (zoneId: string, surface: 'floor' | 'wall' | 'ceiling') => void;
-  onQuickAddOpening?: (kind: 'door' | 'window', wallId: string, wallLenM: number) => void;
+  onQuickAddOpening?: (kind: 'door' | 'window', wallId: string, wallLenM: number, strictWall?: boolean) => void;
+  onUpdateOpening?: (openingId: string, patch: { offsetM?: number | string; widthM?: number | string; sillM?: number | string; headM?: number | string }) => void;
   onSetOpeningStatus?: (openingId: string, status: 'confirmed' | 'rejected') => void;
   onRemoveOpening?: (openingId: string) => void;
   onToggleStructuredOpenings?: () => void;
@@ -74,6 +116,7 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
   onCameraModeChange,
   onSelectSurface,
   onQuickAddOpening,
+  onUpdateOpening,
   onSetOpeningStatus,
   onRemoveOpening,
   onToggleStructuredOpenings,
@@ -88,6 +131,8 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
   const [fovDeg, setFovDeg] = useState(60);
   const [zoomMul, setZoomMul] = useState(1.0);
   const [eyeAnchor, setEyeAnchor] = useState<Point2D | null>(null);
+  const [selectedWallId, setSelectedWallId] = useState<string | null>(null);
+  const [selectedOpeningId, setSelectedOpeningId] = useState<string | null>(null);
 
   // Stabilize external callbacks so they never trigger WebGL rebuilds
   const onSelectRef = useRef(onSelectSurface);
@@ -107,6 +152,27 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     return topology.walls.filter((w) => w.faces.some((f) => f.zoneId === selectedRoom.id));
   }, [topology.walls, selectedRoom]);
 
+  const wallLabelById = useMemo(() => {
+    const map = new Map<string, { label: string; lenM: number; spanStart: number; spanEnd: number }>();
+    selectedRoomWalls.forEach((w, idx) => {
+      const lenM = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) * origin.scaleM;
+      const face = selectedRoom ? w.faces.find((f) => f.zoneId === selectedRoom.id) : undefined;
+      const spanStart = face?.startM != null
+        ? Number(face.startM)
+        : (face?.startT != null ? Number(face.startT) * lenM : 0);
+      const spanEnd = face?.endM != null
+        ? Number(face.endM)
+        : (face?.endT != null ? Number(face.endT) * lenM : lenM);
+      map.set(w.id, { label: `W${idx + 1}`, lenM, spanStart, spanEnd });
+    });
+    return map;
+  }, [selectedRoomWalls, selectedRoom, origin.scaleM]);
+
+  const activeSelectedWall = useMemo(
+    () => (selectedWallId ? selectedRoomWalls.find((w) => w.id === selectedWallId) ?? null : null),
+    [selectedWallId, selectedRoomWalls],
+  );
+
   const selectedRoomOpenings = useMemo(() => {
     if (!selectedRoom || !selectedRoomWalls.length) return [];
     const wallMap = new Map(selectedRoomWalls.map((w) => [w.id, w]));
@@ -125,6 +191,11 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
       });
     });
   }, [topology.openings, selectedRoomWalls, selectedRoom, origin.scaleM]);
+
+  const activeSelectedOpening = useMemo(
+    () => (selectedOpeningId ? selectedRoomOpenings.find((o) => o.id === selectedOpeningId) ?? null : null),
+    [selectedOpeningId, selectedRoomOpenings],
+  );
 
   // Persistent WebGL context initialized ONCE on mount (zero renderer/PMREM recreation on drag!)
   const engineRef = useRef<{
@@ -473,8 +544,121 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     });
     const frameMat = new THREE.MeshStandardMaterial({ color: dark ? '#3D444E' : '#575C63', roughness: 0.55 });
     const proposedFrameMat = new THREE.MeshStandardMaterial({ color: '#D9844E', roughness: 0.45 });
+    const activeFrameMat = new THREE.MeshStandardMaterial({ color: dark ? '#49C598' : '#0A8B64', roughness: 0.35, metalness: 0.08 });
     const coreWallMat = new THREE.MeshStandardMaterial({ color: dark ? '#2B3038' : '#DCD9D0', roughness: 0.9 });
-    disposables.push(glassMat, frameMat, proposedFrameMat, coreWallMat);
+    const wallAccentLineMat = new THREE.LineBasicMaterial({ color: dark ? '#49C598' : '#0A8B64' });
+    disposables.push(glassMat, frameMat, proposedFrameMat, activeFrameMat, coreWallMat, wallAccentLineMat);
+
+    // Per-room cached wall PBR materials with 1:1 metric procedural grain/modules & uploaded swatch photos
+    type WallMatEntry = { mat: THREE.MeshStandardMaterial; tileU: number; tileV: number };
+    const defaultWallMat = new THREE.MeshStandardMaterial({
+      color: dark ? '#3A404B' : '#EAE7E0',
+      roughness: 0.85,
+      metalness: 0.02,
+    });
+    disposables.push(defaultWallMat);
+    const wallMatByRoomId = new Map<string, WallMatEntry>();
+
+    const getWallMatForRoom = (roomRec?: { room: Spatial3DRoomInput }): WallMatEntry => {
+      if (!roomRec) return { mat: defaultWallMat, tileU: 1.0, tileV: 1.0 };
+      const cached = wallMatByRoomId.get(roomRec.room.id);
+      if (cached) return cached;
+      const r = roomRec.room;
+      const grain = r.wallGrain ?? 'matte';
+      const hasMod = hasExplicitModuleDims(r.wallSpec);
+      const dims = parseMaterialDimensionsMm(r.wallSpec, 'wall');
+      let tileU = (dims.widthMm + dims.groutMm) / 1000;
+      let tileV = (dims.lengthMm + dims.groutMm) / 1000;
+      if (grain === 'wood') {
+        tileU = (dims.lengthMm + dims.groutMm) / 1000;
+        tileV = Math.max(0.2, (dims.widthMm * 4) / 1000);
+      } else if (grain === 'ribbed') {
+        tileU = Math.max(0.3, (dims.widthMm + dims.groutMm) / 1000);
+        tileV = Math.max(0.6, (dims.lengthMm + dims.groutMm) / 1000);
+      }
+      const wantsProcedural = hasMod || grain === 'ribbed' || grain === 'wood' || grain === 'speckle';
+      let wallMap: THREE.Texture | null = null;
+      if (wantsProcedural) {
+        const texCanvas = renderMetricTextureCanvas(r.wallColor, grain, dims, 512);
+        if (texCanvas) {
+          wallMap = new THREE.CanvasTexture(texCanvas);
+          wallMap.wrapS = THREE.RepeatWrapping;
+          wallMap.wrapT = THREE.RepeatWrapping;
+          wallMap.colorSpace = THREE.SRGBColorSpace;
+          wallMap.anisotropy = 4;
+          disposables.push(wallMap);
+        }
+      }
+      const mat = new THREE.MeshStandardMaterial({
+        map: wallMap,
+        color: wallMap ? '#FFFFFF' : r.wallColor,
+        roughness: grain === 'gloss' ? 0.28 : (grain === 'wood' || grain === 'ribbed' ? 0.68 : 0.85),
+        metalness: 0.02,
+      });
+      disposables.push(mat);
+      if (r.wallImageUrl) {
+        const loader = new THREE.TextureLoader();
+        loader.setCrossOrigin('anonymous');
+        loader.load(r.wallImageUrl, (imgTex) => {
+          if (!alive) {
+            imgTex.dispose();
+            return;
+          }
+          imgTex.wrapS = THREE.RepeatWrapping;
+          imgTex.wrapT = THREE.RepeatWrapping;
+          imgTex.colorSpace = THREE.SRGBColorSpace;
+          imgTex.anisotropy = 4;
+          disposables.push(imgTex);
+          mat.map = imgTex;
+          mat.color.set('#FFFFFF');
+          mat.needsUpdate = true;
+          scheduleRender();
+        });
+      }
+      const entry: WallMatEntry = { mat, tileU: Math.max(0.15, tileU), tileV: Math.max(0.15, tileV) };
+      wallMatByRoomId.set(r.id, entry);
+      return entry;
+    };
+
+    const addOpeningFrames = (
+      wallGroup: THREE.Group,
+      wallId: string,
+      defaultZoneId: string,
+      thick: number,
+      frames: ReturnType<typeof sliceWallAroundOpenings>['frames'],
+    ) => {
+      for (const fr of frames) {
+        const fw = fr.x1 - fr.x0;
+        const fh = fr.y1 - fr.y0;
+        const cx = (fr.x0 + fr.x1) * 0.5;
+        const cy = (fr.y0 + fr.y1) * 0.5;
+        const isActiveOp = fr.id === activeSelectedOpening?.id;
+        const fMat = isActiveOp ? activeFrameMat : (fr.status === 'proposed' ? proposedFrameMat : frameMat);
+        if (fr.kind === 'window') {
+          const paneGeo = new THREE.BoxGeometry(fw, fh, Math.max(0.02, thick * 0.2));
+          const pane = new THREE.Mesh(paneGeo, glassMat);
+          pane.position.set(cx, cy, 0);
+          pane.userData = { zoneId: defaultZoneId, surface: 'wall', wallId, openingId: fr.id, surfaceIdColor: 0x3399EE };
+          wallGroup.add(pane);
+          pickables.push(pane);
+          disposables.push(paneGeo);
+        }
+        const jambT = 0.04;
+        const jL = new THREE.BoxGeometry(jambT, fh, thick + 0.02);
+        const jR = new THREE.BoxGeometry(jambT, fh, thick + 0.02);
+        const topF = new THREE.BoxGeometry(fw, jambT, thick + 0.02);
+        const mL = new THREE.Mesh(jL, fMat); mL.position.set(fr.x0 + jambT * 0.5, cy, 0);
+        const mR = new THREE.Mesh(jR, fMat); mR.position.set(fr.x1 - jambT * 0.5, cy, 0);
+        const mT = new THREE.Mesh(topF, fMat); mT.position.set(cx, fr.y1 - jambT * 0.5, 0);
+        const frameUserData = { zoneId: defaultZoneId, surface: 'wall', wallId, openingId: fr.id, surfaceIdColor: 0x445566 };
+        mL.userData = frameUserData;
+        mR.userData = frameUserData;
+        mT.userData = frameUserData;
+        wallGroup.add(mL, mR, mT);
+        pickables.push(mL, mR, mT);
+        disposables.push(jL, jR, topF);
+      }
+    };
 
     topology.walls.forEach((wall, wIdx) => {
       const [ax, az] = sourceToWorldXZ(wall.a, origin);
@@ -499,14 +683,13 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
         const face = wall.faces[0];
         const roomRec = roomById.get(face.zoneId);
         const wallH = roomRec ? roomRec.room.wallHeightM : 2.8;
-        const wallColor = roomRec ? roomRec.room.wallColor : (dark ? '#3A404B' : '#EAE7E0');
-        const wallMat = new THREE.MeshStandardMaterial({ color: wallColor, roughness: 0.85, metalness: 0.02 });
-        disposables.push(wallMat);
+        const { mat: wallMat, tileU, tileV } = getWallMatForRoom(roomRec);
         const { solids, frames } = sliceWallAroundOpenings(wallLen, wallH, wallOpenings);
         const sidColor = colorFromIndex(roomRec?.idx ?? wIdx, 2);
 
         for (const s of solids) {
           const geo = new THREE.BoxGeometry(s.x1 - s.x0, s.y1 - s.y0, thick);
+          applyWallBoxWorldUVs(geo, s.x0, s.x1, s.y0, s.y1, thick, tileU, tileV);
           disposables.push(geo);
           const mesh = new THREE.Mesh(geo, wallMat);
           mesh.position.set((s.x0 + s.x1) * 0.5, (s.y0 + s.y1) * 0.5, 0);
@@ -516,50 +699,23 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
           wallGroup.add(mesh);
           pickables.push(mesh);
         }
-        for (const fr of frames) {
-          const fw = fr.x1 - fr.x0;
-          const fh = fr.y1 - fr.y0;
-          const cx = (fr.x0 + fr.x1) * 0.5;
-          const cy = (fr.y0 + fr.y1) * 0.5;
-          const fMat = fr.status === 'proposed' ? proposedFrameMat : frameMat;
-          if (fr.kind === 'window') {
-            const paneGeo = new THREE.BoxGeometry(fw, fh, Math.max(0.02, thick * 0.2));
-            const pane = new THREE.Mesh(paneGeo, glassMat);
-            pane.position.set(cx, cy, 0);
-            pane.userData = { zoneId: face.zoneId, surface: 'wall', wallId: wall.id, surfaceIdColor: 0x3399EE };
-            wallGroup.add(pane);
-            disposables.push(paneGeo);
-          }
-          const jambT = 0.04;
-          const jL = new THREE.BoxGeometry(jambT, fh, thick + 0.02);
-          const jR = new THREE.BoxGeometry(jambT, fh, thick + 0.02);
-          const topF = new THREE.BoxGeometry(fw, jambT, thick + 0.02);
-          const mL = new THREE.Mesh(jL, fMat); mL.position.set(fr.x0 + jambT * 0.5, cy, 0);
-          const mR = new THREE.Mesh(jR, fMat); mR.position.set(fr.x1 - jambT * 0.5, cy, 0);
-          const mT = new THREE.Mesh(topF, fMat); mT.position.set(cx, fr.y1 - jambT * 0.5, 0);
-          wallGroup.add(mL, mR, mT);
-          disposables.push(jL, jR, topF);
-        }
+        addOpeningFrames(wallGroup, wall.id, face.zoneId, thick, frames);
       } else {
-        // Shared wall: render each room's own half-thickness leaf across its [startM, endM] span
+        // Shared wall: half-thickness per-room leaves in shared overlap [ovS, ovE],
+        // and full-thickness wall centered at z=0 on unshared exterior tails!
         const halfT = thick * 0.5;
         const usedSides: number[] = [];
         let maxWallH = 2.8;
-        for (let fi = 0; fi < wall.faces.length; fi++) {
-          const face = wall.faces[fi];
+        const parsedFaces = wall.faces.map((face, fi) => {
           const roomRec = roomById.get(face.zoneId);
           const faceH = roomRec ? roomRec.room.wallHeightM : 2.8;
           maxWallH = Math.max(maxWallH, faceH);
-          const faceColor = roomRec ? roomRec.room.wallColor : (dark ? '#3A404B' : '#EAE7E0');
           const spanStart = face.startM != null
             ? Math.max(0, Number(face.startM))
             : (face.startT != null ? Math.max(0, Number(face.startT) * wallLen) : 0);
           const spanEnd = face.endM != null
             ? Math.min(wallLen, Number(face.endM))
             : (face.endT != null ? Math.min(wallLen, Number(face.endT) * wallLen) : wallLen);
-          const spanLen = spanEnd - spanStart;
-          if (spanLen <= 0.04) continue;
-
           let sideSign = fi === 0 ? 1 : -1;
           if (roomRec) {
             const toCenterDot =
@@ -569,66 +725,127 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
             if (usedSides.includes(sideSign)) sideSign = -sideSign;
           }
           usedSides.push(sideSign);
+          return {
+            face,
+            roomRec,
+            faceH,
+            spanStart,
+            spanEnd,
+            sideSign,
+            matEntry: getWallMatForRoom(roomRec),
+            sidColor: colorFromIndex(roomRec?.idx ?? wIdx, 2),
+          };
+        });
 
-          // Shift wall openings into this face's local [0, spanLen] frame
-          const faceOpenings: Opening[] = [];
-          for (const op of wallOpenings) {
-            const o0 = Number(op.offsetM);
-            const o1 = o0 + Number(op.widthM);
-            const c0 = Math.max(spanStart, o0);
-            const c1 = Math.min(spanEnd, o1);
-            if (c1 - c0 > 0.05) {
-              faceOpenings.push({
-                ...op,
-                offsetM: (c0 - spanStart).toFixed(4),
-                widthM: (c1 - c0).toFixed(4),
-              });
+        const ovS = parsedFaces.length >= 2
+          ? Math.max(parsedFaces[0].spanStart, parsedFaces[1].spanStart)
+          : 0;
+        const ovE = parsedFaces.length >= 2
+          ? Math.min(parsedFaces[0].spanEnd, parsedFaces[1].spanEnd)
+          : wallLen;
+        const hasOverlap = ovE - ovS > 0.04;
+
+        for (const pf of parsedFaces) {
+          if (pf.spanEnd - pf.spanStart <= 0.04) continue;
+          const subSpans: { a: number; b: number; segThick: number; segZ: number }[] = [];
+          if (!hasOverlap) {
+            subSpans.push({ a: pf.spanStart, b: pf.spanEnd, segThick: thick, segZ: 0 });
+          } else {
+            const leftEnd = Math.min(pf.spanEnd, ovS);
+            if (leftEnd - pf.spanStart > 0.04) {
+              subSpans.push({ a: pf.spanStart, b: leftEnd, segThick: thick, segZ: 0 });
+            }
+            const midStart = Math.max(pf.spanStart, ovS);
+            const midEnd = Math.min(pf.spanEnd, ovE);
+            if (midEnd - midStart > 0.04) {
+              subSpans.push({ a: midStart, b: midEnd, segThick: halfT, segZ: pf.sideSign * (halfT * 0.5) });
+            }
+            const rightStart = Math.max(pf.spanStart, ovE);
+            if (pf.spanEnd - rightStart > 0.04) {
+              subSpans.push({ a: rightStart, b: pf.spanEnd, segThick: thick, segZ: 0 });
             }
           }
-          const faceMat = new THREE.MeshStandardMaterial({ color: faceColor, roughness: 0.85, metalness: 0.02 });
-          disposables.push(faceMat);
-          const { solids } = sliceWallAroundOpenings(spanLen, faceH, faceOpenings);
-          const sidColor = colorFromIndex(roomRec?.idx ?? wIdx, 2);
 
-          for (const s of solids) {
-            const geo = new THREE.BoxGeometry(s.x1 - s.x0, s.y1 - s.y0, halfT);
-            disposables.push(geo);
-            const mesh = new THREE.Mesh(geo, faceMat);
-            mesh.position.set(spanStart + (s.x0 + s.x1) * 0.5, (s.y0 + s.y1) * 0.5, sideSign * (halfT * 0.5));
-            mesh.castShadow = true;
-            mesh.receiveShadow = true;
-            mesh.userData = { zoneId: face.zoneId, surface: 'wall', wallId: wall.id, surfaceIdColor: sidColor };
-            wallGroup.add(mesh);
-            pickables.push(mesh);
+          for (const seg of subSpans) {
+            const segLen = seg.b - seg.a;
+            const segOpenings: Opening[] = [];
+            for (const op of wallOpenings) {
+              const o0 = Number(op.offsetM);
+              const o1 = o0 + Number(op.widthM);
+              const c0 = Math.max(seg.a, o0);
+              const c1 = Math.min(seg.b, o1);
+              if (c1 - c0 > 0.05) {
+                segOpenings.push({
+                  ...op,
+                  offsetM: (c0 - seg.a).toFixed(4),
+                  widthM: (c1 - c0).toFixed(4),
+                });
+              }
+            }
+            const { solids } = sliceWallAroundOpenings(segLen, pf.faceH, segOpenings);
+            for (const s of solids) {
+              const geo = new THREE.BoxGeometry(s.x1 - s.x0, s.y1 - s.y0, seg.segThick);
+              applyWallBoxWorldUVs(
+                geo,
+                seg.a + s.x0,
+                seg.a + s.x1,
+                s.y0,
+                s.y1,
+                seg.segThick,
+                pf.matEntry.tileU,
+                pf.matEntry.tileV,
+              );
+              disposables.push(geo);
+              const mesh = new THREE.Mesh(geo, pf.matEntry.mat);
+              mesh.position.set(seg.a + (s.x0 + s.x1) * 0.5, (s.y0 + s.y1) * 0.5, seg.segZ);
+              mesh.castShadow = true;
+              mesh.receiveShadow = true;
+              mesh.userData = { zoneId: pf.face.zoneId, surface: 'wall', wallId: wall.id, surfaceIdColor: pf.sidColor };
+              wallGroup.add(mesh);
+              pickables.push(mesh);
+            }
           }
         }
 
         // Opening frames & window glazing span the full shared wall thickness
         const { frames } = sliceWallAroundOpenings(wallLen, maxWallH, wallOpenings);
-        for (const fr of frames) {
-          const fw = fr.x1 - fr.x0;
-          const fh = fr.y1 - fr.y0;
-          const cx = (fr.x0 + fr.x1) * 0.5;
-          const cy = (fr.y0 + fr.y1) * 0.5;
-          const fMat = fr.status === 'proposed' ? proposedFrameMat : frameMat;
-          if (fr.kind === 'window') {
-            const paneGeo = new THREE.BoxGeometry(fw, fh, Math.max(0.02, thick * 0.2));
-            const pane = new THREE.Mesh(paneGeo, glassMat);
-            pane.position.set(cx, cy, 0);
-            pane.userData = { zoneId: wall.faces[0].zoneId, surface: 'wall', wallId: wall.id, surfaceIdColor: 0x3399EE };
-            wallGroup.add(pane);
-            disposables.push(paneGeo);
-          }
-          const jambT = 0.04;
-          const jL = new THREE.BoxGeometry(jambT, fh, thick + 0.02);
-          const jR = new THREE.BoxGeometry(jambT, fh, thick + 0.02);
-          const topF = new THREE.BoxGeometry(fw, jambT, thick + 0.02);
-          const mL = new THREE.Mesh(jL, fMat); mL.position.set(fr.x0 + jambT * 0.5, cy, 0);
-          const mR = new THREE.Mesh(jR, fMat); mR.position.set(fr.x1 - jambT * 0.5, cy, 0);
-          const mT = new THREE.Mesh(topF, fMat); mT.position.set(cx, fr.y1 - jambT * 0.5, 0);
-          wallGroup.add(mL, mR, mT);
-          disposables.push(jL, jR, topF);
-        }
+        const preferredZoneId = wall.faces.find((f) => f.zoneId === selectedZoneId)?.zoneId ?? wall.faces[0].zoneId;
+        addOpeningFrames(wallGroup, wall.id, preferredZoneId, thick, frames);
+      }
+
+      // Highlight selected target wall with crisp architectural gizmo lines (hidden during AI capture)
+      if (activeSelectedWall && wall.id === activeSelectedWall.id) {
+        const selFace = wall.faces.find((f) => f.zoneId === selectedZoneId) ?? wall.faces[0];
+        const selRoom = roomById.get(selFace.zoneId);
+        const selH = selRoom ? selRoom.room.wallHeightM : 2.8;
+        const s0 = selFace.startM != null
+          ? Math.max(0, Number(selFace.startM))
+          : (selFace.startT != null ? Math.max(0, Number(selFace.startT) * wallLen) : 0);
+        const s1 = selFace.endM != null
+          ? Math.min(wallLen, Number(selFace.endM))
+          : (selFace.endT != null ? Math.min(wallLen, Number(selFace.endT) * wallLen) : wallLen);
+        const halfGuideZ = thick * 0.5 + 0.025;
+        const boxPts = [
+          new THREE.Vector3(s0, selH + 0.025, -halfGuideZ),
+          new THREE.Vector3(s1, selH + 0.025, -halfGuideZ),
+          new THREE.Vector3(s1, selH + 0.025, halfGuideZ),
+          new THREE.Vector3(s0, selH + 0.025, halfGuideZ),
+          new THREE.Vector3(s0, selH + 0.025, -halfGuideZ),
+        ];
+        const topGeo = new THREE.BufferGeometry().setFromPoints(boxPts);
+        const topLine = new THREE.Line(topGeo, wallAccentLineMat);
+        topLine.userData = { isGizmo: true };
+        const baseGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(s0, 0.028, halfGuideZ),
+          new THREE.Vector3(s1, 0.028, halfGuideZ),
+          new THREE.Vector3(s1, 0.028, -halfGuideZ),
+          new THREE.Vector3(s0, 0.028, -halfGuideZ),
+          new THREE.Vector3(s0, 0.028, halfGuideZ),
+        ]);
+        const baseLine = new THREE.Line(baseGeo, wallAccentLineMat);
+        baseLine.userData = { isGizmo: true };
+        wallGroup.add(topLine, baseLine);
+        disposables.push(topGeo, baseGeo);
       }
 
       ctx.worldGroup.add(wallGroup);
@@ -646,7 +863,7 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     return () => {
       alive = false;
     };
-  }, [rooms, selectedZoneId, origin, topology, cameraMode, dark, scheduleRender]);
+  }, [rooms, selectedZoneId, activeSelectedWall?.id, activeSelectedOpening?.id, origin, topology, cameraMode, dark, scheduleRender]);
 
   // 4. Schedule camera render on view parameter updates
   useEffect(() => {
@@ -713,7 +930,21 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     const hits = raycaster.intersectObjects(ctx.pickables, false);
     if (hits.length > 0) {
       const hit = hits[0];
-      const { zoneId, surface } = hit.object.userData as { zoneId?: string; surface?: 'floor' | 'wall' | 'ceiling' };
+      const { zoneId, surface, wallId, openingId } = hit.object.userData as {
+        zoneId?: string;
+        surface?: 'floor' | 'wall' | 'ceiling';
+        wallId?: string;
+        openingId?: string;
+      };
+      if (openingId) {
+        setSelectedOpeningId(openingId);
+        if (wallId) setSelectedWallId(wallId);
+      } else if (surface === 'wall' && wallId) {
+        setSelectedWallId(wallId);
+        if (activeSelectedOpening && activeSelectedOpening.wallId !== wallId) {
+          setSelectedOpeningId(null);
+        }
+      }
       if (zoneId && surface) {
         onSelectRef.current(zoneId, surface);
         if (cameraMode === 'interior' && surface === 'floor' && e.shiftKey) {
@@ -723,8 +954,14 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     }
   };
 
-  const addOpeningOnLongestWall = (kind: 'door' | 'window') => {
+  const addOpeningOnTargetWall = (kind: 'door' | 'window') => {
     if (!onQuickAddOpening || selectedRoomWalls.length === 0) return;
+    if (activeSelectedWall) {
+      const info = wallLabelById.get(activeSelectedWall.id);
+      const lenM = info?.lenM ?? Math.hypot(activeSelectedWall.b[0] - activeSelectedWall.a[0], activeSelectedWall.b[1] - activeSelectedWall.a[1]) * origin.scaleM;
+      if (lenM >= 0.65) onQuickAddOpening(kind, activeSelectedWall.id, lenM, true);
+      return;
+    }
     let best = selectedRoomWalls[0];
     let bestLen = 0;
     for (const w of selectedRoomWalls) {
@@ -734,8 +971,18 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
         best = w;
       }
     }
-    if (bestLen >= 0.7) onQuickAddOpening(kind, best.id, bestLen);
+    if (bestLen >= 0.7) onQuickAddOpening(kind, best.id, bestLen, false);
   };
+
+  const activeWallInfo = activeSelectedWall ? wallLabelById.get(activeSelectedWall.id) : null;
+  const activeOpeningWallInfo = activeSelectedOpening ? wallLabelById.get(activeSelectedOpening.wallId) : null;
+  const activeOpeningWallLen = activeOpeningWallInfo?.lenM ?? 0;
+  const activeOpeningWidth = activeSelectedOpening ? Number(activeSelectedOpening.widthM) : 0.9;
+  const activeOpeningOffset = activeSelectedOpening ? Number(activeSelectedOpening.offsetM) : 0;
+  const activeOpeningMaxOffset = Math.max(0, Number((activeOpeningWallLen - activeOpeningWidth).toFixed(3)));
+  const activeOpeningMaxWidth = Math.max(0.4, Math.min(3.6, Number(activeOpeningWallLen.toFixed(3))));
+  const widthPresets = (activeSelectedOpening?.kind === 'door' ? [0.8, 0.9, 1.0, 1.2, 1.5] : [0.9, 1.2, 1.5, 1.8, 2.4])
+    .filter((w) => w <= activeOpeningMaxWidth + 1e-4);
 
   return (
     <div className="ed-spatial3d-wrap" data-mode={cameraMode}>
@@ -752,10 +999,28 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
           )}
         </div>
         <div className="ed-spatial3d-actions">
+          {activeWallInfo && (
+            <span className="ed-target-wall-pill mono" title="新门窗将直接放置在此墙面">
+              目标墙 {activeWallInfo.label} · {activeWallInfo.lenM.toFixed(2)}m
+              <button type="button" aria-label="取消指定目标墙" onClick={() => setSelectedWallId(null)}>×</button>
+            </span>
+          )}
           {onQuickAddOpening && selectedRoomWalls.length > 0 && (
             <>
-              <button type="button" title="在当前房间空闲墙段添加门洞" onClick={() => addOpeningOnLongestWall('door')}>+ 门洞</button>
-              <button type="button" title="在当前房间空闲墙段添加窗洞" onClick={() => addOpeningOnLongestWall('window')}>+ 窗洞</button>
+              <button
+                type="button"
+                title={activeWallInfo ? `在选中的目标墙 ${activeWallInfo.label} 添加门洞` : '点击任意 3D 墙面可指定目标墙，或自动在最长空闲墙添加门洞'}
+                onClick={() => addOpeningOnTargetWall('door')}
+              >
+                + 门洞
+              </button>
+              <button
+                type="button"
+                title={activeWallInfo ? `在选中的目标墙 ${activeWallInfo.label} 添加窗洞` : '点击任意 3D 墙面可指定目标墙，或自动在最长空闲墙添加窗洞'}
+                onClick={() => addOpeningOnTargetWall('window')}
+              >
+                + 窗洞
+              </button>
             </>
           )}
           {onToggleStructuredOpenings && (
@@ -782,24 +1047,138 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
         </div>
       </div>
 
-      {selectedRoomOpenings.length > 0 && (onSetOpeningStatus || onRemoveOpening) && (
+      {selectedRoomOpenings.length > 0 && (onSetOpeningStatus || onRemoveOpening || onUpdateOpening) && (
         <div className="ed-spatial3d-openings-bar" role="region" aria-label="当前房间门窗洞口复核">
           <span className="ed-openings-label">当前房间洞口 ({selectedRoomOpenings.length})：</span>
           {selectedRoomOpenings.map((op) => {
             const hVal = Math.max(0, Number(op.headM) - Number(op.sillM)).toFixed(1);
+            const wTag = wallLabelById.get(op.wallId)?.label;
+            const isActive = activeSelectedOpening?.id === op.id;
             return (
-              <span key={op.id} className={`ed-opening-chip ${op.status === 'proposed' ? 'is-proposed' : 'is-confirmed'}`}>
-                {op.kind === 'door' ? '门' : '窗'} {Number(op.widthM).toFixed(2)}×{hVal}m
+              <span
+                key={op.id}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isActive}
+                title="点击微调沿墙位置与洞口宽度"
+                className={`ed-opening-chip ${op.status === 'proposed' ? 'is-proposed' : 'is-confirmed'}${isActive ? ' is-active' : ''}`}
+                onClick={() => {
+                  setSelectedOpeningId(isActive ? null : op.id);
+                  setSelectedWallId(op.wallId);
+                }}
+                onKeyDown={(ev) => {
+                  if (ev.key === 'Enter' || ev.key === ' ') {
+                    ev.preventDefault();
+                    setSelectedOpeningId(isActive ? null : op.id);
+                    setSelectedWallId(op.wallId);
+                  }
+                }}
+              >
+                {wTag ? `${wTag} ` : ''}{op.kind === 'door' ? '门' : '窗'} {Number(op.widthM).toFixed(2)}×{hVal}m
                 {op.status === 'proposed' ? ' · 待确认' : ''}
                 {op.status === 'proposed' && onSetOpeningStatus && (
-                  <button type="button" onClick={() => onSetOpeningStatus(op.id, 'confirmed')}>确认</button>
+                  <button
+                    type="button"
+                    onClick={(ev) => {
+                      ev.stopPropagation();
+                      onSetOpeningStatus(op.id, 'confirmed');
+                    }}
+                  >
+                    确认
+                  </button>
                 )}
                 {onRemoveOpening && (
-                  <button type="button" aria-label="移除洞口" onClick={() => onRemoveOpening(op.id)}>×</button>
+                  <button
+                    type="button"
+                    aria-label="移除洞口"
+                    onClick={(ev) => {
+                      ev.stopPropagation();
+                      if (selectedOpeningId === op.id) setSelectedOpeningId(null);
+                      onRemoveOpening(op.id);
+                    }}
+                  >
+                    ×
+                  </button>
                 )}
               </span>
             );
           })}
+
+          {activeSelectedOpening && onUpdateOpening && activeOpeningWallLen > 0.3 && (
+            <div className="ed-opening-tuner" role="group" aria-label="门窗位置与宽度微调">
+              <span className="mono ed-tuner-tag">
+                {activeOpeningWallInfo?.label ?? '墙段'} ({activeOpeningWallLen.toFixed(2)}m)
+              </span>
+              <div className="ed-opening-tuner-group">
+                <span>偏移</span>
+                <button
+                  type="button"
+                  aria-label="向左移动0.1米"
+                  onClick={() => onUpdateOpening(activeSelectedOpening.id, { offsetM: Math.max(0, activeOpeningOffset - 0.1) })}
+                >
+                  -0.1
+                </button>
+                <input
+                  type="range"
+                  aria-label="洞口沿墙偏移米数"
+                  min={0}
+                  max={activeOpeningMaxOffset}
+                  step={0.05}
+                  value={Math.min(activeOpeningOffset, activeOpeningMaxOffset)}
+                  onChange={(ev) => onUpdateOpening(activeSelectedOpening.id, { offsetM: Number(ev.target.value) })}
+                />
+                <button
+                  type="button"
+                  aria-label="向右移动0.1米"
+                  onClick={() => onUpdateOpening(activeSelectedOpening.id, { offsetM: Math.min(activeOpeningMaxOffset, activeOpeningOffset + 0.1) })}
+                >
+                  +0.1
+                </button>
+                <span className="mono">{activeOpeningOffset.toFixed(2)}m</span>
+              </div>
+              <div className="ed-opening-tuner-group">
+                <span>宽度</span>
+                <button
+                  type="button"
+                  aria-label="减小宽度0.1米"
+                  onClick={() => onUpdateOpening(activeSelectedOpening.id, { widthM: Math.max(0.4, activeOpeningWidth - 0.1) })}
+                >
+                  -0.1
+                </button>
+                <input
+                  type="range"
+                  aria-label="洞口宽度米数"
+                  min={0.4}
+                  max={activeOpeningMaxWidth}
+                  step={0.05}
+                  value={Math.min(activeOpeningWidth, activeOpeningMaxWidth)}
+                  onChange={(ev) => onUpdateOpening(activeSelectedOpening.id, { widthM: Number(ev.target.value) })}
+                />
+                <button
+                  type="button"
+                  aria-label="增大宽度0.1米"
+                  onClick={() => onUpdateOpening(activeSelectedOpening.id, { widthM: Math.min(activeOpeningMaxWidth, activeOpeningWidth + 0.1) })}
+                >
+                  +0.1
+                </button>
+                <span className="mono">{activeOpeningWidth.toFixed(2)}m</span>
+              </div>
+              {widthPresets.length > 0 && (
+                <div className="ed-opening-presets">
+                  {widthPresets.map((pw) => (
+                    <button
+                      key={pw}
+                      type="button"
+                      className={Math.abs(activeOpeningWidth - pw) < 0.02 ? 'is-preset-active' : undefined}
+                      onClick={() => onUpdateOpening(activeSelectedOpening.id, { widthM: pw })}
+                    >
+                      {pw.toFixed(1)}m
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
 
@@ -819,7 +1198,7 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
 
       <div className="ed-spatial3d-hint mono">
         {cameraMode === 'dollhouse'
-          ? `WHOLE FLOOR 2.5D // ${rooms.length} 房间 · ${topology.walls.length} 墙段（含 ${topology.walls.filter((w) => w.faces.length === 2).length} 共享墙）· ${topology.openings.filter((o) => o.status !== 'rejected').length} 洞口 · 拖拽旋转 · 点击地面/墙面联动选材`
+          ? `WHOLE FLOOR 2.5D // ${rooms.length} 房间 · ${topology.walls.length} 墙段（含 ${topology.walls.filter((w) => w.faces.length === 2).length} 共享墙）· ${topology.openings.filter((o) => o.status !== 'rejected').length} 洞口 · 点击墙面指定加门窗 · 点击门窗微调尺寸`
           : `INTERIOR 1.6m // ${selectedRoom?.name ?? '空间'} · FOV ${fovDeg}° · 拖拽环视 · Shift+点击地面瞬移站位`}
       </div>
     </div>

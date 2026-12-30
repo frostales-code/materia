@@ -4481,6 +4481,26 @@
   opacity: 0.75;
 }
 
+.ed-target-wall-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 0 7px;
+  font-size: 11px;
+  border: 1px solid var(--ed-accent, #1F5B48);
+  background: color-mix(in srgb, var(--ed-accent, #1F5B48) 10%, var(--dt-paper, #fff));
+  color: var(--ed-accent, #1F5B48);
+}
+
+.ed-target-wall-pill button {
+  min-height: 18px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+
 .ed-opening-chip {
   display: inline-flex;
   align-items: center;
@@ -4488,6 +4508,13 @@
   padding: 1px 6px;
   border: 1px solid var(--dt-line, rgba(22, 23, 27, 0.16));
   background: var(--dt-paper, #fff);
+  cursor: pointer;
+}
+
+.ed-opening-chip.is-active {
+  border-color: var(--ed-accent, #1F5B48);
+  background: color-mix(in srgb, var(--ed-accent, #1F5B48) 12%, var(--dt-paper, #fff));
+  color: var(--ed-accent, #1F5B48);
 }
 
 .ed-opening-chip.is-proposed {
@@ -4500,6 +4527,57 @@
   min-height: 18px;
   font-size: 10.5px;
   cursor: pointer;
+}
+
+.ed-opening-tuner {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--dt-line, rgba(22, 23, 27, 0.14));
+  font-size: 11px;
+}
+
+.ed-tuner-tag {
+  font-weight: 600;
+  color: var(--ed-accent, #1F5B48);
+}
+
+.ed-opening-tuner-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ed-opening-tuner-group input[type='range'] {
+  width: 82px;
+  accent-color: var(--ed-accent, #1F5B48);
+}
+
+.ed-opening-tuner-group button,
+.ed-opening-presets button {
+  min-height: 20px;
+  padding: 0 5px;
+  font-size: 10.5px;
+  border: 1px solid var(--dt-line, rgba(22, 23, 27, 0.18));
+  background: var(--dt-paper, #fff);
+  color: var(--dt-ink, #16171B);
+  cursor: pointer;
+}
+
+.ed-opening-presets {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ed-opening-presets button.is-preset-active {
+  background: var(--ed-accent, #1F5B48);
+  color: #fff;
+  border-color: var(--ed-accent, #1F5B48);
 }
 
 .ed-axon-mode-btn {

@@ -368,3 +368,166 @@ def test_r3_exact_decimal_face_intervals_clipping_split_and_validation():
     assert cut_r5_after == Decimal("0.03994")
     perim_a = Decimal(2 * (722 + 639)) * scale_r5
     assert perim_a - cut_r5_after == Decimal("7.5")
+
+
+def test_bugfixes_recalibration_shrink_vertex_edit_staggered_wall_and_specimen_tier(tmp_path):
+    """Regression coverage for Step 1 latent bugs: calibration shrink, vertex edits, staggered walls, and specimen tier."""
+    # 1. Staggered adjacent rooms (0.8m overlap on two 2.0m walls = 40% < old 45%) MUST pair into 1 shared wall
+    staggered = [
+        {"id": "r1", "name": "R1", "points": [[0.0, 0.0], [2000.0, 0.0], [2000.0, 2000.0], [0.0, 2000.0], [0.0, 0.0]]},
+        {"id": "r2", "name": "R2", "points": [[1200.0, 2000.0], [3200.0, 2000.0], [3200.0, 4000.0], [1200.0, 4000.0], [1200.0, 2000.0]]},
+    ]
+    topo_stagger = spatial_3d.build_spatial_topology(staggered, 0.001, drawing_id="d1")
+    assert len(topo_stagger["walls"]) == 7
+    assert len([w for w in topo_stagger["walls"] if len(w["faces"]) == 2]) == 1
+
+    # Corner-touching rooms (0m overlap) MUST NOT merge
+    corner_only = [
+        {"id": "r1", "name": "R1", "points": [[0.0, 0.0], [2000.0, 0.0], [2000.0, 2000.0], [0.0, 2000.0], [0.0, 0.0]]},
+        {"id": "r2", "name": "R2", "points": [[2000.0, 2000.0], [4000.0, 2000.0], [4000.0, 4000.0], [2000.0, 4000.0], [2000.0, 2000.0]]},
+    ]
+    topo_corner = spatial_3d.build_spatial_topology(corner_only, 0.001, drawing_id="d1")
+    assert len(topo_corner["walls"]) == 8
+    assert len([w for w in topo_corner["walls"] if len(w["faces"]) == 2]) == 0
+
+    # 2. HTTP PATCH downward calibration shrink + polygon vertex edits (6->4 edges & 4m->2.5m) + specimen CSV tier/color!
+    with TestClient(create_app(tmp_path)) as client:
+        path, data = quick(client)
+        study = data["study"]
+
+        # (a) Specimen CSV import with '公开参考' and '参考估算' + '颜色' MUST stay priceTier == 'public' and keep hex color!
+        csv_body = (
+            "\ufeff材料名称,品牌,部位,种类,规格尺寸,厚度,单价(元/m²),报价类型,地区,含税口径,有效期,每箱面积(m²),包装单位,防火等级,防滑等级,吸声NRC,型号,颜色,备注\r\n"
+            "暖灰哑光通体砖 600×600,样板库 · 试算参考,地面,哑光瓷砖,600×600 mm,9.5 mm,98,公开参考,上海,含税,2027-12-31,1.44,箱,A1,R10,,SP-FL-6060G,#B7B5AE,空间验收试算参考价\r\n"
+            "阻燃橡木格栅吸音护墙板,样板库 · 试算参考,墙面,木饰面格栅,2400×600×21 mm,21 mm,230,公开参考,上海,含税,2027-12-31,2.88,箱,B1,—,,SP-WL-FL03,#A57E56,空间验收试算参考价\r\n"
+            "细砂质感微水泥墙面,样板库 · 试算参考,墙面,艺术微水泥,无缝批刮,2.5 mm,145,参考估算,上海,含税,2027-12-31,15,套,A1,—,,SP-WL-MC02,#CFCBC2,空间验收试算参考价\r\n"
+        ).encode("utf-8")
+        imp = client.post(
+            f"{path}/materials/import-batch?workspace=local",
+            data={"surface": "floor"},
+            files={"file": ("specimens.csv", csv_body, "text/csv")},
+        )
+        assert imp.status_code == 200, imp.text
+        items = imp.json().get("items") or imp.json().get("cards") or []
+        assert len(items) == 3
+        by_sku = {c["sku"]: c for c in items}
+        assert by_sku["SP-FL-6060G"]["priceTier"] == "public"
+        assert by_sku["SP-FL-6060G"]["color"].upper() == "#B7B5AE"
+        assert by_sku["SP-WL-FL03"]["priceTier"] == "public"
+        assert by_sku["SP-WL-FL03"]["color"].upper() == "#A57E56"
+        assert by_sku["SP-WL-MC02"]["priceTier"] == "public"
+        assert by_sku["SP-WL-MC02"]["color"].upper() == "#CFCBC2"
+
+        # Commit floor specimen to study so it is a valid frozen assignment option
+        commit = client.post(
+            f"{path}/materials?workspace=local",
+            json={
+                "expected_revision": study["revision"],
+                "changes": study["changes"],
+                "canvas": True,
+                "compare": False,
+                "materials": [{"material_id": by_sku["SP-FL-6060G"]["id"]}],
+            },
+        )
+        assert commit.status_code == 200, commit.text
+        study = commit.json()["study"]
+        default_mat = by_sku["SP-FL-6060G"]["applyToken"]
+
+        # Upload a blank PNG floorplan so canvas zones + calibration work end-to-end
+        buf = io.BytesIO()
+        Image.new("RGB", (600, 400), (245, 245, 245)).save(buf, format="PNG")
+        up = client.post(
+            f"{path}/drawing?workspace=local",
+            data={"expected_revision": str(study["revision"])},
+            files={"file": ("plan.png", buf.getvalue(), "image/png")},
+        )
+        assert up.status_code == 200, up.text
+        study = up.json()["study"]
+        plan_id = study["floorplan"]["id"]
+
+        # Create 4000x3000 room at scale 0.001 (4m x 3m) with 2 confirmed doors:
+        # op-partial at offset 2.4m (width 0.9m -> [2.4, 3.3]) on bottom wall, op-outside at offset 3.0m on top wall
+        room_pts = [[0.0, 0.0], [4000.0, 0.0], [4000.0, 3000.0], [0.0, 3000.0], [0.0, 0.0]]
+        zone = {"id": "z-cal", "name": "客厅", "drawing_id": plan_id, "drawing_revision": 1, "page": 1, "points": room_pts}
+        topo = spatial_3d.build_spatial_topology([zone], 0.001, drawing_id=plan_id)
+        topo["rooms"]["z-cal"]["openingMode"] = "structured"
+        w_bot = next(w for w in topo["walls"] if w["faces"][0]["edgeIndex"] == 0)
+        w_top = next(w for w in topo["walls"] if w["faces"][0]["edgeIndex"] == 2)
+        topo["openings"] = [
+            {
+                "id": "op-partial", "wallId": w_bot["id"], "kind": "door",
+                "offsetM": "2.4", "widthM": "0.9", "sillM": "0", "headM": "2.1",
+                "source": "manual", "confidence": 1.0, "status": "confirmed",
+                "heightSource": "default", "interruptsSkirting": True, "evidenceIds": [],
+            },
+            {
+                "id": "op-outside", "wallId": w_top["id"], "kind": "door",
+                "offsetM": "3.0", "widthM": "0.9", "sillM": "0", "headM": "2.1",
+                "source": "manual", "confidence": 1.0, "status": "confirmed",
+                "heightSource": "default", "interruptsSkirting": True, "evidenceIds": [],
+            },
+        ]
+        base_ch = {
+            **study["changes"],
+            "selected_zone": "z-cal",
+            "assignments": {"z-cal": default_mat},
+            "measurements": {"z-cal": {"quantity": "12", "confirmed": True, "note": ""}},
+            "canvas": {
+                "zones": [zone],
+                "calibration": {"drawing_id": plan_id, "page": 1, "points": [[0.0, 0.0], [4000.0, 0.0]], "length_m": "4"},
+                "constraints": [],
+                "spatial3d": topo,
+            },
+        }
+        p1 = client.patch(f"{path}?workspace=local", json={"expected_revision": study["revision"], "changes": base_ch})
+        assert p1.status_code == 200, p1.text
+        study = p1.json()["study"]
+
+        # (b) Re-calibrate 4000px down to 2.8m (scale=0.0007) WITHOUT modifying spatial3d -> must return 200, clip op-partial to 0.4m, drop op-outside!
+        shrink_ch = {
+            **study["changes"],
+            "canvas": {
+                **study["changes"]["canvas"],
+                "calibration": {"drawing_id": plan_id, "page": 1, "points": [[0.0, 0.0], [4000.0, 0.0]], "length_m": "2.8"},
+            },
+        }
+        p2 = client.patch(f"{path}?workspace=local", json={"expected_revision": study["revision"], "changes": shrink_ch})
+        assert p2.status_code == 200, p2.text
+        study = p2.json()["study"]
+        ops_after_shrink = {o["id"]: o for o in study["changes"]["canvas"]["spatial3d"]["openings"]}
+        assert "op-outside" not in ops_after_shrink
+        assert "op-partial" in ops_after_shrink
+        assert Decimal(ops_after_shrink["op-partial"]["widthM"]) == Decimal("0.4")
+
+        # (c) Edit polygon to 6-edge L-shape then delete 2 vertices back to 4 edges & shorten wall from 4000px to 2500px
+        l_pts = [[0.0, 0.0], [4000.0, 0.0], [4000.0, 1500.0], [2500.0, 1500.0], [2500.0, 3000.0], [0.0, 3000.0], [0.0, 0.0]]
+        l_ch = {
+            **study["changes"],
+            "canvas": {
+                **study["changes"]["canvas"],
+                "zones": [{**zone, "points": l_pts}],
+                "calibration": {"drawing_id": plan_id, "page": 1, "points": [[0.0, 0.0], [4000.0, 0.0]], "length_m": "4"},
+            },
+        }
+        p3 = client.patch(f"{path}?workspace=local", json={"expected_revision": study["revision"], "changes": l_ch})
+        assert p3.status_code == 200, p3.text
+        study = p3.json()["study"]
+        assert len(study["changes"]["canvas"]["spatial3d"]["walls"]) == 6
+
+        # Delete 2 vertices (6 -> 4 edges) and shorten wall from 4000 to 2500 without manually rebuilding spatial3d!
+        short_pts = [[0.0, 0.0], [2500.0, 0.0], [2500.0, 3000.0], [0.0, 3000.0], [0.0, 0.0]]
+        short_ch = {
+            **study["changes"],
+            "canvas": {
+                **study["changes"]["canvas"],
+                "zones": [{**zone, "points": short_pts}],
+            },
+        }
+        p4 = client.patch(f"{path}?workspace=local", json={"expected_revision": study["revision"], "changes": short_ch})
+        assert p4.status_code == 200, p4.text
+        study = p4.json()["study"]
+        s3d_short = study["changes"]["canvas"]["spatial3d"]
+        assert len(s3d_short["walls"]) == 4
+        # op-partial (offset 2.4, width 0.4) gets clipped to 2.5 - 2.4 = 0.1m cleanly!
+        assert len(s3d_short["openings"]) == 1
+        assert Decimal(s3d_short["openings"][0]["widthM"]) == Decimal("0.1")

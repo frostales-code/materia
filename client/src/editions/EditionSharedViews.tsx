@@ -92,9 +92,10 @@ function cardDelay(index: number): CSSProperties {
 
 function grainOf(card: NovaCard | null): 'matte' | 'speckle' | 'ribbed' | 'gloss' | 'wood' {
   const hay = `${card?.name ?? ''} ${card?.materialType ?? ''}`;
-  if (/木|oak|wood/i.test(hay)) return 'wood';
-  if (/石英|麻|颗粒|granite/i.test(hay)) return 'speckle';
-  if (/亮|釉|gloss/i.test(hay)) return 'gloss';
+  if (/格栅|护墙|条形|长城板|slat|fluted|baffle|rib/i.test(hay)) return 'ribbed';
+  if (/木|oak|walnut|wood/i.test(hay)) return 'wood';
+  if (/微水泥|水磨石|矿棉|石英|麻|颗粒|microcement|terrazzo|granite/i.test(hay)) return 'speckle';
+  if (/亮|釉|抛光|gloss/i.test(hay)) return 'gloss';
   return 'matte';
 }
 
@@ -309,13 +310,30 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start,
       const matKey = engine.materialKey(z.id, engine.scheme);
       const card = engine.allCards.find((c) => c.applyToken === matKey || c.id === matKey) ?? null;
       const wCfg = engine.spatialConfig.walls[z.id];
+      const wCard = wCfg?.enabled
+        ? (engine.allCards.find((c) => c.applyToken === wCfg.materialId || c.id === wCfg.materialId) ?? null)
+        : null;
       const wMat = wCfg?.enabled
         ? (engine.spatialCatalog.wall.find((w) => w.id === wCfg.materialId) ?? getWallMaterial(wCfg.materialId))
         : null;
       const cCfg = engine.spatialConfig.ceilings[z.id];
+      const cCard = cCfg?.enabled
+        ? (engine.allCards.find((c) => c.applyToken === cCfg.materialId || c.id === cCfg.materialId) ?? null)
+        : null;
       const cMat = cCfg?.enabled
         ? engine.spatialCatalog.ceiling.find((c) => c.id === cCfg.materialId)
         : null;
+      const catalogWallGrain: Spatial3DRoomInput['floorGrain'] = !wMat
+        ? 'matte'
+        : (/格栅|护墙|条形|长城板|slat|fluted/i.test(wMat.name)
+            ? 'ribbed'
+            : /木|wood|oak/i.test(wMat.name)
+              ? 'wood'
+              : /微水泥|水磨石|石|microcement|terrazzo/i.test(wMat.name)
+                ? 'speckle'
+                : /亮|釉|岩板|瓷砖|tile/i.test(wMat.name)
+                  ? 'gloss'
+                  : 'matte');
       out.push({
         id: z.id,
         name: z.name.split(' · ')[0] || z.name,
@@ -324,10 +342,13 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start,
         floorSpec: card?.spec ?? '600×600 mm',
         floorGrain: grainOf(card),
         floorImageUrl: card?.imageUrl,
-        wallColor: wMat?.color ?? '#EAECEF',
+        wallColor: wCard?.color ?? wMat?.color ?? '#EAECEF',
+        wallSpec: wCard?.spec ?? (wMat as { spec?: string } | null)?.spec,
+        wallGrain: wCard ? grainOf(wCard) : catalogWallGrain,
+        wallImageUrl: wCard?.imageUrl,
         wallHeightM: wCfg?.enabled ? (Number(wCfg.heightM) || 2.8) : 2.8,
         ceilingEnabled: Boolean(cCfg?.enabled),
-        ceilingColor: cMat?.color ?? '#F4F3EE',
+        ceilingColor: cCard?.color ?? cMat?.color ?? '#F4F3EE',
       });
     }
     return out;
@@ -385,7 +406,8 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start,
               cameraMode={viewMode}
               onCameraModeChange={setViewMode}
               onSelectSurface={handleSelectSurface}
-              onQuickAddOpening={engine.editLocked ? undefined : (kind, wallId, wallLenM) => engine.quickAddOpening(kind, wallId, wallLenM)}
+              onQuickAddOpening={engine.editLocked ? undefined : (kind, wallId, wallLenM, strictWall) => engine.quickAddOpening(kind, wallId, wallLenM, strictWall)}
+              onUpdateOpening={engine.editLocked ? undefined : (id, patch) => engine.updateOpening(id, patch)}
               onSetOpeningStatus={engine.editLocked ? undefined : (id, st) => engine.setOpeningStatus(id, st)}
               onRemoveOpening={engine.editLocked ? undefined : (id) => engine.removeOpening(id)}
               onToggleStructuredOpenings={engine.editLocked ? undefined : () => engine.toggleStructuredOpenings()}
