@@ -762,3 +762,56 @@ def test_r3_post_provider_encode_failure_incomplete_meta_depth_hash_and_dxf_visi
         vh = client.post(f"{path}/drawing/vision-hints?workspace=local", data={"expected_revision": str(rev_dxf)})
         assert vh.status_code == 200, vh.text
         assert vh.json()["labels"][0]["text"] == "KITCHEN"
+
+
+def test_wall_and_ceiling_swatch_image_changes_invalidate_material_hash():
+    """Updating wall/ceiling swatch imageUrl or referenceImageUrl marks imageStatus STALE while keeping pricingStatus FRESH."""
+    from server import render_snapshots
+
+    base_study = {
+        "id": "s-hash",
+        "name": "Hash Check",
+        "scale_factor": "0.001",
+        "floorplan": {"id": "fp1", "page_index": 0},
+        "selections": {},
+        "pool_materials": {
+            "wl-1": {"id": "wl-1", "name": "格栅护墙", "color": "#A57E56", "spec": "2400×600 mm", "imageUrl": "/swatch/wl-1-v1.png"},
+            "cl-1": {"id": "cl-1", "name": "矿棉板", "color": "#F2F3F0", "spec": "600×600 mm", "imageUrl": "/swatch/cl-1-v1.png"},
+        },
+        "changes": {
+            "budget": None,
+            "assignments": {"z1": "fl-1"},
+            "spatial_config": {
+                "walls": {"z1": {"enabled": True, "materialId": "wl-1", "heightM": "2.8"}},
+                "ceilings": {"z1": {"enabled": True, "materialId": "cl-1", "moduleSize": "600×600 mm"}},
+                "splices": {},
+            },
+            "canvas": {"zones": [{"id": "z1", "points": [[0, 0], [4000, 0], [4000, 3000], [0, 3000], [0, 0]]}]},
+        },
+    }
+    study_res = {"spatial": {"total": "1000.00", "knownSubtotal": "1000.00", "unpricedCount": 0, "rows": []}, "spatial_inputs": {"catalog": {}, "floorRules": {}}, "replacement": {"board": {"zones": []}}}
+    h1 = render_snapshots.compute_dependency_hashes(base_study, study_res)
+
+    updated_wall_img = {
+        **base_study,
+        "pool_materials": {
+            **base_study["pool_materials"],
+            "wl-1": {**base_study["pool_materials"]["wl-1"], "imageUrl": "/swatch/wl-1-v2.png"},
+        },
+    }
+    h2 = render_snapshots.compute_dependency_hashes(updated_wall_img, study_res)
+    assert h2["materialHash"] != h1["materialHash"]
+    assert h2["geometryHash"] == h1["geometryHash"]
+    assert h2["pricingHash"] == h1["pricingHash"]
+
+    updated_ceil_ref = {
+        **base_study,
+        "pool_materials": {
+            **base_study["pool_materials"],
+            "cl-1": {**base_study["pool_materials"]["cl-1"], "referenceImageUrl": "/ref/cl-1-v2.png"},
+        },
+    }
+    h3 = render_snapshots.compute_dependency_hashes(updated_ceil_ref, study_res)
+    assert h3["materialHash"] != h1["materialHash"]
+    assert h3["geometryHash"] == h1["geometryHash"]
+    assert h3["pricingHash"] == h1["pricingHash"]

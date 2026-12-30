@@ -196,3 +196,32 @@ test('Step 1 & Step 2: staggered walls merge at 0.8m/2.0m, scale-shrink clips op
   assert.match(spatialSrc, /selectedWallId/, 'MultiRoomSpatial3D must support 3D wall selection');
   assert.match(spatialSrc, /ed-opening-tuner/, 'MultiRoomSpatial3D must render inline opening position/width tuner');
 });
+
+test('Round 2: 3D floor splice splitRoom seams, non-passive wheel/pan/reset, draft-aware apply-unit & 3D undo history contracts', async () => {
+  const { splitRoom } = await import('../src/spatialCost.ts');
+  const rect = [[0, 0], [4000, 0], [4000, 3000], [0, 3000], [0, 0]];
+  for (const axis of ['x', 'y']) {
+    const sp = splitRoom(rect, axis, 0.4);
+    assert.ok(sp.primary.length >= 4 && sp.secondary.length >= 4);
+    assert.equal(sp.seams.length, 1);
+    assert.ok(sp.seamLengthUnits > 0);
+  }
+
+  const fs = await import('node:fs');
+  const engineSrc = fs.readFileSync(new URL('../src/editions/useAuroraEngine.ts', import.meta.url), 'utf8');
+  assert.match(engineSrc, /hasDraft && draft \? \{ changes: draft \} : \{\}/, 'applyDrawingUnit must send unsaved draft changes');
+  assert.match(engineSrc, /function updateSpatial3D\(mutator: \(prev: Spatial3D\) => Spatial3D, recordHistory = true\)/, 'updateSpatial3D must default recordHistory to true');
+
+  const spatialSrc = fs.readFileSync(new URL('../src/MultiRoomSpatial3D.tsx', import.meta.url), 'utf8');
+  assert.match(spatialSrc, /renderer\.localClippingEnabled = true/, 'MultiRoomSpatial3D must enable local clipping for spliced floors');
+  assert.match(spatialSrc, /addEventListener\('wheel', onNativeWheel, \{ passive: false \}\)/, 'MultiRoomSpatial3D must attach non-passive wheel listener');
+  assert.match(spatialSrc, /复位视角/, 'MultiRoomSpatial3D must provide camera reset button');
+  assert.match(spatialSrc, /sliderDragRecordedRef/, 'MultiRoomSpatial3D must coalesce range slider undo history');
+
+  const captureSrc = fs.readFileSync(new URL('../src/spatial3d/capture.ts', import.meta.url), 'utf8');
+  assert.match(captureSrc, /clippingPlanes: clipsOf\(origMat\)/, 'capture.ts must preserve clippingPlanes on Surface ID pass');
+
+  const datumSrc = fs.readFileSync(new URL('../src/editions/edition-b/DatumPlan.tsx', import.meta.url), 'utf8');
+  assert.match(datumSrc, /3D 实体自动扣减/, 'DatumPlan wall inspector must disclose active 3D structured opening mode');
+  assert.doesNotMatch(datumSrc, /applyDrawingUnit\(effectiveUnitForApply\)[\s\S]{0,10}hasDraft/, 'applyDrawingUnit button must not lock on hasDraft');
+});

@@ -89,6 +89,7 @@ export async function captureSpatialPasses(
   const prevOverride = scene.overrideMaterial;
   const prevBg = scene.background;
   const prevTone = renderer.toneMapping;
+  const prevLocalClip = renderer.localClippingEnabled;
   const savedMats = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
   const hiddenGizmos: THREE.Object3D[] = [];
   const tempMats: THREE.Material[] = [];
@@ -104,7 +105,13 @@ export async function captureSpatialPasses(
     return first ? first.side : THREE.FrontSide;
   };
 
+  const clipsOf = (mat: THREE.Material | THREE.Material[]): THREE.Plane[] | null => {
+    const first = Array.isArray(mat) ? mat[0] : mat;
+    return first?.clippingPlanes?.length ? first.clippingPlanes : null;
+  };
+
   try {
+    renderer.localClippingEnabled = true;
     if (camera instanceof THREE.PerspectiveCamera) {
       camera.aspect = targetAspect;
       camera.updateProjectionMatrix();
@@ -130,7 +137,7 @@ export async function captureSpatialPasses(
     const basePx = new Uint8Array(width * height * 4);
     renderer.readRenderTargetPixels(target, 0, 0, width, height, basePx);
 
-    // Pass C: Linear Depth (preserving FrontSide/BackSide/DoubleSide so BackSide ceilings render!)
+    // Pass C: Linear Depth (preserving FrontSide/BackSide/DoubleSide & local clippingPlanes for spliced floors!)
     renderer.toneMapping = THREE.NoToneMapping;
     scene.background = new THREE.Color(0x000000);
     const depthBySide = new Map<THREE.Side, THREE.MeshDepthMaterial>();
@@ -138,13 +145,20 @@ export async function captureSpatialPasses(
       if (obj instanceof THREE.Mesh && obj.visible) {
         savedMats.set(obj, obj.material);
         const s = sideOf(obj.material);
-        let dMat = depthBySide.get(s);
-        if (!dMat) {
-          dMat = new THREE.MeshDepthMaterial({ side: s });
-          depthBySide.set(s, dMat);
+        const clips = clipsOf(obj.material);
+        if (clips) {
+          const dMat = new THREE.MeshDepthMaterial({ side: s, clippingPlanes: clips });
           tempMats.push(dMat);
+          obj.material = dMat;
+        } else {
+          let dMat = depthBySide.get(s);
+          if (!dMat) {
+            dMat = new THREE.MeshDepthMaterial({ side: s });
+            depthBySide.set(s, dMat);
+            tempMats.push(dMat);
+          }
+          obj.material = dMat;
         }
-        obj.material = dMat;
       }
     });
     renderer.clear();
@@ -152,10 +166,14 @@ export async function captureSpatialPasses(
     const depthPx = new Uint8Array(width * height * 4);
     renderer.readRenderTargetPixels(target, 0, 0, width, height, depthPx);
 
-    // Pass D: Flat Surface ID Mask (preserving material side for BackSide ceilings!)
+    // Pass D: Flat Surface ID Mask (preserving material side & clippingPlanes!)
     savedMats.forEach((origMat, mesh) => {
       const sidColor = typeof mesh.userData?.surfaceIdColor === 'number' ? mesh.userData.surfaceIdColor : 0x555555;
-      const flat = new THREE.MeshBasicMaterial({ color: sidColor, side: sideOf(origMat) });
+      const flat = new THREE.MeshBasicMaterial({
+        color: sidColor,
+        side: sideOf(origMat),
+        clippingPlanes: clipsOf(origMat),
+      });
       tempMats.push(flat);
       mesh.material = flat;
     });
@@ -179,6 +197,7 @@ export async function captureSpatialPasses(
     scene.overrideMaterial = prevOverride;
     scene.background = prevBg;
     renderer.toneMapping = prevTone;
+    renderer.localClippingEnabled = prevLocalClip;
     renderer.setRenderTarget(prevTarget);
     if (camera instanceof THREE.PerspectiveCamera && prevPerspAspect !== null) {
       camera.aspect = prevPerspAspect;

@@ -271,8 +271,8 @@ export function DatumPlan({
             {e.capabilities.serverMaterialIntake && missingSpecimens > 0 && (
               <button
                 type="button"
-                disabled={e.canvasLocked || e.hasDraft}
-                title={e.hasDraft ? '请先保存或撤销当前修改' : '一键载入 12 款地面/墙面/吊顶空间验收样板材质（标注试算参考价）'}
+                disabled={e.canvasLocked || e.editLocked}
+                title="一键载入 12 款地面/墙面/吊顶空间验收样板材质（标注试算参考价）"
                 onClick={() => void e.seedSpecimenPack()}
               >
                 载入 12 款空间样板
@@ -393,8 +393,8 @@ export function DatumPlan({
                 </label>
                 <button
                   type="button"
-                  disabled={!effectiveUnitForApply || !e.capabilities.magicRoomPick || e.canvasLocked || e.hasDraft}
-                  title={!effectiveUnitForApply ? '当前底图未预判出确定单位，请先在左侧选择单位或使用两点校准' : !e.capabilities.magicRoomPick ? guestUnavailable.magicRoomPick : e.hasDraft ? '请先保存或撤销草稿' : `按 ${effectiveUnitForApply} 确认计价比例`}
+                  disabled={!effectiveUnitForApply || !e.capabilities.magicRoomPick || e.canvasLocked}
+                  title={!effectiveUnitForApply ? '当前底图未预判出确定单位，请先在左侧选择单位或使用两点校准' : !e.capabilities.magicRoomPick ? guestUnavailable.magicRoomPick : `按 ${effectiveUnitForApply} 确认计价比例（同时保存当前分区草稿）`}
                   onClick={() => effectiveUnitForApply && void e.applyDrawingUnit(effectiveUnitForApply)}
                 >
                   {effectiveUnitForApply ? `确认按 ${effectiveUnitForApply} 计量` : '请先选择单位'}
@@ -779,39 +779,78 @@ export function DatumPlan({
                   <span>墙面展开净量</span>
                   <strong ref={wall.enabled ? e.refs.wallAreaRef : undefined} className="dt-qty-readout">{wall.enabled ? fmtArea(room?.wall) : '未启用'}</strong>
                 </div>
-                {wall.enabled && (
-                  <div className="dt-dim-grid">
-                    <label>
-                      <span>层高 (m)</span>
-                      <input
-                        type="number"
-                        min={2}
-                        max={6}
-                        step={0.1}
-                        disabled={disabled}
-                        value={wall.heightM}
-                        onChange={(ev) => {
-                          if (ev.target.value && ev.target.validity.valid) e.updateWall({ heightM: ev.target.value });
-                        }}
-                      />
-                    </label>
-                    <label>
-                      <span>门窗扣减 (m²)</span>
-                      <input
-                        type="number"
-                        min={0}
-                        max={20}
-                        step={0.1}
-                        disabled={disabled}
-                        value={wall.openingDeductionM2}
-                        onChange={(ev) => {
-                          if (ev.target.value && ev.target.validity.valid)
-                            e.updateWall({ openingDeductionM2: ev.target.value });
-                        }}
-                      />
-                    </label>
-                  </div>
-                )}
+                {wall.enabled && (() => {
+                  const s3d = e.draft?.canvas?.spatial3d;
+                  const isStructuredWall = s3d?.rooms?.[e.selectedId]?.openingMode === 'structured';
+                  const roomWallIds = new Set(
+                    (s3d?.walls ?? [])
+                      .filter((w) => w.faces.some((f) => f.zoneId === e.selectedId))
+                      .map((w) => w.id),
+                  );
+                  const confirmedRoomOpeningsCount = (s3d?.openings ?? []).filter(
+                    (o) => o.status === 'confirmed' && roomWallIds.has(o.wallId),
+                  ).length;
+                  return (
+                    <div className="dt-dim-grid">
+                      <label>
+                        <span>层高 (m)</span>
+                        <input
+                          type="number"
+                          min={2}
+                          max={6}
+                          step={0.1}
+                          disabled={disabled}
+                          value={wall.heightM}
+                          onChange={(ev) => {
+                            if (ev.target.value && ev.target.validity.valid) e.updateWall({ heightM: ev.target.value });
+                          }}
+                        />
+                      </label>
+                      {isStructuredWall ? (
+                        <div className="dt-structured-deduct-box">
+                          <span>门窗扣减模式</span>
+                          <div className="dt-structured-readout">
+                            <strong>3D 实体自动扣减（{confirmedRoomOpeningsCount} 处）</strong>
+                            <button
+                              type="button"
+                              className="dt-text-link"
+                              disabled={disabled}
+                              onClick={() => e.toggleStructuredOpenings()}
+                            >
+                              改用手动面积
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <label>
+                          <span>门窗扣减 (m²)</span>
+                          <input
+                            type="number"
+                            min={0}
+                            max={20}
+                            step={0.1}
+                            disabled={disabled}
+                            value={wall.openingDeductionM2}
+                            onChange={(ev) => {
+                              if (ev.target.value && ev.target.validity.valid)
+                                e.updateWall({ openingDeductionM2: ev.target.value });
+                            }}
+                          />
+                          {confirmedRoomOpeningsCount > 0 && (
+                            <button
+                              type="button"
+                              className="dt-text-link"
+                              disabled={disabled}
+                              onClick={() => e.toggleStructuredOpenings()}
+                            >
+                              切回 3D 洞口精准扣减（{confirmedRoomOpeningsCount} 处）
+                            </button>
+                          )}
+                        </label>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             ) : (
               <div className="dt-qty-stack">

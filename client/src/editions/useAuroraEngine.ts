@@ -2032,8 +2032,8 @@ export function useAuroraEngine(canvasEnabled = false) {
       return false;
     }
     if (!saved || !floorplan || mutation.current || uncertain || loading) return false;
-    if (hasDraft) {
-      setNotice('请先保存或撤销当前画布草稿，再切换图纸计量单位。');
+    if (areaDirty || budgetDirty) {
+      setNotice('请先确认当前面积或预算输入，再切换图纸计量单位。');
       return false;
     }
     mutation.current = true;
@@ -2048,6 +2048,7 @@ export function useAuroraEngine(canvasEnabled = false) {
           expected_revision: saved.study.revision,
           unit,
           ...(customScaleFactor ? { custom_scale_factor: customScaleFactor } : {}),
+          ...(hasDraft && draft ? { changes: draft } : {}),
         },
         beginOp(),
       );
@@ -2166,12 +2167,12 @@ export function useAuroraEngine(canvasEnabled = false) {
     };
   }
 
-  function updateSpatial3D(mutator: (prev: Spatial3D) => Spatial3D): boolean {
+  function updateSpatial3D(mutator: (prev: Spatial3D) => Spatial3D, recordHistory = true): boolean {
     if (!draft || editLocked || budgetDirty) return false;
     const canvas = currentCanvas();
     const base = ensureSpatial3D(canvas);
     const next = mutator(base);
-    return applyCanvas({ ...canvas, spatial3d: next }, draft.assignments, selectedId, false);
+    return applyCanvas({ ...canvas, spatial3d: next }, draft.assignments, selectedId, recordHistory);
   }
 
   function quickAddOpening(
@@ -2293,6 +2294,7 @@ export function useAuroraEngine(canvasEnabled = false) {
   function updateOpening(
     openingId: string,
     patch: { offsetM?: number | string; widthM?: number | string; sillM?: number | string; headM?: number | string },
+    recordHistory = true,
   ): boolean {
     if (!draft || editLocked || budgetDirty) return false;
     let updated = false;
@@ -2386,7 +2388,7 @@ export function useAuroraEngine(canvasEnabled = false) {
             : o,
         ),
       };
-    });
+    }, recordHistory);
 
     if (blockedOverlap) {
       setNotice('该位置与同一墙面上的其他已确认门窗重叠，请先错开位置。');
@@ -2475,10 +2477,6 @@ export function useAuroraEngine(canvasEnabled = false) {
       return false;
     }
     if (!saved || !draft || mutation.current || editLocked || budgetDirty) return false;
-    if (hasDraft) {
-      setNotice('请先保存或撤销当前画布草稿，再载入 12 款空间样板材质。');
-      return false;
-    }
     const existingSkus = new Set(allCards.map((c) => c.sku).filter(Boolean));
     const missing = SPATIAL_SPECIMEN_PACK.filter((s) => !existingSkus.has(s.sku));
     if (!missing.length) {

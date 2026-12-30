@@ -462,3 +462,49 @@ def test_r3_unchecked_unit_override_clears_billing_and_apply_unit_rescales_cad_o
     assert Decimal(ops2[0]["offsetM"]) == Decimal("15")
     assert Decimal(ops2[0]["widthM"]) == Decimal("9")
     assert ops2[0]["status"] == "proposed"
+
+
+def test_apply_unit_atomically_persists_unsaved_draft_rooms(tmp_path: Path):
+    """POST /drawing/apply-unit accepts unsaved draft changes (e.g. right after Magic Wand room pick) in 1 round-trip."""
+    client, sid, rev = _make_blank(tmp_path)
+    path = f"/api/poc/studies/{sid}"
+    up = client.post(
+        f"{path}/drawing?workspace=local",
+        data={"expected_revision": str(rev)},
+        files={"file": ("unitless-mm.dxf", _unitless_mm_dxf_bytes(), "application/dxf")},
+    )
+    assert up.status_code == 200, up.text
+    study = up.json()["study"]
+    plan_id = study["floorplan"]["id"]
+    default_mat = next(iter(study["selections"].keys()))
+
+    # Construct unsaved draft canvas with 2 picked rooms (never PATCHed yet!)
+    draft_zones = [
+        {"id": "z-draft-1", "name": "客厅", "drawing_id": plan_id, "drawing_revision": 1, "page": 1,
+         "points": [[0.0, 0.0], [4000.0, 0.0], [4000.0, 3000.0], [0.0, 3000.0], [0.0, 0.0]]},
+        {"id": "z-draft-2", "name": "书房", "drawing_id": plan_id, "drawing_revision": 1, "page": 1,
+         "points": [[4000.0, 0.0], [7000.0, 0.0], [7000.0, 3000.0], [4000.0, 3000.0], [4000.0, 0.0]]},
+    ]
+    draft_changes = {
+        **study["changes"],
+        "selected_zone": "z-draft-1",
+        "assignments": {"z-draft-1": default_mat, "z-draft-2": default_mat},
+        "measurements": {
+            "z-draft-1": {"quantity": None, "confirmed": False, "note": "待校准"},
+            "z-draft-2": {"quantity": None, "confirmed": False, "note": "待校准"},
+        },
+        "canvas": {"zones": draft_zones, "calibration": None, "constraints": [], "spatial3d": None},
+    }
+
+    applied = client.post(
+        f"{path}/drawing/apply-unit?workspace=local",
+        json={"expected_revision": study["revision"], "unit": "mm", "changes": draft_changes},
+    )
+    assert applied.status_code == 200, applied.text
+    saved = applied.json()["study"]
+    assert saved["revision"] == study["revision"] + 1
+    assert saved["scale_factor"] == "0.001"
+    meas = saved["changes"]["measurements"]
+    assert Decimal(meas["z-draft-1"]["quantity"]) == Decimal("12")
+    assert Decimal(meas["z-draft-2"]["quantity"]) == Decimal("9")
+    assert meas["z-draft-1"]["confirmed"] is True and meas["z-draft-2"]["confirmed"] is True

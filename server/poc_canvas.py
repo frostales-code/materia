@@ -7,7 +7,7 @@ from decimal import Decimal, localcontext
 from pathlib import Path
 from threading import Lock
 import time
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 from uuid import uuid4
 
 from fastapi import Form, HTTPException, UploadFile
@@ -250,6 +250,7 @@ class ApplyUnitScale(Input):
     expected_revision: StrictInt = Field(ge=1)
     unit: Literal["mm", "cm", "m", "inch", "ft", "custom"]
     custom_scale_factor: StrictStr | None = Field(default=None, max_length=32)
+    changes: dict[str, Any] | None = None
 
 
 class PickRoomRequest(Input):
@@ -796,6 +797,33 @@ def add_drawing_routes(router, prefix, get, result, workspace_type, default_work
         plan = study.get("floorplan")
         if not plan:
             raise ValueError("请先导入底图再设置图纸单位。")
+        if payload.changes is not None:
+            from . import poc_spatial, poc_studies
+            if "selections" in study:
+                study = poc_studies.edit_study(
+                    store,
+                    study,
+                    {"expected_revision": payload.expected_revision, "changes": payload.changes},
+                )
+            else:
+                from .poc import Changes
+                parsed_ch = parse(Changes, payload.changes).model_dump(mode="json", exclude_unset=True)
+                allowed_mats = (
+                    {m["id"] for m in study["source"]["materials"]}
+                    | set(study.get("pool_floor_selections", {}))
+                    | set(study.get("catalog_snapshots", {}))
+                )
+                for selected in parsed_ch["assignments"].values():
+                    if selected not in allowed_mats:
+                        raise ValueError("候选不在该试算冻结的材料/报价选择中。")
+                if parsed_ch.get("canvas") is not None:
+                    updated_study = edit_canvas(store, workspace, study, parsed_ch)
+                    proj = active(updated_study)
+                    zones_proj = project_board(deepcopy(study["source"]), proj)["zones"]
+                    norm_sp = poc_spatial.normalize_edit(active(study), proj["changes"], zones_proj, allowed_mats)
+                    study = {**updated_study, "canvas_changes": norm_sp}
+                else:
+                    study = {**study, "changes": parsed_ch}
         active_study = active(study)
         canvas = deepcopy(active_study["changes"].get("canvas") or {"zones": [], "calibration": None, "constraints": []})
         locked = [c for c in canvas.get("constraints", [])

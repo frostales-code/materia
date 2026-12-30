@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { Point2D } from '@/fastCalc';
 import type { CanvasConstraint } from '@/lib/constraintSolver';
+import { splitRoom } from './spatialCost';
 import { computeFloorplanOrigin, polygonCentroid2D, sourceToWorldXZ, worldXZToSource } from './spatial3d/coordinates';
 import { buildClientWallTopology, sliceWallAroundOpenings } from './spatial3d/wallTopology';
 import { hasExplicitModuleDims, parseMaterialDimensionsMm, renderMetricTextureCanvas } from './spatial3d/materialSpecimens';
@@ -17,6 +18,14 @@ export type Spatial3DRoomInput = {
   floorSpec: string;
   floorGrain: 'matte' | 'speckle' | 'ribbed' | 'gloss' | 'wood';
   floorImageUrl?: string;
+  splice?: {
+    axis: 'x' | 'y';
+    ratio: number;
+    secondaryColor: string;
+    secondarySpec: string;
+    secondaryGrain: 'matte' | 'speckle' | 'ribbed' | 'gloss' | 'wood';
+    secondaryImageUrl?: string;
+  } | null;
   wallColor: string;
   wallSpec?: string;
   wallGrain?: 'matte' | 'speckle' | 'ribbed' | 'gloss' | 'wood';
@@ -96,7 +105,7 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
   onCameraModeChange: (mode: ViewMode) => void;
   onSelectSurface: (zoneId: string, surface: 'floor' | 'wall' | 'ceiling') => void;
   onQuickAddOpening?: (kind: 'door' | 'window', wallId: string, wallLenM: number, strictWall?: boolean) => void;
-  onUpdateOpening?: (openingId: string, patch: { offsetM?: number | string; widthM?: number | string; sillM?: number | string; headM?: number | string }) => void;
+  onUpdateOpening?: (openingId: string, patch: { offsetM?: number | string; widthM?: number | string; sillM?: number | string; headM?: number | string }, recordHistory?: boolean) => void;
   onSetOpeningStatus?: (openingId: string, status: 'confirmed' | 'rejected') => void;
   onRemoveOpening?: (openingId: string) => void;
   onToggleStructuredOpenings?: () => void;
@@ -130,9 +139,11 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
   const [pitchDeg, setPitchDeg] = useState(cameraMode === 'interior' ? -4 : 34);
   const [fovDeg, setFovDeg] = useState(60);
   const [zoomMul, setZoomMul] = useState(1.0);
+  const [panXZ, setPanXZ] = useState<[number, number]>([0, 0]);
   const [eyeAnchor, setEyeAnchor] = useState<Point2D | null>(null);
   const [selectedWallId, setSelectedWallId] = useState<string | null>(null);
   const [selectedOpeningId, setSelectedOpeningId] = useState<string | null>(null);
+  const sliderDragRecordedRef = useRef(false);
 
   // Stabilize external callbacks so they never trigger WebGL rebuilds
   const onSelectRef = useRef(onSelectSurface);
@@ -220,11 +231,12 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     pitchDeg,
     fovDeg,
     zoomMul,
+    panXZ,
     eyeAnchor,
     origin,
     selectedRoom,
   });
-  viewStateRef.current = { cameraMode, yawDeg, pitchDeg, fovDeg, zoomMul, eyeAnchor, origin, selectedRoom };
+  viewStateRef.current = { cameraMode, yawDeg, pitchDeg, fovDeg, zoomMul, panXZ, eyeAnchor, origin, selectedRoom };
 
   const scheduleRender = useCallback(() => {
     const ctx = engineRef.current;
@@ -240,6 +252,7 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
         pitchDeg: pitch,
         fovDeg: fov,
         zoomMul: zoom,
+        panXZ: pan,
         eyeAnchor: anchorPt,
         origin: orig,
         selectedRoom: selRoom,
@@ -266,17 +279,18 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
         orthoCam.bottom = -halfH;
         orthoCam.updateProjectionMatrix();
 
+        const targetCenter = new THREE.Vector3(center.x + pan[0], center.y, center.z + pan[1]);
         const dist = maxSpan * 2.2;
-        const cx = center.x + Math.sin(yawRad) * Math.cos(pitchRad) * dist;
-        const cy = center.y + Math.sin(pitchRad) * dist;
-        const cz = center.z + Math.cos(yawRad) * Math.cos(pitchRad) * dist;
+        const cx = targetCenter.x + Math.sin(yawRad) * Math.cos(pitchRad) * dist;
+        const cy = targetCenter.y + Math.sin(pitchRad) * dist;
+        const cz = targetCenter.z + Math.cos(yawRad) * Math.cos(pitchRad) * dist;
         orthoCam.position.set(cx, cy, cz);
-        orthoCam.lookAt(center);
+        orthoCam.lookAt(targetCenter);
         ctx.activeCam = orthoCam;
 
         // Auto-cutaway exterior walls closest to camera so floorplan stays open
-        const camDirX = cx - center.x;
-        const camDirZ = cz - center.z;
+        const camDirX = cx - targetCenter.x;
+        const camDirZ = cz - targetCenter.z;
         for (const entry of wallEntries) {
           if (!entry.isExterior) {
             entry.group.scale.y = 1;
@@ -327,6 +341,7 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.localClippingEnabled = true;
     host.innerHTML = '';
     host.appendChild(renderer.domElement);
 
@@ -420,7 +435,33 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     const bbox = new THREE.Box3();
     const roomById = new Map<string, { room: Spatial3DRoomInput; idx: number; centroidXZ: [number, number] }>();
 
-    // Floor slabs, outlines & un-mirrored ceilings
+    const buildFloorGeoWithUVs = (shape: THREE.Shape, spec: string) => {
+      const geo = new THREE.ShapeGeometry(shape);
+      const dims = parseMaterialDimensionsMm(spec, 'floor');
+      const tileW = (dims.widthMm + dims.groutMm) / 1000;
+      const tileL = (dims.lengthMm + dims.groutMm) / 1000;
+      const posAttr = geo.attributes.position;
+      const uvAttr = new Float32Array(posAttr.count * 2);
+      for (let i = 0; i < posAttr.count; i++) {
+        const px = posAttr.getX(i);
+        const py = posAttr.getY(i);
+        uvAttr[i * 2] = px / Math.max(0.1, dims.isPlank ? tileL : tileW);
+        uvAttr[i * 2 + 1] = py / Math.max(0.1, dims.isPlank ? tileW * 4 : tileL);
+      }
+      geo.setAttribute('uv', new THREE.BufferAttribute(uvAttr, 2));
+      geo.rotateX(-Math.PI / 2);
+      disposables.push(geo);
+      return { geo, dims };
+    };
+
+    const spliceStripMat = new THREE.MeshStandardMaterial({
+      color: '#B89B67',
+      metalness: 0.65,
+      roughness: 0.32,
+    });
+    disposables.push(spliceStripMat);
+
+    // Floor slabs (including dual-material splices), outlines & un-mirrored ceilings
     rooms.forEach((room, rIdx) => {
       const worldPts = room.points.slice(0, -1).map((p) => sourceToWorldXZ(p, origin));
       if (worldPts.length < 3) return;
@@ -434,21 +475,31 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
       for (let i = 1; i < worldPts.length; i++) shape.lineTo(worldPts[i][0], -worldPts[i][1]);
       shape.closePath();
 
-      const floorGeo = new THREE.ShapeGeometry(shape);
-      const dims = parseMaterialDimensionsMm(room.floorSpec, 'floor');
-      const tileW = (dims.widthMm + dims.groutMm) / 1000;
-      const tileL = (dims.lengthMm + dims.groutMm) / 1000;
-      const posAttr = floorGeo.attributes.position;
-      const uvAttr = new Float32Array(posAttr.count * 2);
-      for (let i = 0; i < posAttr.count; i++) {
-        const px = posAttr.getX(i);
-        const py = posAttr.getY(i);
-        uvAttr[i * 2] = px / Math.max(0.1, dims.isPlank ? tileL : tileW);
-        uvAttr[i * 2 + 1] = py / Math.max(0.1, dims.isPlank ? tileW * 4 : tileL);
+      const { geo: floorGeo, dims } = buildFloorGeoWithUVs(shape, room.floorSpec);
+
+      let primClip: THREE.Plane[] | null = null;
+      let secClip: THREE.Plane[] | null = null;
+      let spliceSeams: [[number, number], [number, number]][] = [];
+      if (room.splice) {
+        const split = splitRoom(room.points, room.splice.axis, room.splice.ratio);
+        if (split.primary.length >= 4 && split.secondary.length >= 4) {
+          if (room.splice.axis === 'x') {
+            const [cutWX] = sourceToWorldXZ([split.cutCoord, origin.cy], origin);
+            primClip = [new THREE.Plane(new THREE.Vector3(-1, 0, 0), cutWX)];
+            secClip = [new THREE.Plane(new THREE.Vector3(1, 0, 0), -cutWX)];
+          } else {
+            const [, cutWZ] = sourceToWorldXZ([origin.cx, split.cutCoord], origin);
+            if (!origin.yUp) {
+              primClip = [new THREE.Plane(new THREE.Vector3(0, 0, -1), cutWZ)];
+              secClip = [new THREE.Plane(new THREE.Vector3(0, 0, 1), -cutWZ)];
+            } else {
+              primClip = [new THREE.Plane(new THREE.Vector3(0, 0, 1), -cutWZ)];
+              secClip = [new THREE.Plane(new THREE.Vector3(0, 0, -1), cutWZ)];
+            }
+          }
+          spliceSeams = split.seams;
+        }
       }
-      floorGeo.setAttribute('uv', new THREE.BufferAttribute(uvAttr, 2));
-      floorGeo.rotateX(-Math.PI / 2);
-      disposables.push(floorGeo);
 
       const texCanvas = renderMetricTextureCanvas(room.floorColor, room.floorGrain, dims, 512);
       let floorMap: THREE.Texture | null = null;
@@ -468,6 +519,7 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
         metalness: 0.04,
         emissive: room.id === selectedZoneId ? new THREE.Color('#0A8B64') : new THREE.Color('#000000'),
         emissiveIntensity: room.id === selectedZoneId ? 0.06 : 0,
+        clippingPlanes: primClip,
       });
       disposables.push(floorMat);
 
@@ -496,6 +548,73 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
       ctx.worldGroup.add(floorMesh);
       pickables.push(floorMesh);
       bbox.expandByObject(floorMesh);
+
+      if (room.splice && secClip) {
+        const { geo: secGeo, dims: secDims } = buildFloorGeoWithUVs(shape, room.splice.secondarySpec);
+        const secCanvas = renderMetricTextureCanvas(
+          room.splice.secondaryColor,
+          room.splice.secondaryGrain,
+          secDims,
+          512,
+        );
+        let secMap: THREE.Texture | null = null;
+        if (secCanvas) {
+          secMap = new THREE.CanvasTexture(secCanvas);
+          secMap.wrapS = THREE.RepeatWrapping;
+          secMap.wrapT = THREE.RepeatWrapping;
+          secMap.colorSpace = THREE.SRGBColorSpace;
+          secMap.anisotropy = 4;
+          disposables.push(secMap);
+        }
+        const secMat = new THREE.MeshStandardMaterial({
+          map: secMap,
+          color: secMap ? '#FFFFFF' : room.splice.secondaryColor,
+          roughness: room.splice.secondaryGrain === 'gloss' ? 0.25 : 0.72,
+          metalness: 0.04,
+          emissive: room.id === selectedZoneId ? new THREE.Color('#0A8B64') : new THREE.Color('#000000'),
+          emissiveIntensity: room.id === selectedZoneId ? 0.06 : 0,
+          clippingPlanes: secClip,
+        });
+        disposables.push(secMat);
+        if (room.splice.secondaryImageUrl) {
+          const loader = new THREE.TextureLoader();
+          loader.setCrossOrigin('anonymous');
+          loader.load(room.splice.secondaryImageUrl, (imgTex) => {
+            if (!alive) {
+              imgTex.dispose();
+              return;
+            }
+            imgTex.wrapS = THREE.RepeatWrapping;
+            imgTex.wrapT = THREE.RepeatWrapping;
+            imgTex.colorSpace = THREE.SRGBColorSpace;
+            imgTex.anisotropy = 4;
+            disposables.push(imgTex);
+            secMat.map = imgTex;
+            secMat.color.set('#FFFFFF');
+            secMat.needsUpdate = true;
+            scheduleRender();
+          });
+        }
+        const secMesh = new THREE.Mesh(secGeo, secMat);
+        secMesh.receiveShadow = true;
+        secMesh.userData = { zoneId: room.id, surface: 'floor', surfaceIdColor: colorFromIndex(rIdx, 4) };
+        ctx.worldGroup.add(secMesh);
+        pickables.push(secMesh);
+
+        for (const [p0, p1] of spliceSeams) {
+          const [x0, z0] = sourceToWorldXZ(p0, origin);
+          const [x1, z1] = sourceToWorldXZ(p1, origin);
+          const seamLen = Math.hypot(x1 - x0, z1 - z0);
+          if (seamLen <= 0.02) continue;
+          const barGeo = new THREE.BoxGeometry(seamLen, 0.006, 0.018);
+          disposables.push(barGeo);
+          const bar = new THREE.Mesh(barGeo, spliceStripMat);
+          bar.position.set((x0 + x1) * 0.5, 0.003, (z0 + z1) * 0.5);
+          bar.rotation.y = -Math.atan2(z1 - z0, x1 - x0);
+          bar.userData = { zoneId: room.id, surface: 'floor', surfaceIdColor: 0xAA8844 };
+          ctx.worldGroup.add(bar);
+        }
+      }
 
       if (room.id === selectedZoneId) {
         const linePts = worldPts.map(([x, z]) => new THREE.Vector3(x, 0.015, z));
@@ -868,7 +987,23 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
   // 4. Schedule camera render on view parameter updates
   useEffect(() => {
     scheduleRender();
-  }, [cameraMode, yawDeg, pitchDeg, fovDeg, zoomMul, eyeAnchor, scheduleRender]);
+  }, [cameraMode, yawDeg, pitchDeg, fovDeg, zoomMul, panXZ, eyeAnchor, scheduleRender]);
+
+  // 5. Native non-passive wheel listener (prevents Chromium passive-listener console warnings & scroll leaks)
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el) return;
+    const onNativeWheel = (ev: WheelEvent) => {
+      ev.preventDefault();
+      if (viewStateRef.current.cameraMode === 'dollhouse') {
+        setZoomMul((z) => Math.max(0.4, Math.min(4.0, z * (ev.deltaY > 0 ? 0.9 : 1.1))));
+      } else {
+        setFovDeg((f) => Math.max(45, Math.min(72, Math.round(f + (ev.deltaY > 0 ? 2 : -2)))));
+      }
+    };
+    el.addEventListener('wheel', onNativeWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onNativeWheel);
+  }, []);
 
   useImperativeHandle(ref, () => ({
     async capturePasses(width = 1280, height = 800) {
@@ -894,11 +1029,30 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     },
   }), [cameraMode, yawDeg, pitchDeg, fovDeg, eyeAnchor, origin, selectedRoom]);
 
-  // Pointer drag orbit/look + click raycast surface selection
-  const dragRef = useRef<{ x: number; y: number; yaw: number; pitch: number; moved: boolean } | null>(null);
+  // Pointer drag orbit/pan/look + click raycast surface selection
+  const dragRef = useRef<{
+    kind: 'orbit' | 'pan';
+    x: number;
+    y: number;
+    yaw: number;
+    pitch: number;
+    panX: number;
+    panZ: number;
+    moved: boolean;
+  } | null>(null);
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
-    dragRef.current = { x: e.clientX, y: e.clientY, yaw: yawDeg, pitch: pitchDeg, moved: false };
+    const isPan = cameraMode === 'dollhouse' && (e.button === 1 || e.button === 2 || (e.button === 0 && e.shiftKey));
+    if (!isPan && e.button !== 0) return;
+    dragRef.current = {
+      kind: isPan ? 'pan' : 'orbit',
+      x: e.clientX,
+      y: e.clientY,
+      yaw: yawDeg,
+      pitch: pitchDeg,
+      panX: panXZ[0],
+      panZ: panXZ[1],
+      moved: false,
+    };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -908,6 +1062,18 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     const dy = e.clientY - d.y;
     if (Math.hypot(dx, dy) > 4) d.moved = true;
     if (!d.moved) return;
+    if (d.kind === 'pan') {
+      const ctx = engineRef.current;
+      const host = hostRef.current;
+      const worldPerPx = ctx && host
+        ? (ctx.orthoCam.top - ctx.orthoCam.bottom) / Math.max(120, host.clientHeight)
+        : 0.02;
+      const yawRad = THREE.MathUtils.degToRad(d.yaw);
+      const nextX = d.panX - dx * worldPerPx * Math.cos(yawRad) - dy * worldPerPx * Math.sin(yawRad);
+      const nextZ = d.panZ + dx * worldPerPx * Math.sin(yawRad) - dy * worldPerPx * Math.cos(yawRad);
+      setPanXZ([nextX, nextZ]);
+      return;
+    }
     setYawDeg((d.yaw - dx * 0.45 + 360) % 360);
     const nextPitch = cameraMode === 'interior'
       ? Math.max(-45, Math.min(45, d.pitch - dy * 0.25))
@@ -919,7 +1085,7 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
     dragRef.current = null;
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     const ctx = engineRef.current;
-    if (!d || d.moved || !ctx || !hostRef.current) return;
+    if (!d || d.moved || d.kind === 'pan' || !ctx || !hostRef.current) return;
     const rect = hostRef.current.getBoundingClientRect();
     const ndc = new THREE.Vector2(
       ((e.clientX - rect.left) / rect.width) * 2 - 1,
@@ -984,6 +1150,24 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
   const widthPresets = (activeSelectedOpening?.kind === 'door' ? [0.8, 0.9, 1.0, 1.2, 1.5] : [0.9, 1.2, 1.5, 1.8, 2.4])
     .filter((w) => w <= activeOpeningMaxWidth + 1e-4);
 
+  const isViewModified =
+    Math.abs(yawDeg - 38) > 1 ||
+    Math.abs(pitchDeg - (cameraMode === 'interior' ? -4 : 34)) > 1 ||
+    Math.abs(zoomMul - 1) > 0.02 ||
+    Math.hypot(panXZ[0], panXZ[1]) > 0.05 ||
+    fovDeg !== 60;
+
+  const resetCameraView = () => {
+    setYawDeg(38);
+    setPitchDeg(cameraMode === 'interior' ? -4 : 34);
+    setZoomMul(1.0);
+    setPanXZ([0, 0]);
+    setFovDeg(60);
+    if (cameraMode === 'interior' && selectedRoom) {
+      setEyeAnchor(polygonCentroid2D(selectedRoom.points));
+    }
+  };
+
   return (
     <div className="ed-spatial3d-wrap" data-mode={cameraMode}>
       <div className="ed-spatial3d-bar">
@@ -996,6 +1180,9 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
           </button>
           {onSwitchSingleRoom && (
             <button type="button" onClick={onSwitchSingleRoom}>单室特写</button>
+          )}
+          {isViewModified && (
+            <button type="button" title="重置旋转、缩放和平移视角" onClick={resetCameraView}>复位视角</button>
           )}
         </div>
         <div className="ed-spatial3d-actions">
@@ -1036,7 +1223,7 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
           {cameraMode === 'interior' && (
             <label className="ed-spatial3d-fov">
               FOV {fovDeg}°
-              <input type="range" min={55} max={65} step={1} value={fovDeg} onChange={(ev) => setFovDeg(Number(ev.target.value))} />
+              <input type="range" min={45} max={72} step={1} value={fovDeg} onChange={(ev) => setFovDeg(Number(ev.target.value))} />
             </label>
           )}
           {onOpenRenderPanel && (
@@ -1125,7 +1312,14 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
                   max={activeOpeningMaxOffset}
                   step={0.05}
                   value={Math.min(activeOpeningOffset, activeOpeningMaxOffset)}
-                  onChange={(ev) => onUpdateOpening(activeSelectedOpening.id, { offsetM: Number(ev.target.value) })}
+                  onPointerDown={() => { sliderDragRecordedRef.current = false; }}
+                  onPointerUp={() => { sliderDragRecordedRef.current = false; }}
+                  onBlur={() => { sliderDragRecordedRef.current = false; }}
+                  onChange={(ev) => {
+                    const rec = !sliderDragRecordedRef.current;
+                    sliderDragRecordedRef.current = true;
+                    onUpdateOpening(activeSelectedOpening.id, { offsetM: Number(ev.target.value) }, rec);
+                  }}
                 />
                 <button
                   type="button"
@@ -1152,7 +1346,14 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
                   max={activeOpeningMaxWidth}
                   step={0.05}
                   value={Math.min(activeOpeningWidth, activeOpeningMaxWidth)}
-                  onChange={(ev) => onUpdateOpening(activeSelectedOpening.id, { widthM: Number(ev.target.value) })}
+                  onPointerDown={() => { sliderDragRecordedRef.current = false; }}
+                  onPointerUp={() => { sliderDragRecordedRef.current = false; }}
+                  onBlur={() => { sliderDragRecordedRef.current = false; }}
+                  onChange={(ev) => {
+                    const rec = !sliderDragRecordedRef.current;
+                    sliderDragRecordedRef.current = true;
+                    onUpdateOpening(activeSelectedOpening.id, { widthM: Number(ev.target.value) }, rec);
+                  }}
                 />
                 <button
                   type="button"
@@ -1188,18 +1389,13 @@ export const MultiRoomSpatial3D = forwardRef<MultiRoomSpatial3DHandle, {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onWheel={(e) => {
-          if (cameraMode === 'dollhouse') {
-            e.preventDefault();
-            setZoomMul((z) => Math.max(0.45, Math.min(3.5, z * (e.deltaY > 0 ? 0.9 : 1.1))));
-          }
-        }}
+        onContextMenu={(e) => e.preventDefault()}
       />
 
       <div className="ed-spatial3d-hint mono">
         {cameraMode === 'dollhouse'
-          ? `WHOLE FLOOR 2.5D // ${rooms.length} 房间 · ${topology.walls.length} 墙段（含 ${topology.walls.filter((w) => w.faces.length === 2).length} 共享墙）· ${topology.openings.filter((o) => o.status !== 'rejected').length} 洞口 · 点击墙面指定加门窗 · 点击门窗微调尺寸`
-          : `INTERIOR 1.6m // ${selectedRoom?.name ?? '空间'} · FOV ${fovDeg}° · 拖拽环视 · Shift+点击地面瞬移站位`}
+          ? `WHOLE FLOOR 2.5D // ${rooms.length} 房间 · ${topology.walls.length} 墙段（含 ${topology.walls.filter((w) => w.faces.length === 2).length} 共享墙）· ${topology.openings.filter((o) => o.status !== 'rejected').length} 洞口 · 左键旋转 / 右键或Shift平移 / 滚轮缩放 · 点击墙面或门窗编辑`
+          : `INTERIOR 1.6m // ${selectedRoom?.name ?? '空间'} · FOV ${fovDeg}° · 左键环视 / 滚轮调焦 · Shift+点击地面瞬移站位`}
       </div>
     </div>
   );

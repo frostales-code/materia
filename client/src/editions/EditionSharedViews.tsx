@@ -55,6 +55,7 @@ const ArchitecturalAxon3D = lazy(() => import('@/ArchitecturalAxon3D'));
 const MultiRoomSpatial3D = lazy(() => import('@/MultiRoomSpatial3D').then((m) => ({ default: m.MultiRoomSpatial3D })));
 const MaterialSwatch3D = lazy(() => import('@/MaterialSwatch3D'));
 import type { MultiRoomSpatial3DHandle, Spatial3DRoomInput } from '@/MultiRoomSpatial3D';
+import { SPATIAL_SPECIMEN_PACK } from '@/spatial3d/materialSpecimens';
 import { SpatialRenderPanel } from './SpatialRenderPanel';
 import type { MagicRoomCandidate } from '@/spatial3d/types';
 import type { Point2D } from '@/fastCalc';
@@ -334,6 +335,16 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start,
                 : /亮|釉|岩板|瓷砖|tile/i.test(wMat.name)
                   ? 'gloss'
                   : 'matte');
+      const spCfg = engine.roomSplices[z.id];
+      const secCard = spCfg?.enabled && spCfg.secondaryMaterialId
+        ? (engine.allCards.find((c) => c.applyToken === spCfg.secondaryMaterialId || c.id === spCfg.secondaryMaterialId) ?? null)
+        : null;
+      const secCand = spCfg?.enabled && spCfg.secondaryMaterialId
+        ? (engine.floorCandidates.find((c) => c.id === spCfg.secondaryMaterialId) ?? null)
+        : null;
+      const liveSpliceRatio = frame?.kind === 'splice' && frame.zoneId === z.id
+        ? Number(frame.ratio)
+        : Number(spCfg?.ratio ?? 0.5);
       out.push({
         id: z.id,
         name: z.name.split(' · ')[0] || z.name,
@@ -342,6 +353,16 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start,
         floorSpec: card?.spec ?? '600×600 mm',
         floorGrain: grainOf(card),
         floorImageUrl: card?.imageUrl,
+        splice: spCfg?.enabled && spCfg.secondaryMaterialId
+          ? {
+              axis: spCfg.axis,
+              ratio: Number.isFinite(liveSpliceRatio) ? liveSpliceRatio : 0.5,
+              secondaryColor: secCard?.color ?? secCand?.color ?? '#6B859E',
+              secondarySpec: secCard?.spec ?? '600×600 mm',
+              secondaryGrain: grainOf(secCard),
+              secondaryImageUrl: secCard?.imageUrl,
+            }
+          : null,
         wallColor: wCard?.color ?? wMat?.color ?? '#EAECEF',
         wallSpec: wCard?.spec ?? (wMat as { spec?: string } | null)?.spec,
         wallGrain: wCard ? grainOf(wCard) : catalogWallGrain,
@@ -359,6 +380,8 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start,
     engine.pointsByZone,
     engine.scheme,
     engine.allCards,
+    engine.roomSplices,
+    engine.floorCandidates,
     engine.spatialConfig.walls,
     engine.spatialConfig.ceilings,
     engine.spatialCatalog.wall,
@@ -407,7 +430,7 @@ function SelectedRoomAxon({ engine, variant, dark, uiPalette, previewRef, start,
               onCameraModeChange={setViewMode}
               onSelectSurface={handleSelectSurface}
               onQuickAddOpening={engine.editLocked ? undefined : (kind, wallId, wallLenM, strictWall) => engine.quickAddOpening(kind, wallId, wallLenM, strictWall)}
-              onUpdateOpening={engine.editLocked ? undefined : (id, patch) => engine.updateOpening(id, patch)}
+              onUpdateOpening={engine.editLocked ? undefined : (id, patch, recordHistory) => engine.updateOpening(id, patch, recordHistory)}
               onSetOpeningStatus={engine.editLocked ? undefined : (id, st) => engine.setOpeningStatus(id, st)}
               onRemoveOpening={engine.editLocked ? undefined : (id) => engine.removeOpening(id)}
               onToggleStructuredOpenings={engine.editLocked ? undefined : () => engine.toggleStructuredOpenings()}
@@ -2732,6 +2755,31 @@ export function LiveDiscoverView({ engine, variant, sizeControl, renderWall, evi
                       <small>拍照/截图识别小样规格入池</small>
                     </span>
                   </button>
+                  {(() => {
+                    const existingSkus = new Set(engine.allCards.map((c) => c.sku).filter(Boolean));
+                    const missingCount = SPATIAL_SPECIMEN_PACK.filter((s) => !existingSkus.has(s.sku)).length;
+                    if (!missingCount) return null;
+                    return (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="rn-lib-import-item"
+                        disabled={engine.editLocked || engine.budgetDirty}
+                        onClick={async () => {
+                          setImportMenuOpen(false);
+                          if (await engine.seedSpecimenPack()) {
+                            setReloadTick((n) => n + 1);
+                          }
+                        }}
+                      >
+                        <Layers size={13} />
+                        <span>
+                          <strong>载入 12 款空间样板</strong>
+                          <small>地面 / 墙面 / 吊顶试算参考样板（尚缺 {missingCount} 款）</small>
+                        </span>
+                      </button>
+                    );
+                  })()}
                 </div>
               )}
             </div>

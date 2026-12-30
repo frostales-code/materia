@@ -199,6 +199,8 @@ def compute_dependency_hashes(
             "name": wcard.get("name"),
             "color": wcard.get("color"),
             "spec": wcard.get("spec"),
+            "imageUrl": wcard.get("imageUrl") or wcard.get("swatchUrl"),
+            "referenceImageUrl": wcard.get("referenceImageUrl"),
         }
 
     assigned_ceil_meta = {}
@@ -211,6 +213,9 @@ def compute_dependency_hashes(
             "moduleSize": (c or {}).get("moduleSize"),
             "name": ccard.get("name"),
             "color": ccard.get("color"),
+            "spec": ccard.get("spec"),
+            "imageUrl": ccard.get("imageUrl") or ccard.get("swatchUrl"),
+            "referenceImageUrl": ccard.get("referenceImageUrl"),
         }
 
     mat_payload = {
